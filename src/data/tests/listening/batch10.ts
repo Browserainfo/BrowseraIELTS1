@@ -25,17 +25,17 @@ export const LISTENING_BATCH_10: TestItem[] = [
           'A holiday visitor phones Northshore Regional Tourism Information Center to reserve a three-day coastal rail, ferry, and trail pass.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 1 - Section 1: Regional Tourism Information Desk]
-Officer: Good morning, Northshore Regional Tourism Office, Megan speaking. How may I assist your trip?
-Caller: [[Q1]] Hi Megan! I am visiting next weekend with my sister and want to reserve two Coastal Explorer Passes covering buses and island ferries. My surname is Ferguson, spelled F-E-R-G-U-S-O-N.
-Officer: [[Q2]] Happy to arrange that, Ms. Ferguson! Our Three-Day Explorer Pass costs forty-eight pounds per adult and covers unlimited coastal trains, village shuttle vans, and harbour passenger boats!
-Caller: [[Q3]] Forty-eight pounds sounds wonderful! Does that standard rail pass also cover tickets aboard the vintage Sunday Steam Locomotive up Pine Valley? Standard passes ride regular green diesel trains; riding the vintage coal steam carriages requires a flat nine-pound heritage supplement!
-Officer: [[Q4]] Definitely adding the nine-pound steam supplement too! Are sturdy waterproof walking cliff maps included free when collecting passes? Yes—every Explorer wallet includes our laminated 1:25,000 Cliff Path Map free!
-Caller: [[Q5]] Where can early train arrivals stow rolling suitcases before island ferry check-in opens at noon? Drop bags cleanly inside smart coinless Luggage Lockers inside Harbour Quay Hall Two for three pounds daily!
-Officer: [[Q6]] Good tip! Notice my sister follows a strict coeliac gluten-free diet—can we preorder seaside boat picnic hampers safely? Order our Gluten-Free Harbor Hamper twenty-four hours ahead and pick wicker baskets up straight from Harbor Bakery Pier Four!
-Caller: [[Q7]] Perfect! My sister also twists an ankle easily on steep wet steps—do the Seal Island passenger launches carry flat roll-on access ramps? Yes—every afternoon yellow launch docks alongside wide flat hydraulic ramps with zero steep stair climbing!
-Officer: [[Q8]] Notice weather ferry checks too: if brisk autumn Force Six gales halt open-bay crossings Sunday morning, passes switch smoothly onto scenic cliff-top Coastliner buses at zero surcharge!
-Caller: [[Q9]] Should we arrive slightly ahead of kiosk hours Saturday at 7:50 AM, where do pre-booked QR tickets scan quickest? Collect printed pass sleeves from the green self-service kiosks facing Station Platform One!
-Officer: [[Q10]] Let me lock two weekend passes cleanly under Tourism Booking Code NT-163.`,
+Officer: Good morning, Northshore Regional Tourism Office, Megan speaking. How may I assist your itinerary today?
+Caller: [[Q1]] Hi Megan. I am visiting next weekend with my sister and want to reserve two Coastal Explorer Passes covering rail links and island ferries. Wait—our surname is occasionally misfiled under Fergusson with double S, though it is Ferguson, spelled F-E-R-G-U-S-O-N.
+Officer: [[Q2]] Noted carefully, Ms. Ferguson. Now, off-peak winter bundles used to retail at thirty-nine pounds, whereas our current autumn Three-Day Explorer Pass costs forty-eight pounds per adult—just two pounds below the seasonal peak tier—and covers unlimited coastal trains, shuttles, and harbour boats.
+Caller: [[Q3]] Forty-eight pounds sounds fair. Does that tariff also cover seats aboard Sunday’s Pine Valley vintage steam locomotive? Standard passes cover regular green diesel carriages; riding the coal steam carriages requires a flat nine-pound heritage supplement rather than the twelve-pound dining surcharge.
+Officer: [[Q4]] Add that nine-pound supplement, please. Are durable waterproof walking maps included free, or sold separately at kiosks? Actually, foldout paper tear-sheets were discontinued last month—every pass wallet now includes a complimentary laminated 1:25,000 Cliff Path Map.
+Caller: [[Q5]] Splendid. Where can early train arrivals stow rolling suitcases before noon ferry boarding begins? Rather than cramming Station West cubbies, drop bags inside smart coinless Luggage Lockers inside Harbour Quay Hall Two for three pounds daily.
+Officer: [[Q6]] Good tip. My sister follows a strict coeliac gluten-free diet—can we pick up safe picnic hampers on pier arrival? Walk-up stalls sell only standard sourdough—order our Gluten-Free Harbor Hamper twenty-four hours ahead for collection at Pier Four.
+Caller: [[Q7]] Understood. My sister also struggles with steep wet steps—how do Seal Island boats manage passenger boarding? Morning wooden launches use tidal ladders, whereas afternoon yellow launches dock alongside wide flat hydraulic ramps with zero stair climbing.
+Officer: [[Q8]] Please check storm contingency alerts too. Previously, rough autumn seas cancelled day trips outright, whereas whenever Force Six autumn winds halt ferries, passes transfer automatically onto scenic cliff-top Coastliner buses at zero additional surcharge.
+Caller: [[Q9]] Should we arrive ahead of staffed opening hours on Saturday at 7:50 AM, where do QR passes print? Ignore the closed timber counter beside Platform Three—scan at green self-service kiosks facing Station Platform One.
+Officer: [[Q10]] Before hanging up, discard provisional phone quote NT-159 and save your confirmed booking code NT-163.`,
         questions: [
           {
             id: 'cd_listening_m16_lq1',
@@ -132,17 +132,17 @@ Officer: [[Q10]] Let me lock two weekend passes cleanly under Tourism Booking Co
           'A regional park tourism guide introduces weekend visitors to tidal causeway schedules, heritage wool mills, dark-sky viewpoints, and coastal craft stamps.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Northshore Trail Visitor Guide]
-Guide: Welcome aboard our Saturday Northshore Scenic Briefing! Before hopping onto shuttle vans across these limestone cliffs, check five seasonal coastal highlights plus two essential safety bells.
-Guide: [[Q11]] Stop Two pauses right beside historic Blackrock Lighthouse—climbers ascending 140 spiral iron steps reward tired knees with free panoramic brass telescopes scanning gannet sea stacks offshore!
-Guide: [[Q12]] Walk calmly along sand dunes toward Gull Island Causeway only when digital tide beacons flash calm green arrows—whenever roaring brass warning bells ring thirty minutes ahead of rising floodwaters, retreat upland swiftly!
-Guide: [[Q13]] Halfway inland stands heritage Elmwood Wool Mill where towering 1880s waterwheel looms weave cozy heather check blankets—remember spinning gallery tours close Sundays for machine oiling!
-Guide: [[Q14]] Hungry cyclists refuel cheerfully at Pebble Cove Smoke Shed serving warm oak-smoked kippers cleanly beside outdoor driftwood tables—dogs stay welcome outside on canvas patio cushions!
-Guide: [[Q15]] Note strict drone courtesy over windswept Tern Lagoon marshes: radio-controlled cameras stay barred year-round because hovering whirring rotors scatter shy nesting terns off sandy shingle bars!
-Guide: [[Q16]] After sunset skies clear cleanly over Moorland Ridge, join guided stargazing walks borrowing red-filtered LED torches from Ranger Cabin Four so bright white beams never spoil dark Milky Way eyes!
-Guide: [[Q17]] Local pottery fans love collecting ink stamps inside free Coastal Heritage Passports—fill six village ink stamps across any weekend to claim one glazed ceramic harbour magnet free!
-Guide: [[Q18]] Check mud warning chalkboards outside Orchard Gate whenever autumn rains soak cliff meadows—hikers wearing smooth leather urban sneakers slip easily down steep wet clay slopes!
-Guide: [[Q19]] Remember mobile cell reception drops completely inside deep Smuggler’s Gorge valley—download offline route maps inside Visitor Harbor Wi-Fi before leaving pier coffee stalls!
-Guide: [[Q20]] Drop spare paper shuttle maps cleanly inside wooden Recycling Hoppers beside Terminal Exit B so weekend walkers reuse crisp guides sustainably.`,
+Guide: Welcome aboard our Saturday Northshore Scenic Briefing. Before boarding shuttle vans across these windswept limestone cliffs, note our updated autumn route regulations and coastal conservation rules carefully.
+Guide: [[Q11]] Stop Two sits beside historic Blackrock Lighthouse. Although tourists often assume it measures barely ninety risers, climbers actually ascend 140 spiral iron steps toward free panoramic telescopes overlooking offshore gannet sea stacks.
+Guide: [[Q12]] Only cross the sand causeway toward Gull Island when digital beacons flash steady green arrows. Wait—do not rely on the faint fifteen-minute siren heard inland; roaring brass warning bells ring thirty minutes ahead of rising flood tides.
+Guide: [[Q13]] Halfway inland stands heritage Elmwood Wool Mill, where 1880s waterwheel looms weave heather blankets. Though retail wool shops open daily, remember spinning gallery tours close Sundays—not Mondays as older brochures claim—for routine machine oiling.
+Guide: [[Q14]] Hungry cyclists often bypass cramped village tearooms for Pebble Cove Smoke Shed, which replaced cold crab rolls this season with warm oak-smoked kippers served beside driftwood tables, with leashed dogs welcome on patio cushions.
+Guide: [[Q15]] Note strict wildlife protections over Tern Lagoon marshes: recreational drones are prohibited year-round—not due to coastguard radar interference, as forums speculate, but because hovering rotors frighten shy nesting terns off sandy shingle bars.
+Guide: [[Q16]] After sunset skies clear over Moorland Ridge, join guided stargazing walks borrowing red-filtered LED torches from Ranger Cabin Four; even dim white or amber phone beams spoil dark-adapted night vision within seconds.
+Guide: [[Q17]] Rather than buying pricey souvenir keyrings, collect six village ink stamps inside Coastal Heritage Passports across any weekend to claim one glazed ceramic harbour magnet free at visitor reception.
+Guide: [[Q18]] Check mud chalkboard alerts outside Orchard Gate after autumn showers: smooth urban leather sneakers slip dangerously down wet clay slopes—far more hazardous than stepping through shallow shingle puddles.
+Guide: [[Q19]] Remember mobile data signals vanish completely inside deep Smuggler’s Gorge, unlike exposed clifftop meadows, so download offline route maps over Harbour Wi-Fi before leaving coffee stalls.
+Guide: [[Q20]] Finally, skip general litter bins and deposit reusable shuttle maps inside wooden Recycling Hoppers beside Terminal Exit B rather than Exit A.`,
         questions: [
           {
             id: 'cd_listening_m16_lq11',
@@ -245,18 +245,18 @@ Guide: [[Q20]] Drop spare paper shuttle maps cleanly inside wooden Recycling Hop
           'Chemical engineering students Amir and Lucy consult Professor Chen regarding sluggish photobioreactor lipid yields and harvesting costs.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Biofuel Process Design Critique]
-Prof. Chen: Come in, Amir and Lucy. Your glass tube photobioreactor growing algae looked impressively bright green yesterday—yet dry oil lipid extractions disappointed slightly!
-Amir: [[Q21]] Exactly right—biomass doubled briskly every sixteen hours at first, yet extracted biodiesel lipid stayed stubbornly flat at fourteen percent dry weight rather than hitting forty!
-Lucy: [[Q22]] Digging through nutrient feed valves last night, I caught why: automated dosing pumps fed continuous lush nitrogen fertilizer straight through Week Two!
-Prof. Chen: Classic metabolic luxury trap! Explain gently for Friday’s panel why choking off fertilizer nitrogen mid-cycle suddenly sparks thick golden fuel-oil buildup inside algae cells?
-Amir: [[Q23]] When plenty of nitrogen feeds cells, algae pump energy wildly into splitting fast green protein walls—starve nitrogen sharply, and stressed algae stop dividing and pack dense triglyceride oil droplets cleanly instead!
-Prof. Chen: [[Q24]] Textbook biochemical stress switching! Drop nitrogen feed cleanly off on Day Six inside Run Four—watch lipid density leap swiftly past thirty-five percent! How did harvesting separation energy add up?
-Lucy: [[Q25]] Spinning watery green soup inside high-speed lab centrifuges ate nearly twenty-eight percent of total energy generated by the finished biofuel itself—completely wrecking net energy balance!
-Prof. Chen: [[Q26]] Crucial commercial reality check—avoid energy-hogging spinning centrifuges! Try gentle food-grade chitosan powder coagulation first so heavy clumped green algae sink quietly downward overnight under plain gravity!
-Amir: [[Q27]] Smart low-watt fix—skimming settled green sludge off tank bottoms cuts dewatering pump wattage nearly eighty percent! What about glass bioreactor biofilm shading?
-Lucy: [[Q28]] Sticky green algae crusts smeared along sunny inner tube walls after Day Ten until circulating tiny soft sponge foam balls with air bubbles scrubbed tubes sparkling clear automatically!
-Prof. Chen: [[Q29]] Clever mechanical self-scrubbing! Showcase one side-by-side comparison slide contrasting centrifuge kilowatts versus calm chitosan settling cleanly during next Thursday’s symposium!
-Amir: [[Q30]] Ready to showcase—our green Chlorella algae strain slides and dewatering cost charts are all finalized!`,
+Prof. Chen: Come in, Amir and Lucy. Your tubular algae photobioreactor produced impressive green biomass yesterday, yet the extracted lipid yield still fell markedly short of viable pilot benchmarks.
+Amir: [[Q21]] Exactly—initial cell doubling looked brisk every sixteen hours, leading us to project forty percent dry oil; however, extracted biodiesel lipid stayed stuck at fourteen percent dry weight rather than even twenty-five.
+Lucy: [[Q22]] Auditing the automated dosing valves clarified why: instead of tapering micronutrients cleanly after Week One, peristaltic pumps delivered continuous surplus nitrogen fertilizer right through Week Two.
+Prof. Chen: Classic metabolic luxury response. Can you articulate precisely for Friday’s examiners why withholding fertilizer mid-cycle stimulates rapid intracellular oil synthesis?
+Amir: [[Q23]] Under abundant nutrient supply, algae channel carbon into splitting green protein walls; once starved of nitrogen, stressed cells halt cell division and pack dense triglyceride oil droplets inside storage bodies instead.
+Prof. Chen: [[Q24]] Precisely right. Rather than waiting until Day Eight as drafted originally, halt nitrogen feed abruptly on Day Six inside Run Four—watch lipid density climb past thirty-five percent. What about harvesting separation costs?
+Lucy: [[Q25]] Spinning dilute culture inside high-speed lab centrifuges alone consumed nearly twenty-eight percent—up from our fifteen-percent baseline estimate—of total biofuel energy generated, wrecking net energy balance.
+Prof. Chen: [[Q26]] Mechanical centrifuges often undermine pilot economics. Instead of synthetic aluminum salts, test gentle food-grade chitosan powder coagulation first so heavy clumped biomass settles overnight under gravity.
+Amir: [[Q27]] Smart low-watt intervention—whereas filtration membranes save barely forty percent, skimming settled sludge off tank bottoms cuts dewatering pump wattage nearly eighty percent. What about internal wall shading?
+Lucy: [[Q28]] Dilute acid flushes corroded rubber tube seals after Day Ten, so circulating small soft sponge foam balls inside rising air-bubble streams scrubbed sunny inner glass walls sparkling clear automatically.
+Prof. Chen: [[Q29]] Ingenious self-cleaning loop. Prepare a side-by-side kilowatt comparison slide contrasting centrifuges versus calm gravity settling for next Thursday’s symposium—remember we postponed Tuesday’s slot two days.
+Amir: [[Q30]] Ready to showcase—our green Chlorella algae strain charts and dewatering tables are completely finalized.`,
         questions: [
           {
             id: 'cd_listening_m16_lq21',
@@ -359,17 +359,17 @@ Amir: [[Q30]] Ready to showcase—our green Chlorella algae strain slides and de
           'A chemical engineering professor compares first-generation crop ethanol against third-generation microalgae biorefineries and aviation jet fuel synthesis.',
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Chemical Engineering Biofuel Lecture]
-Lecturer: Decarbonizing tiny electric neighborhood city cars moves swiftly toward battery packs—yet powering sprawling jumbo passenger jets across Pacific oceans demands high-density liquid hydrocarbon fuel drops that batteries simply cannot match safely!
-Lecturer: [[Q31]] Early first-generation biofuels fermented corn kernels and tropical palm oil cleanly—yet triggered an agonizing ethical food-versus-fuel crisis driving tortilla prices upward while burning pristine rainforest habitats!
-Lecturer: [[Q32]] Second-generation cellulosic fuels avoided dinner plates by cooking tough woody corn stalks and sawdust—still requiring harsh expensive corrosive enzymes to crack stubborn wood lignin cages!
-Lecturer: [[Q33]] Enter third-generation microalgae: microscopic sunny saltwater pond plants requiring zero fertile wheat soil and zero precious freshwater springs—doubling wet oily biomass astonishingly fast within twenty-four hours!
-Lecturer: [[Q34]] Better still, hungry algae scrub thick industrial carbon dioxide smokestack fumes bubbling straight up through concrete cement factory chimneys—converting waste smokestack exhaust directly into crisp liquid aviation hydrocarbons!
-Lecturer: [[Q35]] Two opposing industrial cultivation setups battle globally today: sprawling cheap sunny outdoor paddle-wheel raceway ponds versus sparkling closed clear plastic tubular reactors!
-Lecturer: [[Q36]] While open outdoor dirt raceways cost fractions per acre to dig, stray dust storms, wild hungry rotifer microbes, and summer pond evaporation plague steady harvests—whereas enclosed glass tubes protect sterile pure cultures safely at steep capital cost!
-Lecturer: [[Q37]] Crucially, raw green pressed algal crude cannot pour directly into freezing jet engines—chemists pass it through hydrotreating reactors packing hydrogen gas over metal catalysts to strip oxygen atoms cleanly away!
-Lecturer: [[Q38]] Unfortunately, standalone fuel profits alone collapse whenever crude petroleum prices dip—forcing clever algal startups toward integrated biorefineries harvesting valuable vegan omega oils first!
-Lecturer: [[Q39]] By selling pricey health supplements such as pink astaxanthin pigments alongside jet fuel droplets, diversified algal refineries turn sluggish fuel margins brightly profitable without endless government bailouts!
-Lecturer: [[Q40]] Ultimately, scalable green aviation fuel relies equally on breeding rugged oil-rich marine strains and pairing industrial carbon capture exhaust beside calm sunlit coastal deserts.`,
+Lecturer: Decarbonizing compact urban commuter vehicles proceeds briskly via lithium battery packs, yet propelling heavy intercontinental jetliners across oceans demands energy-dense liquid hydrocarbons that existing electrochemical cells simply cannot rival safely.
+Lecturer: [[Q31]] Early first-generation biofuels fermented corn kernels and tropical palm oil efficiently; however, diverting arable harvests sparked an acute global food-versus-fuel crisis that inflated staple grain prices while accelerating tropical rainforest clearance.
+Lecturer: [[Q32]] Second-generation cellulosic processes sidestepped edible crops by fermenting agricultural straw and forestry sawdust—yet even commercial biorefineries struggle with expensive corrosive enzymes needed to break down tough plant lignin armor.
+Lecturer: [[Q33]] Consequently, research pivoted toward third-generation marine microalgae: microscopic saltwater organisms requiring neither fertile agricultural soil nor freshwater aquifers, capable of doubling wet oily biomass remarkably rapidly within twenty-four hours rather than whole seasons.
+Lecturer: [[Q34]] Furthermore, instead of venting industrial exhaust skyward, thriving microalgae scrub concentrated carbon dioxide bubbling directly from concrete cement factory smokestacks, converting waste emissions into renewable aviation hydrocarbon precursors.
+Lecturer: [[Q35]] Commercially, two competing cultivation architectures dominate pilot plants globally: inexpensive outdoor paddle-wheel raceway ponds contrasted against sterile enclosed transparent tubular photobioreactors.
+Lecturer: [[Q36]] Though outdoor earthen raceways cost far less per acre to excavate, airborne dust storms, invasive rotifer grazers, and summer pond evaporation disrupt yields—whereas closed glass tubes prevent contamination safely despite imposing steep upfront capital expenditure.
+Lecturer: [[Q37]] Crucially, raw pressed algal oil cannot enter sub-zero aviation turbines unmodified; chemical engineers pass crude lipids through catalytic hydrotreating vessels using hydrogen gas to strip reactive oxygen atoms cleanly away.
+Lecturer: [[Q38]] Even after refining obstacles fall, standalone aviation fuel revenues collapse whenever crude petroleum prices dip—compelling startups toward integrated multi-product biorefineries extracting high-margin compounds before fuel processing.
+Lecturer: [[Q39]] By isolating lucrative nutraceuticals—especially vivid pink astaxanthin antioxidant pigments and vegan omega oils—alongside jet droplets, diversified facilities sustain healthy margins without perpetual state subsidies.
+Lecturer: [[Q40]] Ultimately, scalable zero-carbon aviation fuel depends equally on breeding resilient coastal marine strains and pairing smokestack carbon capture beside sunny desert coastlines.`,
         questions: [
           {
             id: 'cd_listening_m16_lq31',
@@ -492,17 +492,17 @@ Lecturer: [[Q40]] Ultimately, scalable green aviation fuel relies equally on bre
           'A community sketch-club secretary phones the University Fine Art Gallery Desk to book an evening curator tour for adult members.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 1 - Section 1: University Gallery Bookings Desk]
-Clerk: Good afternoon, Beaumont University Art Gallery Desk, Simon speaking. How can I assist?
-Caller: [[Q1]] Hi Simon! I organize our neighborhood watercolor sketching society and want to arrange an evening curator-led visit next month. My surname is Reynolds, spelled R-E-Y-N-O-L-D-S.
-Clerk: [[Q2]] Delighted to help, Mrs. Reynolds! Private curator-led tours run Thursday evenings after public hours from 6:15 PM until 7:45 PM for groups capped comfortably at twenty-four visitors!
-Caller: [[Q3]] Twenty-four fits all eighteen regulars cleanly! What is the flat evening group booking fee including curator honorarium? Private evening tours cost seventy-five pounds flat per society—splitting smoothly under five pounds each!
-Clerk: [[Q4]] Very reasonable indeed! Two senior painters use motorized folding wheelchairs—is the historic sculpture courtyard step-free cleanly? Yes—simply buzz brass Reception Intercom Two at West Courtyard Door for instant hydraulic glass lift access!
-Caller: [[Q5]] Wonderful! May our artists carry pocket graphite drawing pencils and dry sketchbooks inside the Impressionist rooms? Soft dry graphite pencils are welcome—simply lock messy liquid fountain ink pens and damp paint tubes inside Reception Coat Lockers!
-Clerk: [[Q6]] Fair enough—dry graphite pencils only! Are silent non-flash smartphone reference snapshots permitted beside bronze sculptures? Non-flash photography works freely across permanent wings, though red loan markers beside borrowed private portraits ban camera shutters altogether!
-Caller: [[Q7]] Got it—watch closely for red loan tags! Does our evening museum ticket allow ordering coffee inside the Rotunda Tea Balcony afterward? Gallery tea counters shut at five sharp—though discounted hot scones sit waiting right across the courtyard at Old Quad Bistro until nine!
-Clerk: [[Q8]] Check cloakroom sizing too before Thursday evening arrives: bulky damp umbrella tubes and oversized backpack frames stay safely inside ten-inch brass umbrella racks outside Gallery Door One!
-Caller: [[Q9]] Should stormy evening weather delay our group train slightly past 6:15 PM, who answers our direct front-desk alert line? Call Evening Security Duty Warden Oliver straight on 020 7946 0381!
-Clerk: [[Q10]] Let me lock Thursday the 24th cleanly under Gallery Group Code AG-175.`,
+Clerk: Good afternoon, Beaumont University Art Gallery Desk, Simon speaking. How may I assist your society enquiries today?
+Caller: [[Q1]] Hi Simon. I coordinate our neighborhood watercolor sketching society and want to schedule a private evening tour next month. Wait—our group ledger once spelled my name Raynolds with an A, though my surname is Reynolds, spelled R-E-Y-N-O-L-D-S.
+Clerk: [[Q2]] Corrected carefully, Mrs. Reynolds. Private after-hours tours run Thursday evenings from 6:15 PM until 7:45 PM. Small print-study rooms hold merely sixteen guests, whereas gallery regulations cap curator-led evening groups comfortably at twenty-four visitors.
+Caller: [[Q3]] That accommodates all eighteen regulars with room to spare. What is the revised booking charge? Weekend daytime bookings cost ninety pounds, whereas Thursday evening tours cost seventy-five pounds flat per society.
+Clerk: [[Q4]] Very reasonable indeed. Two senior painters rely on motorized folding wheelchairs—is the historic sculpture courtyard genuinely step-free? Actually, East Garden Steps stay locked after five, so buzz Reception Intercom Two at West Courtyard Door for instant lift access.
+Caller: [[Q5]] Appreciate that clarity. Which sketching items remain permitted inside the Impressionist rooms? Charcoal sticks and fountain ink pens stay barred near tapestries, whereas soft dry graphite pencils are welcome once liquid pens sit in lockers.
+Clerk: [[Q6]] Fair policy—dry graphite only. May members capture silent non-flash smartphone photos beside bronze works? General permanent wings permit silent photography, yet red loan markers beside borrowed private portraits ban camera shutters altogether.
+Caller: [[Q7]] We will watch closely for red tags. May our group buy hot refreshments inside the Rotunda Tea Balcony afterward? Actually, Rotunda shutters close at five sharp; discounted hot scones wait across the courtyard at Old Quad Bistro until nine.
+Clerk: [[Q8]] Check cloakroom rules ahead of Thursday arrival too: damp oversized umbrella tubes and bulky frame packs remain safely inside brass racks outside Gallery Door One rather than Door Two.
+Caller: [[Q9]] Should winter commuter trains delay our group past 6:15 PM, who answers our late-entry alert line? Day receptionist Claire leaves at six, so telephone Evening Duty Warden Oliver directly on 020 7946 0381.
+Clerk: [[Q10]] Let me supersede draft booking AG-171 and confirm Thursday evening cleanly under Gallery Group Code AG-175.`,
         questions: [
           {
             id: 'cd_listening_m17_lq1',
@@ -599,17 +599,17 @@ Clerk: [[Q10]] Let me lock Thursday the 24th cleanly under Gallery Group Code AG
           'A senior museum curator introduces visitors to hidden climate monitors, low-lux textile lighting, foundry sculpture touches, and Sunday sketch desks.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Gallery Curator Orientation]
-Curator: Welcome into Beaumont Hall! Before exploring five centuries of oils, tapestries, and cast bronze, let us look behind silent museum walls at clever conservation science guarding fragile artworks.
-Curator: [[Q11]] Glance beside ornate wooden picture frames: tiny ivory-colored digital hygrometers record ambient room moisture relentlessly—maintaining relative humidity close to fifty percent so dry winter radiators never split painted oak panels!
-Curator: [[Q12]] Walk inside our dimly lit Seventeenth-Century Silk Tapestry Alcove: notice motion-triggered roof shutters wake softly only as footsteps cross carpets, shielding delicate cochineal crimson plant dyes from irreversible sun fading!
-Curator: [[Q13]] Unlike fragile glass paintings barring human touch, step straight toward our polished black basalt sculpture pedestal in Room Four: guests are warmly invited to feel cool hand-cast bronze textures cleanly—notice signs reading “Please Touch Gently”!
-Curator: [[Q14]] Check our Audio-Tactile Access Kiosk near Main Stairs: blind and low-vision visitors borrow slim embossed raised-line relief booklets plus crisp descriptive earpieces completely free!
-Curator: [[Q15]] Watch small energetic children closely inside our Ceramic Porcelain Wing: low open plinth pedestals sit intentionally at waist height, so sling heavy shoulder tote bags cleanly forward against your chest rather than swinging backward!
-Curator: [[Q16]] Look up smoothly toward ceiling corners inside North Gallery Six: ultraviolet skylight baffles clip harsh blue noon radiation cleanly downward before sunlight kisses antique watercolour ink washes!
-Curator: [[Q17]] On alternate Sunday afternoons, museum conservators unpack raw lapis lazuli mineral stones and crushed walnut oils onto Public Restoration Bench Two so families witness historical paint grinding firsthand!
-Curator: [[Q18]] Check our green digital wall display beside Gift Shop Counters: QR badges reveal unseen infrared X-ray underdrawings showing where nervous masters repainted hidden extra hands beneath oil skies!
-Curator: [[Q19]] Need calm quiet reflection away from buzzing school field trips? Climb narrow spiral stairs onto Mezzanine Study Landing Eight where padded green velvet reading benches overlook quiet cedar lawns!
-Curator: [[Q20]] Leave feedback slips cleanly inside slotted walnut boxes beside Exit Archway Three before walking into town.`,
+Curator: Welcome into Beaumont Hall. Beyond five centuries of oils, woven tapestries, and cast bronze, unseen conservation engineering stabilizes these galleries continuously against subtle fluctuations in light, moisture, and visitor footfall.
+Curator: [[Q11]] Glance beside ornate timber picture frames: tiny ivory-colored digital hygrometers log ambient moisture relentlessly. Rather than the sixty-five percent level suited to damp cellars, climate engineers maintain relative humidity close to fifty percent so winter heating never splits oak panels.
+Curator: [[Q12]] Step inside our dimly lit Seventeenth-Century Silk Tapestry Alcove, where motion-triggered ceiling shutters wake softly only as footsteps cross carpets—shielding rare cochineal crimson plant dyes, far more sensitive than synthetic indigo, from irreversible photochemical fading.
+Curator: [[Q13]] Whereas glass-cased oil canvases strictly forbid human touch, visit our black basalt sculpture pedestal—not in Room Two as older maps state, but inside Room Four—where guests may feel cool hand-cast bronze textures gently while guides explain foundry alloys.
+Curator: [[Q14]] Inspect our Access Kiosk beside Main Stairs: beyond descriptive audio earpieces, blind and low-vision visitors borrow slim embossed raised-line relief booklets completely free rather than paying a refundable cash deposit at cloakroom desks.
+Curator: [[Q15]] Exercise caution throughout the Ceramic Porcelain Wing: open low plinth pedestals sit intentionally at waist height, so rather than checking totes in Reception racks, sling shoulder bags forward against your chest instead of swinging backward around delicate display pedestals.
+Curator: [[Q16]] Glance upward toward ceiling corners inside North Gallery Six: angled skylight baffles filter out harsh blue ultraviolet radiation before midday sunbeams touch fragile antique watercolour ink washes alongside charcoal architectural studies.
+Curator: [[Q17]] On alternate Sunday afternoons, rather than demonstrating modern acrylic chemistry, conservators crush raw lapis lazuli mineral stones with walnut oil atop Public Restoration Bench Two so visitors watch historical paint milling live.
+Curator: [[Q18]] Notice green wall plaques beside Gift Shop Counters: scanning QR badges exposes hidden infrared X-ray underdrawings showing where nervous masters painted over original limbs—not auction price histories or pigment sales records.
+Curator: [[Q19]] Seeking quiet reflection away from buzzing school field trips? Bypass crowded Café Terrace Six and ascend narrow spiral stairs onto Mezzanine Study Landing Eight overlooking calm cedar lawns.
+Curator: [[Q20]] Before heading back into town, place completed visitor feedback slips inside slotted walnut boxes beside Exit Archway Three rather than Archway Five.`,
         questions: [
           {
             id: 'cd_listening_m17_lq11',
@@ -712,18 +712,18 @@ Curator: [[Q20]] Leave feedback slips cleanly inside slotted walnut boxes beside
           'Physics undergraduates Sam and Priya consult Dr. Patel regarding mysterious midday magnetic spikes inside their basement quantum optics lab.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Quantum Optics Bench Review]
-Dr. Patel: Morning, Sam and Priya! Your optically pumped rubidium vapor magnetometer hit incredible femtotesla sensitivity at three in the morning—why did noon scans drown cleanly inside messy zigzag spikes?
-Sam: [[Q21]] Weirdest puzzle ever! Every weekday between nine and five, baseline readings jumped wildly every four minutes by sixty picoteslas before calming abruptly overnight!
-Priya: [[Q22]] Walking out into our basement corridor holding a handheld magnetic meter solved it instantly—steel cables inside the building’s North Freight Elevator surged past our brickwork wall every time delivery trolleys rode downstairs!
-Dr. Patel: [[Q23]] Classic basement neighbor interference! Even heavy triple-layer nickel-iron mu-metal shielding cans struggle against slow moving steel beams right next door—how can you isolate subtle sample pulses cleanly?
-Sam: [[Q24]] Can we deploy a second twin reference rubidium glass cell sitting just five centimetres higher inside one differential gradiometer arrangement?
-Dr. Patel: Brilliant move! Subtracting twin sensor signals cancels common distant elevator hum instantaneously while preserving local crisp magnetic signals inches from samples! How did oven heating elements avoid ruining measurements?
-Priya: [[Q25]] Ordinary copper wire cell heaters induced ugly stray DC magnetic fields directly inside vapor bulbs until we wound opposing twisted-pair non-inductive foil ribbons cleanly around ovens!
-Dr. Patel: [[Q26]] Smart non-inductive winding! Remember also: verify optical glass cell purity because lingering traces of oxygen air molecules bounce polarized rubidium spin alignments dead within milliseconds!
-Sam: [[Q27]] Checked—our cells sit cleanly filled with ultra-pure nitrogen buffer gas plus inert neon coatings holding spin states steady past forty milliseconds!
-Dr. Patel: [[Q28]] Impressive spin coherence! When writing Friday’s apparatus summary, include one crisp circuit sketch labeling active Helmholtz cancellation coils distinctly outside passive mu-metal walls!
-Priya: [[Q29]] Will do—and I will attach the corridor doorway trace recorded on our handheld fluxgate meter alongside the schematic!
-Sam: [[Q30]] Plus I calibrated our sampling oscilloscope triggers cleanly onto 50-hertz mains synchronization lines overnight!`,
+Dr. Patel: Morning, Sam and Priya. Your optically pumped rubidium vapor magnetometer achieved impressive femtotesla resolution at three in the morning—yet midday runs collapsed amid severe periodic baseline spikes.
+Sam: [[Q21]] Truly puzzling initially. Early bench models predicted barely twenty picoteslas of ambient hum, whereas weekday traces jumped sharply every four minutes by sixty picoteslas before settling abruptly after business hours.
+Priya: [[Q22]] We initially suspected adjacent chemistry NMR magnets or passing subway trains, yet corridor sweeps proved moving steel cables inside the North Freight Elevator surged past brickwork whenever trolleys traveled downstairs.
+Dr. Patel: [[Q23]] Classic low-frequency magnetic leakage. Heavy triple-layer copper enclosures fail here, and standard nickel-iron mu-metal shielding cans still saturate under slow steel beams—how can you reject common-mode corridor drift cleanly?
+Sam: [[Q24]] Instead of spacing detectors fifteen centimetres apart as originally drafted, we mounted a twin reference rubidium glass cell merely five centimetres higher inside a balanced differential gradiometer layout.
+Dr. Patel: Smart differential subtraction—canceling distant elevator drift instantaneously while preserving nearby sample pulses. How did you prevent cell-oven heating coils from corrupting readings?
+Priya: [[Q25]] Conventional copper coils induced stray DC fields, and pulsed heaters created thermal jitter—instead we wound opposing twisted-pair non-inductive foil ribbons tightly around our miniature cell ovens.
+Dr. Patel: [[Q26]] Effective non-inductive compensation. Verify optical glass cell sealing diligently as well, because trace atmospheric oxygen molecules—far worse than inert leaks—scramble polarized rubidium spins dead within milliseconds.
+Sam: [[Q27]] Confirmed cleanly—sealed nitrogen-and-neon buffered vapor cells preserved spin coherence steady past forty milliseconds rather than collapsing around twelve.
+Dr. Patel: [[Q28]] Impressive coherence lifetime. For Friday’s schematic diagram, label active Helmholtz cancellation coils distinctly outside passive walls rather than burying them within inner insulation sleeves.
+Priya: [[Q29]] Already sketched—and I will attach the corridor sweep logged on our handheld fluxgate meter alongside Friday’s schematic.
+Sam: [[Q30]] Plus I synchronized sampling oscilloscope triggers cleanly onto 50-hertz mains power lines overnight.`,
         questions: [
           {
             id: 'cd_listening_m17_lq21',
@@ -826,17 +826,17 @@ Sam: [[Q30]] Plus I calibrated our sampling oscilloscope triggers cleanly onto 5
           'An applied physics lecturer explains cold-atom gravity interferometers, diamond crystal biosensors, magnetoencephalography helmets, and GPS-free submarine navigation.',
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Quantum Sensor Physics Lecture]
-Lecturer: Headlines rave endlessly about elusive billion-dollar quantum computers—yet quietly right now across construction roadsides and neurology wards, simpler rugged Quantum Sensors already rewrite what human instruments can detect!
-Lecturer: [[Q31]] Unlike brittle laboratory silicon qubits chilled near absolute zero that collapse instantaneously when bumped, practical quantum sensors deliberately exploit delicate atomic sensitivity—turning fragile environmental wobbles straight into ultra-sharp measurements!
-Lecturer: [[Q32]] Take urban civil engineers drilling expensive test trenches blindly to dodge forgotten Victorian sewer mains and hidden limestone sinkholes—old ground-penetrating radar rays bounce back uselessly off thick wet street clay!
-Lecturer: [[Q33]] Enter cold-atom quantum gravity gradiometers: laser beams chill tiny floating clouds of rubidium atoms nearly motionless, drop them smoothly down vacuum tubes, and measure microscopic gravity pulls cleanly!
-Lecturer: [[Q34]] Because dense stone soil pulls atoms slightly harder than hollow underground air cavities, portable quantum gravimeters already spot hidden Victorian brick tunnels two metres beneath busy city tarmac without digging a single spade!
-Lecturer: [[Q35]] Beyond roads, wearable quantum helmets transform hospital neurology: classic superconducting brain scanners required patients holding heads rigid inside liquid-helium cooled giant steel buckets!
-Lecturer: [[Q36]] Newer lightweight bicycle-style helmets studded with warm optically pumped atomic magnetometers hug restless toddlers’ heads softly—mapping faint electrical neuron storms freely while children play!
-Lecturer: [[Q37]] Stranger still are synthetic pink diamond crystals holding deliberate nitrogen-vacancy defects: glowing green lasers turn single diamond impurities into room-temperature microscopic compass needles imaging living heartbeat currents cleanly!
-Lecturer: [[Q38]] Meanwhile across deep ocean trenches, military submarines cruise silently months completely cut off from skyward GPS signals—causing clunky spinning mechanical gyroscopes to drift miles off course!
-Lecturer: [[Q39]] Compact atomic accelerometers tracking quantum matter-wave interference inside submarines steer beneath Arctic ice shelves effortlessly with pinpoint metre accuracy totally immune to satellite jamming!
-Lecturer: [[Q40]] Ultimately, turning nature’s finest atomic clocks and wave interference rulers into rugged weatherproof field instruments unlocks hidden worlds beneath street cobbles, stormy oceans, and human skulls alike.`,
+Lecturer: Popular media headlines fixate almost exclusively on distant fault-tolerant quantum computers—yet far sooner across urban civil infrastructure and clinical neurology wards, rugged Quantum Sensors are quietly redefining physical measurement precision outside shielded cleanrooms.
+Lecturer: [[Q31]] Whereas fragile quantum computing qubits collapse instantaneously whenever stray thermal vibrations intrude, practical quantum sensors deliberately harness extreme atomic sensitivity—converting subtle environmental wobbles directly into ultra-sharp physical measurements.
+Lecturer: [[Q32]] Consider civil engineers digging exploratory street trenches blindly to dodge forgotten sewer mains and limestone sinkholes: traditional ground-penetrating radar signals bounce uselessly off thick wet street clay rather than penetrating dry sand strata.
+Lecturer: [[Q33]] Enter portable cold-atom gravity gradiometers: tuned laser pulses chill tiny floating clouds of rubidium atoms nearly motionless—replacing bulkier cesium setups—before dropping them down vacuum shafts to measure minuscule gravitational tugs cleanly.
+Lecturer: [[Q34]] Because dense surrounding bedrock pulls falling atoms fractionally harder than hollow air voids, portable field gravimeters reliably expose hidden Victorian brick tunnels two metres beneath city tarmac without lifting a single paving stone.
+Lecturer: [[Q35]] Beyond civil engineering, wearable helmets transform clinical neurology: older superconducting brain scanners forced motionless patients inside colossal liquid-helium cooled steel barrels at hospital basements, limiting pediatric diagnostics severely.
+Lecturer: [[Q36]] By contrast, flexible bicycle-style caps studded with warm optically pumped atomic magnetometers hug restless toddlers’ scalps comfortably—mapping live electrical neural storms smoothly while young patients move and play naturally.
+Lecturer: [[Q37]] Equally remarkable are synthetic diamond crystals engineered with nitrogen-vacancy defects: green optical laser beams convert single crystal lattice flaws into room-temperature microscopic compasses imaging faint cardiac heartbeat currents safely.
+Lecturer: [[Q38]] Meanwhile across deep ocean basins, submerged naval vessels navigate months wholly cut off from skyward GPS fixes, causing legacy spinning mechanical gyroscopes to drift miles off course across prolonged subsea patrols.
+Lecturer: [[Q39]] Compact matter-wave accelerometers tracking atomic interference aboard submarines steer effortlessly beneath polar ice caps with metre-level precision—completely immune to external satellite jamming or coastal decoy beacons.
+Lecturer: [[Q40]] Ultimately, packaging atomic clocks and interference physics into tough, weatherproof instruments unlocks unseen worlds beneath city tarmac, stormy seas, and living human skulls alike.`,
         questions: [
           {
             id: 'cd_listening_m17_lq31',
@@ -965,17 +965,17 @@ Lecturer: [[Q40]] Ultimately, turning nature’s finest atomic clocks and wave i
           'A commuting student telephones MetroBike City Cycle Support to resolve a dock billing query and set up a discounted semester pass.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 1 - Section 1: City Bicycle Scheme Customer Desk]
-Agent: Good morning, MetroBike Support Center, Dylan speaking. How may I assist?
-Caller: [[Q1]] Hi Dylan! I docked a blue commuter bike outside Central Station last night yet my phone app still shows an active ongoing trip charge! My surname is Dawson, spelled D-A-W-S-O-N.
-Agent: [[Q2]] Let me clear that smoothly right away, Mr. Dawson! I see your dock click registered late at 9:42 PM—occasionally icy brass latches stick unless you wait for the steady green LED light before walking off! I have closed your ride and refunded seven pounds!
-Caller: [[Q3]] Massive relief—thanks! While calling, how do university students unlock discounted monthly passes? Enter your student “.edu” email to unlock our Semester Student Pass at twenty-two pounds monthly—half our standard forty-four-pound adult tier!
-Agent: [[Q4]] Brilliant! Does every MetroBike journey include unlimited short hops, or is there an overtime penalty clock? Every single ride stays free up to forty-five consecutive minutes—dock briefly for two minutes at any hub, and your free forty-five-minute clock resets fresh!
-Caller: [[Q5]] Good to know! What happens if I spot a slow rear tire puncture or squeaky brake pad while rolling across parks? Simply press the red mechanical Wrench Button on the solar dock post after locking it in—mechanic vans flag the frame locked out immediately!
-Agent: [[Q6]] Smart quick button! Can riders upgrade occasionally to battery-assisted teal electric MetroBikes on rainy windy climbs? Yes—electric pedal-assist unlocks seamlessly at fifteen pence per active minute atop normal passes!
-Caller: [[Q7]] Very affordable on steep hills! Where can nervous first-time riders borrow bright reflective safety vests and folding helmets near campus? Drop by Mobility Kiosk Six facing South Library Steps with your student ID card!
-Agent: [[Q8]] Notice commuter rush-hour dock rules too: if every rack slot sits full outside Hospital Square at 8:50 AM, tap “Dock Full” on the kiosk screen for fifteen free bonus minutes pedaling smoothly to neighboring Market Docks!
-Caller: [[Q9]] Clever cushion! Who oversees disputed overnight missing-bike fines should street vandals ever tamper with parked frames? Email Claims Supervisor Monica cleanly within twenty-four hours attaching dock receipt screenshots!
-Agent: [[Q10]] Let me verify your upgraded student account under Support Ticket MB-187.`,
+Agent: Good morning, MetroBike Support Center, Dylan speaking. How may I resolve your enquiry today?
+Caller: [[Q1]] Hi Dylan. I docked a commuter bike outside Central Station last evening, yet my phone app still shows an active ongoing fare. Wait—staff often type Henderson or Dawsen, though my surname is Dawson, spelled D-A-W-S-O-N.
+Agent: [[Q2]] Cleared immediately, Mr. Dawson. Your latch registered at 9:42 PM; icy brass mechanisms often mislead riders with a brief amber blink, so always confirm the steady green LED light before walking away. I have refunded seven pounds.
+Caller: [[Q3]] Massive relief, thank you. How do university students register for discounted semester memberships? Standard adult riders pay forty-four pounds monthly, whereas valid student emails unlock our Semester Pass at twenty-two pounds monthly.
+Agent: [[Q4]] Excellent value. Does every hire include unlimited daily cruising, or do overtime surcharges start quickly? Unlike city rivals capping rides at thirty minutes, MetroBike trips stay free up to forty-five consecutive minutes before reset docks apply.
+Caller: [[Q5]] Good distinction. What if I notice a slow puncture or slack brake cable mid-journey? Rather than phoning support later, press the red mechanical Wrench Button on the dock post so repair vans flag it locked out.
+Agent: [[Q6]] Smart quick report. Can riders unlock battery-assisted teal electric MetroBikes on steep windy climbs? Yes—while old scooters charged twenty-five pence, e-bikes unlock seamlessly at fifteen pence per active minute atop base passes.
+Caller: [[Q7]] Affordable enough on rainy hills. Where may nervous riders borrow reflective vests and folding helmets near campus? Main Union Desks stopped lending helmets, so visit Mobility Kiosk Six facing South Library Steps with student ID.
+Agent: [[Q8]] Also note morning dock rules outside Hospital Square at 8:50 AM: instead of strapping bikes to streetlights, tap “Dock Full” on the kiosk screen for fifteen free bonus minutes pedaling to neighboring Market Docks.
+Caller: [[Q9]] Helpful safety margin. Who arbitrates disputed overnight tampering fines if vandals loosen parked locks? Do not wait for automated billing—email Claims Supervisor Monica within twenty-four hours with dock receipt screenshots.
+Agent: [[Q10]] Disregard reference MB-182 from our chat bot and retain your verified Support Ticket MB-187.`,
         questions: [
           {
             id: 'cd_listening_m18_lq1',
@@ -1072,17 +1072,17 @@ Agent: [[Q10]] Let me verify your upgraded student account under Support Ticket 
           'A city active-travel trainer briefs university students on navigating streetcar rails, Dutch roundabouts, winter lithium batteries, and free tune-ups.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Urban Cycle Safety Orientation]
-Trainer: Welcome along to City Cycle Readiness! Cycling cuts cross-town campus commutes under twelve minutes—provided new riders master five urban street habits first!
-Trainer: [[Q11]] First, watch closely along Cathedral Boulevard where steel streetcar tram tracks slice diagonally across tarmac: never glide sideways along narrow metal grooves—cross crisp wet tram lines cleanly at ninety-degree right angles so narrow tires never snag!
-Trainer: [[Q12]] Second, test our town’s brand-new painted Dutch-style roundabout beside River Gate: painted crimson asphalt outer rings grant cyclists right-of-way over exiting cars—yet always catch direct eye contact with van drivers before rolling past side mirrors!
-Trainer: [[Q13]] Notice seasonal autumn hazards along shady Oak Park shortcuts: thick soggy fallen plane leaves hide greasy wet clay slicks underneath—feather gentle rear brakes earlier ahead of tight wooden bridge bends!
-Trainer: [[Q14]] E-bike commuters riding private folding folders during freezing January weeks should bring removable lithium frame batteries indoors overnight—charging icy frozen battery cells below zero permanently scars internal electrodes!
-Trainer: [[Q15]] Check front handlebar beam alignment too: bright blinking white LED strobes angled bluntly upward into oncoming eyes blind fellow path cyclists—tilt beams downward twenty degrees illuminating asphalt cracks three metres ahead!
-Trainer: [[Q16]] Need greasy commuter chains cleaned or slack brake cables tightened before winter storms arrive? Free Dr. Bike mechanic pop-up tents tune gears every Tuesday lunch outside Engineering Quad!
-Trainer: [[Q17]] Look carefully at metal U-locks inside downtown racks: thread sturdy hardened steel U-shackles cleanly through BOTH rear wheel triangle spokes AND main frames—locking lonely quick-release front wheels leaves thieves walking away with bikes!
-Trainer: [[Q18]] Check city Bike Register stickers free at Student Union Reception Desk Four: invisible micro-dot UV ink markings let recovered stolen frames reunite cleanly with rightful student owners!
-Trainer: [[Q19]] Remember polite shared towpath etiquette beside canal anglers: ring crisp brass warning bells gently twenty metres behind strollers rather than startling headphones off walkers with angry screams!
-Trainer: [[Q20]] Pick up waterproof pocket high-vis spoke reflectors inside plastic bins beside Workshop Tent Door One before cycling home.`,
+Trainer: Welcome to City Cycle Readiness. Commuting by bicycle cuts cross-town campus trips under twelve minutes, yet urban winter riding introduces subtle mechanical and street hazards that catch seasoned commuters off guard unless anticipated proactively.
+Trainer: [[Q11]] Watch closely along Cathedral Boulevard where steel tram rails slice diagonally across wet tarmac. Grazing tracks at thirty or forty degrees snags narrow tires instantly; although tires grip dry rails slightly better, cross wet tram lines cleanly at ninety-degree right angles.
+Trainer: [[Q12]] Test our newly painted Dutch-style roundabout beside River Gate: ignore older green advisory lanes nearby—the outer crimson asphalt ring explicitly grants cyclists priority over exiting traffic, although you should still catch drivers’ eyes before crossing exits.
+Trainer: [[Q13]] Exercise restraint along shady Oak Park shortcuts during autumn: the primary skid hazard is neither tree roots nor damp boardwalks, actually, but wet fallen plane leaves concealing slippery clay layers—feather brakes smoothly ahead of wooden bridge corners.
+Trainer: [[Q14]] E-bike commuters riding private folders through freezing January nights must bring removable lithium batteries indoors overnight; sub-zero weather barely affects alloy sockets, however, charging icy cells below zero permanently damages internal electrodes.
+Trainer: [[Q15]] Adjust front handlebar lamps carefully too: earlier workshops recommended level alignment, whereas high-lumen white beams pointed horizontally dazzle oncoming cyclists—tilt lights downward twenty degrees to illuminate potholes cleanly without blinding path users.
+Trainer: [[Q16]] Need gritty chains scrubbed or slack brake cables tuned before winter gales arrive? Skip Thursday workshops near Sports Hall; free Dr. Bike pop-up tents operate every Tuesday lunch outside Engineering Quad instead.
+Trainer: [[Q17]] Rethink how you secure bikes across downtown racks: looping cables through lonely quick-release front wheels invites opportunistic theft, so pass hardened steel U-locks through BOTH rear wheel triangle spokes AND main frames simultaneously.
+Trainer: [[Q18]] Pick up free Bike Register security stickers at Student Union Desk Four: rather than relying solely on stamped serial numbers, invisible micro-dot UV ink markings enable police to return recovered frames silently.
+Trainer: [[Q19]] Follow courteous shared towpath etiquette alongside canal anglers too: instead of waiting until five metres behind walkers before shouting, ring crisp brass warning bells gently twenty metres behind strollers.
+Trainer: [[Q20]] Finally, grab pocket spoke reflectors inside clear plastic bins beside Workshop Tent Door One rather than Door Two before rolling home.`,
         questions: [
           {
             id: 'cd_listening_m18_lq11',
@@ -1185,18 +1185,18 @@ Trainer: [[Q20]] Pick up waterproof pocket high-vis spoke reflectors inside plas
           'Biology undergraduates Maya and Dylan consult Professor Lind regarding erratic rodent circadian clock drift inside basement constant-dark cages.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Chronobiology Lab Critique]
-Prof. Lind: Come in, Maya and Dylan! Plotting continuous running-wheel rotations across constant darkness looked crisp—until Week Two suddenly jumped forward weirdly in Chamber Four!
-Maya: [[Q21]] Weirdest anomaly! Healthy nocturnal hamsters ordinarily drift smoothly twenty minutes earlier daily inside total darkness—yet Chamber Four animals suddenly synced starkly right at noon every Thursday!
-Dylan: [[Q22]] Checking corridor access card logs solved it: new night facility cleaners flipped bright overhead white hallway switches open every Thursday afternoon, letting thin light slivers seep beneath cracked door frames!
-Prof. Lind: Classic light-leak phase reset! Mammalian retinas respond acutely even to tiny blue-white photons leaking across bedroom gaps—what lamp color lets lab helpers inspect water bottles cleanly without resetting clocks?
-Maya: [[Q23]] Dim deep red LED headlamps above 650 nanometres—rodent circadian blue-sensitive photoreceptors sit totally blind to long-wavelength red!
-Prof. Lind: [[Q24]] Spot-on! Tape thick black neoprene weatherstripping around Door Four hinges and swap white inspection strips for dim red lanterns! What showed up in blood melatonin test tubes?
-Dylan: [[Q25]] Surprisingly, nocturnal melatonin hormone levels peaked three hours lower in older twenty-month cages compared to vigorous young three-month hamsters!
-Prof. Lind: [[Q26]] Fascinating aging decay—remember to verify whether dusty brass wheel switches jammed sluggishly in older cages so aging muscles weren’t solely blamed for flat curves!
-Maya: [[Q27]] Smart mechanical control—we already oiled squeaky stainless bearings across all sixteen racks using silent medical silicone grease and verified rotation triggers electronically!
-Prof. Lind: [[Q28]] Air-tight mechanical check! When laying out your Friday conference poster, print crisp double-plotted circadian actograms wrapping forty-eight horizontal hours cleanly across rows so sloped drift lines stand out instantaneously!
-Dylan: [[Q29]] Done—and Maya checked statistical periodogram scripts cleanly with biostatistician Dr. Gomez yesterday!
-Maya: [[Q30]] Every cleaned wheel trace across our full twenty-one days of constant darkness is now archived for Friday!`,
+Prof. Lind: Come in, Maya and Dylan. Plotting wheel-running rotations across constant darkness looked promising initially—until Chamber Four phase-shifted abruptly every Week Two.
+Maya: [[Q21]] Truly baffling at first. Prior control cohorts drifted forty-five minutes later or stayed near baseline, yet healthy nocturnal hamsters ordinarily drift smoothly twenty minutes earlier daily before Thursday clocks reset suddenly.
+Dylan: [[Q22]] We first suspected noisy floor scrubbers or fresh tap water changes, yet keycard logs revealed facility cleaners flipped bright white hallway overhead lights open Thursdays, letting thin beams seep beneath loose door gaps.
+Prof. Lind: Classic accidental photic phase reset—mammalian retinas respond acutely even to faint blue photons creeping past bedroom thresholds. Which inspection light wavelength avoids shifting nocturnal rodent clocks?
+Maya: [[Q23]] Amber lamps around 580 nanometres still trigger weak shifts, so labs require dim deep red LED headlamps above 650 nanometres since rodent circadian photopigments sit blind to long-wave red.
+Prof. Lind: [[Q24]] Precisely right. Rather than hanging felt curtains that trap dust, tape thick black neoprene weatherstripping around Door Four edges to seal corridor light leaks completely. What emerged from blood melatonin assays?
+Dylan: [[Q25]] Unexpectedly, nocturnal melatonin hormone levels peaked three hours lower inside aging twenty-month cages compared against brisk young three-month hamsters, despite identical light isolation.
+Prof. Lind: [[Q26]] Compelling age-related decline—yet rule out mechanical artifact first before blaming biology, because dusty brass wheel bearings jamming sluggishly could easily mimic genuine biological lethargy.
+Maya: [[Q27]] Crucial control indeed. Rather than spraying light mineral oil that gums up later, we lubricated all sixteen wheel racks with silent medical silicone grease and verified switches electronically.
+Prof. Lind: [[Q28]] Tightly controlled methodology. For Friday’s poster layout, replace single twenty-four-hour traces with double-plotted circadian actograms wrapping forty-eight horizontal hours across rows so drift slopes jump out cleanly.
+Dylan: [[Q29]] Already formatted—and instead of waiting on department tutors, we verified periodogram scripts with biostatistician Dr. Gomez yesterday.
+Maya: [[Q30]] Every verified running trace spanning our full twenty-one days of constant darkness is archived ready for Friday.`,
         questions: [
           {
             id: 'cd_listening_m18_lq21',
@@ -1299,17 +1299,17 @@ Maya: [[Q30]] Every cleaned wheel trace across our full twenty-one days of const
           'A chronobiology professor lectures on the brain’s master SCN clock, melanopsin eye sensors, peripheral liver clocks, and timed cancer chronotherapy.',
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Circadian Biology Lecture]
-Lecturer: Lock curious human volunteers deep inside sunless underground limestone caves free of wristwatches, radios, or window blinds—and miraculously, human waking and sleeping rhythms don’t scatter randomly; they tick steadily near twenty-four point two hours!
-Lecturer: [[Q31]] Driving that uncanny internal accuracy sits one microscopic cluster of twenty thousand neurons tucked right above optic nerve crossroads inside the hypothalamus—called the suprachiasmatic nucleus, or SCN!
-Lecturer: [[Q32]] Because internal human clocks run slightly sluggishly beyond exact twenty-four-hour solar rotation, daily dawn sunshine must nudge our master SCN gently forward every morning—preventing us drifting gradually round the clock!
-Lecturer: [[Q33]] Remarkably, neuroscientists discovered eyes carry specialized light sensors totally separate from sight rods and cones—retinal cells brimming with blue-sky pigment called melanopsin that detect sky brightness even in many visually blind eyes!
-Lecturer: [[Q34]] Why worry about checking backlit glowing laptops past eleven at night? Bright blue 480-nanometre phone glow fools innocent melanopsin sky sensors into screaming noon daylight—slamming evening pineal melatonin release brakes hard!
-Lecturer: [[Q35]] Crucially, circadian biology isn’t locked exclusively inside your skull: virtually every living liver, heart, pancreas, and stomach tissue ticks its own local cellular clock tuned tightly to meal timing!
-Lecturer: [[Q36]] Munching greasy late-night snacks at two in the morning splits internal harmony painfully—jerking sleepy liver sugar clocks sharply out of sync against your resting dark brain SCN, raising long-term diabetes vulnerability!
-Lecturer: [[Q37]] Forward-looking architects now redesign sterile intensive-care hospital wards using dynamic ceiling skylights shifting from crisp invigorating blue-white morning tones toward cozy amber hearth warmth after dusk—slashing post-surgery delirium steeply!
-Lecturer: [[Q38]] Even stranger shines rising clinical Chronotherapy: toxic chemotherapy doses or common blood-pressure tablets given precisely at specific body-clock hours cut side-effect nausea nearly half while killing tumor spikes cleaner!
-Lecturer: [[Q39]] Sadly, rotating midnight shift workers flipping endlessly between early dawn and graveyard hospital rotations endure chronic social jetlag matching continuous transatlantic flight fatigue without crossing oceans!
-Lecturer: [[Q40]] Respecting circadian timing—bright morning sun outdoors, warm amber dusk indoors, and consistent daytime meal windows—aligns modern urban schedules harmoniously with four billion years of solar evolution.`,
+Lecturer: Isolate volunteers underground inside sunless caves stripped of clocks, radios, and natural daylight, and human sleep-wake cycles neither collapse randomly nor lock onto twelve-hour splits—instead they drift steadily near twenty-four point two hours across consecutive weeks.
+Lecturer: [[Q31]] Orchestrating this endogenous rhythm sits a microscopic paired structure tucked above optic nerve crossings inside the hypothalamus—nearly twenty thousand pacemaker neurons (rather than two hundred thousand, as early guesses claimed) forming the suprachiasmatic nucleus, or SCN.
+Lecturer: [[Q32]] Because endogenous human rhythms run slightly slower than exact solar days, daily morning daylight nudges our master pacemaker subtly forward—preventing internal physiology from gradually sliding out of phase across seasons.
+Lecturer: [[Q33]] Remarkably, neuroscientists isolated specialized retinal ganglion cells wholly distinct from sight cones: non-visual receptors saturated with blue-sky photopigment called melanopsin that register ambient sky brightness even in visually blind individuals.
+Lecturer: [[Q34]] Why scrutinize glowing laptops past eleven at night? Concentrated blue 480-nanometre screen light—far more potent than green 550-nanometre tones—tricks innocent sky sensors into signaling noon daylight and halting pineal melatonin secretion.
+Lecturer: [[Q35]] Crucially, biological timing extends far beyond cranial tissue: virtually every peripheral heart, pancreas, and liver cell runs an autonomous local molecular clock synchronized closely to meal timing rather than sleep posture alone.
+Lecturer: [[Q36]] Consequently, devouring heavy snacks at two in the morning desynchronizes internal physiology—jerking active liver sugar clocks sharply out of alignment with your resting brain pacemaker and elevating long-term diabetes risk.
+Lecturer: [[Q37]] Progressive architects now redesign intensive-care hospital wards with tunable skylights shifting from invigorating blue mornings toward warm amber evenings—cutting post-operative delirium rates sharply compared with static overhead hospital fluorescent tubes.
+Lecturer: [[Q38]] Equally promising is clinical Chronotherapy: rather than dosing uniformly at noon, administering blood-pressure or oncology drugs at precise circadian windows cuts side-effect toxicity substantially while targeting dividing tumor spikes cleanly.
+Lecturer: [[Q39]] Sadly, rotating midnight shift workers flipping perpetually between dawn and graveyard hospital duties endure chronic social jetlag comparable to flying across Atlantic time zones twice weekly without ever crossing oceans.
+Lecturer: [[Q40]] Ultimately, aligning urban schedules with biology requires three practical anchors: bright morning outdoor sun, warm amber dusk indoors, and steady daytime meal windows.`,
         questions: [
           {
             id: 'cd_listening_m18_lq31',
@@ -1432,17 +1432,17 @@ Lecturer: [[Q40]] Respecting circadian timing—bright morning sun outdoors, war
           'A second-year environmental science student phones the University Global Exchange Office to confirm host accommodation and credit transfer rules.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 1 - Section 1: Global Exchange Mobility Desk]
-Advisor: Good morning, University Global Exchange Office, Elena speaking. How may I assist?
-Student: [[Q1]] Hi Elena! I was nominated for next autumn’s semester exchange and want to wrap up housing forms. My surname is Henderson, spelled H-E-N-D-E-R-S-O-N.
-Advisor: [[Q2]] Congratulations, Mr. Henderson! Uppsala University in Sweden is a fantastic choice! First, check tuition billing rules carefully: exchange scholars pay regular home university tuition directly here—zero extra international tuition bills go to Uppsala!
-Student: [[Q3]] Fantastic! What about Swedish student dormitory rent and winter heating—does our Global Mobility Bursary help cover travel flights? Yes—every outgoing European exchange nominee automatically receives an eight-hundred-pound green travel grant—plus two hundred extra pounds if travelling overland by rail!
-Advisor: [[Q4]] Oh, definitely booking sleeper trains across Germany! Should I lock my module selections now inside our Learning Agreement sheet? Yes—have your Academic Coordinator Dr. Shaw sign four approved course equivalents before June 30th so credits transfer back seamlessly!
-Student: [[Q5]] I will meet Dr. Shaw tomorrow morning. Wait—will intensive Swedish beginner language classes during late August add extra tuition fees? Partner host orientation weeks include a free forty-hour Crash Swedish Survival course plus forest berry-picking walks!
-Advisor: [[Q6]] Sounds amazing! Does housing priority guarantee private studio kitchens, or do nominees usually share hall corridors? Nominated incoming exchange fellows secure single lockable bedrooms inside corridor clusters sharing big friendly communal kitchens!
-Student: [[Q7]] Shared corridor kitchens sound brilliant for cooking pasta with new friends! Must incoming travelers verify personal health insurance cards beforehand? Carry both your valid European Global Health Card plus free university travel certificates emailed next Tuesday!
-Advisor: [[Q8]] Check baggage luggage hints too before packing winter coats: Uppsala thrift swap sheds lend bulky winter sledges, thick snow boots, and desk lamps practically free during Arrival Week!
-Student: [[Q9]] Huge suitcase saver! Who pairs outbound nervous first-timers with returning alumni mentors who actually lived in Uppsala last year? Contact Peer Ambassador Coordinator Tariq in Room 108!
-Advisor: [[Q10]] Let me log your autumn rail preference cleanly under Exchange File EX-193.`,
+Advisor: Good morning, University Global Exchange Office, Elena speaking. How may I assist with your outbound nomination today?
+Student: [[Q1]] Hi Elena. I was nominated for next autumn’s semester exchange and want to wrap up housing forms. Wait—student rosters once misspelled my surname Hendry, though it is Henderson, spelled H-E-N-D-E-R-S-O-N.
+Advisor: [[Q2]] Congratulations, Mr. Henderson. Though incoming science majors frequently assume Finland hosts our Nordic forestry track, Uppsala University sits in Sweden, and outgoing scholars pay regular domestic tuition here with zero overseas fee bills.
+Student: [[Q3]] Great news on tuition fees. What about European transit support—does our Mobility Bursary assist overland bookings? Every nominee automatically receives an eight-hundred-pound base grant, plus two hundred extra pounds rather than fifty if travelling overland by rail.
+Advisor: [[Q4]] Definitely taking sleeper trains across Germany. When must Academic Coordinator Dr. Shaw sign off my four module matches on the Learning Agreement? Disregard May’s provisional department deadline and submit signed sheets before June 30th.
+Student: [[Q5]] I will meet Dr. Shaw tomorrow morning. Do pre-semester Swedish orientation classes carry extra lab surcharges? Earlier twenty-hour workshops required modest deposits, whereas host orientation now provides a complimentary forty-hour Crash Swedish Survival course beforehand.
+Advisor: [[Q6]] Sounds amazing. Does incoming exchange accommodation provide private studio apartments or off-campus rooms? Studios remain reserved strictly for doctoral fellows; incoming exchange scholars receive single lockable corridor bedrooms sharing communal kitchens.
+Student: [[Q7]] Shared corridor kitchens sound brilliant. Must incoming travelers purchase private Swedish health policies ahead of flights? Carry valid European Global Health Cards alongside free university supplementary travel certificates emailed next Tuesday—not Friday as printed earlier.
+Advisor: [[Q8]] Check packing guidance before cramming winter gear into bags too: Uppsala thrift swap sheds lend bulky winter sledges, study desk lamps, and thick snow boots practically free during Arrival Week.
+Student: [[Q9]] Huge suitcase saver. Who pairs anxious outbound travelers with returning alumni who lived in Uppsala last winter? Coordinator Sophie relocated last term, so contact Peer Ambassador Coordinator Tariq in Room 108 instead.
+Advisor: [[Q10]] Disregard reference EX-189 from spring brochures and retain your confirmed Exchange File EX-193.`,
         questions: [
           {
             id: 'cd_listening_m19_lq1',
@@ -1539,17 +1539,17 @@ Advisor: [[Q10]] Let me log your autumn rail preference cleanly under Exchange F
           'An international mobility officer prepares outbound university students for cultural adjustment dips, overseas banking, academic grading, and embassy safety.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Pre-Departure Mobility Workshop]
-Officer: Welcome, outbound explorers! Packing crisp thermals and valid passports stays easy—thriving smoothly inside unfamiliar university cultures takes honest preparation across five crucial points.
-Officer: [[Q11]] First, anticipate the famous W-Curve emotional rollercoaster: exciting Week One honeymoon wonder frequently dips cleanly around Week Six into gray homesickness once rainy winter dusk hits early—join campus rowing or pottery clubs early to bridge lonely mid-terms!
-Officer: [[Q12]] Second, skip airport currency kiosks charging sneaky ten-percent conversion markups—open digital fee-free multi-currency debit cards at home beforehand and pack twenty euros emergency paper cash strictly tucked inside zipper pockets!
-Officer: [[Q13]] Notice academic surprises abroad too: continental European oral exam panels often test crisp spoken defense live across chalkboards rather than silent multiple-choice bubble sheets—rehearse speaking definitions aloud with study partners!
-Officer: [[Q14]] Check smartphone SIM compatibility ahead of boarding trains: verify phones stand unlocked by your domestic carrier beforehand so local monthly student data SIMs snap straight in cheaply!
-Officer: [[Q15]] Remember strict local bicycle laws if studying across Netherlands or Scandinavian towns: cycling home evenings missing working front headlights triggers instant sixty-euro police street fines!
-Officer: [[Q16]] Log your overseas hostel address voluntarily onto our Travel Registry Portal before unpacking bags—if severe regional rail strikes or winter storms erupt, our emergency welfare team reaches travelers fast!
-Officer: [[Q17]] Check host pharmacy allergies honestly before stepping onto planes: bring generic chemical ingredient names—not brand box logos—written cleanly by your home doctor in case familiar labels vanish abroad!
-Officer: [[Q18]] Never translate local grades naively straight across spreadsheets—an honest Swedish “Pass with Distinction” often translates top-tier honours back home despite looking plain on unfamiliar parchment!
-Officer: [[Q19]] Remember returning home culture-shock surprises next January too: closest domestic friends may smile politely yet nod off after ten minutes of foreign train stories—lean gladly onto returning alumni mixers!
-Officer: [[Q20]] Collect embossed green Emergency Contact Fridge Cards outside Lecture Hall Door Two before heading to visa desks.`,
+Officer: Welcome, outbound travelers. Securing airline tickets and student visas represents the easy phase; thriving resiliently inside unfamiliar academic cultures demands candid preparation across several commonly underestimated transitions.
+Officer: [[Q11]] First, anticipate the famous W-Curve adjustment pattern. Initial Week One euphoria seldom persists unbroken—contrary to assuming dips strike around Week Two, grey homesickness frequently surfaces around Week Six once rainy early dusk sets in.
+Officer: [[Q12]] Second, bypass glowing airport currency exchanges—not because hostel reception apps reject banknotes, as campus rumors suggest, but because airport kiosks impose steep ten-percent conversion markups over fee-free multi-currency debit cards.
+Officer: [[Q13]] Anticipate unfamiliar examination formats abroad too: rather than silent multiple-choice bubble sheets, many continental European faculties deploy live oral exam panels testing spoken defense across chalkboards, so rehearse explaining derivations aloud beforehand.
+Officer: [[Q14]] Verify smartphone SIM compatibility well ahead of landing: affordable local student data cards operate reliably only when handsets stand unlocked beforehand by domestic mobile carriers rather than remaining contract-locked.
+Officer: [[Q15]] Observe strict municipal cycling ordinances across Scandinavian and Dutch towns: riding without wheel reflectors draws warnings, whereas cycling after dusk missing working front headlights triggers instant sixty-euro police street fines.
+Officer: [[Q16]] Upload your host residential address voluntarily onto our Travel Registry Portal upon arrival—not for forwarding scholarship checks, but so university emergency welfare teams can locate travelers swiftly during regional rail strikes or winter storms.
+Officer: [[Q17]] Audit prescription records carefully before departing: foreign pharmacists rarely recognize domestic commercial marketing boxes, so ask physicians for generic chemical ingredient names written neatly in advance.
+Officer: [[Q18]] Resist translating overseas grades literally on return: grading cultures differ markedly—a Swedish “Pass with Distinction” frequently equals top-tier honours back home despite appearing deceptively plain compared with numerical percentage scales.
+Officer: [[Q19]] Prepare for unexpected reverse culture shock next January too: closest local friends seldom listen beyond ten minutes of foreign train stories, so lean gladly on returning alumni mixers who genuinely relate.
+Officer: [[Q20]] Collect embossed green Emergency Contact Fridge Cards outside Lecture Hall Door Two rather than Reception Desk One before departing.`,
         questions: [
           {
             id: 'cd_listening_m19_lq11',
@@ -1658,20 +1658,20 @@ Officer: [[Q20]] Collect embossed green Emergency Contact Fridge Cards outside L
           'Geology undergraduates Nora and Liam analyze microscopic volcanic glass slivers extracted from mud lake beds with Professor Hale.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Geochronology Tephra Seminar]
-Prof. Hale: Welcome in, Nora and Liam! Let us audit the microprobe and radiocarbon numbers from your volcanic ash lake core!
-Nora: [[Q21]] Thrilling news—our glassy pale-grey volcanic ash band pulled cleanly from Core Four at 4.2 metres depth matches distant Icelandic eruptions remarkably tightly!
-Liam: [[Q22]] However, firing narrow electron microprobe beams across tiny delicate glass shards suddenly showed puzzling low totals—almost seven percent missing sodium metal inside thin flake rims!
-Prof. Hale: Classic electron beam boil-off! Thin wet volcanic glass sweats volatile mobile sodium ions sideways instantaneously if crisp narrow stationary electron beams burn one spot too fiercely!
-Nora: [[Q23]] Caught it—switching from a tight two-micron pinpoint spot outward toward a softer sweeping ten-micron defocused beam locked sodium counts steady at exact textbook Icelandic percentages!
-Prof. Hale: Clean instrument mastery! Before probing, how did you wash those fragile glass shards free of dark lake peat first?
-Nora: [[Q24]] Washing muddy organic peat smoothly through twenty-five-micron brass sieves isolated forty crisp clear bubble-wall glass shards shining cleanly beneath polarized slides!
-Prof. Hale: Brilliant preparation! Also remember checking lake sediment compaction—how did carbon-14 dating hold up right beside that ash stripe?
-Liam: [[Q25]] Watch out—two dark aquatic moss twigs just above the ash dated 600 years TOO OLD compared to neighboring dry shoreline seeds sitting at identical depth!
-Prof. Hale: [[Q26]] Wait—why do underwater lake mosses look centuries older than real calendar sunlight? Submerged lake moss drinks dissolved ancient limestone bedrock carbon—whereas floating shoreline leaves breathe fresh pure sky air!
-Nora: [[Q27]] Exactly—we tossed submerged aquatic moss twigs out cleanly from age-depth graphs and anchored chronological curves exclusively onto wind-blown terrestrial birch seeds!
-Prof. Hale: [[Q28]] Brilliant catch of a classic reservoir offset—always watch carefully for underwater carbon distortion!
-Prof. Hale: [[Q29]] Highlight that 600-year aquatic moss bias prominently on Slide Seven ahead of Friday’s Geological Colloquium so examiners spot critical discipline immediately!
-Liam: [[Q30]] Added clearly—and Nora verified all secondary rhyolite glass standard tables cleanly against Museum Reference Vial 12!`,
+Prof. Hale: Welcome in, Nora and Liam. Let us inspect the electron microprobe geochemistry and radiocarbon depth curve extracted from your glacial lake core.
+Nora: [[Q21]] Encouraging overall—although Core Two yielded scattered trace ash at 3.8 metres, our crisp pale-grey horizon pulled cleanly from Core Four at 4.2 metres depth matches distant Icelandic eruptions remarkably closely.
+Liam: [[Q22]] However, firing pinpoint electron beams across delicate shard rims initially yielded puzzlingly low totals—while silica read stably, counts fell nearly seven percent short on mobile sodium metal until we diagnosed beam heating.
+Prof. Hale: Textbook beam volatilization. Explain succinctly for Friday’s assessors why that discrepancy vanished once you altered instrument settings?
+Nora: [[Q23]] Dropping accelerating voltage alone still drifted yields, whereas widening our tight two-micron pinpoint spot into a gentler ten-micron defocused beam kept volatile ions steady across published reference compositions.
+Prof. Hale: Clean instrument troubleshooting. Before mounting glass slides, how did you isolate fragile ash slivers from dark organic lake mud?
+Nora: [[Q24]] Standard sixty-micron meshes washed fine rhyolite slivers away, whereas rinsing muddy peat gently through twenty-five-micron brass sieves isolated forty intact bubble-wall glass shards beneath polarized microscope lenses.
+Prof. Hale: Thorough laboratory preparation. How consistently did neighboring organic radiocarbon dates align beside that volcanic marker stripe?
+Liam: [[Q25]] Crucial anomaly there—initially I anticipated barely a hundred-year mismatch, yet two submerged aquatic moss twigs just above the ash dated 600 years TOO OLD relative to dry shoreline seeds from that identical layer.
+Prof. Hale: [[Q26]] Precisely—and why do submerged lake mosses read centuries older than synchronous shoreline foliage? It isn't acidic leaching or compaction; submerged plants absorb dissolved ancient carbon weathered from old limestone lake beds.
+Nora: [[Q27]] Exactly—we excluded those distorted aquatic stems altogether and anchored our final chronological depth curve exclusively onto wind-blown terrestrial birch seeds.
+Prof. Hale: [[Q28]] Exemplary analytical discipline—never leave an unexamined reservoir offset sitting quietly inside a published chronology!
+Prof. Hale: [[Q29]] Instead of tucking that 600-year moss bias into footnotes on Slide Ten, spotlight the reservoir divergence prominently on Slide Seven ahead of Friday’s colloquium.
+Liam: [[Q30]] Highlighted clearly—and Nora verified all secondary rhyolite glass probe tables cleanly against Museum Reference Vial 12 rather than Vial 9.`,
         questions: [
           {
             id: 'cd_listening_m19_lq21',
@@ -1774,17 +1774,17 @@ Liam: [[Q30]] Added clearly—and Nora verified all secondary rhyolite glass sta
           'A volcanologist lectures on silica viscosity, trapped volcanic gases, radar satellite ground swelling, and lahar mudflow alerts.',
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Volcanology Lecture]
-Lecturer: Tourists snapping cheerful photos beside glowing red Hawaiian rivers of runny basalt lava rarely grasp why sleeping grey conical mountains like Mount St. Helens or Vesuvius suddenly shatter skyward in cataclysmic explosions!
-Lecturer: [[Q31]] That explosive personality split hinges cleanly on two subterranean molten ingredients: sticky silicon-oxygen chain richness—called silica viscosity—paired with trapped pressurized dissolved water steam!
-Lecturer: [[Q32]] Hot runny Hawaiian basalt carries low silica chains, letting underground steam bubbles rise and burp peacefully outward as bright glowing fountains—creating broad gentle sloping shield volcanoes!
-Lecturer: [[Q33]] By stark contrast, stiff doughy sticky rhyolite magma chokes volcanic throats shut like thick cold honey—trapping scalding steam upward until mountain domes blow sideways faster than supersonic jetliner speeds!
-Lecturer: [[Q34]] Crucially, violent blast size never kills purely via red flowing lava—towering ash clouds rain abrasive microscopic rock glass capable of clogging jetliner turbine engines mid-flight across entire continents!
-Lecturer: [[Q35]] Closer down wooded valleys lurks an even deadlier volcanic silent killer called a lahar: scorching pyroclastic ash melting summit glaciers instantaneously into raging concrete-thick mud rivers burying downstream towns in minutes!
-Lecturer: [[Q36]] Fortunately, restless volcanoes rarely detonate totally silently anymore—modern observatories watch swelling slopes sharply from orbital radar satellites deploying InSAR interferometry! Comparing orbital radar echoes weeks apart reveals centimetre-scale mountain dome swelling long before bare human eyes notice a single cracked asphalt road!
-Lecturer: [[Q37]] Meanwhile below clouds, brave field volcanologists drive along dusty flank roads tracking rising plumes of pungent sulfur dioxide gas escaping deep fresh magma!
-Lecturer: [[Q38]] To measure that invisible gas continuously even under mountain cloud decks, patrol trucks carry lightweight portable ultraviolet spectrometers!
-Lecturer: [[Q39]] Yet early forecasting faces agonizing human false-alarm traps: evacuating half a million coastal families unnecessarily costs fortunes and breeds fatal evacuation fatigue when slow lava chambers quietly stall underground!
-Lecturer: [[Q40]] Combining continuous seismic tremor networks, satellite radar bulge maps, and calm community lahar drills turns lethal unpredictable volcanoes into manageable watchable neighbors.`,
+Lecturer: Visitors photographing glowing Hawaiian lava rivers rarely grasp why seemingly placid conical peaks such as Vesuvius or Mount St. Helens detonate with cataclysmic violence rather than spilling predictably down valleys across open slopes.
+Lecturer: [[Q31]] That stark behavioral divide hinges not primarily on chamber heat alone, as textbooks once implied, but on two coupled geochemical controls: sticky silica viscosity paired with pressurized dissolved water steam trapped inside ascending magma.
+Lecturer: [[Q32]] Iron-rich runny basalt contains sparse silicon chains, allowing rising vapor bubbles to separate smoothly upward as glowing fountains—gradually building broad gently sloping shield volcanoes rather than jagged steep cinder cones.
+Lecturer: [[Q33]] By contrast, viscous high-silica rhyolite magma—despite erupting hundreds of degrees cooler—plugs volcanic throats like cold thick honey until trapped steam shatters surrounding mountain rock sideways in supersonic lateral blasts.
+Lecturer: [[Q34]] Crucially, violent eruptions imperil far more than surrounding hillsides: towering tephra columns spread abrasive microscopic rock glass high aloft capable of melting inside commercial jetliner turbine engines across entire continents.
+Lecturer: [[Q35]] Closer down forested riverbeds lurks a swifter killer than glowing lava—what volcanologists term a lahar, occurring whenever scorching pyroclastic debris flashes glacial snow into concrete-thick mudfloods burying downstream towns in minutes.
+Lecturer: [[Q36]] Thankfully, restless volcanic edifices seldom rupture wholly unannounced today: orbital radar satellites deploying InSAR interferometry detect subtle centimetre-scale slope swelling weeks before ground observers ever spot cracked highway tarmac.
+Lecturer: [[Q37]] Below cloudy summits, mobile field crews patrol flank roads tracking sharp surges in rising plumes of pungent sulfur dioxide escaping freshly ascending magma chambers deep underground before seismic swarms intensify.
+Lecturer: [[Q38]] Even beneath dense tropical cloud ceilings where survey aircraft fly wholly blind, vehicle-mounted ultraviolet spectrometers quantify rising gas output continuously along steep mountain roads regardless of daytime fog.
+Lecturer: [[Q39]] Yet early forecasting confronts agonizing social constraints: calling needless mass evacuations wastes public fortunes and breeds acute compliance fatigue when sluggish magma chambers ultimately stall harmlessly underground.
+Lecturer: [[Q40]] Ultimately, saving lives beside active volcanic arcs requires integrating seismic tremor networks, orbital radar deformation maps, and rehearsed community evacuation drills.`,
         questions: [
           {
             id: 'cd_listening_m19_lq31',
@@ -1907,17 +1907,17 @@ Lecturer: [[Q40]] Combining continuous seismic tremor networks, satellite radar 
           'A university student committee president calls GreenHorizon Wildlife Trust Events Office to reserve marquee tents and marshalling gear for a charity 5K.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 1 - Section 1: Wildlife Charity Fundraiser Desk]
-Officer: Good afternoon, GreenHorizon Wildlife Trust Events Support, Sophie speaking. How can I help?
-Caller: [[Q1]] Hi Sophie! Our campus eco-society is organizing a Saturday morning 5K park run raising money for otter habitats and needs starter banners plus charity collection buckets. My surname is Whitaker, spelled W-H-I-T-A-K-E-R.
-Officer: [[Q2]] Wonderful energy, Mr. Whitaker! First, check our marquee pitch loan service: our charity lends sturdy four-by-four-metre green canvas pop-up tents completely free—provided you book van delivery ten days beforehand!
-Caller: [[Q3]] Ten days beforehand gives us plenty of time! How does the Trust handle race entry water bottles so zero plastic cups blow into park hedges? Rather than paper throwaways, ask runners beforehand to carry refill pouches past two large stainless water bowser tanks—or hire our washable bamboo finisher cups!
-Officer: [[Q4]] Definitely borrowing the washable bamboo cups! Could we set up a silent charity cake raffle table beside finish lines to boost donations? Homemade cakes sell brilliantly—simply display clear laminated allergy ingredient cards flagging nuts, dairy, and wheat beside every tray!
-Caller: [[Q5]] Good allergy reminder! Do volunteers also borrow wireless contactless card-tap readers from headquarters for cashless walkers? Yes—we pack two fully charged SumUp card readers cleanly inside your kit box—simply connect via venue 4G phone hotspots!
-Officer: [[Q6]] Awesome! What minimum age qualifies runners for the main woodland five-kilometre loop? Runners aged sixteen and over join solo freely, whereas lively juniors aged eleven to fifteen must jog closely beside one registered adult guardian!
-Caller: [[Q7]] Fair safety balance! Should sudden sprained ankles happen along gravel park bends, must student committees hire private paramedics? For runs under 300 entries, certified campus St. John First-Aid student volunteers satisfy charity insurance rules cleanly!
-Officer: [[Q8]] Check park sound permits too before queuing celebratory upbeat dance loudspeakers at 9:00 AM: Park Ranger rules allow low portable acoustic megaphones solely for start announcements until 9:30 AM!
-Caller: [[Q9]] Easily respected—acoustic megaphones till 9:30 AM! Where should returning student vans drop muddy tents back Monday morning? Unload dry kit neatly inside GreenHorizon Warehouse Bay Three facing Station Road!
-Officer: [[Q10]] Let me lock your otter fun-run event kit cleanly under Charity Permit Code GH-204.`,
+Officer: Good afternoon, GreenHorizon Wildlife Trust Events Support, Sophie speaking. How may I assist with your charity booking?
+Caller: [[Q1]] Hi Sophie. Our campus eco-society is organizing a Saturday morning 5K fun-run for otter conservation and needs loan gear. Note our club file once recorded Whittaker with double T, though my surname is Whitaker, spelled W-H-I-T-A-K-E-R.
+Officer: [[Q2]] Corrected cleanly, Mr. Whitaker. Regarding our four-by-four-metre green canvas marquees: previous seven-day notice windows were tightened last spring, so free charity van delivery now requires booking at least ten days beforehand.
+Caller: [[Q3]] Ten days leaves ample planning margin. How do community organizers avoid littering hedges with disposable cups? Skip paper throwaways altogether—ask runners beforehand to fill pouches at bowser tanks, or hire our washable bamboo finisher cups instead.
+Officer: [[Q4]] Washable bamboo suits our zero-waste pledge nicely. Could student volunteers run a homemade cake raffle table beside finish banners? Yes—provided clear laminated allergy ingredient cards list nuts, dairy, and wheat beside every tray.
+Caller: [[Q5]] Good allergen reminder. Can student marshals also borrow wireless contactless card terminals for cashless walkers? We pack two charged SumUp readers inside your kit crate—parkland Wi-Fi drops outdoors, so link via 4G phone hotspots.
+Officer: [[Q6]] Ideal backup plan. What minimum runner age applies to the main woodland five-kilometre loop? Fourteen-year-olds previously ran unsupervised, yet revised charity insurance grants solo entries strictly from age sixteen upwards; younger juniors run alongside an adult.
+Caller: [[Q7]] Fair safety threshold. Must student organizers hire municipal ambulances if sprains occur on gravel bends? For runs capped below 300 entries, private ambulance crews aren't mandatory—certified campus St. John First-Aid student volunteers satisfy charity rules cleanly.
+Officer: [[Q8]] Also verify municipal acoustic permits before setting up dance loudspeakers at 9:00 AM: Park Rangers prohibit amplified sound entirely and restrict portable megaphones to start announcements until 9:30 AM—not ten o'clock.
+Caller: [[Q9]] Easily respected. Where should returning student vans unload clean dry marquees on Monday morning? Warehouse Bay Two sits closed for resurfacing, so unload neatly inside GreenHorizon Warehouse Bay Three facing Station Road.
+Officer: [[Q10]] Disregard pending enquiry code GH-198 and retain your confirmed Charity Permit Code GH-204.`,
         questions: [
           {
             id: 'cd_listening_m20_lq1',
@@ -2014,17 +2014,17 @@ Officer: [[Q10]] Let me lock your otter fun-run event kit cleanly under Charity 
           'An event safety marshal briefs student stewards along woodland race junctions on eco-friendly trail paint, cyclist lead sweeps, and sweep-team cleanup.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Charity Fun-Run Marshal Briefing]
-Coordinator: Morning, marshals! Thanks for turning out bright and early for GreenHorizon’s Otter 5K—let us review five trail habits keeping runners safe and ancient woodland spotless!
-Coordinator: [[Q11]] First, walk straight past toxic spray paint tins inside equipment crates: mark crisp hairpin fork turns strictly using bright white washable playground chalk powder or tie fluttering cotton bunting ribbons cleanly!
-Coordinator: [[Q12]] Second, watch our Lead Escort Cyclist riding quietly five metres ahead of speeding front sprinters—she carries a clear ringing brass thumb bell warning surprised weekend dog walkers gently off narrow clay paths!
-Coordinator: [[Q13]] Stand alert at Checkpoint Four by Old Stone Bridge: slippery damp moss patches narrow railings there cleanly single-file, so call out “Keep Left, Single File!” loudly ahead of approaching runner packs!
-Coordinator: [[Q14]] Check our eco-friendly Finisher Medal basket beside Tent Two: rather than heavy zinc metal medallions flown halfway round Earth, every finisher receives one pressed wildflower seed-paper badge ready to sprout bluebells in backyard flowerpots!
-Coordinator: [[Q15]] Watch timing chip rules closely if excited participants cross finish arches carrying sleeping dogs or babies in strollers: push strollers cleanly inside relaxed Wave Two starting four minutes behind competitive front athletes!
-Coordinator: [[Q16]] Remember hydration table courtesy at Three-Kilometre Pond Bend: crush dropped bamboo drink cups softly sideways into wire hoops rather than scattering empty stacks across grassy frog ditches!
-Coordinator: [[Q17]] Look carefully out for Tail-Walker Steward Tariq strolling calmly behind the absolute slowest walker—never pack down yellow direction arrows until Tariq’s bright orange vest clears your post!
-Coordinator: [[Q18]] Check official park lost-property baskets inside Registration Tent One before leaving: runners endlessly drop fleece zip-ups and wireless earbud cases beside bag-drop benches!
-Coordinator: [[Q19]] Remember our zero-waste sweep pledge at eleven thirty: pairs walking backward along gravel bends carry woven hessian sacks catching stray hairbands or dropped gel wrappers cleanly!
-Coordinator: [[Q20]] Clip laminated yellow Marshal Whistle Lanyards onto hi-vis vests at Table Five before marching to stations.`,
+Coordinator: Morning, marshals. Thank you for turning out early for GreenHorizon’s Otter 5K—review these updated course stewarding protocols closely so participants stay safe and ancient woodland habitats remain wholly undisturbed.
+Coordinator: [[Q11]] First, leave bright orange spray-paint canisters locked inside supply crates: mark sharp hairpin trail bends strictly using fluttering cotton bunting or bright white washable playground chalk powder instead.
+Coordinator: [[Q12]] Second, coordinate smoothly with our Lead Escort Cyclist gliding quietly ahead of speeding front sprinters—she pedals not ten or fifteen metres ahead, but five metres ahead ringing a thumb bell to warn weekend dog walkers gently.
+Coordinator: [[Q13]] Post two vocal marshals at Checkpoint Four: whereas Meadow Stile widened last month, damp slippery moss still narrows wooden railings across Old Stone Bridge, so call clear single-file warnings ahead of approaching runner packs.
+Coordinator: [[Q14]] Inspect our eco-friendly keepsake basket beside Tent Two: instead of imported zinc metal medals or carved bamboo keyrings, every finisher collects one pressed wildflower seed-paper badge ready to sprout bluebells in garden flowerpots.
+Coordinator: [[Q15]] Clarify wave timing rules for jogging strollers too: rather than staggering entries to prevent chip double-scans, placing strollers inside Wave Two four minutes later safely separates wider buggies from fast sprinting athletic packs.
+Coordinator: [[Q16]] Enforce hydration etiquette carefully: though One-Kilometre Gate holds dry recycling sacks, marshals posted at Three-Kilometre Pond Bend must collapse used bamboo cups flat into wire hoops well away from grassy frog ditches.
+Coordinator: [[Q17]] Leave yellow course direction arrows staked upright until Tail-Walker Steward Tariq clears your bend—disregard marshals in standard yellow bibs and wait solely for Tariq’s bright orange vest before packing signs.
+Coordinator: [[Q18]] Route dropped fleece jackets and wireless earbuds straight to official lost-property baskets inside Registration Tent One rather than piling stray items unattended beside Finish Tent Four.
+Coordinator: [[Q19]] Remember our eleven-thirty zero-waste sweep pledge: pairs walking backward along gravel bends carry woven hessian sacks—never black polythene bin bags—collecting stray hairbands and gel wrappers cleanly.
+Coordinator: [[Q20]] Finally, clip laminated yellow Marshal Whistle Lanyards onto vests at Table Five rather than Table Three before marching out to stations.`,
         questions: [
           {
             id: 'cd_listening_m20_lq11',
@@ -2121,19 +2121,19 @@ Coordinator: [[Q20]] Clip laminated yellow Marshal Whistle Lanyards onto hi-vis 
           'Astrophysics students Elena and Marcus consult Professor Sato on eliminating false-positive eclipsing binary stars from space-telescope light curves.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Exoplanet Transit Data Critique]
-Prof. Sato: Welcome back, Elena and Marcus! Your automated light-curve pipeline flagged seven tantalizing rhythmic starlight dips—yet two candidates look suspiciously tricky upon zooming tightly inward!
-Elena: [[Q21]] Spot on! Candidate Star Four dipped crisply 1.2 percent every three days—looking initially like a classic gas-giant planet orbiting closely around an orange dwarf sun!
-Marcus: [[Q22]] However, checking sharp high-resolution archival plates exposed one tiny faint red background star lurking less than two arcseconds away right inside our camera pixel aperture!
-Prof. Sato: Classic blended eclipsing binary impostor! Explain clearly for Thursday’s examiners how one giant dark companion star eclipsing a dim distant neighbor creates fake miniature dips inside blurry pixels?
-Elena: [[Q23]] Because bright foreground light dilutes that faint hidden background eclipse down cleanly—shrinking a massive fifty-percent binary eclipse into an innocent tiny one-percent drop mimicking a cozy planet!
-Prof. Sato: Crystal clear physics! What did inspecting the transit shape and odd-versus-even dip depths reveal?
-Marcus: [[Q24]] Inspecting the transit profile exposed shallow V-shaped notches rather than flat-bottomed U-shaped planetary transits!
-Elena: [[Q25]] Plus zooming tenfold vertically exposed alternating odd-versus-even dips differing slightly by 0.08 percent!
-Prof. Sato: [[Q26]] Smart diagnostic check! For your genuine top candidate Star Two, how did you confirm it using radial-velocity Doppler wobble spectra from La Palma Observatory?
-Elena: [[Q27]] Already queried those spectra—Star Two’s tiny periodic wobble matches a crisp warm Neptune weighing twenty-two Earth masses without any nearby blending neighbors!
-Prof. Sato: [[Q28]] Thrilling real exoplanet confirmation! Lead Friday’s seminar showcase with side-by-side U-shape versus V-shape dip overlays clearly labeled on Slide Three so classmates grasp visual vetting fast!
-Marcus: [[Q29]] And we logged rejected Candidate Star Four transparently inside our False-Positive Appendix Table!
-Elena: [[Q30]] Done—and Marcus uploaded clean Python phase-folding notebooks onto our Astronomy SharePoint Archive tonight!`,
+Prof. Sato: Welcome back, Elena and Marcus. Your automated transit light-curve script flagged seven periodic starlight dips, though two top candidates warrant rigorous skepticism upon closer pixel-level inspection before Thursday’s seminar.
+Elena: [[Q21]] Agreed completely. While Star Seven dipped barely 0.4 percent, Candidate Star Four dropped crisply 1.2 percent every three days—masquerading initially as a classic hot gas giant orbiting closely around an orange dwarf sun.
+Marcus: [[Q22]] However, cross-checking sharp archival plates uncovered a faint red companion star lurking less than two arcseconds away—buried invisibly inside the blurred four-arcsecond camera pixel aperture of our primary survey telescope.
+Prof. Sato: Classic blended background eclipsing binary impostor. Can you articulate concisely for Thursday’s examiners why a deep stellar eclipse shrinks into a deceptively miniature planetary transit dip?
+Elena: [[Q23]] It isn't dark starspot rotation or pixel tracking drift—overwhelming bright foreground starlight simply dilutes a massive fifty-percent background stellar eclipse down into an apparently tiny one-percent dip mimicking a cozy planet.
+Prof. Sato: Crystal-clear astrophysics. Which geometric and phase-folded diagnostics exposed that impostor conclusively during re-analysis?
+Marcus: [[Q24]] Zooming closely along the ingress profile exposed shallow grazing V-shaped notches rather than classic flat-bottomed U-shaped planetary transits expected of small dark spheres.
+Elena: [[Q25]] Even more telling, stretching vertical flux scale tenfold exposed alternating odd-versus-even dip depths differing consistently by 0.08 percent rather than identical 0.01 photon noise across consecutive orbits.
+Prof. Sato: [[Q26]] Decisive binary signature. How did you verify genuine candidate Star Two independently—confirming via northern dishes rather than southern Chile observatories?
+Elena: [[Q27]] Yes—we queried archival radial-velocity Doppler spectra from La Palma Observatory, confirming a clean stellar wobble matching a warm Neptune weighing twenty-two Earth masses without nearby contaminant stars.
+Prof. Sato: [[Q28]] Exemplary confirmation. Position your side-by-side U-shape versus V-shape dip overlays prominently on Slide Three rather than Slide Five so classmates grasp visual vetting protocols fast.
+Marcus: [[Q29]] Already positioned—and instead of deleting failed signals silently, we logged rejected Candidate Star Four transparently inside our False-Positive Appendix Table.
+Elena: [[Q30]] Done—and Marcus committed cleaned Python phase-folding notebooks onto our Astronomy SharePoint Archive tonight ahead of rehearsal.`,
         questions: [
           {
             id: 'cd_listening_m20_lq21',
@@ -2230,16 +2230,16 @@ Elena: [[Q30]] Done—and Marcus uploaded clean Python phase-folding notebooks o
           'An observational astronomer lectures on infrared space sunshields at Lagrange Point L2, transmission spectroscopy, and oxygen biosignature false alarms.',
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Space Astronomy Lecture]
-Lecturer: [[Q31]] Barely thirty years back, textbooks wondered quietly whether distant stars hosted any planets whatsoever beyond our cozy solar neighborhood—today astronomers have catalogued over five thousand alien worlds spinning across dusty galaxies! Yet merely ticking planetary orbits off checklists feels tame now; modern space telescopes pivot toward one breathtaking frontier: decoding chemical fingerprints drifting inside distant alien planetary atmospheres!
-Lecturer: [[Q32]] Why flee dusty blue Earth skies entirely to read faint alien starlight? Earth’s own wet water vapor clouds soak infrared molecular colors greedily before ground mountaintop dishes catch single faint whispers!
-Lecturer: [[Q33]] Consequently, delicate space infrared mirrors—like James Webb unfolding five shiny silver-coated Kapton sunshield kites across cold vacuum—park gracefully a million miles sunward at gravitationally balanced Point L2!
-Lecturer: [[Q34]] Facing permanently away from blazing solar heat behind those papery kite sails, gold-plated beryllium telescope segments stay naturally chilled near minus 230 degrees Celsius without burning heavy liquid cryogens!
-Lecturer: [[Q35]] How on Earth can distant blurry star spots reveal methane or carbon dioxide drifting ten light-years off? During split-second planetary crossings, thin fringes of starlight graze softly through outer planet skies—termed transmission spectroscopy!
-Lecturer: [[Q36]] Specific airborne gas molecules steal tiny distinct rainbow wavelength notches cleanly out of passing starlight—printing unmistakable dark barcode absorption bands onto onboard spectrograph detectors!
-Lecturer: [[Q37]] Early infrared sweeps already detected dazzling bizarre chemistries—including scorching molten-hot Jupiter giants shrouded in floating glass-silicate clouds plus boiling ocean worlds wrapped in thick carbon dioxide blankets!
-Lecturer: [[Q38]] Yet sniffing tiny rocky Earth-sized twins poses brutal caution traps: finding faint oxygen gas barcodes alone isn’t instant slam-dunk alien tree proof—fierce stellar ultraviolet flares split lifeless ocean steam violently into false abiotic oxygen plumes!
-Lecturer: [[Q39]] True astrobiologists therefore hunt rare simultaneous chemical imbalances—like seeing delicate unstable methane gas sparkling actively alongside abundant oxygen, which lifeless sterile volcanic geology swiftly extinguishes!
-Lecturer: [[Q40]] Ultimately, uniting giant origami infrared space mirrors with humble atmospheric chemistry guards science cleanly against hasty miracles as humanity decodes distant pale blue horizons.`,
+Lecturer: [[Q31]] Barely thirty years ago, textbooks wondered quietly whether distant stars hosted any worlds beyond our solar neighborhood; whereas scarcely five hundred were known twenty years back, orbital surveys have catalogued over five thousand confirmed alien exoplanets. Yet mapping orbits alone feels routine today—frontier astrophysics now decodes trace chemical fingerprints inside distant planetary atmospheres.
+Lecturer: [[Q32]] Why launch fragile infrared observatories high beyond mountaintop domes altogether? Urban streetlights barely reach infrared wavelengths; rather, Earth’s own turbulent water clouds greedily absorb faint alien molecular signals before ground telescopes intercept a single photon.
+Lecturer: [[Q33]] Consequently, space mirrors like James Webb unfold five shiny silver-coated Kapton sunshield kites—chosen over heavy aluminum shields—while coasting gravitationally balanced a million miles sunward at Lagrange Point L2.
+Lecturer: [[Q34]] Shielded permanently from blazing solar glare behind those papery membranes, gold-coated beryllium mirror segments remain passively chilled near minus 230 degrees Celsius without exhausting bulky liquid helium coolants prematurely.
+Lecturer: [[Q35]] How can unresolved distant star spots betray alien methane or carbon dioxide light-years away? During planetary transits across stellar disks, faint fringes of starlight graze outer atmospheres via a technique termed transmission spectroscopy.
+Lecturer: [[Q36]] Airborne gas molecules selectively carve razor-thin wavelength notches out of passing starlight—printing unmistakable dark absorption barcode bands directly onto cryogenic spectrograph detectors aboard orbital observatories.
+Lecturer: [[Q37]] Early infrared spectra already uncovered astonishing atmospheric extremes—including scorching molten gas giants shrouded not in water vapor, actually, but in swirling glass-silicate clouds beside steamy ocean worlds.
+Lecturer: [[Q38]] Yet hunting rocky Earth-sized twins demands acute scientific skepticism: spotting molecular oxygen alone proves nothing conclusive, since violent stellar ultraviolet flares split lifeless ocean steam into abiotic oxygen plumes readily.
+Lecturer: [[Q39]] Rigorous astrobiologists therefore seek persistent chemical disequilibrium signatures—particularly abundant oxygen sparkling alongside fragile methane gas, which sterile volcanic geology rapidly destroys unless replenished continuously.
+Lecturer: [[Q40]] Ultimately, pairing giant origami infrared mirrors with rigorous atmospheric chemistry protects astrobiology cleanly against premature claims of distant alien life.`,
         questions: [
           {
             id: 'cd_listening_m20_lq31',

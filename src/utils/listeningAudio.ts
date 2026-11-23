@@ -291,3 +291,208 @@ export function pickPreferredVoices(
 
   return { primary, secondary };
 }
+
+export type ListeningExamStage =
+  | 'idle'
+  | 'intro'
+  | 'reading_prep'
+  | 'starting_recording'
+  | 'playing_section'
+  | 'outro_transition'
+  | 'final_review';
+
+export const LISTENING_SECTION_PREP_SECONDS = 30;
+export const LISTENING_FINAL_REVIEW_SECONDS = 120;
+
+const KNOWN_FEMALE_VOICE_KEYWORDS = [
+  'female',
+  'woman',
+  'libby',
+  'sonia',
+  'maisie',
+  'hazel',
+  'susan',
+  'serena',
+  'martha',
+  'kate',
+  'catherine',
+  'stephanie',
+  'samantha',
+  'victoria',
+  'karen',
+  'zira',
+  'aria',
+  'jenny',
+  'emma',
+  'olivia',
+  'clara',
+  'tessa',
+  'moira',
+  'fiona',
+  'ava',
+  'allison',
+  'claire',
+  'google us english'
+];
+
+const KNOWN_MALE_VOICE_KEYWORDS = [
+  'male',
+  'man',
+  'george',
+  'ryan',
+  'oliver',
+  'arthur',
+  'thomas',
+  'daniel',
+  'david',
+  'mark',
+  'guy',
+  'james',
+  'william',
+  'liam',
+  'connor',
+  'christopher',
+  'eric',
+  'steffan',
+  'roger',
+  'andrew',
+  'brian',
+  'fred',
+  'alex'
+];
+
+function containsVoiceKeyword(voiceNameLower: string, keyword: string): boolean {
+  if (keyword.includes(' ')) {
+    return voiceNameLower.includes(keyword);
+  }
+  const regex = new RegExp(`(^|[^a-z])${keyword}([^a-z]|$)`, 'i');
+  return regex.test(voiceNameLower);
+}
+
+/**
+ * Selects the clearest female English narrator voice available on the user's OS/browser
+ * for official IELTS examiner announcements across sections 1–4.
+ */
+export function pickFemaleNarratorVoice(voices: SpeechSynthesisVoice[]): {
+  voice?: SpeechSynthesisVoice;
+  isConfirmedFemale: boolean;
+} {
+  if (!Array.isArray(voices) || voices.length === 0) {
+    return { voice: undefined, isConfirmedFemale: false };
+  }
+
+  const ordered = buildOrderedEnglishVoicePool(voices);
+  const scored = ordered.map(voice => {
+    const nameLower = (voice.name || '').toLowerCase();
+    const langLower = (voice.lang || '').toLowerCase();
+    const matchesFemale = KNOWN_FEMALE_VOICE_KEYWORDS.some(k => containsVoiceKeyword(nameLower, k));
+    const matchesMale =
+      !matchesFemale && KNOWN_MALE_VOICE_KEYWORDS.some(k => containsVoiceKeyword(nameLower, k));
+
+    let score = 0;
+    if (nameLower.includes('female') || nameLower.includes('woman')) score += 20;
+    if (matchesFemale) score += 15;
+    if (matchesMale) score -= 25;
+    if (langLower.includes('gb') || langLower.includes('au')) score += 4;
+    else if (langLower.startsWith('en')) score += 2;
+    if (voice.localService) score += 1;
+
+    return { voice, score, isConfirmedFemale: matchesFemale && !matchesMale };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored[0];
+  return {
+    voice: best?.voice,
+    isConfirmedFemale: Boolean(best?.isConfirmedFemale)
+  };
+}
+
+/**
+ * Returns the canonical 10-question range (Q1-10, Q11-20, Q21-30, Q31-40) for a 0-based section index.
+ */
+export function getListeningQuestionRange(sectionIndex: number): { start: number; end: number } {
+  const safeIndex = Math.max(0, Math.floor(sectionIndex));
+  const start = safeIndex * 10 + 1;
+  const end = safeIndex * 10 + 10;
+  return { start, end };
+}
+
+/**
+ * Generates authentic IELTS female narrator opening lines introducing the section,
+ * context, question range, and 30-second question reading time.
+ */
+export function buildSectionIntroNarration(
+  sectionNumber: number,
+  totalSections: number = 4,
+  audioScenario?: string
+): string[] {
+  const safeSection = Math.max(1, Math.min(totalSections, Math.floor(sectionNumber)));
+  const { start, end } = getListeningQuestionRange(safeSection - 1);
+
+  const rawLines: string[] = [];
+  if (safeSection === 1) {
+    rawLines.push('Welcome to the IELTS Listening test. Section 1.');
+  } else {
+    rawLines.push(`IELTS Listening test. Section ${safeSection}.`);
+  }
+
+  const cleanedScenario = (audioScenario || '')
+    .replace(/\[.*?\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (cleanedScenario) {
+    const withPeriod = /[.!?]$/.test(cleanedScenario) ? cleanedScenario : `${cleanedScenario}.`;
+    rawLines.push(withPeriod);
+  }
+
+  rawLines.push(`In this section, answer Questions ${start} to ${end}.`);
+  rawLines.push(`First, you have 30 seconds to look at Questions ${start} to ${end} before the recording begins.`);
+
+  return rawLines.flatMap(line => splitTextSafely(line, 155));
+}
+
+/**
+ * Short female narrator cue spoken right when the 30-second reading countdown reaches zero.
+ */
+export function buildSectionStartRecordingCue(sectionNumber: number): string[] {
+  const safeSection = Math.max(1, Math.floor(sectionNumber));
+  const { start, end } = getListeningQuestionRange(safeSection - 1);
+  return splitTextSafely(`Now listen carefully and answer Questions ${start} to ${end}.`, 155);
+}
+
+/**
+ * Generates authentic IELTS female narrator completion announcement at the end of a section
+ * (introducing the next section for Sections 1–3, or final review time after Section 4).
+ */
+export function buildSectionOutroNarration(sectionNumber: number, totalSections: number = 4): string[] {
+  const safeSection = Math.max(1, Math.min(totalSections, Math.floor(sectionNumber)));
+  const { start, end } = getListeningQuestionRange(safeSection - 1);
+
+  if (safeSection < totalSections) {
+    const nextRange = getListeningQuestionRange(safeSection);
+    return [
+      `That is the end of Section ${safeSection}.`,
+      `Check your answers for Questions ${start} to ${end}.`,
+      `Now turn to Section ${safeSection + 1}, Questions ${nextRange.start} to ${nextRange.end}.`
+    ].flatMap(line => splitTextSafely(line, 155));
+  }
+
+  return [
+    `That is the end of Section ${safeSection}, and the end of the Listening test.`,
+    'You now have two minutes to check all your answers before submitting your test.'
+  ].flatMap(line => splitTextSafely(line, 155));
+}
+
+/**
+ * Strict guard: listening recording audio may ONLY start once stage is playing_section
+ * and the 30-second reading countdown has reached zero.
+ */
+export function shouldStartListeningRecording(
+  stage: ListeningExamStage,
+  prepSecondsRemaining: number
+): boolean {
+  return stage === 'playing_section' && prepSecondsRemaining <= 0;
+}
+

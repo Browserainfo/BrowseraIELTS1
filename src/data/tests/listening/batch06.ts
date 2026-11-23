@@ -26,18 +26,18 @@ export const LISTENING_BATCH_06: TestItem[] = [
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Oakwood Wildlife Sanctuary Office]
 Coordinator: Good morning, Oakwood Wildlife Rescue Sanctuary, Tessa speaking. How can I help?
-Applicant: Hello Tessa, I finished my zoology finals last month and would love to help feed injured hedgehogs and waterfowl on weekends.
-Coordinator: [[Q1]] Marvelous! Let me enter your contact profile first—what is your surname? It is Gallagher—wait no, excuse me, Thornton, spelled T-H-O-R-N-T-O-N.
-Coordinator: [[Q2]] Got you, Ms. Thornton. Before entering hospital pens around owls or foxes, every adult volunteer must show proof of an up-to-date tetanus booster injection!
+Applicant: Hello Tessa, I finished my zoology finals last month—originally I considered marine seal centers, though actually I live closer here and would love to feed injured hedgehogs and waterfowl on weekends.
+Coordinator: [[Q1]] Marvelous! Let me enter your contact profile first—what is your surname? It is Gallagher—wait no, excuse me, my flatmate uses that; mine is Thornton, spelled T-H-O-R-N-T-O-N.
+Coordinator: [[Q2]] Got you, Ms. Thornton. Unlike city cat shelters requiring basic first-aid forms, every adult volunteer entering hospital pens around owls or foxes must show proof of an up-to-date tetanus booster injection rather than merely seasonal flu shots!
 Applicant: Check—I updated mine last summer prior to field work. Which weekend shift fits new hands best?
-Coordinator: [[Q3]] Sunday morning intake shifts run from eight sharp until twelve thirty, pairing newcomers beside experienced veterinary nurses cleaning cages and weighing underweight autumn hoglets.
-Applicant: [[Q4]] Sounds wonderful! Do trainees pay an upfront kit charge for sanctuary work gear? Zero administration fees apply, though you buy a washable navy sanctuary cotton tunic at cost for fourteen pounds to leave muddy kennel germs behind inside lockers!
-Applicant: [[Q5]] Fair enough! What footwear handles slippery scrubbed concrete corridors safely indoors? Pack pull-on rubber wellington boots dedicated strictly to sanctuary floors—never wear farm boots worn earlier in backyard barns!
-Coordinator: [[Q6]] Notice our iron handling boundary during month one: fresh volunteers observe quietly while vets administer antibiotics—only seasoned carers cleared after twelve weeks lift stressed adult swans or badgers!
-Applicant: [[Q7]] Totally understand—patient welfare comes first. Do rural bus stops serve Oakwood Lane directly on sleepy Sunday mornings? Village bus 44 skips Sunday runs before eleven, so volunteer carpools leave Central Station Taxi Rank at seven thirty-five cleanly—reserve seat access via our lift WhatsApp group!
-Coordinator: [[Q8]] Also remember strict quiet confidentiality around rare owls and kestrels inside Barn Three: selfies near open recovery crates stay strictly prohibited because camera clicks stress wild birds back into shock!
-Applicant: [[Q9]] Should volunteers pack packed lunch boxes inside main hospital fridges? Never store human snacks inside clinical specimen fridges containing raw mice or fish! A sunlit kettle break hut stands right beside our herb greenhouse with separate clean lunchboxes.
-Coordinator: [[Q10]] Let us book your mandatory two-hour Sunday induction workshop—bring printed immunization proof and register under Volunteer ID WL-908.`,
+Coordinator: [[Q3]] Although Saturday evening feeding wraps up at five, Sunday morning intake shifts run from eight sharp until twelve thirty—not one o'clock as last year's leaflet claimed—pairing newcomers beside nurses cleaning cages and weighing hoglets.
+Applicant: [[Q4]] Sounds wonderful! Do trainees pay an upfront twenty-pound administration fee for sanctuary work gear? Zero administration fees apply, though you buy a washable navy sanctuary cotton tunic at cost for fourteen pounds to leave muddy kennel germs behind inside lockers!
+Applicant: [[Q5]] Fair enough! What footwear handles slippery scrubbed concrete corridors safely indoors? Trail trainers soak quickly, so pack pull-on rubber wellington boots dedicated strictly to sanctuary floors—never wear farm boots worn earlier in backyard barns!
+Coordinator: [[Q6]] Notice our iron handling boundary during month one: fresh volunteers observe quietly while vets administer antibiotics—only seasoned carers cleared after twelve weeks, rather than just four orientation shifts, lift stressed adult swans or badgers!
+Applicant: [[Q7]] Totally understand—patient welfare comes first. Do rural bus stops serve Oakwood Lane directly on sleepy Sunday mornings? Village bus 44 skips Sunday runs before eleven—not flooded as some assume—so volunteer carpools leave Central Station Taxi Rank at seven thirty-five cleanly!
+Coordinator: [[Q8]] Also remember strict quiet confidentiality around rare owls and kestrels inside Barn Three: selfies near open recovery crates stay strictly prohibited—not for media rights, but because camera clicks and intrusion stress wild birds back into shock!
+Applicant: [[Q9]] Should volunteers pack lunch boxes inside main hospital fridges? Never store human snacks inside clinical specimen fridges containing raw mice or fish! A sunlit kettle break hut stands right beside our herb greenhouse with separate clean lunchboxes.
+Coordinator: [[Q10]] Let us book your mandatory two-hour Sunday induction workshop—bring printed immunization proof and ignore the old spring code WL-804; register under Volunteer ID WL-908.`,
         questions: [
           {
             id: 'cd_listening_p26_lq1',
@@ -140,17 +140,17 @@ Coordinator: [[Q10]] Let us book your mandatory two-hour Sunday induction worksh
           'A senior wildlife nurse guides inducted volunteers past triage wards, oiled-seabird wash pools, and silent owl flight tunnels.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Wildlife Sanctuary Grounds Tour]
-Nurse: Stay closely inside green footpath markers everyone! Wildlife rehabilitation succeeds solely when rescued animals retain wild wariness rather than bonding lazily onto humans like backyard pets!
-Nurse: [[Q11]] Glance silently through one-way darkened Perspex windows into Isolation Ward Alpha: newly rescued barn owls sit wrapped inside heated towels atop non-slip astro-turf pads recovering smoothly from roadside collision concussions!
-Nurse: [[Q12]] Outside the door sits a steaming shallow disinfectant footbath tray refreshed every dawn—scrub boot soles cleanly each time entering OR exiting wards so avian flu never crosses doors!
-Nurse: [[Q13]] Behind us lies the Seabird Wash Shed: oiled coastal guillemots receive gentle liquid dish-soap baths warmed precisely to forty-one degrees before soft blow-drying restores natural interlocking feather waterproofing!
-Nurse: [[Q14]] Never offer bread crusts or cow milk to starved autumn hedgehogs brought in by neighbors—wild hedgehogs lack enzymes to digest cow lactose, developing fatal dehydration swiftly!
-Nurse: [[Q15]] Instead, nursing volunteers serve meaty dog-loaf pellets beside tiny lukewarm tap-water bowls inside quiet dark newspaper-lined cardboard kennels.
-Nurse: [[Q16]] Down past willows stretches our forty-metre curved Mesh Flight Tunnel—here healed sparrowhawks build wing stamina dodging natural branch perches silently while automatic overhead sprinklers mimic soft autumn rain showers!
-Nurse: [[Q17]] Notice every release badger clan leaves strictly back onto identical recorded map grids within five hundred metres of rescue bridges so existing territorial packs don’t ambush strangers!
-Nurse: [[Q18]] Check our bright chalkboard beside Triage Door One: orange magnets track underweight babies demanding four-hourly syringe feeds overnight until weights climb past six hundred grams!
-Nurse: [[Q19]] If injured bats arrive coiled neatly inside shoe boxes at reception, summon licensed rabies-vaccinated bat handlers promptly rather than touching tiny razor-sharp wing claws barefoot!
-Nurse: [[Q20]] Pick up waterproof laminated triage checklist cards from our brass weather-box outside Workshop Gate Two right after applause!`,
+Nurse: Stay closely inside green footpath markers everyone! Unlike petting farms, wildlife rehabilitation succeeds solely when rescued animals retain wild wariness rather than bonding lazily onto humans like backyard pets!
+Nurse: [[Q11]] Glance silently through one-way darkened Perspex windows—far safer than noisy glass louvers—into Isolation Ward Alpha: newly rescued barn owls sit wrapped inside heated towels atop non-slip astro-turf pads recovering smoothly from roadside collision concussions!
+Nurse: [[Q12]] Outside the door sits a steaming shallow disinfectant footbath tray refreshed every dawn—don't skip it merely when boots look dry; scrub boot soles cleanly each time entering OR exiting wards so avian flu never crosses doors!
+Nurse: [[Q13]] Behind us lies the Seabird Wash Shed: oiled coastal guillemots receive gentle liquid dish-soap baths warmed precisely to forty-one degrees before soft blow-drying restores natural interlocking feather waterproofing rather than relying on synthetic sprays!
+Nurse: [[Q14]] Never offer bread crusts or cow milk to starved autumn hedgehogs brought in by neighbors—wild hedgehogs aren't just picky; they lack enzymes to digest cow lactose, developing fatal dehydration swiftly!
+Nurse: [[Q15]] Instead of kitchen scraps, nursing volunteers serve meaty dog-loaf pellets beside tiny lukewarm tap-water bowls inside quiet dark newspaper-lined cardboard kennels.
+Nurse: [[Q16]] Down past willows stretches our forty-metre curved Mesh Flight Tunnel—recently extended from twenty-five metres—where healed sparrowhawks build wing stamina dodging natural branch perches silently while overhead sprinklers mimic autumn rain!
+Nurse: [[Q17]] Notice every healed badger clan leaves strictly back onto identical recorded map grids within five hundred metres of rescue bridges—not due to soil differences, but so existing territorial packs don’t violently ambush unfamiliar strangers!
+Nurse: [[Q18]] Check our bright chalkboard beside Triage Door One: orange magnets track underweight babies demanding four-hourly syringe feeds overnight until weights climb past six hundred grams rather than the five hundred threshold for spring juveniles!
+Nurse: [[Q19]] If injured bats arrive coiled neatly inside shoe boxes at reception, leave bare gardening gloves aside and summon licensed rabies-vaccinated bat handlers promptly rather than touching tiny razor-sharp wing claws!
+Nurse: [[Q20]] Pick up waterproof laminated triage checklist cards from our brass weather-box—ignore Gate One—mounted cleanly outside Workshop Gate Two right after applause!`,
         questions: [
           {
             id: 'cd_listening_p26_lq11',
@@ -253,18 +253,18 @@ Nurse: [[Q20]] Pick up waterproof laminated triage checklist cards from our bras
           'Conservation students Maya and Jack review VHF radio-collar telemetry logs with field ecologist Dr. Cross.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Wildlife Telemetry Seminar]
-Dr. Cross: Good afternoon Maya and Jack. Did lightweight radio tags on thirty winter-released hedgehogs confirm good survival once hospital doors swung open?
+Dr. Cross: Good afternoon Maya and Jack. Sanctuary boards often celebrate hospital release counts blindly—did lightweight radio tags on thirty winter-released hedgehogs confirm genuine survival once hospital doors swung open?
 Maya: [[Q21]] Encouraging overall—seventy-six percent thrived past eight weeks outdoors, though juveniles released directly into sleek manicured golf-edge lawns lost weight twice faster than peers placed beside scruffy messy bramble ditches!
-Jack: [[Q22]] Also, lightweight epoxy-glued back-spine radio transmitters fell off harmlessly after natural spring spine-shedding rather than irritating burrowing movements under dense garden sheds!
-Dr. Cross: Clean welfare engineering! Were nocturnal badgers or speeding country traffic the deadlier threat?
-Maya: [[Q23]] Surprisingly, badgers took barely two tagged animals along upland meadows, whereas unlit B-road rush-hour commuters crossing village corners accounted for two-thirds of winter mortalities!
+Jack: [[Q22]] Also, whereas heavy neck collars risked snagging thorns, lightweight epoxy-glued back-spine radio transmitters fell off harmlessly after natural spring spine-shedding rather than irritating burrowing movements under dense garden sheds!
+Dr. Cross: Clean welfare engineering! Everyone assumed nocturnal badgers or slug pellets caused the heaviest losses—what did telemetry actually prove?
+Maya: [[Q23]] Surprisingly, badgers took barely two tagged animals along upland meadows, whereas early unlit B-road rush-hour commuters crossing village corners accounted for two-thirds of winter mortalities!
 Dr. Cross: [[Q24]] Sobering road-ecology signal! How did you verify surviving hedgehogs gained real beetle foraging mass rather than just lounging near generous backyard homeowner cat-food bowls? Nighttime footprint ink tunnels spaced five hundred metres out along pasture hedgerows proved eighty percent hunted natural earthworms independently!
 Jack: [[Q25]] Wait—one technical bug jarred signal tracking during wet November mist: tall wet fern fronds bounced deceptive double VHF reflections off limestone crags, making lone sleeping nests seem to sprint thirty yards uphill!
-Dr. Cross: [[Q26]] Note that directional multi-path reflection caveat clearly beside Map Three so GIS readers distrust stray single-point ping outliers!
-Maya: [[Q27]] Another quirk appeared in body weight thresholds: autumn orphans released above seven hundred grams weathered sudden February frosts smoothly, whereas lighter five-hundred-gram releases woke prematurely starving mid-snow!
-Dr. Cross: [[Q28]] Emphasize updating our sanctuary discharge cutoff to six-hundred-fifty minimum grams directly inside policy recommendations!
-Jack: [[Q29]] For Tuesday’s trustees seminar, should we animate daily nocturnal walking tracks across garden alleys or chart average nest distances?
-Dr. Cross: [[Q30]] Overlay five actual nighttime tracks straight onto village housing aerial maps—revealing precisely which garden fence gravel-boards villagers should trim square hedgehog tunnels underneath!`,
+Dr. Cross: [[Q26]] Note that directional multi-path reflection caveat clearly beside Map Three rather than burying it inside technical footnotes so GIS readers distrust stray single-point ping outliers!
+Maya: [[Q27]] Another quirk appeared in body weight thresholds: autumn orphans released above seven hundred grams weathered sudden February frosts smoothly, whereas lighter five-hundred-gram releases didn't stay dormant longer—they woke prematurely starving mid-snow!
+Dr. Cross: [[Q28]] Emphasize updating our sanctuary discharge cutoff—not to seven hundred which delays springs, but to six-hundred-fifty minimum grams directly inside policy recommendations!
+Jack: [[Q29]] For Tuesday’s trustees seminar—brought forward from Thursday morning—should we animate daily nocturnal walking tracks across garden alleys or chart average nest distances?
+Dr. Cross: [[Q30]] Overlay five actual nighttime tracks straight onto village housing aerial maps—not to campaign for speed cameras, but revealing precisely which garden fence gravel-boards villagers should trim square hedgehog tunnels underneath!`,
         questions: [
           {
             id: 'cd_listening_p26_lq21',
@@ -373,17 +373,17 @@ Dr. Cross: [[Q30]] Overlay five actual nighttime tracks straight onto village ho
           'An urban ecologist lectures on how multi-lane highways sever genetic wildlife populations and how green overpasses restore woodland gene flow.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Urban Landscape Ecology Lecture]
-Lecturer: Viewed from high satellites, modern nations appear woven cleanly by glossy highway ribbons—yet for frogs, pine martens, and foxes, four-lane expressways loom virtually like vertical sheer cliff walls.
-Lecturer: [[Q31]] Ecologists warn that chopping spacious forests into tiny isolated woodland islands triggers rapid genetic inbreeding bottlenecks even when total protected woodland acreage looks generous on regional zoning charts!
-Lecturer: [[Q32]] Amphibians suffer deadliest seasonal vulnerability: every soggy March dusk, thousands of migrating common toads march doggedly across busy asphalt commuter roads strictly toward ancestral birth ponds!
+Lecturer: Viewed from high satellites, modern nations appear woven cleanly by glossy highway ribbons—yet for frogs, pine martens, and foxes, four-lane expressways loom virtually like vertical sheer cliff walls cutting ancestral territories cleanly apart.
+Lecturer: [[Q31]] Ecologists warn that chopping spacious forests into tiny isolated woodland islands doesn't merely trim local headcounts—it triggers rapid genetic inbreeding bottlenecks even when total protected woodland acreage looks generous on regional zoning charts!
+Lecturer: [[Q32]] Amphibians suffer deadliest seasonal vulnerability: rather than dispersing year-round, every soggy March dusk thousands of migrating common toads march doggedly across busy asphalt commuter roads strictly toward ancestral birth ponds!
 Lecturer: [[Q33]] Clever European highway engineers began burying smooth corrugated steel underpass culverts straight beneath tarmac strips—guided by knee-high curved plastic drift fences funneling crawling frogs cleanly safely underground!
-Lecturer: [[Q34]] Crucially, dry bare galvanized steel pipes startled shy woodland voles until designers laid moist soil strips and damp mossy tree logs down culvert centers, creating dark welcoming forest tunnels!
-Lecturer: [[Q35]] For bold canopy dwellers like red squirrels and dormice leaping high across sunny highway gaps, simple woven hemp rope sky-bridges suspended between tall oak crowns slash roadkill swiftly for pennies!
+Lecturer: [[Q34]] Crucially, dry bare galvanized steel pipes startled shy woodland voles—solar ceiling lamps and pine scents failed—until designers laid moist soil strips and damp mossy tree logs down culvert centers, creating dark welcoming forest tunnels!
+Lecturer: [[Q35]] For bold canopy dwellers like red squirrels and dormice leaping high across sunny highway gaps, expensive steel trusses aren't required—simple woven hemp rope sky-bridges suspended between tall oak crowns slash roadkill swiftly for pennies!
 Lecturer: [[Q36]] Most impressive visually are sprawling landscaped wildlife land-bridges—fifty-metre-wide archways carpeted with living wild shrubs and buried boulders arching smoothly high above roaring lorry lanes!
-Lecturer: [[Q37]] Long-term infrared camera traps monitoring Banff’s famous land-bridges logged over two hundred thousand safe crossings by elk, wolves, and grizzly bears—proving wary predators adapt confidently within just three winters!
+Lecturer: [[Q37]] Long-term infrared camera traps monitoring Banff’s famous land-bridges logged over two hundred thousand safe crossings by elk, wolves, and grizzly bears—proving wary apex predators adapt confidently within just three winters rather than decades!
 Lecturer: [[Q38]] Even modest suburban backyard dwellers hold decisive leverage: swapping solid six-foot concrete garden walls for clipped hawthorn hedgerows restores continuous dark hunting highways cleanly across dense towns!
-Lecturer: [[Q39]] Equally destructive is relentless blinding LED street-lamp floodlight spilling straight across dark stream banks—scaring foraging nocturnal moths and horseshoe bats cleanly away from vital safe bridges!
-Lecturer: [[Q40]] Future city transport planning therefore combines shaded dark-sky highway fixtures alongside interconnected green bridges—treating wildlife mobility not as sentimental afterthought, but essential continental ecological infrastructure.`,
+Lecturer: [[Q39]] Equally destructive is relentless blinding LED street-lamp floodlight spilling straight across dark stream banks—not because it blinds motorists, but scaring foraging nocturnal moths and horseshoe bats cleanly away from vital safe bridges!
+Lecturer: [[Q40]] Future city transport planning therefore combines shaded dark-sky highway fixtures alongside interconnected green bridges—treating wildlife mobility not as sentimental tourist luxury, but essential continental ecological infrastructure.`,
         questions: [
           {
             id: 'cd_listening_p26_lq31',
@@ -620,17 +620,17 @@ Student: [[Q10]] Thanks Priya! Where should I email my polished three-hundred-wo
           'An alumni director coaches matched undergraduates on agenda setting, professional etiquette, and making mentoring partnerships work.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Mentee Preparation Seminar]
-Director: Congratulations to all two hundred incoming mentees! Having paired thousands of enthusiastic graduates over ten years, one rule divides transformative partnerships from awkward fizzles: you drive the agenda cleanly!
-Director: [[Q11]] Never join video Room One expecting busy senior hospital directors or venture partners to guess what puzzles you—email three crisp bullet questions forty-eight hours beforehand!
-Director: [[Q12]] Skip asking broad lazy textbook riddles easily solved via Google, like "what does your firm do?"—ask instead how your mentor navigated their very first rocky team restructure or awkward supervisor disagreement!
-Director: [[Q13]] Notice time discipline: always wrap meetings smoothly at minute thirty-eight unless your mentor explicitly stretches the clock—respecting calendars guarantees eager yeses next month!
-Director: [[Q14]] Within twenty-four hours afterwards, fire off a crisp four-line thank-you recap summarizing two concrete actions you are executing this week rather than hollow generic flattery!
+Director: Congratulations to all two hundred incoming mentees! Having paired thousands of enthusiastic graduates over ten years, one rule divides transformative partnerships from awkward fizzles: rather than waiting passively for senior insight, you drive the agenda cleanly!
+Director: [[Q11]] Never join video Room One expecting busy senior hospital directors or venture partners to guess what puzzles you—don't improvise on the call or send messy ten-item lists; email three crisp bullet questions forty-eight hours beforehand!
+Director: [[Q12]] Skip asking broad lazy textbook riddles easily solved via Google, like company annual revenue figures or entry pay scales—ask instead how your mentor navigated their very first rocky team restructure or awkward supervisor disagreement!
+Director: [[Q13]] Notice strict time discipline: although slots reserve forty minutes on calendar invites, always wrap meetings smoothly at minute thirty-eight unless your mentor explicitly stretches the clock—respecting calendars guarantees eager yeses next month!
+Director: [[Q14]] Within twenty-four hours afterwards, skip hollow generic flattery and fire off a crisp four-line thank-you recap summarizing two concrete actions you are executing this week!
 Director: [[Q15]] If your mentor generously introduces you to a design colleague at another firm, treat warm email referrals like solid gold—reply promptly and loop your original mentor politely once when closing the loop!
-Director: [[Q16]] Avoid hiding setbacks: admitting honestly that you botched a quantitative screening test invites tailored honest coaching far quicker than pretending everything sails smoothly!
-Director: [[Q17]] Notice international timezone trap: six percent of matched mentors dial in from Singapore, Dubai, or Toronto—verify exact UTC offsets carefully on calendar invites so nobody waits inside empty lobbies!
-Director: [[Q18]] Every second Thursday lunchtime, drop into our Alumni Lounge Drop-In Clinic beside Careers Window Four if an unexpected awkward mentor dilemma surfaces mid-term!
+Director: [[Q16]] Avoid hiding setbacks behind fake polish: admitting honestly that you botched a quantitative screening test invites tailored practical coaching—not HR retests—far quicker than pretending everything sails smoothly!
+Director: [[Q17]] Notice the international timezone trap: six percent of matched mentors dial in from Singapore, Dubai, or Toronto—verify exact UTC offsets carefully on calendar invites so nobody waits inside empty lobbies!
+Director: [[Q18]] Every second Thursday lunchtime—not Wednesdays as printed in older guides—drop into our Alumni Lounge Drop-In Clinic beside Careers Window Four if an unexpected awkward mentor dilemma surfaces mid-term!
 Director: [[Q19]] Remember our optional end-of-year "Reverse Mentoring Spotlight" in June where graduating mentees teach veteran executives sharp emerging university habits around zero-waste tech or AI research verification!
-Director: [[Q20]] Pick up cream pocket Agenda-Checklist foldouts beside Auditorium Pillar Two right after applause!`,
+Director: [[Q20]] Pick up cream pocket Agenda-Checklist foldouts—skipping the old blue handbook stack—beside Auditorium Pillar Two right after applause!`,
         questions: [
           {
             id: 'cd_listening_p27_lq11',
@@ -733,20 +733,20 @@ Director: [[Q20]] Pick up cream pocket Agenda-Checklist foldouts beside Auditori
           'Higher education researchers Sarah and Tariq analyze graduate employment gaps among mentored first-generation students with Dr. Grant.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Higher Education Policy Tutorial]
-Dr. Grant: Welcome back, Sarah and Tariq. Did matching first-generation college leavers against alumni professionals narrow career confidence gaps cleanly?
-Sarah: [[Q21]] Markedly yes—within two semesters, mentored first-generation graduates applied for graduate leadership schemes thirty-four percent more frequently than matched peers lacking alumni partners!
-Tariq: [[Q22]] Qualitative diaries showed why: students lacking corporate family networks previously thought elite consultancies selected solely Oxbridge insiders rather than mastering hidden competency-interview wording!
+Dr. Grant: Welcome back, Sarah and Tariq. Critics often argue alumni mentoring merely polishes already confident students—did matching first-generation college leavers against alumni professionals narrow career confidence gaps cleanly?
+Sarah: [[Q21]] Markedly yes—within two semesters, mentored first-generation graduates applied for graduate leadership schemes thirty-four percent more frequently—more than double our preliminary fifteen-percent forecast—than matched peers lacking alumni partners!
+Tariq: [[Q22]] Qualitative diaries showed why: students lacking corporate family networks previously assumed elite consultancies selected solely Oxbridge insiders rather than mastering hidden competency-interview wording!
 Dr. Grant: Classic decoded hidden curriculum! Wait—did matching alumni exclusively by identical academic major outperform matching by personal hometown background?
-Sarah: [[Q23]] Surprisingly, first-generation pairs matched across slightly different professions yet sharing rural upbringing stayed thirty percent closer emotionally than stiff formal major matches!
+Sarah: [[Q23]] Surprisingly, degree codes mattered less than shared roots: first-generation pairs matched across slightly different professions yet sharing rural upbringing stayed thirty percent closer emotionally than stiff formal major matches!
 Dr. Grant: Intriguing psychological kinship! How did you stop selection self-bias skewing your statistical results when ambitious students joined mentoring first?
-Tariq: [[Q24]] Overcommitted demand gave us an ethical lottery waitlist: comparing accepted winners against nearly identical waitlisted applicants isolated genuine mentorship gains cleanly!
+Tariq: [[Q24]] Rather than relying on post-hoc propensity weights, overcommitted demand gave us an ethical lottery waitlist—comparing accepted winners against nearly identical waitlisted applicants isolated genuine mentorship gains cleanly!
 Dr. Grant: [[Q25]] Textbook clean randomized control! Now tighten Chapter Three definitions: differentiate spontaneous informal coffee chats cleanly from structured curriculum-guided sessions inside your typology matrix.
-Sarah: [[Q26]] Done—couples meeting randomly without monthly prompt prompts showed weak retention after month two compared to goal-tracked logs!
-Tariq: [[Q27]] One sad bottleneck still hit arts and humanities mentees: senior media mentors felt guilty coaching enthusiastic storytellers while entry internships inside London newsrooms remained largely unpaid!
+Sarah: [[Q26]] Done—contrary to our hunch that freedom breeds warmth, couples meeting randomly without monthly prompts showed weak retention after month two compared to goal-tracked logs!
+Tariq: [[Q27]] One sad bottleneck still hit arts and humanities mentees: whereas tech schedules clashed occasionally, senior media mentors felt guilty coaching enthusiastic storytellers while entry internships inside London newsrooms remained largely unpaid!
 Dr. Grant: [[Q28]] Pair those funding gaps directly alongside the university’s alumni bursary stipend recommendation in Chapter Six so senior trustees spot tangible policy leverage!
 Sarah: For Friday’s Education Research Showcase, should we play audio student quotes or project network growth bar graphs?
-Dr. Grant: [[Q29]] Lead with anonymized student voice quotes revealing imposter syndrome melting away!
-Sarah: [[Q30]] Agreed—numbers persuade committees, yet human candor drives endowment fundraising!`,
+Dr. Grant: [[Q29]] Lead with anonymized student voice quotes revealing imposter syndrome melting away rather than burying the room in dry tables!
+Sarah: [[Q30]] Agreed—numbers persuade finance committees, yet human candor drives endowment fundraising!`,
         questions: [
           {
             id: 'cd_listening_p27_lq21',
@@ -851,15 +851,15 @@ Sarah: [[Q30]] Agreed—numbers persuade committees, yet human candor drives end
         transcript: `[Audio Track 4 - Section 4: Social Capital & Mentoring Theory]
 Lecturer: Most ambitious graduates carefully polish solitary examination grades—yet labor sociology reveals job breakthroughs travel overwhelmingly through subtle human social networks rather than lonely internet portals alone.
 Lecturer: [[Q31]] In 1973, sociologist Mark Granovetter unveiled a counterintuitive landmark discovery: white-collar workers landed new positions far less often through intimate best friends than via distant casual acquaintances—dubbed "the strength of weak ties"!
-Lecturer: [[Q32]] Why did casual weak acquaintances triumph over loyal closest friends? Close friends inhabit identical neighborhoods, sharing identical rumors—whereas distant mentors bridge outside industries carrying fresh uncrowded opportunity leads!
+Lecturer: [[Q32]] Why did casual weak acquaintances triumph over loyal closest friends? It isn't that best friends lack honesty; close friends inhabit identical neighborhoods sharing identical rumors—whereas distant mentors bridge outside industries carrying fresh uncrowded opportunity leads!
 Lecturer: [[Q33]] Sociologist Pierre Bourdieu cautioned darkly that elite cultural capital—effortless dinner confidence, subtle accent habits, inherited insider jargon—quietly reproduces family privilege unless schools unpack unspoken norms openly.
-Lecturer: [[Q34]] Compare classic twentieth-century private university alumni societies: informal wood-paneled smoking clubs subtly filtered Wall Street apprenticeships exclusively toward prep-school rowing companions!
-Lecturer: [[Q35]] Notice also the psychological difference between passive role modeling and active "sponsorship"—mentors advise privately behind closed café doors, whereas sponsors stake personal workplace credibility championing juniors directly inside promotion boards!
-Lecturer: [[Q36]] Modern digital mentorship portals automate transparent matching across thousands of graduates, neutralizing unfair "who you met at family weddings" luck!
-Lecturer: [[Q37]] Yet longitudinal company evaluations warn against toxic "clone-mentoring": busy executives subconsciously favor ambitious protégés mirroring their exact childhood sports or alma mater, freezing workplace diversity!
+Lecturer: [[Q34]] Compare classic twentieth-century private university alumni societies: informal wood-paneled smoking clubs subtly filtered Wall Street apprenticeships exclusively toward prep-school rowing companions rather than open academic merit!
+Lecturer: [[Q35]] Notice also the decisive boundary between passive role modeling and active "sponsorship"—mentors advise privately behind closed café doors, whereas sponsors stake personal workplace credibility championing juniors directly inside promotion boards!
+Lecturer: [[Q36]] Modern digital mentorship portals automate transparent matching across thousands of graduates, neutralizing unfair accidental family weddings luck!
+Lecturer: [[Q37]] Yet longitudinal company evaluations warn against toxic "clone-mentoring": busy executives subconsciously favor ambitious protégés mirroring their exact childhood sports or alma mater, freezing workplace diversity rather than expanding it!
 Lecturer: [[Q38]] Structured rubric matching counteracts unconscious bias by evaluating concrete skills curiosity rather than nostalgic hobby matches before assigning partners!
-Lecturer: [[Q39]] Fascinatingly, formal mentoring benefits aging corporate veterans equally steeply—executives guiding inquisitive twenty-two-year-olds report sharper fresh strategic awareness and measurably lower mid-career burnout!
-Lecturer: [[Q40]] Ultimately, democratic mentoring bridges invisible social chasms cleanly when structured sponsorship turns inherited insider secrets into transparent shared public maps.`,
+Lecturer: [[Q39]] Fascinatingly, formal mentoring benefits aging corporate veterans equally steeply—instead of draining scarce hours, executives guiding inquisitive twenty-two-year-olds report sharper strategic awareness and measurably lower mid-career burnout!
+Lecturer: [[Q40]] Ultimately, democratic mentoring rejects replacing job boards with private phone favors, bridging social chasms cleanly when structured sponsorship turns inherited insider secrets into transparent shared public maps.`,
         questions: [
           {
             id: 'cd_listening_p27_lq31',
@@ -983,17 +983,17 @@ Lecturer: [[Q40]] Ultimately, democratic mentoring bridges invisible social chas
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: SunGrid Domestic Solar Inquiries]
 Surveyor: Good morning, SunGrid Clean Energy Consultants, Arthur speaking. How may I assist?
-Homeowner: Hello Arthur, we just moved into a 1930s brick semi-detached house and want to book a rooftop solar panel plus home battery survey.
-Surveyor: [[Q1]] Gladly! Let me open a property folder first—could you spell your surname? Yes, it is Gallagher—no, excuse me, Whittaker, spelled W-H-I-T-T-A-K-E-R. Wait—did you check street number? Yes, 42 Oakridge Avenue.
-Surveyor: [[Q2]] Noted cleanly, Ms. Whittaker! What roof tile type sits over your upper loft: interlocking concrete tiles, fragile natural Welsh slate, or standing seam metal? We have pitched dark grey Welsh slate tiles—does that bump labor pricing?
-Surveyor: [[Q3]] Careful inspection note: drilling delicate slate tiles demands custom stainless lead-flashed slate hooks adding a modest hardware allowance of two hundred eighty pounds—worth every penny stopping winter leaks!
-Homeowner: [[Q4]] Definitely keep zero leaks! Which roof aspect faces sunlight cleanly without tall neighbor oaks shading winter rays? Our rear garden extension slopes cleanly due south at thirty-five degrees—our architect flagged zero shade past nine in the morning!
-Surveyor: [[Q5]] Textbook south-facing yield! Are you leaning toward solar panels strictly for daytime appliances, or adding a garage wall battery storing surplus noon kilowatts for evening dishwashers? Add a five-kilowatt-hour lithium battery unit inside our attached brick garage!
-Surveyor: [[Q6]] Smart sizing! Notice our free structural surveyor visit includes a calibrated compass shade check plus electrical fuse-box amperage inspection—do you recall whether your main street utility intake carries sixty or a hundred amps? Let our surveyor check physically; our hallway fuse box wears a brass 1990s sticker!
-Homeowner: [[Q7]] Fair enough! Does installing twelve panels require lengthy municipal town-hall planning permission first? Ordinary residential sloped roofs qualify automatically under Permitted Development exemptions unless sitting inside historic conservation estates or listed manor zones!
+Homeowner: Hello Arthur, we just moved into a 1930s brick semi-detached house—initially we only wanted heat-pump quotes, though now we want to book a rooftop solar panel plus home battery survey.
+Surveyor: [[Q1]] Gladly! Let me open a property folder first—could you spell your surname? Yes, it is Gallagher—no, excuse me, that's the previous owner; mine is Whittaker, spelled W-H-I-T-T-A-K-E-R. Wait—did you check street number? Yes, 42 Oakridge Avenue.
+Surveyor: [[Q2]] Noted cleanly, Ms. Whittaker! What roof tile type sits over your upper loft: interlocking concrete tiles, standing seam metal, or fragile natural Welsh slate? Actually our ground porch uses concrete tiles, whereas the main roof has pitched dark grey Welsh slate tiles—does that bump labor pricing?
+Surveyor: [[Q3]] Careful inspection note: whereas concrete brackets run 140 pounds, drilling delicate tiles demands custom stainless lead-flashed slate hooks adding a modest hardware allowance of two hundred eighty pounds—worth every penny stopping winter leaks!
+Homeowner: [[Q4]] Definitely keep zero leaks! Which roof aspect faces sunlight cleanly without tall neighbor oaks shading winter rays? Our front bay faces east, whereas our rear garden extension slopes cleanly due south at thirty-five degrees with zero shade past nine!
+Surveyor: [[Q5]] Textbook south-facing yield! Are you leaning toward solar panels strictly for daytime appliances, or adding a wall battery storing surplus noon kilowatts? Skip the dusty hallway loft—add a five-kilowatt-hour lithium battery unit inside our attached brick garage!
+Surveyor: [[Q6]] Smart sizing! Notice our free structural surveyor visit includes a calibrated compass shade check plus electrical fuse-box amperage inspection—do you recall whether your street utility intake carries sixty or a hundred amps? Let our surveyor check physically; our fuse box wears a brass 1990s sticker!
+Homeowner: [[Q7]] Fair enough! Does installing twelve panels require lengthy municipal town-hall planning permission first? Unlike arrays on flat roofs, ordinary residential sloped roofs qualify automatically under Permitted Development exemptions unless sitting inside historic conservation estates or listed manor zones!
 Surveyor: [[Q8]] Wonderful! What warranty protection guarantees long-term panel efficiency once scaffolding drops down? Tier-one monocrystalline panels carry a twelve-year physical defect replacement warranty alongside a twenty-five-year power output guarantee remaining above eighty-five percent!
-Homeowner: [[Q9]] Should I clear narrow side alley flower pots before scaffolders arrive later in autumn? Keeping one metre clear along side passageways helps aluminium ladder crews bypass delicate glass conservatory panes safely!
-Surveyor: [[Q10]] Let us pencil in Tuesday morning inspection at 10:20—keep survey confirmation code SG-742 handy for our roof engineer.`,
+Homeowner: [[Q9]] Should I clear narrow side alley flower pots before scaffolders arrive later in autumn? It isn't about rainwater drainage or inverter vents—keeping one metre clear along side passageways helps aluminium ladder crews bypass delicate glass conservatory panes safely!
+Surveyor: [[Q10]] Let us pencil in Tuesday morning inspection at 10:20—ignore the spring promo code SG-690 on old flyers and keep survey confirmation code SG-742 handy for our roof engineer.`,
         questions: [
           {
             id: 'cd_listening_p28_lq1',
@@ -1096,17 +1096,17 @@ Surveyor: [[Q10]] Let us pencil in Tuesday morning inspection at 10:20—keep su
           'A community clean-energy advisor hosts a town-hall evening talk explaining grid export meters, micro-inverters, and bird-mesh guards.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Clean Energy Town Hall Briefing]
-Advisor: Welcome neighbors! Before signing any shiny doorstep solar flyers, let us untangle four technical details separating tidy twenty-five-year savings from costly buyer regrets.
+Advisor: Welcome neighbors! Before signing any shiny doorstep solar flyers promising overnight paybacks, let us untangle four technical details separating tidy twenty-five-year savings from costly buyer regrets.
 Advisor: [[Q11]] First, examine how individual panels chain together: cheap traditional "string inverters" tie twelve modules like holiday fairy lights—if one chimney shadow hits panel three, whole-roof wattage plunges identically!
-Advisor: [[Q12]] Homes surrounded by waving birch trees or awkward gable dormers gain dramatically from panel-level optimizers or micro-inverters letting unshaded sunny panels produce full watts independently!
-Advisor: [[Q13]] Second, confirm Export Metering registration early: grid utilities only pay smart surplus export tariffs once certified installers file official DNO grid-connection paperwork unlocking unique MPAN export numbers!
-Advisor: [[Q14]] Beware glossy salesman brochures promising annual cleaning sprays: gentle steep winter rainfall sweeps dust naturally down pitched glass—unless thick coastal seagull droppings bake solidly atop flat carport frames!
-Advisor: [[Q15]] If nesting urban pigeons threaten your warm attic solar gaps, always commission clipped galvanized black steel perimeter wire mesh DURING original scaffolding assembly rather than paying double scaffolding fees two springs later!
-Advisor: [[Q16]] Check fire isolation safety switches carefully: mount prominent red rotary emergency DC isolator switches clearly beside ground utility cupboards rather than scrambling into cramped dusty loft hatches!
-Advisor: [[Q17]] Notice also smart EV integration: newer home wall chargers dynamically sip strictly free spare noon solar trickle rather than pulling peak winter coal grid power whenever clouds drift across roofs!
-Advisor: [[Q18]] Check attic thermal air flow around string inverters—cramped hot summer lofts past forty Celsius silently force inverters into thermal throttling protection, slashing sunny July kilowatts needlessly!
-Advisor: [[Q19]] Therefore choose shaded cool hallway utility cupboards or shaded north garage brick walls whenever sizing wall-mounted conversion boxes!
-Advisor: [[Q20]] Pick up independent council-vetted installer checklists off our green clipboard stand beside Village Hall Entrance B before heading into rain!`,
+Advisor: [[Q12]] Homes surrounded by waving birch trees or awkward gable dormers gain dramatically from panel-level optimizers or micro-inverters—unlike legacy string boxes—letting unshaded sunny panels produce full watts independently!
+Advisor: [[Q13]] Second, confirm Export Metering registration early: grid utilities won't pay smart surplus export tariffs merely upon installing panels—they pay only once certified installers file official DNO grid-connection paperwork unlocking unique MPAN export numbers!
+Advisor: [[Q14]] Beware glossy salesman brochures pitching paid four-monthly wash contracts: gentle winter rainfall sweeps dust naturally down pitched glass—scrubbing is worth paying for only where thick coastal seagull droppings bake solidly atop flat low carport frames!
+Advisor: [[Q15]] If nesting urban pigeons threaten warm attic solar gaps, avoid plastic spikes that crack in frost and commission clipped galvanized black steel perimeter wire mesh DURING original scaffolding assembly rather than paying double scaffolding fees later!
+Advisor: [[Q16]] Check fire isolation safety switches carefully: rather than climbing up into cramped dusty loft hatches during emergencies, mount prominent red rotary emergency DC isolator switches clearly beside accessible ground utility cupboards!
+Advisor: [[Q17]] Notice also smart EV integration: whereas older wall chargers pulled blindly at full grid speed, newer smart EV wall chargers dynamically sip strictly free spare noon solar trickle whenever clouds break!
+Advisor: [[Q18]] Check attic thermal air flow around string inverters—not because loft spiders clog grilles or Wi-Fi drops, but because cramped hot summer lofts past forty Celsius silently force inverters into thermal throttling protection, slashing sunny July kilowatts!
+Advisor: [[Q19]] Therefore reject cramped unventilated west gables and choose shaded cool hallway cupboards or shaded north garage brick walls whenever sizing wall-mounted conversion boxes!
+Advisor: [[Q20]] Pick up independent council-vetted installer checklists off our green clipboard stand—changed from Hall Entrance A—beside Village Hall Entrance B before heading into rain!`,
         questions: [
           {
             id: 'cd_listening_p28_lq11',
@@ -1209,18 +1209,18 @@ Advisor: [[Q20]] Pick up independent council-vetted installer checklists off our
           'Energy economics postgraduates Priya and Sam evaluate school-versus-housing rooftop sharing curves with supervisor Dr. Hassan.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Community Energy Research Tutorial]
-Dr. Hassan: Come in Priya and Sam. How cleanly did neighborhood solar load profiles align between suburban primary schools and surrounding retired bungalows?
-Priya: [[Q21]] Startling complementarity! Suburban primary schools consumed peak electric dishwashers and science computers precisely across mid-week sunny periods when neighboring commuter terraces sat empty exporting wasted surplus!
+Dr. Hassan: Come in Priya and Sam. On paper, suburban residential solar looks uniformly helpful, yet how cleanly did neighborhood solar load profiles align between suburban primary schools and surrounding retired bungalows?
+Priya: [[Q21]] Startling complementarity! Unlike factories running steady nocturnal shifts, suburban primary schools consumed peak electric dishwashers and science computers precisely across mid-week sunny periods when neighboring commuter terraces sat empty exporting wasted surplus!
 Sam: [[Q22]] Sadly, school rooftops plunged completely dead idle across long six-week August summer holidays—the exact brightest peak radiation stretch when village cooling fans and corner supermarkets hungered hardest!
 Dr. Hassan: Perfect match for localized peer-to-peer sharing rules! Wait—did outdated municipal grid distribution tariffs punish sharing across single street transformers?
-Priya: [[Q23]] Ridiculously steep fee blocks! Utility accounting billed identical high long-distance transmission tolls even when rooftop electrons merely hopped twenty metres across one garden fence to next-door bakeries!
+Priya: [[Q23]] Ridiculously steep fee blocks! It wasn't incompatible phase voltages or meter sync lag—utility accounting billed identical high long-distance transmission tolls even when rooftop electrons merely hopped twenty metres across one garden fence!
 Dr. Hassan: [[Q24]] Classic regulatory bottleneck! Did surveying sixty village pensioners uncover worries over smart-meter billing complexity? Nearly half feared obscure fluctuating half-hourly prices might blow winter heating bills abruptly until flat ceiling caps reassured families cleanly!
-Sam: [[Q25]] When modeling twenty-year panel decay in Excel Chapter Four, replace linear steady straight depreciation lines with gradual early warranty drops followed by realistic moisture seal wear past year eighteen!
-Dr. Hassan: [[Q26]] Sharp engineering realism! Check also whether hail-impact snow loads in upland valley districts demanded beefier forty-millimetre extruded aluminium frames than coastal models!
-Priya: [[Q27]] Verified—upgrading rail thickness trimmed wind-uplift rattling complaints completely across exposed moorland barns without bloating project budgets past two percent!
+Sam: [[Q25]] When modeling twenty-year panel decay in Excel Chapter Four, replace linear steady straight depreciation lines with gradual early warranty drops followed by realistic moisture seal wear past year eighteen rather than assuming zero late degradation!
+Dr. Hassan: [[Q26]] Sharp engineering realism! Check also whether hail-impact snow loads in upland valley districts demanded beefier forty-millimetre extruded aluminium frames rather than standard thirty-millimetre coastal models!
+Priya: [[Q27]] Verified—contractors warned beefed-up rails might inflate hardware costs ten percent, yet upgrading thickness trimmed wind-uplift rattling complaints completely across exposed moorland barns while keeping total project hikes under two percent!
 Sam: [[Q28]] One ethical snag surfaced in rural social housing blocks: landlords happily bagged rooftop export subsidies while low-income tenants beneath still shouldered steep standard daytime meters!
 Dr. Hassan: [[Q29]] Spotlight split-incentive tenant clauses prominently inside Policy Section Five—sharing fifty percent midday surplus bills directly unlocks fierce homeowner enthusiasm overnight!
-Priya: [[Q30]] Got it—we will embed comparative tenant-bill bar graphs cleanly and email our working executive report ahead of Monday’s Ministry Consultation.`,
+Priya: [[Q30]] Got it—we originally targeted Wednesday, though we will embed comparative tenant-bill graphs and email our working executive report ahead of Monday’s Ministry Consultation.`,
         questions: [
           {
             id: 'cd_listening_p28_lq21',
@@ -1329,17 +1329,17 @@ Priya: [[Q30]] Got it—we will embed comparative tenant-bill bar graphs cleanly
           'A solid-state physics professor lectures on how crystalline silicon limits spark next-generation stacked perovskite solar coatings.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Next-Generation Solar Physics Lecture]
-Lecturer: Over seventy years since Bell Labs lit a tiny calculator chip beside sunny New Jersey rooftops, ninety-five percent of global solar arrays still rely strictly on purified crystalline silicon wafers!
-Lecturer: [[Q31]] Yet ordinary silicon obeys an unforgiving thermodynamic glass wall—known since 1961 as the Shockley-Queisser limit—capping ideal single-layer panel efficiency firmly near twenty-nine percent!
-Lecturer: [[Q32]] Why is over two-thirds of dazzling solar beam energy lost quietly as waste heat? Silicon absorbs cozy red light smoothly yet squanders energetic blue-violet photons warming panel aluminium!
-Lecturer: [[Q33]] Materials physicists unlock dramatic efficiency leaps using "tandem stacking"—painting a paper-thin crystal perovskite coat directly atop conventional silicon wafers so blue light turns instantly electrical upstairs while gentler red rays shine straight downward!
+Lecturer: Over seventy years since Bell Labs lit a tiny calculator chip beside sunny New Jersey rooftops, ninety-five percent of global solar arrays still rely strictly on purified crystalline silicon wafers despite fundamental optical bottlenecks!
+Lecturer: [[Q31]] Yet ordinary silicon obeys an unforgiving thermodynamic glass wall—known since 1961 as the Shockley-Queisser limit—capping ideal single-layer panel efficiency firmly near twenty-nine percent regardless of mirror polishing!
+Lecturer: [[Q32]] Why is over two-thirds of dazzling solar beam energy lost quietly as waste heat? Whereas silicon absorbs cozy red light smoothly, it squanders energetic blue-violet photons warming panel aluminium instead of lifting current!
+Lecturer: [[Q33]] Materials physicists unlock dramatic efficiency leaps using "tandem stacking"—not cooling panels with fans or mirrors, but painting a paper-thin crystal perovskite coat directly atop conventional silicon wafers so blue light turns instantly electrical upstairs while gentler red rays shine straight downward!
 Lecturer: [[Q34]] Named honorably after nineteenth-century Russian mineralogist Lev Perovski, synthetic halide perovskites print remarkably cheaply from liquid laboratory inks at room temperatures rather than baking silicon inside fourteen-hundred-degree quartz furnaces!
-Lecturer: [[Q35]] Tandem laboratory test cells surged cleanly past thirty-three percent conversion efficiency recently—unlocking huge extra roof kilowatts for cramped urban schools lacking wide open meadows!
+Lecturer: [[Q35]] Tandem laboratory test cells surged cleanly past thirty-three percent conversion efficiency recently—leaving twenty-five-percent roof panels behind and unlocking huge extra roof kilowatts for cramped urban schools!
 Lecturer: [[Q36]] Yet one stubborn industrial hurdle stalled rapid commercial store rollouts for a decade: unlike rock-steady quartz silicon enduring thirty blizzards serenely, moist tropical rain silently dissolves delicate ionic perovskite crystals in months!
 Lecturer: [[Q37]] Worse still, many record-breaking laboratory perovskite formulas depend upon microscopic traces of water-soluble toxic lead salts—demanding foolproof hail-resistant double-glass edge encapsulation!
-Lecturer: [[Q38]] Engineers tackle humidity fragility via ultra-thin atomic oxide vapor barriers sealing edges tighter than submarine hulls, passing severe damp-heat accelerated thousand-hour oven testing recently!
-Lecturer: [[Q39]] Equally exciting are featherweight flexible perovskite foils rolled neatly onto curved delivery van roofs or warehouse corrugated plastic skylights too frail to carry stiff twenty-kilogram glass plates!
-Lecturer: [[Q40]] Once long-term multi-decade outdoor durability matches crystal silicon cleanly, tandem coatings promise doubling rooftop clean energy harvest across existing cramped cities without claiming single fresh farmland acres!`,
+Lecturer: [[Q38]] Engineers tackle humidity fragility via ultra-thin atomic oxide vapor barriers sealing edges tighter than submarine hulls, passing severe damp-heat accelerated thousand-hour oven testing recently rather than folding after two hundred hours!
+Lecturer: [[Q39]] Equally exciting are featherweight flexible perovskite foils—unsuitable for high-wind desert racks yet ideal rolled neatly onto curved delivery van roofs or warehouse corrugated plastic skylights too frail for twenty-kilogram glass plates!
+Lecturer: [[Q40]] Once multi-decade outdoor durability matches crystal silicon cleanly, tandem coatings promise doubling rooftop clean energy harvest across cramped cities without claiming single fresh farmland acres!`,
         questions: [
           {
             id: 'cd_listening_p28_lq31',
@@ -1463,17 +1463,17 @@ Lecturer: [[Q40]] Once long-term multi-decade outdoor durability matches crystal
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Astronomy Society Inquiries]
 Secretary: Good evening, Halley Campus Astronomy Society, Lucas speaking. How can I help?
-Student: Hi Lucas, I spotted your poster about Saturday’s away dark-sky meteor watch and wanted to reserve two spots plus ask about tripod rules!
+Student: Hi Lucas, I spotted your poster about Saturday’s away dark-sky meteor watch—initially I planned attending next month's solstice camp, though actually I want to reserve two spots this weekend plus ask about tripod rules!
 Secretary: [[Q1]] Great timing—only four minibus cushions stay open! Let me take your surname first? It is Kowalczyk—wait, spelled S-H-E-P-H-E-R-D, Shepherd! Sorry, Kowalczyk was my lab partner!
-Secretary: [[Q2]] Glad we sorted that, Shepherd! Our away field site sits atop Beacon Moor Meadow twelve miles outside city glow—society members pay nine pounds covering heated shuttle transport and hot thermos cocoa!
-Student: [[Q3]] Bargain! Can newcomers without personal telescopes still view Saturn’s rings cleanly? Absolutely—committee astronomers haul three towering ten-inch Dobsonian reflector mirrors giving every visitor crisp turns spotting lunar craters and star clusters!
-Student: [[Q4]] What about bringing personal camera lenses—do guests need special equipment tags? Heavy long telephoto DSLRs sit welcome on manual wooden tripods beside East Hedge, yet leave green laser pointers strictly inside dorm rooms—nearby civil airport flight approaches ban outdoor pointers flatly!
-Secretary: [[Q5]] Vital sky safety tip! Also prepare clothing seriously: clear autumn pasture grass dips toward zero frost once winds drop—wear two thermal sock layers plus wool mittens rather than light campus hoodies!
-Student: [[Q6]] Good warning! Wait—how do astronomers read star maps outdoors without blinding night-adapted vision every two minutes? Use ONLY dim red-cellophane-filtered pocket torches—never tap bright white smartphone screens across the meadow, since white glare wipes thirty minutes of natural dark eye sensitivity!
-Secretary: [[Q7]] Smart! Where exactly does Saturday’s minibus gather ahead of sunset? Departing sharply at 19:15 outside Science Courtyard Archway—arrive ten minutes early lugging dry boots cleanly aboard!
-Student: [[Q8]] What happens if solid thick rain clouds roll inland off the coast by five o’clock? Whenever weather apps forecast above eighty percent opaque cloud ceiling, trips swap effortlessly onto the campus Rooftop Planetarium Dome for an indoor Milky Way digital laser show!
+Secretary: [[Q2]] Glad we sorted that, Shepherd! Our away field site sits atop Beacon Moor Meadow twelve miles outside city glow; whereas non-members pay fifteen pounds, society members pay nine pounds covering heated shuttle transport and hot thermos cocoa!
+Student: [[Q3]] Bargain! Can newcomers without personal telescopes still view Saturn’s rings cleanly? Absolutely—committee astronomers haul three towering ten-inch Dobsonian reflector mirrors rather than clunky refractors, giving every visitor crisp turns spotting lunar craters and star clusters!
+Student: [[Q4]] What about bringing personal camera lenses or laser pointers—do guests need special equipment tags? Heavy long telephoto DSLRs sit welcome on manual wooden tripods beside East Hedge, yet leave green laser pointers strictly inside dorm rooms—not for battery failure, but because nearby civil airport flight approaches ban ground lasers flatly!
+Secretary: [[Q5]] Vital sky safety tip! Also prepare clothing seriously: clear autumn pasture grass dips toward zero frost once winds drop—don't trust campus hoodies; wear two thermal sock layers plus wool mittens!
+Student: [[Q6]] Good warning! Wait—how do astronomers read star maps outdoors without blinding night-adapted vision every two minutes? Forget blue-light phone screens or yellow camping lanterns; use ONLY dim red-cellophane-filtered pocket torches, since white glare wipes thirty minutes of dark eye sensitivity!
+Secretary: [[Q7]] Smart! Where exactly does Saturday’s minibus gather ahead of sunset? Last month we picked up outside Library South, whereas Saturday we depart sharply at 19:15 outside Science Courtyard Archway—arrive ten minutes early!
+Student: [[Q8]] What happens if solid thick rain clouds roll inland off the coast by five o’clock? Whenever weather apps forecast above eighty percent opaque cloud ceiling, trips don't chase hills inland; they swap effortlessly onto the campus Rooftop Planetarium Dome for an indoor Milky Way digital show!
 Secretary: [[Q9]] Nifty indoor backup! One delicate tea note: drop rinsed ceramic mugs back into volunteer wash crates by ten thirty so zero broken china lingers in grazing pasture grass tomorrow!
-Student: [[Q10]] Thanks Lucas! Let me pay our eighteen pounds online right now quoting Trip Pass AS-831.`,
+Student: [[Q10]] Thanks Lucas! Let me pay our eighteen pounds online right now—ignoring old code AS-710—and quoting Trip Pass AS-831.`,
         questions: [
           {
             id: 'cd_listening_p29_lq1',
@@ -1576,17 +1576,17 @@ Student: [[Q10]] Thanks Lucas! Let me pay our eighteen pounds online right now q
           'An observatory director welcomes autumn visitors inside the nineteenth-century brass refractor dome and explains instrument care.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Campus Observatory Tour]
-Director: Welcome guests beneath our copper-clad 1892 Transit Dome! Mind deep stone stairsteps while we dim overhead tungsten bulbs softly down toward warm twilight glow.
-Director: [[Q11]] Towering across center pier sits our historic eight-inch Cooke brass refractor telescope—note it mounts atop isolated deep brick bedrock columns passing untouched cleanly underneath creaky floorboards so bouncing student footsteps never blur distant nebulae!
+Director: Welcome guests beneath our copper-clad 1892 Transit Dome! Mind deep stone stairsteps while we dim overhead tungsten bulbs softly down toward warm twilight glow so eyes adjust cleanly.
+Director: [[Q11]] Towering across center pier sits our historic eight-inch Cooke brass refractor telescope—note it doesn't rest on steel trusses; it mounts atop isolated deep brick bedrock columns passing untouched underneath creaky floorboards so bouncing student footsteps never blur distant nebulae!
 Director: [[Q12]] Walk cautiously clear of heavy dangling lead clock-drive counterweights hanging behind polar axis gears—never yank hanging steel cords because delicate brass clockwork dates back one hundred thirty years!
-Director: [[Q13]] Notice why we never blow warm winter heaters inside open viewing domes: rushing warm air waves boiling past slit openings twist clear pinprick stars into shimmering wobbly jellyfish blurs!
-Director: [[Q14]] Consequently, technicians open heavy steel dome shutters ninety full minutes prior to sunset so indoor glass lenses settle gracefully into crisp ambient outside cold!
-Director: [[Q15]] Peek into our side glass archive cabinet storing fragile blue-tinted nineteenth-century glass photographic astrometry plates—early Victorian women astronomers measured millions of faint faint star magnitudes patiently across these plates using brass microscopes!
-Director: [[Q16]] For modern campus spectroscopy classes downstairs, cooled CCD cameras capture invisible sulfur and hydrogen nebula wavelengths far crisper than human retinas can ever perceive live!
-Director: [[Q17]] On clear first Friday nights monthly, public neighborhood open-sky hours let school pupils queue beside our portable courtyard solar hydrogen scopes viewing shimmering red solar prominences cleanly safely filtered!
-Director: [[Q18]] Check safety warning signs near telescope focus wheels: never brace heavy palms tightly around rubber eyecups while climbing viewing ladders—one heavy lean knocks delicate finder-scope alignments miles off Orion!
-Director: [[Q19]] Down on the stone foyer coat rack, clip dark felt adhesive pads neatly onto bright phone flashlight lenses before venturing upstairs onto dark observation roofs!
-Director: [[Q20]] Collect glowing constellation wheel planispheres clipped neatly beside Wooden Door Four before climbing dome stairs!`,
+Director: [[Q13]] Notice why we never blow warm winter heaters inside open viewing domes: it isn't fuse limits or timber slats—rushing warm air waves boiling past slit openings twist clear pinprick stars into shimmering wobbly jellyfish blurs!
+Director: [[Q14]] Consequently, rather than opening ten minutes prior, technicians open heavy steel dome shutters ninety full minutes prior to sunset so indoor glass lenses settle gracefully into crisp ambient outside cold!
+Director: [[Q15]] Peek into our side glass archive cabinet storing fragile blue-tinted nineteenth-century glass photographic astrometry plates—early Victorian women astronomers measured millions of faint star magnitudes patiently across these plates using brass microscopes!
+Director: [[Q16]] For modern campus spectroscopy classes downstairs, cooled CCD cameras capture invisible sulfur and hydrogen nebula wavelengths far crisper than human retinas or color film can ever perceive live!
+Director: [[Q17]] On clear first Friday nights monthly—switching from Sunday evenings during winter—public neighborhood open-sky hours let school pupils queue beside our portable courtyard solar hydrogen scopes viewing shimmering red solar prominences cleanly safely filtered!
+Director: [[Q18]] Check safety warning signs near telescope focus wheels: never brace heavy palms tightly around rubber eyecups while climbing viewing ladders—not merely because eyepieces unclip, but one heavy lean knocks delicate finder-scope alignments miles off target!
+Director: [[Q19]] Down on the stone foyer coat rack, rather than pocket tape, clip dark felt adhesive pads neatly onto bright phone flashlight lenses before venturing upstairs onto dark observation roofs!
+Director: [[Q20]] Collect glowing constellation wheel planispheres clipped neatly beside Wooden Door Four—not Lobby Table Two—before climbing dome stairs!`,
         questions: [
           {
             id: 'cd_listening_p29_lq11',
@@ -1689,18 +1689,18 @@ Director: [[Q20]] Collect glowing constellation wheel planispheres clipped neatl
           'Astrophysics undergraduates Nia and Kiran review light-pollution meter surveys with atmospheric tutor Prof. Walsh.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Light Pollution Survey Tutorial]
-Prof. Walsh: Good afternoon Nia and Kiran. How clear were your handheld sky-quality brightness measurements across twenty campus parks versus dark rural hills?
-Nia: [[Q21]] Dramatic divergence! Bare white streetlights along suburban dual carriageways washed sky contrast twenty-four times brighter than national moorland benchmarks—hiding everything fainter than third-magnitude stars effortlessly!
-Kiran: [[Q22]] Worse still, switching municipal sodium orange lamps hastily into broad white LED fixtures boosted harsh short-wave blue scatter sharply across damp winter cloud ceilings!
+Prof. Walsh: Good afternoon Nia and Kiran. Casual observers assume urban glare only washes out horizon stars—how clear were your handheld sky-quality brightness measurements across twenty campus parks versus dark rural hills?
+Nia: [[Q21]] Dramatic divergence! Bare white streetlights along suburban dual carriageways washed sky contrast twenty-four times brighter—nearly double our twelve-fold preliminary estimate—than national moorland benchmarks, hiding everything fainter than third-magnitude stars!
+Kiran: [[Q22]] Worse still, switching municipal sodium orange lamps hastily into broad white LED fixtures boosted harsh short-wave blue scatter sharply across damp winter cloud ceilings rather than cutting atmospheric bounce!
 Prof. Walsh: Critical Rayleigh scattering physics! Did downward-shielded amber cutoff lamps along Riverwalk Park noticeably protect dark horizon vistas?
 Nia: [[Q23]] Stunning fix—replacing old round glass globe lamps with flat horizontal hoods emitting zero upward stray beams dropped localized canopy skyglow sixty percent inside two city blocks!
-Prof. Walsh: [[Q24]] Neat municipal evidence! How did your handheld photometric tubes compensate for passing damp fog or wispy cirrus veil distorting zenith readings accidentally? We paired sky tubes simultaneously alongside a campus rooftop infrared cloud sensor discarding cloudy sweeps strictly above ten percent opacity!
+Prof. Walsh: [[Q24]] Neat municipal evidence! How did your handheld photometric tubes compensate for passing damp fog or wispy cirrus veil distorting zenith readings accidentally? Rather than manual sky charts, we paired sky tubes simultaneously alongside a campus rooftop infrared cloud sensor discarding cloudy sweeps strictly above ten percent opacity!
 Kiran: [[Q25]] One annoying human timing trap hit campus rooftops: stadium floodlights on rugby practice nights bled horizontal glare straight across north horizons until automatic curfew switches cut power cleanly at nine thirty!
-Prof. Walsh: [[Q26]] Flag stadium night dates clearly inside Appendix Table One so civic lighting officials avoid blaming commuter cars for rugby match spikes!
+Prof. Walsh: [[Q26]] Flag stadium night dates clearly inside Appendix Table One—not to request automatic tower dimmers, but so municipal staff don't mistake rugby spikes for highway commuter glare!
 Nia: [[Q27]] Regarding wildlife spillover, our nocturnal bug-net collaborators showed dim cool-white bulbs lured four times more dying moths than warm narrow-amber fixtures!
-Prof. Walsh: [[Q28]] Cite insect declines prominently inside your closing municipal justification—saving moths convinces environmental park councillors twice faster than telescope clarity alone!
+Prof. Walsh: [[Q28]] Cite insect declines prominently inside your closing municipal justification—rather than banking on physics budgets, saving moths convinces environmental park councillors twice faster than telescope clarity alone!
 Kiran: [[Q29]] For Friday’s Planetary Colloquium poster, should we print dense brightness tables or map smooth street glow contour lines?
-Prof. Walsh: [[Q30]] Overlay false-color sky-brightness contours cleanly onto familiar campus walking streets—seeing red glow shrinking beside shielded Riverwalk persuades municipal engineers instantaneously!`,
+Prof. Walsh: [[Q30]] Overlay false-color sky-brightness contour lines cleanly onto familiar campus walking streets—seeing red glow shrinking beside shielded Riverwalk persuades municipal engineers instantaneously!`,
         questions: [
           {
             id: 'cd_listening_p29_lq21',
@@ -1803,17 +1803,17 @@ Prof. Walsh: [[Q30]] Overlay false-color sky-brightness contours cleanly onto fa
           'An astrophysics professor lectures on how high-altitude desert observatories grapple with encroaching city lights and proliferating satellite constellations.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Modern Observational Astronomy Challenges]
-Lecturer: For centuries, astronomers solved city smoke effortlessly simply by hauling heavier glass mirrors higher up lonely alpine ridges—yet nowhere on Earth escapes modern sky congestion any longer.
-Lecturer: [[Q31]] Consider Los Angeles’s legendary Mount Wilson Observatory where Edwin Hubble proved galaxies expand in 1929: within fifty brisk decades, suburban neon billboards swallowed faint galaxies smoothly back into urban haze!
+Lecturer: For centuries, astronomers solved city smoke effortlessly simply by hauling heavier glass mirrors higher up lonely alpine ridges—yet nowhere on Earth escapes modern sky congestion any longer, both from ground glow and overhead traffic.
+Lecturer: [[Q31]] Consider Los Angeles’s legendary Mount Wilson Observatory where Edwin Hubble proved galaxies expand in 1929: within five brisk decades, suburban neon billboards swallowed faint galaxies smoothly back into urban haze!
 Lecturer: [[Q32]] Escaping sprawling coastal metropolises drove modern consortia onto barren Atacama Desert crests across northern Chile, pairing ultra-dry bone humidity with zero surrounding towns across two hundred miles!
-Lecturer: [[Q33]] Notice why dry desert altitude matters cleanly: atmospheric water vapor swallows faint infrared heat radiating across baby star-nursery dust cocoons before waves ever graze primary telescope mirrors!
-Lecturer: [[Q34]] Remarkably, international dark-sky charters protect neighboring towns like Flagstaff Arizona by mandating low-pressure amber street fixtures—preserving clear research skies while slashing municipal electricity bills cleanly!
-Lecturer: [[Q35]] Even atop pristine Chilean peaks, however, engineers wrestle adaptive optics turbulence: fast laser beacons fire artificial orange stars ninety kilometres overhead into high sodium layers so flexible mirrors bend thousands of times per second canceling air twinkle!
-Lecturer: [[Q36]] Yet an unforeseen celestial hurdle erupted after 2019: commercial satellite mega-constellations launching tens of thousands of reflective spacecraft cleanly across low Earth orbit!
+Lecturer: [[Q33]] Notice why dry desert altitude matters cleanly beyond crisp cloudlessness: atmospheric water vapor swallows faint infrared heat radiating across baby star-nursery dust cocoons before waves ever graze primary telescope mirrors!
+Lecturer: [[Q34]] Remarkably, international dark-sky charters protect neighboring towns like Flagstaff Arizona—not by blacking out street poles past midnight, but mandating low-pressure amber street fixtures, preserving clear research skies while slashing municipal electricity bills!
+Lecturer: [[Q35]] Even atop pristine Chilean peaks, however, engineers wrestle adaptive optics turbulence: fast laser beacons fire artificial orange stars ninety kilometres overhead into high sodium layers so flexible mirrors bend thousands of times per second canceling star twinkle!
+Lecturer: [[Q36]] Yet an unforeseen celestial hurdle erupted after 2019—decades after radio clutter began—with commercial satellite mega-constellations launching tens of thousands of reflective spacecraft cleanly across low Earth orbit!
 Lecturer: [[Q37]] Catching twilight sunbeams hours after sunset below, shiny solar wings streak bright jagged white scratches right across deep-exposure twilight survey cameras hunting hazardous near-Earth asteroids!
-Lecturer: [[Q38]] Software streaks don’t merely look messy on photographs—bright satellite glints overload ultra-sensitive pixel wells, leaking ghostly horizontal readout bleeding across neighboring innocent stars!
+Lecturer: [[Q38]] Software streaks don’t merely look messy on photographs or trip atomic clocks—bright satellite glints overload ultra-sensitive pixel wells, leaking ghostly horizontal readout bleeding across neighboring innocent stars!
 Lecturer: [[Q39]] Encouragingly, aerospace coalitions now trial matte dark antireflective sunshields and roll spacecraft wings edge-on during twilight climbs, cutting apparent satellite glare substantially!
-Lecturer: [[Q40]] Ultimately, safeguarding Humanity’s ancient window into deep cosmic origins demands urgent global sky stewardship uniting dark city lamps below with disciplined orbital traffic rules above!`,
+Lecturer: [[Q40]] Ultimately, rather than abandoning Earth optics for lunar craters or halting launches altogether, safeguarding deep cosmic windows demands sky stewardship uniting dark city lamps below with disciplined orbital traffic rules above!`,
         questions: [
           {
             id: 'cd_listening_p29_lq31',
@@ -1937,17 +1937,17 @@ Lecturer: [[Q40]] Ultimately, safeguarding Humanity’s ancient window into deep
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Campus Radio Studio Desk]
 Producer: Good afternoon, Spark FM Campus Radio, Leo speaking. How may I assist you?
-Applicant: Hi Leo, I am starting my journalism degree and want to host a weekly campus sustainability show plus learn live desk mixing!
-Producer: [[Q1]] Terrific initiative! Let me log your trainee details first—may I confirm your surname? Yes, it is Gallagher—sorry, not Gallagher! It is Gallagher’s cousin—no, really my own surname is Carmichael, spelled C-A-R-M-I-C-H-A-E-L.
-Producer: [[Q2]] Sorted cleanly, Ms. Carmichael! Before stepping behind live microphones, every host completes a two-hour Studio Desk & Broadcast Law workshop—next sessions run Wednesday evenings at six inside Studio B.
-Applicant: [[Q3]] Wednesday at six fits cleanly! Does the student radio station charge annual club membership fees? Yes, a flat twelve-pound yearly licence contribution unlocks twenty-four-hour keycard access and unlimited portable podcast recorder loans!
-Applicant: [[Q4]] Twelve pounds is a steal! Should newcomers submit full polished audio episode demos when pitching show slots, or just paper outlines? Pitch purely a crisp two-hundred-word program format brief plus sample thirty-second microphone voice check—our committee scores fresh voices purely on curiosity rather than flashy editing!
-Producer: [[Q5]] Glad to hear! When is our autumn broadcast schedule locking? Final program bids close next Tuesday at noon sharp, assigning live slots from October fourth onward!
-Applicant: [[Q6]] Check—next Tuesday noon. Wait—can hosts stream their own commercial Spotify playlists live over FM airwaves during talk transitions? No! Music broadcast licensing requires spinning strictly tracks cataloged inside our clean radio station digital library so automatic royalty logs track every artist play legally!
-Producer: [[Q7]] Lifesaving compliance tip! What about interviewing off-campus local council guests—do hosts escort visitors past dormitory security porters? Always sign external radio guests in at Union Reception Desk One twenty minutes early carrying valid photo badges, then guide them directly up Freight Lift Two!
-Applicant: [[Q8]] Got it. What happens if my co-host catches flu an hour prior to Thursday afternoon airtime? Alert our on-call Broadcast Duty Editor instantly by phone so automated jukebox backup tracks step smoothly across dead silence—leaving airwaves dead silent triggers steep regulatory warnings!
+Applicant: Hi Leo, I am starting my journalism degree—originally I considered print magazine editing, though actually I want to host a weekly campus sustainability show plus learn live desk mixing!
+Producer: [[Q1]] Terrific initiative! Let me log your trainee details first—may I confirm your surname? Yes, it is Gallagher—sorry, not Gallagher! That's my flatmate's; really my own surname is Carmichael, spelled C-A-R-M-I-C-H-A-E-L.
+Producer: [[Q2]] Sorted cleanly, Ms. Carmichael! Before stepping behind live microphones, every host completes a two-hour Studio Desk & Broadcast Law workshop—whereas summer sessions ran Mondays, next autumn workshops run Wednesday evenings at six inside Studio B.
+Applicant: [[Q3]] Wednesday at six fits cleanly! Does the student radio station charge annual club membership fees? Previously fees hit eighteen pounds, however a flat twelve-pound yearly licence contribution now unlocks twenty-four-hour keycard access and portable recorder loans!
+Applicant: [[Q4]] Twelve pounds is a steal! Should newcomers submit full polished audio episode demos when pitching show slots, or just paper outlines? Pitch purely a crisp two-hundred-word program format brief plus sample thirty-second microphone voice check—our committee ignores flashy edits!
+Producer: [[Q5]] Glad to hear! When is our autumn broadcast schedule locking? Ignore last year's Friday deadline—final program bids close next Tuesday at noon sharp, assigning live slots from October fourth onward!
+Applicant: [[Q6]] Check—next Tuesday noon. Wait—can hosts stream their own commercial Spotify playlists live over FM airwaves during talk transitions? It isn't a Wi-Fi or Bluetooth issue—music broadcast licensing requires spinning strictly tracks cataloged inside our clean radio station digital library so automatic royalty logs track every artist play legally!
+Producer: [[Q7]] Lifesaving compliance tip! What about interviewing off-campus local council guests—do hosts guide them through normal lobby stairs? Always sign external radio guests in at Union Reception Desk One twenty minutes early carrying valid photo badges, then escort them directly up Freight Lift Two!
+Applicant: [[Q8]] Got it. What happens if my co-host catches flu an hour prior to Thursday afternoon airtime? Alert our on-call Broadcast Duty Editor instantly by phone so automated jukebox tracks step smoothly across silence—leaving airwaves dead silent doesn't drop ads; it triggers steep regulatory broadcast warnings!
 Producer: [[Q9]] Also check acoustic studio etiquette: leave sticky coffee mugs outside wooden airlock doors—hot spills directly onto motorized fader channels cost nine hundred pounds per console bay!
-Applicant: [[Q10]] Promise zero drinks inside Studio B! Register me cleanly for Wednesday’s six o’clock desk induction quoting Trainee ID SR-629.`,
+Applicant: [[Q10]] Promise zero drinks inside Studio B! Register me cleanly for Wednesday’s six o’clock desk induction—ignoring old batch SR-514—and quoting Trainee ID SR-629.`,
         questions: [
           {
             id: 'cd_listening_p30_lq1',
@@ -2051,16 +2051,16 @@ Applicant: [[Q10]] Promise zero drinks inside Studio B! Register me cleanly for 
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Studio Technical & Legal Induction]
 Engineer: Step smoothly inside our double-doored acoustic Sound Airlock everyone! Over the next hour you will tame our live Studio A console cleanly without sweating during breaking news broadcasts!
-Engineer: [[Q11]] Glance up immediately above the glass guest window: bright glowing amber strobe lights flicker continuously whenever local fire alarms trigger, sparing studio headsets from deafening sirens directly mid-broadcast!
+Engineer: [[Q11]] Glance up immediately above the glass guest window: rather than piercing ceiling sirens that ruin live mics, bright glowing amber strobe lights flicker continuously whenever local fire alarms trigger, sparing studio headsets!
 Engineer: [[Q12]] Walk closer toward the live mic arms—notice thin black circular nylon screens hovering two inches ahead of metal grilles: never unscrew pop filters, because abrupt explosive "P" and "B" breaths slam raw diaphragms audibly!
-Engineer: [[Q13]] Check red "ON AIR" desk indicator safety: toggling microphone channels active mutes overhead studio speakers instantly—failing to plug tight closed-back headphones in before pushing faders leaves panicked presenters talking into eerie total silence!
+Engineer: [[Q13]] Check red "ON AIR" desk indicator safety: toggling microphone channels active doesn't lock doors—it mutes overhead studio loudspeakers instantly, so failing to plug tight closed-back headphones in before pushing faders leaves panicked presenters talking into eerie total silence!
 Engineer: [[Q14]] Remember Broadcast Law Rule One regarding unverified court gossip: NEVER let live callers name suspected defendants ahead of criminal trials, or student presenters face harsh personal defamation lawsuits!
-Engineer: [[Q15]] Consequently, our talk-back desk runs a mandatory seven-second digital Profanity Dump loop whenever live public phone callers dial into political debates—smash the glowing red Delay button instantly to purge reckless remarks cleanly before transmitters ever beam!
-Engineer: [[Q16]] Inside adjoining News Edit Suites Three and Four, clean multitrack interviews inside free open-source Audacity consoles before exporting crisp stereo MP3 news clips under ninety seconds!
-Engineer: [[Q17]] When taking handheld Marantz flash recorders outdoors across rainy sports touchlines, always slip furry fluffy grey windshield blimps over foam tips—wind thumps ruin crisp sports commentary ten times faster than faint voices!
-Engineer: [[Q18]] Check our green emergency paper log binder sitting neatly under desk monitors: jot brief timestamp notes whenever fire bells sound or power surges flicker so compliance officers document outages transparently!
+Engineer: [[Q15]] Consequently, whereas commercial music hours run live, our talk-back desk runs a mandatory seven-second digital Profanity Dump loop—not five seconds as older handbooks printed—so smashing the glowing red Delay button purges reckless remarks cleanly before transmitters beam!
+Engineer: [[Q16]] Inside adjoining News Edit Suites Three and Four, skip expensive proprietary suites and clean multitrack interviews inside free open-source Audacity consoles before exporting crisp stereo MP3 news clips under ninety seconds!
+Engineer: [[Q17]] When taking handheld Marantz flash recorders outdoors across rainy sports touchlines, ordinary thin foam caps aren't enough—always slip furry fluffy grey windshield blimps over foam tips, since wind thumps ruin commentary far faster than faint voices!
+Engineer: [[Q18]] Check our green emergency paper log binder sitting neatly under desk monitors: rather than tracking bulb swaps or ad rebates, jot brief timestamp notes whenever fire bells sound or power surges flicker so compliance officers document outages transparently!
 Engineer: [[Q19]] Remember student station sustainability campaigns: switch studio acoustic lamps and screen monitors onto standby off-positions cleanly before locking door keypads past midnight!
-Engineer: [[Q20]] Pick up pocket yellow fader cheat-sheets neatly from the acrylic tray beside Mixing Rack Five!`,
+Engineer: [[Q20]] Pick up pocket yellow fader cheat-sheets neatly from the acrylic tray—avoiding Edit Bay One—right beside Mixing Rack Five!`,
         questions: [
           {
             id: 'cd_listening_p30_lq11',
@@ -2163,18 +2163,18 @@ Engineer: [[Q20]] Pick up pocket yellow fader cheat-sheets neatly from the acryl
           'Media studies postgraduates Amy and Jonah review audio drop-off charts from student documentary podcasts with Dr. Morris.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Audio Storytelling Supervision]
-Dr. Morris: Come in Amy and Jonah. What surprised you inside podcast retention curves tracking three thousand student episode downloads?
-Amy: [[Q21]] Startling opening cliff! Over thirty-five percent of mobile listeners quit within the first ninety seconds whenever hosts burned opening minutes reading boring formal sponsor credits or rambling throat-clearing small talk!
+Dr. Morris: Come in Amy and Jonah. Producers endlessly polish episode endings, yet what surprised you inside podcast retention curves tracking three thousand student episode downloads?
+Amy: [[Q21]] Startling opening cliff! Over thirty-five percent of mobile listeners quit—not around minute twenty, but within the first ninety seconds—whenever hosts burned opening minutes reading formal sponsor credits or rambling small talk!
 Jonah: [[Q22]] Conversely, episodes diving straight inside crisp natural field ambiance—say sizzling rainy market stalls or buzzing campus beekeepers—locked eighty-two percent past minute five cleanly!
 Dr. Morris: Textbook acoustic scene setting! Did music underscore beds help narrative transitions or confuse headphone commuters?
-Amy: [[Q23]] Mixed results! Gentle sparse solo cello pizzicato cues cleanly separated interview scenes seamlessly, whereas heavy lyric pop choruses fighting beneath spoken guest chatter forced listeners to crank volume strains constantly!
-Dr. Morris: [[Q24]] Fatal frequency clash—never stack vocal lyrics underneath spoken interview answers! How cleanly did student listeners handle crisp two-speed playback acceleration on commuting trains? Almost half sped long forty-minute policy interviews up to one-point-five speed—forcing crisp crisp diction pauses rather than rushing mumbling sentences!
-Jonah: [[Q25]] One technical flaw jumped out inside studio analytics: wild loudness swings between loud punchy studio narrators and quiet outdoor Zoom interviewees annoyed cyclists constantly reaching for phone volume toggles!
-Dr. Morris: [[Q26]] Enforce strict minus-sixteen LUFS broadcast loudness normalization across all mixed final tracks before hitting publish!
+Amy: [[Q23]] Mixed results! Gentle sparse solo cello pizzicato cues cleanly separated interview scenes seamlessly, whereas heavy lyric pop choruses—not drum distortion—clashed against spoken guest chatter and forced listeners to strain constantly!
+Dr. Morris: [[Q24]] Fatal frequency clash—never stack vocal lyrics underneath spoken interview answers! How cleanly did student listeners handle crisp playback acceleration on commuting trains? Rather than standard speed or jumping to double speed, almost half sped long forty-minute policy interviews up to one-point-five speed—demanding crisp diction pauses!
+Jonah: [[Q25]] One technical flaw jumped out inside studio analytics: wild loudness swings between loud punchy studio narrators and quiet outdoor Zoom interviewees annoyed commuting cyclists constantly reaching for phone volume toggles!
+Dr. Morris: [[Q26]] Enforce strict minus-sixteen LUFS broadcast loudness normalization—not minus-twenty-four cinema levels—across all mixed final tracks before hitting publish!
 Amy: [[Q27]] Another blind spot surfaced in transcript accessibility: adding accurate clickable chapter time-markers alongside full clean transcripts lifted international exchange listeners twenty-eight percent unexpectedly!
-Jonah: [[Q28]] Even sighted readers skimmed transcripts first to locate exact dissertation citation timestamps effortlessly!
-Amy: [[Q29]] For Friday’s Journalism Media Forum, should we show raw smartphone completion decay graphs or play thirty-second A-B mixed clips?
-Dr. Morris: [[Q30]] Let rooms hear thirty seconds of messy un-leveled Zoom audio contrasted beside crisp normalized mixdown—listeners grasp broadcast engineering instantaneously when ears compare directly!`,
+Jonah: [[Q28]] Even sighted student researchers skimmed transcripts first—not for summary overviews, but to locate exact dissertation citation timestamps effortlessly!
+Amy: [[Q29]] For Friday’s Journalism Media Forum—shifted from Thursday—should we show raw smartphone completion decay graphs or play thirty-second A-B mixed clips?
+Dr. Morris: [[Q30]] Let rooms hear thirty seconds of messy un-leveled Zoom audio contrasted beside crisp normalized mixdown—audience ears spot broadcast engineering polish instantaneously when compared live!`,
         questions: [
           {
             id: 'cd_listening_p30_lq21',
@@ -2280,14 +2280,14 @@ Dr. Morris: [[Q30]] Let rooms hear thirty seconds of messy un-leveled Zoom audio
 Lecturer: Every generation predicted glossy new visual gadgets would bury humble blind radio permanently—first talking cinema, next glowing lounge television, and recently infinite algorithmic song streams.
 Lecturer: [[Q31]] Yet astonishingly, weekly radio reach across Europe holds rock-steady above eighty-five percent—because unlike demanding greedy screen viewing, pure audio lets cooks chop onions or builders paint ceilings hands-free!
 Lecturer: [[Q32]] During early 1920s crystal-set evenings, critics scoffed that isolated mechanical receivers inside wooden living rooms destroyed intimate face-to-face family parlor storytelling.
-Lecturer: [[Q33]] Ironically, live fireside radio voices sparked fierce shared national belonging—turning distant royal broadcasts and dramatic weather alerts into instantaneous simultaneous community hearthstones!
-Lecturer: [[Q34]] When gleaming boxy television stole prime evening living-room dramas cleanly after 1953, pundits signed radio’s death warrant prematurely—overlooking a humble plastic transistor revolution slipping swiftly onto sunny beaches and dashboard dashboards!
+Lecturer: [[Q33]] Ironically, rather than atomizing neighborhoods or merely uniforming accents, live fireside radio voices sparked fierce shared national belonging—turning distant royal broadcasts and weather alerts into simultaneous community hearthstones!
+Lecturer: [[Q34]] When gleaming boxy television stole prime evening living-room dramas cleanly after 1953, pundits signed radio’s death warrant prematurely—overlooking a humble plastic transistor revolution slipping swiftly onto sunny beaches and car dashboards!
 Lecturer: [[Q35]] Notice that technical portability leap: shrinking fragile glowing vacuum glass tubes into rugged fingernail silicon transistors freed top-forty disc jockeys to soundtrack restless teenage summers out beyond parents’ parlors!
 Lecturer: [[Q36]] Later, public car-commuter traffic patterns built radio’s golden economic fortress: stuck solo behind foggy morning tailbacks, commuters hungered warmly for witty regional morning banter reacting live to freezing bridge sleet!
-Lecturer: [[Q37]] Crucially, psychology clarifies why digital streaming playlists still lose lonely ears to quirky local DJs: algorithms feed sterile predictable echo chambers cleanly matching yesterday’s likes, whereas human broadcasters surprise listeners with wild eccentric tracks!
+Lecturer: [[Q37]] Crucially, psychology clarifies why digital streaming playlists still lose lonely ears to quirky local DJs: it isn't audio fidelity or mobile data caps—algorithms feed sterile predictable echo chambers matching yesterday’s likes, whereas human broadcasters surprise listeners with wild eccentric tracks!
 Lecturer: [[Q38]] Even more striking during hurricanes or blackouts when glass fibre broadband towers fail dark, tiny wind-up battery AM-FM transistors survive cleanly as lifeline civic emergency beacons!
 Lecturer: [[Q39]] Meanwhile, modern community campus and neighborhood low-power micro-FM stations champion neglected hyper-local voices—high-school poets, immigrant diaspora elders, neighborhood council hearings—ignored totally by global silicon giants!
-Lecturer: [[Q40]] Ultimately, live voice radio thrives into its second bright century precisely through effortless synchronous human companionship—reminding solitary commuters they share one fragile living morning together.`,
+Lecturer: [[Q40]] Ultimately, rather than surviving purely on lower ad tariffs or heritage archives, live voice radio thrives into its second bright century through synchronous human companionship uniting solitary commuters.`,
         questions: [
           {
             id: 'cd_listening_p30_lq31',

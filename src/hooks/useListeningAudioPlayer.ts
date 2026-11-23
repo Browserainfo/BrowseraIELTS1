@@ -213,11 +213,18 @@ export function useListeningAudioPlayer({
     usingAudioElementRef.current = false;
   }, []);
 
-  const stopAllAudioHardware = useCallback(() => {
+  const stopAllAudioHardware = useCallback((onlyIfUsingSpeech: boolean = false) => {
+    const hadActiveUtterance =
+      activeUtteranceRef.current !== null ||
+      speechStartedRef.current ||
+      statusRef.current === 'playing' ||
+      statusRef.current === 'recovering';
     utteranceTokenRef.current += 1;
     transitionPendingRef.current = false;
     clearPlaybackTimers();
-    cancelSpeechEngine();
+    if (!onlyIfUsingSpeech || hadActiveUtterance) {
+      cancelSpeechEngine();
+    }
     cleanupAudioElement();
   }, [cancelSpeechEngine, cleanupAudioElement, clearPlaybackTimers]);
 
@@ -883,7 +890,7 @@ export function useListeningAudioPlayer({
     shouldBePlayingRef.current = false;
     chunkRetriesRef.current = 0;
     audioRetriesRef.current = 0;
-    stopAllAudioHardware();
+    stopAllAudioHardware(true);
 
     totalDurationRef.current = defaultTrackDuration;
     setTotalDurationSeconds(defaultTrackDuration);

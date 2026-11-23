@@ -25,18 +25,18 @@ export const LISTENING_BATCH_07: TestItem[] = [
           'A neighborhood association secretary phones Elmwood City Community Center to book an evening lecture room for a local wildlife talk.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: City Community Center Bookings]
-Clerk: Good morning, Elmwood City Community Center, Samira speaking. How may I assist you?
-Caller: Hi Samira, I am arranging an evening guest slide talk on urban hedgehogs and need to reserve an accessible hall for about fifty guests.
-Clerk: [[Q1]] Gladly! Let me note your organizer details first—could you spell your surname? Yes, it is Penrose, spelled P-E-N-R-O-S-E.
-Clerk: [[Q2]] Thank you, Ms. Penrose. Our Oakleaf Seminar Room seats up to sixty guests comfortably and rents out on Thursday evenings between seven and nine thirty for sixty-eight pounds per session.
-Caller: [[Q3]] Sixty-eight sounds very fair. Does that hourly fee include access to the ceiling digital projector and lapel microphones? Built-in projectors and cordless hand mics are included free, though hiring an HDMI adapter laptop clicker plus technician setup adds a flat twelve pounds!
-Caller: [[Q4]] Perfect—add the clicker setup too please. Can our treasurer serve simple boxed chocolate biscuits and herbal tea inside Oakleaf Seminar Room? External tea urns stay neatly inside the lobby pantry corridor, whereas cold drinks in spill-proof jugs and dry wrapped snacks sit welcome inside classrooms!
-Clerk: [[Q5]] Good to know! Where should elderly wheelchair-using neighbors park cars close to step-free entrances? Tell drivers to enter via Maple Gate Rear Lane where four broad blue-badge spaces sit three metres beside automatic glass courtyard doors!
-Caller: [[Q6]] Splendid! Also, if forty local leaflets advertise the event ahead, may our club clip an A3 printed flyer inside your street notice window? Drop two printed colour posters at Reception Desk One before Monday noon—our caretaker updates street glass frames cleanly every week!
-Caller: [[Q7]] Wait—do evening hirers stack folding wooden chairs onto wheeled racks afterwards? Yes, slide stacked chairs cleanly into the mirrored alcove behind Stage Curtain Left before locking lights!
-Clerk: [[Q8]] Remember our acoustic neighborhood rule too: evening events must wind down music or mic speeches sharply at 21:30 so apartment residents sleeping upstairs face zero late hall rattle!
-Caller: [[Q9]] Easily done—we finish Q&A by nine sharp. What notice window cancels room hire cleanly without losing the twenty-pound holding deposit? Cancellations notified at least seven calendar days prior earn full deposit refunds straight to charity cards!
-Clerk: [[Q10]] Let me lock Thursday next fortnight cleanly under Civic Booking Code CC-104!`,
+Clerk: Good morning, Elmwood City Community Center, Samira speaking. How can I help?
+Caller: Hi Samira, I am arranging an evening talk on urban hedgehogs and need a room for fifty guests.
+Clerk: [[Q1]] Gladly! Let me note your surname first—could you spell it? Yes, it is Penrose, spelled P-E-N-R-O-S-E.
+Clerk: [[Q2]] Thank you. Our Oakleaf Seminar Room seats sixty people and costs sixty-eight pounds on Thursday evenings.
+Caller: [[Q3]] Does that fee cover the ceiling projector and microphones? Built-in projectors and hand mics are free, while an HDMI clicker and technician setup costs twelve pounds.
+Caller: [[Q4]] Please add the clicker setup. Can we serve tea inside Oakleaf Seminar Room? Hot tea urns must stay in the lobby pantry corridor, though cold drinks and dry snacks are fine inside.
+Clerk: [[Q5]] Where can wheelchair guests park near a flat entrance? Tell drivers to use Maple Gate Rear Lane, right beside the automatic glass doors.
+Caller: [[Q6]] Can our club put a printed poster in your street notice window? Drop two posters at Reception Desk One before Monday noon.
+Caller: [[Q7]] Where do we put folding chairs when we finish? Please stack chairs inside the mirrored alcove behind Stage Curtain Left.
+Clerk: [[Q8]] Please remember our neighborhood noise rule: evening talks must end audio by 21:30 because apartment households live directly upstairs.
+Caller: [[Q9]] Understood. What is the cancellation notice period for a full deposit refund? Cancellations sent at least seven calendar days early earn a full deposit refund.
+Clerk: [[Q10]] Your Thursday booking is confirmed under Code CC-104.`,
         questions: [
           {
             id: 'cd_listening_m1_lq1',
@@ -139,17 +139,17 @@ Clerk: [[Q10]] Let me lock Thursday next fortnight cleanly under Civic Booking C
           'A community ranger introduces local visitors to a newly restored inner-city canal wildlife corridor and pond sanctuary.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Urban Wildlife Reserve Orientation]
-Ranger: Good morning neighbors! Step across our brand-new timber footbridge into Kingfisher Canal Meadow—reclaimed from abandoned Victorian railway sidings!
-Ranger: [[Q11]] Notice the dusty white gravel paths weaving between cowslips: crushed recycled building limestone keeps winter boots spotless while naturally raising soil alkalinity that chalk-loving wildflower seeds adore!
-Ranger: [[Q12]] Glance across our southern shallow pond shelf: rather than mowing marsh reeds cleanly off like park grass, rangers leave ragged winter stems standing until March so tiny hibernating lacewings shelter warmly inside hollow stalks!
-Ranger: [[Q13]] Beside Willow Corner stands our tiered Brick Hibernaculum—essentially a hollow sunlit stone hotel crammed loosely with rotting apple logs and perforated tiles welcoming sleepy winter slow-worms and frogs!
-Ranger: [[Q14]] Remember strict pet rules along wooden pond boardwalks: keep energetic dogs cleanly clipped onto fixed short leads rather than splashing into shallow tadpole reed zones!
-Ranger: [[Q15]] Watch children eagerly around feeding time too: tossing soggy white bread crusts into canal shallows rots water oxygen and triggers dangerous duck wing deformities called angel-wing—bring crisp thawed frozen peas or crushed oats instead!
-Ranger: [[Q16]] High overhead along concrete canal bridge arches, twenty narrow wooden crevices house summer maternity roosts for tiny urban pipistrelle bats devouring three thousand midges nightly!
-Ranger: [[Q17]] On alternate Saturday mornings between ten and noon, volunteer families join scything parties cutting lush tall grass gently by hand rather than roaring petrol strimmers—cutting grass cleanly away builds wild orchid meadows smoothly!
-Ranger: [[Q18]] Beware touching bright tall purple-spotted hemlock growing near muddy ditch bottoms—every hollow green stem carries lethal plant toxins, though fenced timber railings mark wet ditches clearly!
-Ranger: [[Q19]] Report rare otter footprints or colorful kingfisher darts inside our waterproof chalk tally notebook bolted beneath the Wooden Bird Hide window!
-Ranger: [[Q20]] Pick up illustrated wildflower spotter wheels from the painted green postbox beside Gate Three before walking out!`,
+Ranger: Good morning! Welcome to Kingfisher Canal Meadow, built on old railway land.
+Ranger: [[Q11]] Notice the pale gravel paths: crushed limestone keeps winter boots clean and helps chalk wildflowers grow.
+Ranger: [[Q12]] Look at our shallow pond edge: we leave dry marsh reeds standing until March so hibernating lacewings can shelter inside the hollow stalks.
+Ranger: [[Q13]] Beside Willow Corner stands our Brick Hibernaculum—a sunlit stone pile packed with logs and tiles for slow-worms and frogs.
+Ranger: [[Q14]] Please follow our pet rule along wooden boardwalks: dogs must stay on short fixed leads away from shallow reed zones.
+Ranger: [[Q15]] When feeding ducks, avoid throwing soggy bread crusts; please bring crushed oats or thawed frozen peas.
+Ranger: [[Q16]] Overhead under the canal bridge arches, narrow wooden crevices shelter summer roosts for urban pipistrelle bats.
+Ranger: [[Q17]] On alternate Saturday mornings, volunteer families join quiet scything parties to cut tall grass gently by hand.
+Ranger: [[Q18]] Please stay behind timber railings near wet ditches because toxic purple hemlock grows along the muddy ditch margins.
+Ranger: [[Q19]] You can record bird or otter sightings inside the waterproof chalk tally notebook under the Bird Hide window.
+Ranger: [[Q20]] Pick up a wildflower spotter wheel from the green postbox beside Gate Three before you leave.`,
         questions: [
           {
             id: 'cd_listening_m1_lq11',
@@ -252,18 +252,18 @@ Ranger: [[Q20]] Pick up illustrated wildflower spotter wheels from the painted g
           'Ecology undergraduates Nina and Carl review urban mammal tunnel data collected by 120 neighborhood families with Dr. Reid.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Citizen Ecology Research Seminar]
-Dr. Reid: Welcome Nina and Carl. Did organizing 120 suburban terrace households into cutting backyard fence gaps actually boost hedgehog visits cleanly?
-Nina: [[Q21]] Dramatic rebound! Within ten rainy summer weeks, gardens linked across four consecutive fence tunnels recorded triple the paw-print frequency of isolated walled lawns!
-Carl: [[Q22]] However, nearly twenty percent of enthusiastic residents placed noisy mechanical camera traps aimed inches above shiny glass garden water bowls—triggering empty midnight false shots from fluttering pond ripples!
-Dr. Reid: Classic amateur trigger pitfall! How did you fix volunteer citizen-science setups quickly without driving round knocking on doors?
-Nina: [[Q23]] Carl filmed one crisp ninety-second phone clip showing knee-height wooden tent angles aiming cleanly down shaded hedge base alleys away from swaying shrub leaves!
-Dr. Reid: [[Q24]] Smart instructional design! Did domestic neighborhood pet cats chase wild hedgehogs away from shared backyard feeding stations? Rarely—motion clips confirmed bulky domestic cats routinely sniffed cautiously and stepped calmly aside while bristled hedgehogs chewed mealworms calmly!
-Carl: [[Q25]] One genuine ecological snag surfaced in pesticide logs: well-meaning flower growers still scattering blue slug pellets along vegetable plots poisoned earthworm diets silently—skewing garden health maps!
-Dr. Reid: [[Q26]] Flag garden slug-pellet households clearly as a distinct covariate inside Chapter Four so chemical impacts separate cleanly from physical concrete fence barriers!
-Nina: [[Q27]] Also surprising: modern artificial plastic roll-out fake lawns drove zero insect visits compared to patchy ragged dandelion grass borders!
-Dr. Reid: [[Q28]] Quantify earthworm drop-off percentages under plastic turf concisely inside your municipal planning summary!
-Carl: [[Q29]] For Tuesday’s Civic Ecology Festival talk, should we bring raw motion-camera video loops or colorful street-connectivity maps?
-Dr. Reid: [[Q30]] Play twenty seconds of an awkward hedgehog squeezing triumphantly through a square brick arch—heartwarming footage rallies skeptical neighbors twice quicker than dry density grids!`,
+Dr. Reid: Welcome Nina and Carl. Did cutting fence gaps across 120 suburban yards increase hedgehog visits?
+Nina: [[Q21]] Yes! Within ten rainy summer weeks, gardens linked by four fence tunnels recorded triple the paw-prints of walled yards.
+Carl: [[Q22]] One minor issue was that twenty percent of volunteers pointed motion cameras over glass water bowls, causing false triggers from water ripples.
+Dr. Reid: How did you help volunteers fix their camera setup remotely?
+Nina: [[Q23]] Carl recorded a ninety-second phone clip showing how to aim cameras down shaded hedge lines.
+Dr. Reid: [[Q24]] Nice solution. Did pet cats chase hedgehogs away from feeding bowls? Rarely—clips showed cats stepping calmly aside while hedgehogs ate mealworms.
+Carl: [[Q25]] Another problem in garden logs was blue slug pellets, which poisoned local earthworm diets along vegetable beds.
+Dr. Reid: [[Q26]] Record gardens using slug pellets as a separate covariate in Chapter Four so those effects stay clear.
+Nina: [[Q27]] We also saw that plastic fake lawns got zero insect visits compared to messy natural grass borders.
+Dr. Reid: [[Q28]] Include those earthworm figures in your municipal planning summary.
+Carl: [[Q29]] For Tuesday’s Civic Ecology Festival talk, should we display video loops or street maps?
+Dr. Reid: [[Q30]] Show twenty seconds of a hedgehog walking through a fence arch—live footage persuades local neighbors much faster than charts.`,
         questions: [
           {
             id: 'cd_listening_m1_lq21',
@@ -366,17 +366,17 @@ Dr. Reid: [[Q30]] Play twenty seconds of an awkward hedgehog squeezing triumphan
           'An evolutionary behavioral ecologist lectures on how urban sparrows and blackbirds shift vocal pitch, song speed, and dawn timing to outshout city traffic.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Urban Bioacoustics Lecture]
-Lecturer: Stepping off a noisy downtown bus, pedestrians casually admire chirping songbirds perched atop traffic signals—rarely suspecting those feathery vocalists are executing real-time evolutionary signal warfare!
-Lecturer: [[Q31]] Across woodland forests, low-pitched bass trills travel far smoothly around oak tree trunks—yet inside asphalt metropolises, heavy diesel lorry engines flood ambient skies below two kilohertz with rumbling acoustic fog!
-Lecturer: [[Q32]] Pioneering Dutch ornithologist Hans Slabbekoorn discovered around 2003 that male great tits nesting near roaring highways sang dramatically higher minimum-frequency notes than woodland cousins barely three miles outside town!
-Lecturer: [[Q33]] Raising fundamental vocal pitch lifts romantic territorial melodies cleanly above low truck rumbles, ensuring distant females catch courtship invitations clearly across bustling intersections!
-Lecturer: [[Q34]] Remarkably, careful cross-fostering nest experiments proved urban birds don’t solely inherit mutant high-pitch genes—nestlings actively imitate clearer unobstructed treble phrases heard overhead while discarding muffled low verses masked by traffic!
-Lecturer: [[Q35]] Beyond pitch shifts, European robins bathed beneath harsh glowing shopping-center LED streetlamps shifted entire singing timetables drastically—serenading empty midnight alleys hours ahead of normal dawn choruses strictly to escape daytime rush-hour roar!
-Lecturer: [[Q36]] Yet vocal adaptation carries hidden physiological price tags: squeaking unnaturally high treble exhausts tiny syrinx muscles faster and unintentionally portrays males as smaller weaker rivals to stubborn competitors!
-Lecturer: [[Q37]] Stranger still, sudden pandemic spring traffic lockdowns in 2020 triggered a stunning acoustic experiment inside San Francisco bays: almost instantaneously, quieted streets allowed golden-crowned sparrows to drop pitch back downward into lush low melodies absent since 1970!
-Lecturer: [[Q38]] Not every feathered resident manages flexible improvisation: specialized forest wrens carrying rigid genetically locked song scripts simply vanish permanently whenever suburban ring roads split quiet valleys!
-Lecturer: [[Q39]] Encouragingly, subtle low-cost streetscape changes—such as planting dense evergreen privet buffers and resurfacing coarse granite alleys with porous quiet asphalt—restore lost mid-band bird hearing radius swiftly!
-Lecturer: [[Q40]] Listening closely at dawn thus turns urban city sparrows into sensitive living acoustic barometers measuring genuine sonic livability for wildlife and weary human ears alike.`,
+Lecturer: Pedestrians often enjoy listening to urban songbirds at city intersections without realizing how traffic changes bird songs.
+Lecturer: [[Q31]] In forests, low bird calls carry easily, while city traffic floods skies below two kilohertz with engine noise.
+Lecturer: [[Q32]] Around 2003, Dutch researcher Hans Slabbekoorn found that city great tits sang noticeably higher minimum notes than nearby forest birds.
+Lecturer: [[Q33]] Singing at higher pitches lifts courtship songs clearly above low lorry engine rumble so distant mates can hear.
+Lecturer: [[Q34]] Nestling swap experiments proved young birds do not just inherit genes; they actively imitate clearer high phrases they hear around them.
+Lecturer: [[Q35]] Bright city streetlights also prompted European robins to shift their singing into quiet midnight hours to escape daytime rush-hour noise.
+Lecturer: [[Q36]] Singing constantly at high pitch carries a cost: it tires vocal muscles and makes males sound like smaller rivals to competitors.
+Lecturer: [[Q37]] During quiet pandemic traffic lockdowns in 2020, sparrows in San Francisco quickly lowered their pitch back to rich 1970s tones.
+Lecturer: [[Q38]] Not all birds adapt smoothly: specialized forest wrens with fixed genetic songs often vanish when highways cross quiet valleys.
+Lecturer: [[Q39]] Simple city upgrades like evergreen hedges and resurfacing noisy streets with porous quiet asphalt help restore bird song range.
+Lecturer: [[Q40]] Listening at dawn shows how urban songbirds act as living acoustic barometers of healthy city soundscapes.`,
         questions: [
           {
             id: 'cd_listening_m1_lq31',
@@ -499,18 +499,18 @@ Lecturer: [[Q40]] Listening closely at dawn thus turns urban city sparrows into 
           'A visiting doctoral researcher telephones the University Family Housing Office to apply for a two-bedroom terrace flat near campus.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: University Housing Allocation Desk]
-Officer: Good afternoon, University Family & Postgraduate Housing Office, Clara speaking. How may I assist?
-Applicant: Hi Clara, I start my marine physics fellowship next month alongside my spouse and toddler and want to reserve a quiet campus-owned flat.
-Officer: [[Q1]] Warm welcome! Let me pull up available family terraces—what is your surname? Yes, it is Lindquist, spelled L-I-N-D-Q-U-I-S-T.
-Officer: [[Q2]] Got you cleanly, Lindquist! We currently hold a sunny ground-floor two-bedroom garden flat on Cedar Courtyard priced at 890 pounds monthly—heating and municipal council tax already bundled in cleanly!
-Applicant: [[Q3]] Fantastic! Is there a safe covered outdoor shed storing our child cargo-bike trailer near Cedar Courtyard? Every courtyard block provides keyed timber cycle bays, though motorized scooters stay outside along Perimeter Fence Six!
-Applicant: [[Q4]] Understood—pedals only! Does the tenancy require a full six-week private deposit upfront, or reduced postgraduate terms? Campus leases collect a capped one-month security retainer of 890 pounds refunded via bank wire within ten days of spotless key handover!
-Officer: [[Q5]] Nice fairness! Are major kitchen white goods—washing machine and frost-free fridge—installed cleanly before landing? Yes, electric induction cookers and fridge-freezers come fitted; just pack personal bed duvets, kettle, and dinner crockery!
-Applicant: [[Q6]] Wait—our three-year-old starts nursery nearby; how far does Cedar Courtyard sit from Campus Early Years Preschool? Literally five minutes walking past pedestrian duck-pond gates along completely car-free shaded pavements!
-Officer: [[Q7]] Perfect! What if sudden academic fieldwork sends me overseas next August—can families exit leases two months ahead cleanly? Providing written sixty-day academic release notice alongside your head-of-department travel letter waves standard early-break penalties cleanly!
-Applicant: [[Q8]] Huge peace of mind! When do maintenance caretakers fit child window safety catches onto bedroom sashes? Every Cedar ground apartment ships with brass restrictor latches pre-locked to ten-centimetre vents—never unscrew brass pins manually!
-Officer: [[Q9]] Should anyone visit overnight by car during move-in Saturday, grab temporary pink dashboard drop-off permits at Porter Desk B free for ninety minutes!
-Applicant: [[Q10]] Thanks Clara! Which housing reference code uploads cleanly onto the encrypted visa sponsorship portal tonight? Use Allocation Tag UH-420.`,
+Officer: Good afternoon, University Family Housing Office, Clara speaking. How can I help?
+Applicant: Hi Clara, I start a marine physics fellowship next month with my spouse and toddler and need a quiet flat near campus.
+Officer: [[Q1]] Welcome! May I take your surname first? Yes, it is Lindquist, spelled L-I-N-D-Q-U-I-S-T.
+Officer: [[Q2]] Thank you. We have a ground-floor two-bedroom flat on Cedar Courtyard for 890 pounds monthly, including heating and council tax.
+Applicant: [[Q3]] Great! Where can we store bikes and scooters? Bicycles go inside keyed wooden sheds, while motorized scooters stay outside along Perimeter Fence Six.
+Applicant: [[Q4]] Understood. How big is the deposit and when does it return? We take a one-month retainer of 890 pounds, refunded within ten days of key return.
+Officer: [[Q5]] Which appliances are already fitted? A cooker and fridge-freezer come included; please bring your own bed duvets, kettle, and dishes.
+Applicant: [[Q6]] How far is Cedar Courtyard from Campus Preschool? It is a calm five minutes walking along car-free pedestrian paths.
+Officer: [[Q7]] What if overseas fieldwork starts early next August? Giving sixty days written notice plus a supervisor department letter waives early exit penalties.
+Applicant: [[Q8]] Do bedroom windows have child safety catches? Yes, brass restrictor latches lock windows safely at a ten-centimetre opening gap.
+Officer: [[Q9]] Where can move-in cars park on Saturday? Pick up a free pink drop-off permit at Porter Desk B valid for ninety minutes.
+Applicant: [[Q10]] Thanks Clara! Please quote Allocation Tag UH-420 on your visa housing form tonight.`,
         questions: [
           {
             id: 'cd_listening_m2_lq1',
@@ -613,17 +613,17 @@ Applicant: [[Q10]] Thanks Clara! Which housing reference code uploads cleanly on
           'A university accommodation officer welcomes newly arrived international families to Cedar Village amenities and heating guides.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Cedar Village Orientation]
-Officer: Welcome families to Cedar Postgraduate Village! Let us walk past five essential courtyard services ensuring your first cold British autumn stays comfortable.
-Officer: [[Q11]] First, look directly ahead at our brick Utility Valve Wall: learn how to bleed trapped air pockets gently out of cast-iron bedroom radiators using small brass square radiator keys hanging beside every kitchen pantry peg!
-Officer: [[Q12]] Remember also: never drape soaked damp wool sweaters directly atop electric corridor storage heaters—blocking air convection louvres risks household overheating alarms overnight!
-Officer: [[Q13]] Outside near Stone Archway West sits our heated Toy & Prams Buggy Locker Shed: leave muddy twin strollers safely chained downstairs rather than hauling wet wheels up narrow wooden apartment stairs!
-Officer: [[Q14]] Inside Cedar Community Laundrette beside Stair Four, quiet heat-pump tumble dryers spin silently twenty-four hours—yet kindly scoop out dense damp lint traps cleanly after every wash load!
-Officer: [[Q15]] For young toddlers burning rainy Saturday cabin fever, our bright ground-floor Toy Lending Library lends wooden train tracks and picture board books free for fortnightly checkouts!
-Officer: [[Q16]] Beware one tricky garbage rule along underground bin chutes: flatten corrugated Amazon cardboard cartons thinly before feeding hatches—jammed square flaps trigger Sunday maintenance callout fees split across floor lobbies!
-Officer: [[Q17]] On alternate Tuesday evenings, English-practice Tea Circles meet warmly inside Cedar Sunroom so accompanying graduate partners make friendly local friends effortlessly!
-Officer: [[Q18]] Check our green outdoor Compost Exchange Box beside Community Raised Herbs: trade kitchen banana peels freely anytime for sweet fresh mint or thyme twigs for evening stews!
-Officer: [[Q19]] If parcel drivers miss apartment doors mid-afternoon, never ask neighbors across corridors indefinitely—scan digital barcode passes neatly onto heated Smart-Parcel Wall Lockers beside Main Gate Arch!
-Officer: [[Q20]] Pick up illustrated radiator-bleeding pocket guides neatly stacked beside Porter Mail Slot Two right before heading upstairs!`,
+Officer: Welcome families to Cedar Village! Let us walk past essential courtyard facilities for your stay.
+Officer: [[Q11]] First, look at our Utility Valve Wall: you can bleed air from bedroom radiators using brass keys hanging in every kitchen pantry.
+Officer: [[Q12]] Please never place damp wool sweaters onto electric corridor heaters—blocking vents triggers household overheating alarms.
+Officer: [[Q13]] Near Stone Archway West sits our Buggy Locker Shed where families can leave muddy strollers downstairs.
+Officer: [[Q14]] Inside Cedar Laundrette by Stair Four, tumble dryers run daily—please clean out the damp lint traps after every load.
+Officer: [[Q15]] For young children on rainy days, our Toy Lending Library lends wooden train tracks and books free for fortnightly checkouts.
+Officer: [[Q16]] When using underground bin chutes, flatten large cardboard boxes thinly first so jammed flaps do not block hatches.
+Officer: [[Q17]] On alternate Tuesday evenings, English-practice Tea Circles meet in Cedar Sunroom for accompanying partners.
+Officer: [[Q18]] Check our green Compost Exchange Box outdoors: trade kitchen fruit peels for fresh mint or thyme twigs.
+Officer: [[Q19]] If delivery drivers miss your flat, scan your code at Smart-Parcel Wall Lockers beside Main Gate Arch.
+Officer: [[Q20]] Pick up illustrated radiator pocket guides stacked beside Porter Mail Slot Two.`,
         questions: [
           {
             id: 'cd_listening_m2_lq11',
@@ -726,18 +726,18 @@ Officer: [[Q20]] Pick up illustrated radiator-bleeding pocket guides neatly stac
           'Building engineering postgraduates Maya and Isaac discuss floor-impact noise damping across cross-laminated timber halls with Dr. Singh.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Timber Acoustics Seminar]
-Dr. Singh: Come in Maya and Isaac. Did living inside the new Cross-Laminated Timber dormitory expose real acoustic trade-offs versus old brick halls?
-Maya: [[Q21]] Dramatic findings! Exposed honey-pine timber beams warmed room ambiance beautifully and sequestered carbon cleanly, yet light rigid pine slabs transmitted heavy heel thuds straight down into ceilings below like booming drumheads!
-Isaac: [[Q22]] Standard laboratory tapping machines caught high-pitched heel clicks nicely, yet utterly missed annoying eighty-hertz bass thumps caused by barefoot dorm residents padding softly across rooms at two in the morning!
-Dr. Singh: Famous low-frequency timber weakness! Did pouring three-centimetre dry silica sand screed over floating neoprene mats silence thumping footsteps cheaply?
-Maya: [[Q23]] Stunning improvement—heavy dry sand beds damped booming fifty-hertz resonances by eleven decibels instantly while remaining wholly dry and removable for future building disassembly!
-Dr. Singh: [[Q24]] Smart circular engineering! How did you isolate genuine ceiling thumps from exterior late-night courtyard laughter on bathroom ventilation logs? We paired synchronized indoor floor accelerometers directly against outdoor courtyard window mics, trimming external crowd transients automatically in MATLAB!
-Isaac: [[Q25]] One unexpected human discovery popped up inside occupant diaries: students forgave quiet audible footsteps swiftly whenever hallway chatter sounded soft and warm, yet went crazy over sharp erratic fridge motor rattles humming through shared timber kitchen spines!
-Dr. Singh: [[Q26]] Crucial distinction between predictable intermittent footsteps versus continuous low tonal hum—highlight appliance isolation pads inside Chapter Five recommendations!
-Maya: [[Q27]] Speaking of kitchen plumbing, plastic PVC waste drain pipes hidden behind pale pine cupboard fronts hissed loudly during midnight showers until plumbers wrapped pipes cleanly inside heavy mass-loaded vinyl sleeves!
-Dr. Singh: [[Q28]] Note mass-loaded vinyl retrofit thickness neatly in Table Three so estate surveyors budget upgrades accurately across Phase Two blocks!
-Isaac: [[Q29]] For Thursday’s Structural Timber Colloquium, should we present full floor structural span blueprints or play synthesized thump audio comparisons?
-Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare CLT floors beside sand-screed mockups—engineers remember visceral chest-thump differences permanently!`,
+Dr. Singh: Come in Maya and Isaac. Did living in the new timber dormitory show acoustic differences from brick halls?
+Maya: [[Q21]] Yes. Exposed pine beams looked warm and stored carbon, yet rigid timber ceilings carried footsteps downward like booming drumheads.
+Isaac: [[Q22]] Standard tapping tests caught sharp heel clicks, yet missed low eighty-hertz bass thumps from barefoot residents walking at night.
+Dr. Singh: Did pouring three-centimetre dry silica sand over mats reduce the floor noise?
+Maya: [[Q23]] Definitely—the dry sand layer dropped fifty-hertz boom by eleven decibels while staying easy to remove later.
+Dr. Singh: [[Q24]] How did you filter out loud courtyard laughter from your floor microphone logs? We matched indoor floor sensors against outdoor mics and trimmed crowd noise automatically in MATLAB.
+Isaac: [[Q25]] Occupant diaries also revealed a surprise: students tolerated soft footsteps well, yet hated steady vibrating noise from kitchen fridge motors.
+Dr. Singh: [[Q26]] Good finding—recommend rubber appliance isolation pads in Chapter Five.
+Maya: [[Q27]] Plastic PVC bathroom drain pipes also hissed loudly during showers until plumbers wrapped them in heavy mass-loaded vinyl sleeves.
+Dr. Singh: [[Q28]] List the vinyl sleeve thickness in Table Three so estate surveyors can price Phase Two upgrades accurately.
+Isaac: [[Q29]] For Thursday’s Structural Timber Colloquium, should we show blueprints or play sound samples?
+Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare timber and sand-damped floors—people notice that bass contrast immediately.`,
         questions: [
           {
             id: 'cd_listening_m2_lq21',
@@ -840,17 +840,17 @@ Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare CLT fl
           'A physical oceanographer delivers a formal lecture explaining why deep seawater carries whale calls and acoustic telemetry cleanly across entire ocean basins.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Ocean Acoustics Lecture]
-Lecturer: Beneath crashing waves, murky sunlight dies away completely within two hundred vertical metres—turning Earth’s vast ocean basins permanently dark while turning acoustic sound waves into Nature’s premier underwater superhighway!
-Lecturer: [[Q31]] Unlike sunlight photons absorbed rapidly by seawater plankton, pressure sound waves travel nearly five times faster through liquid ocean—racing at fifteen hundred metres per second compared to sluggish air!
-Lecturer: [[Q32]] Remarkably, seawater acoustic velocity bends gently along two competing physical levers: scorching sunlit surface warmth accelerates sound briskly downward, whereas crushing deep abyssal water pressure squeezes sound back upward briskly near ocean floors!
-Lecturer: [[Q33]] Right between sunny warmth above and freezing crushing depths below sits a magic minimum-speed horizontal corridor around one thousand metres deep—discovered during 1944 by oceanographer Maurice Ewing as the SOFAR sound channel!
-Lecturer: [[Q34]] Inside that SOFAR duct, escaping sound rays bend continuously back inward whenever grazing warmer roofs or denser deep basements—acting cleanly like optical glass fibre cables guiding whisper pings twenty thousand kilometres across oceans without hitting rocky beds!
-Lecturer: [[Q35]] Baleen fin and blue whales exploited this astonishing acoustic physics millions of years ahead of naval submarines—dropping booming twenty-hertz bass pulses straight down ocean channels to coordinate seasonal migrations half a hemisphere apart!
-Lecturer: [[Q36]] Sadly, giant steel container freighters turning humming propellers relentlessly across shipping lanes flood precisely those same low frequencies between ten and one hundred hertz—shrinking modern baleen whale calling territory by eighty percent since 1950!
-Lecturer: [[Q37]] Crucially, oceanographers measure underwater climate warming directly through acoustic tomography: because warmer water speeds acoustic travel time measurably faster, timing crisp subsea sound beacons across Pacific trenches tracks deep-sea temperature rise effortlessly!
-Lecturer: [[Q38]] Even underwater seismic hydrophone arrays originally built covertly for submarine defense now save marine wildlife smoothly—recording distant undersea volcanic eruptions and illegal dynamite reef blasts automatically in real time!
-Lecturer: [[Q39]] Hopeful engineering redesigns already curb shipping roar: reshaping streamlined five-blade propeller tips slashes damaging vacuum cavitation bubble explosions while saving container fleets twelve percent bunker diesel simultaneously!
-Lecturer: [[Q40]] Protecting oceanic acoustic stillness therefore safeguards marine migration highways just as urgently as stopping coastal plastic nets or industrial thermal warming.`,
+Lecturer: Beneath ocean waves, sunlight fades away within two hundred metres, making sound waves the main highway for underwater communication.
+Lecturer: [[Q31]] Unlike sunlight absorbed quickly by plankton, sound waves move five times faster in ocean water—traveling at fifteen hundred metres per second.
+Lecturer: [[Q32]] Underwater sound speed shifts along two levers: warm surface water bends rays downward, while deep water pressure pushes sound upward again.
+Lecturer: [[Q33]] Between warm surface layers and cold deep water lies a natural minimum-speed channel around one thousand metres deep called the SOFAR channel.
+Lecturer: [[Q34]] Inside the SOFAR channel, sound rays bend continuously inward, acting like glass fibre cables carrying faint signals twenty thousand kilometres across oceans.
+Lecturer: [[Q35]] Fin and blue whales used this physics long before submarines—sending twenty-hertz bass calls across whole hemispheres.
+Lecturer: [[Q36]] Sadly, giant cargo ship propellers fill those same low frequencies, shrinking whale calling territory by eighty percent since 1950.
+Lecturer: [[Q37]] Oceanographers also measure deep climate warming with sound: because warmer water speeds signals up, acoustic timing tracks deep temperature rise cleanly.
+Lecturer: [[Q38]] Even hydrophone arrays originally built for submarine tracking now detect undersea volcanic eruptions and illegal dynamite blasts automatically.
+Lecturer: [[Q39]] New five-blade ship propellers lower engine noise by reducing vacuum cavitation bubbles while cutting bunker diesel use by twelve percent.
+Lecturer: [[Q40]] Protecting quiet seas therefore guards essential marine migration highways alongside stopping ocean plastic and warming.`,
         questions: [
           {
             id: 'cd_listening_m2_lq31',
@@ -974,17 +974,17 @@ Lecturer: [[Q40]] Protecting oceanic acoustic stillness therefore safeguards mar
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Regional Transport Travel Inquiries]
 Clerk: Good morning, Coast & Valley Transport Enquiries, Dylan speaking. How can I help?
-Traveler: Hello Dylan, I am planning a scenic day loop out toward Harbour Island next Sunday using train, rural hopper bus, and car ferry—could I confirm combined passes?
-Clerk: [[Q1]] Gladly! Let me pull up your itinerary sheet—may I take your surname? Yes, it is Holloway, spelled H-O-L-L-O-W-A-Y.
-Clerk: [[Q2]] Got you cleanly, Holloway! Our combined Sunday "Sea-Link Explorer" rover pass covers unlimited coastal trains, valley buses, and passenger ferry decks all day for nineteen pounds fifty!
-Traveler: [[Q3]] Nineteen fifty covers everything? Even the open timber foot-passenger ferry crossing Sandy Sound? Yes, though carrying an un-folded bicycle onto deck space adds a three-pound deck luggage token bought at the pier turnstile!
-Traveler: [[Q4]] Easy! What time does Sunday’s earliest rail-connect bus leave Platform Six outside Westgate Rail Terminus? Wait—on normal weekdays it leaves at 08:20, yet Sunday winter timetable pushes Route 71 first departure back to 09:10 cleanly!
-Traveler: [[Q5]] Glad I checked! Where should we wait near Harbour Quay if sudden rain delays the afternoon return ferry past five? Step inside the glazed Oak Pier Waiting Shelter right beside Lighthouse Cafe—live orange text screens announce any harbour fog delays promptly!
-Clerk: [[Q6]] Also, are guide dogs and foldable shopping trolleys permitted cleanly aboard Route 71 rural minibuses? Both travel free every trip, though narrow coach aisles restrict rigid hard surfboards or bulky petrol lawn cans!
-Traveler: [[Q7]] Understood! Can mobile QR passes scan straight off tablet glass screens onto old rural bus ticket boxes without patchy village signal? Save downloaded PDF passes into offline phone wallets BEFORE leaving town—coastal cliffs north of Sandy Sound drop mobile cellular masts!
-Clerk: [[Q8]] Wise tech reminder! Wait—does the nineteen-fifty Explorer pass stay valid back on late evening commuter trains stopping past ten? Covers every regional diesel train until the final 23:15 coast express cleanly!
-Traveler: [[Q9]] Wait—my teenage niece aged fifteen might tag along too; what age qualifies for half-price youth explorer discounts? Youth Explorer passes cover riders aged five through seventeen cleanly for nine pounds seventy-five!
-Clerk: [[Q10]] Let me reserve two Explorer rover vouchers for Sunday pickup at Westgate Kiosk Three quoting Travel Ref PT-519!`,
+Traveler: Hello Dylan, I am planning a Sunday day loop to Harbour Island by train, bus, and ferry.
+Clerk: [[Q1]] Happy to help! May I take your surname first? Yes, it is Holloway, spelled H-O-L-L-O-W-A-Y.
+Clerk: [[Q2]] Thank you. Our Sunday "Sea-Link Explorer" pass covers trains, valley buses, and passenger ferries all day for nineteen pounds fifty.
+Traveler: [[Q3]] Does it cover the foot-passenger ferry over Sandy Sound? Yes, and bringing an un-folded bicycle onto the ferry adds a three-pound deck token.
+Traveler: [[Q4]] What time does Sunday’s first bus leave Platform Six at Westgate Terminus? Usually weekdays run at 08:20, though Sunday Route 71 starts at 09:10.
+Traveler: [[Q5]] Where can we wait if rain delays the afternoon ferry? Wait inside the Oak Pier shelter beside Lighthouse Cafe, where screens post live updates.
+Clerk: [[Q6]] Are shopping trolleys and guide dogs allowed on Route 71 buses? Both ride free, while rigid surfboards and petrol containers are banned.
+Traveler: [[Q7]] Can mobile QR passes scan without mobile signal? Please download passes offline beforehand because coastal cliffs past Sandy Sound drop phone signal.
+Clerk: [[Q8]] Does the Explorer pass stay valid on late evening trains? Yes, it covers every regional train until the final 23:15 coast express.
+Traveler: [[Q9]] Does my fifteen-year-old niece get a youth discount? Yes, Youth Explorer passes cover ages five through seventeen for nine pounds seventy-five.
+Clerk: [[Q10]] Let me hold two Sunday passes at Westgate Kiosk Three under Travel Ref PT-519.`,
         questions: [
           {
             id: 'cd_listening_m3_lq1',
@@ -1087,17 +1087,17 @@ Clerk: [[Q10]] Let me reserve two Explorer rover vouchers for Sunday pickup at W
           'A power plant guide introduces engineering tourists around hot-brine wellheads, turbine halls, and district heating heat-exchangers.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Geothermal Plant Public Tour]
-Guide: Welcome engineering visitors to Redstone Deep Geothermal Generating Station! Slip crisp yellow helmets tightly before stepping past double airlock doors into our main turbine yard!
-Guide: [[Q11]] Beneath our steel boots, twin precision directional boreholes plunge nearly four point five kilometres straight down into fractured warm Triassic granite crust—producing steady clean heat rain, frost, or windless fog!
-Guide: [[Q12]] Walk cleanly inside green walkway lines beside Pipe Loop A: superheated mineral brine rises roaring past two hundred degrees under intense hydrostatic head pressure—never crack red flange bolts!
-Guide: [[Q13]] Because deep subterranean groundwater carries fierce dissolved corrosive salts and trace sulfur fumes, volcanic brine NEVER touches shiny delicate brass turbine spinning fins directly!
-Guide: [[Q14]] Instead, gleaming titanium plate heat-exchangers instantly pass geothermal warmth into clean sealed organic pentane vapor inside a closed secondary turbine cycle called a binary power plant!
-Guide: [[Q15]] Glance outside through north yard glass toward our green district heating pumping bay: leftover lukewarm sixty-degree exhaust water travels calmly underneath municipal tarmac warming fourteen hundred nearby council apartments and greenhouse tomatoes virtually carbon-free!
-Guide: [[Q16]] Notice why zero tall plumes of white cloud billow continuously across our yard roof like older volcanic steam geysers: cooled spent brine injects cleanly straight back underground via Borehole Two!
-Guide: [[Q17]] Reinjecting cool water three kilometres away maintains stable subterranean rock pressure cleanly while stopping salty waste streams polluting salmon rivers!
-Guide: [[Q18]] Check mandatory acoustic ear protection clips pinned beside Turbine Bay Doors: shrill turbine gear whine peaks past eighty-eight decibels indoors—insert foam earplugs firmly throughout Balcony Walkthrough Two!
-Guide: [[Q19]] Remember strict pacemaker and smartcard metal-detector checks inside Central Control Room C where dense magnetic generator coils spin rapidly!
-Guide: [[Q20]] Return yellow helmets onto Rack Four before receiving free hot roasted coffee inside the Visitors’ Observation Porch!`,
+Guide: Welcome to Redstone Geothermal Power Station! Please put on yellow safety helmets before entering our turbine yard.
+Guide: [[Q11]] Below us, two deep boreholes reach four point five kilometres into fractured Triassic granite to supply steady heat year-round.
+Guide: [[Q12]] Walk inside the green floor lines along Pipe Loop A, where underground brine rises past two hundred degrees under high pressure.
+Guide: [[Q13]] Because deep rock water carries harsh dissolved salts, hot volcanic brine never touches the brass turbine fins directly.
+Guide: [[Q14]] Titanium heat-exchangers pass that thermal warmth into clean sealed organic vapor inside a closed secondary turbine cycle.
+Guide: [[Q15]] Out through north windows, sixty-degree exhaust water pipes under roads to warm fourteen hundred local homes and greenhouse tomatoes.
+Guide: [[Q16]] Notice our yard roof releases no tall steam clouds: cooled brine injects smoothly straight back underground via Borehole Two.
+Guide: [[Q17]] Returning cool water three kilometres away keeps underground pressure steady and protects local salmon rivers.
+Guide: [[Q18]] Check ear protection beside the Turbine Bay Doors: indoor gear whine reaches eighty-eight decibels, so wear foam plugs inside.
+Guide: [[Q19]] Remember metal-detector checks before Control Room C where strong magnetic generator coils spin rapidly.
+Guide: [[Q20]] Leave yellow helmets on Rack Four before collecting free hot coffee at the Visitors’ Porch.`,
         questions: [
           {
             id: 'cd_listening_m3_lq11',
@@ -1200,19 +1200,19 @@ Guide: [[Q20]] Return yellow helmets onto Rack Four before receiving free hot ro
           'Energy policy students Ava and Leo review survey reactions toward geothermal district heating pipes with supervisor Prof. Nair.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: District Heating Adoption Seminar]
-Prof. Nair: Come in Ava and Leo. Why did barely forty percent of eligible village stone cottages hook onto clean municipal geothermal district heat pipes during Phase One?
-Ava: [[Q21]] Financial cash shock upfront! Even with generous council boiler grants covering half the street trenching cost, elderly residents balked at tearing tidy flowered front rosebeds open for noisy mechanical diggers!
-Leo: [[Q22]] Worse still, confusing press rumours misled villagers into assuming lukewarm district heat delivered chilly baths compared to blasting red-hot gas combi boilers!
-Prof. Nair: Classic technical misconception! How did successful neighboring demonstration homes flip skeptical street attitudes quickly?
-Ava: [[Q23]] Opening three cheerful retrofitted cottage kitchens over snowy December Open-House Saturdays—letting neighbors feel toasty silent cast-iron radiators firsthand—tripled sign-ups straightaway!
-Prof. Nair: [[Q24]] Seeing beats spreadsheets effortlessly! Did small corner heat interface plate-boxes fit snugly beneath old Victorian pantry stairs without swallowing tight hallways? Mostly yes—compact slimline wall heat-units replaced chunky attic copper hot-water tanks, actually giving modest cottages extra airing-cupboard shelf space cleanly!
-Leo: [[Q25]] One genuine pricing complaint echoed loud across every focus group: fixed annual standing-charge service fees stayed stiff even when mindful frugal families turned radiators down low across warm March weeks!
-Prof. Nair: [[Q26]] Flag fixed-versus-volumetric tariff reform bluntly inside Policy Section Four—households reward tariffs mirroring actual conserved kilowatt usage visibly!
-Ava: [[Q27]] Another snag surfaced in older leaky terrace walls: switching cleanly to lower fifty-five-degree district water exposed undersized single-panel bedroom radiators unable to heat drafty uninsulated spare corners fast enough!
-Prof. Nair: [[Q28]] Emphasize pairing free home heat-loss radiator audits before linking pre-1920 solid brick homes onto mild geothermal water mains!
-Leo: For Friday’s Energy Economics Symposium poster, should we chart annual gas cost savings or dwell on street-disruption survey quotes?
-Prof. Nair: [[Q29]] Contrast the lifetime twenty-year bill drop clearly on the main chart!
-Leo: [[Q30]] Got it—plus one concise box detailing dustless directional street micro-trenching that saves front gardens completely!`,
+Prof. Nair: Come in Ava and Leo. Why did only forty percent of village cottages connect to municipal geothermal heating during Phase One?
+Ava: [[Q21]] Upfront disruption! Even with boiler grants covering half the cost, older homeowners hated digging up tidy front rosebeds for pipe trenches.
+Leo: [[Q22]] Also, misleading press stories made residents worry that mild district heat would give them chilly baths compared to gas boilers.
+Prof. Nair: How did neighboring demonstration homes change skeptical local opinions?
+Ava: [[Q23]] Opening three warm retrofitted cottage kitchens on December Open-House Saturdays tripled household sign-ups right away.
+Prof. Nair: [[Q24]] Did compact wall heat-exchangers fit under stairs without crowding halls? Yes—small boxes replaced bulky attic hot-water tanks cleanly.
+Leo: [[Q25]] One fair pricing complaint came up everywhere: fixed annual standing-charge fees stayed high even when families turned heat down in spring.
+Prof. Nair: [[Q26]] Recommend revising standing fees in Policy Section Four so tariffs match actual metered energy use.
+Ava: [[Q27]] Another snag showed up in old uninsulated rooms: running mild fifty-five-degree water meant undersized single-panel radiators could not warm drafty bedrooms.
+Prof. Nair: [[Q28]] Note the need for free home radiator audits before connecting pre-1920 solid brick cottages.
+Leo: For Friday’s symposium poster, should we chart savings or street survey quotes?
+Prof. Nair: [[Q29]] Chart the lifetime twenty-year bill drop clearly on the main graph.
+Leo: [[Q30]] Great—plus one small box explaining dustless street micro-trenching that leaves front gardens untouched.`,
         questions: [
           {
             id: 'cd_listening_m3_lq21',
@@ -1315,17 +1315,17 @@ Leo: [[Q30]] Got it—plus one concise box detailing dustless directional street
           'A geophysics professor lectures on how Enhanced Geothermal Systems unlock earth heat beneath ordinary continental cities far outside Iceland.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Geophysics & Deep Geothermal Engineering]
-Lecturer: Most students visualize geothermal electricity exclusively beside steaming Icelandic lava geysers or bubbling New Zealand mud pools—places where tectonic plates pull molten rock conveniently close beneath mossy turf!
-Lecturer: [[Q31]] Yet astonishingly, beneath virtually every flat quiet city from Paris to Melbourne, deep basement stone temperatures still march steadily hotter by twenty-five to thirty degrees with every downward vertical kilometre!
-Lecturer: [[Q32]] Why didn’t nineteenth-century industrial cities sink power wells everywhere cleanly? Ordinary continental deep granite stays stubbornly solid dry rock lacking natural porous underground aquifers to carry blazing warmth upstairs!
-Lecturer: [[Q33]] Consider Paris’s remarkable geological fluke first: since 1969, municipal engineers tapped warm seventy-degree natural Dogger limestone brine resting peacefully just eighteen hundred metres straight beneath southern apartment suburbs—warming half a million French homes silently today!
-Lecturer: [[Q34]] To bring steady geothermal kilowatts to dry impermeable basement cities elsewhere, engineers perfected Enhanced Geothermal Systems—EGS—pumping cold surface water gently downward to reopen hairline micro-cracks across hot dry subterranean rock!
-Lecturer: [[Q35]] Early Swiss urban EGS trials near Basel during 2006 triggered an unwelcome public tremor: high-pressure hydraulic rock splitting startled nervous residents with magnitude three-point-four earthquakes—forcing immediate project shutdowns!
-Lecturer: [[Q36]] Modern geophysical engineering learned hard lessons cleanly: contemporary multi-stage zoned stimulation monitors acoustic micro-crack needles instantaneously in real time, cutting fluid injection pressures swiftly milliseconds before noticeable ground quakes form!
-Lecturer: [[Q37]] Even bolder are next-generation closed-loop radiator tubes—drilling U-shaped twin steel pipelines looped hermetically through scorching three-kilometre rock beds, acting essentially like massive buried car radiators transferring pure heat cleanly without cracking open deep fault geology at all!
-Lecturer: [[Q38]] Remarkably, oil-and-gas directional rotary drillers bring ready precision steerable diamond drill bits straight into deep clean geothermal holes, slashing decades off costly aerospace learning curves!
-Lecturer: [[Q39]] Equally transformative is grid reliability: while snowy frozen calm January nights freeze wind turbines motionless and hide solar arrays, underground earth heat supplies unwavering steady baseload megawatts twenty-four hours daily!
-Lecturer: [[Q40]] Tapping quiet deep planetary warmth thus offers crowded cities compact invisible power plants sitting cleanly inside tiny suburban basketball-court footprints rather than sprawling across treasured farmland meadows.`,
+Lecturer: Many people associate geothermal energy solely with volcanic geysers or bubbling springs where molten rock rises near the ground.
+Lecturer: [[Q31]] Yet even under flat cities like Paris or Melbourne, deep rock temperatures still climb steadily by twenty-five to thirty degrees per downward kilometre.
+Lecturer: [[Q32]] Why didn’t old industrial cities tap that heat everywhere? Ordinary deep continental granite stays solid and dry, lacking porous underground aquifers to carry heat upward.
+Lecturer: [[Q33]] Consider Paris first: since 1969, city engineers have pumped seventy-degree Dogger limestone water from eighteen hundred metres deep to warm half a million homes.
+Lecturer: [[Q34]] To bring steady geothermal power to dry rock cities elsewhere, engineers use Enhanced Geothermal Systems—pumping cold water down to reopen tiny cracks in hot rock.
+Lecturer: [[Q35]] An early Swiss EGS project in Basel during 2006 caused minor magnitude three-point-four earthquakes, prompting local shutdowns.
+Lecturer: [[Q36]] Modern geophysical monitoring prevents quakes by tracking micro-cracks live and cutting pumping pressure milliseconds before tremors grow.
+Lecturer: [[Q37]] Newer closed-loop systems sink U-shaped steel pipes deep into hot stone, collecting pure heat like a buried radiator without splitting rock faults.
+Lecturer: [[Q38]] Oil and gas drillers contribute ready steerable diamond drill bits, speeding up deep geothermal drilling smoothly.
+Lecturer: [[Q39]] Unlike solar or wind power on calm frozen nights, deep earth heat supplies reliable baseload megawatts twenty-four hours daily.
+Lecturer: [[Q40]] Tapping deep planetary warmth lets crowded cities generate compact clean power beneath small urban sites rather than covering wide farmlands.`,
         questions: [
           {
             id: 'cd_listening_m3_lq31',
@@ -1448,18 +1448,18 @@ Lecturer: [[Q40]] Tapping quiet deep planetary warmth thus offers crowded cities
           'A retired mechanic calls the Severndale Preservation Railway volunteer secretary to join weekend carriage restoration and platform stewarding.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Heritage Railway Volunteer Desk]
-Secretary: Good morning, Severndale Steam Preservation Trust, Fiona speaking. How may I assist you?
-Applicant: Hello Fiona, I recently retired after thirty years machining diesels and would love to volunteer on weekend restoration carriages or ticket gates!
-Secretary: [[Q1]] Splendid—experienced metalhands are worth pure gold! Let me jot down your applicant record first: could you spell your surname? Yes, it is Calderwood, spelled C-A-L-D-E-R-W-O-O-D.
-Secretary: [[Q2]] Got you cleanly, Mr. Calderwood! New volunteers begin smoothly in one of two starter sections: Platform Passenger Hospitality or our busy Carriage & Wagon Paint Barn beside Bridgenorth Depot.
-Applicant: [[Q3]] Put me squarely in Carriage & Wagon Carpentry & Paint Barn if benches sit free! Easy slot—our restoration foreman runs Saturday working parties from nine sharp until half past four with complimentary hot mugs of tea at eleven!
-Applicant: [[Q4]] Do incoming volunteers pay an annual society trust subscription for public liability coverage? Standard working members pay twenty-six pounds annually, covering trust newsletters, museum admission, and workshop accident coverage!
-Secretary: [[Q5]] What protective workshop clothing must I bring on my very first Saturday shift? Please bring sturdy steel-toed work boots and tough navy cotton overalls—we supply wrap-around safety goggles, ear defenders, and heavy leather gauntlets inside lockers!
-Applicant: [[Q6]] Understood—steel caps and overalls ready. Are medical fitness certificates needed before working strictly on stationary grounded carriages rather than firing moving steam footplates? Ground paint-shed stewards face zero medical hoops—only volunteers stepping onto live coal fireboxes or signalbox levers pass triennial railway colour-vision eyesight checks!
-Secretary: [[Q7]] Good clarity! Where should weekend car volunteers park quietly outside visitor customer fields during busy steam gala weekends? Pass straight past public ticket gates into Crew Gravel Yard C behind the water tower—displaying your green volunteer dash pass!
-Applicant: [[Q8]] Do volunteer passes grant discounted travel rides to visiting grandchildren along the sixteen-mile valley line? Active volunteers logging twelve annual shifts unlock four complimentary return guest family tickets every summer season!
-Secretary: [[Q9]] Nifty family treat! One strict Heritage Depot Yard rule: never step casually across iron rails directly between coupled wooden coaches—always cross via the painted white timber bridge spanning Track Two!
-Applicant: [[Q10]] Crystal clear safety habit! Confirm my Saturday morning induction day referencing Trust Card HR-602.`,
+Secretary: Good morning, Severndale Steam Trust, Fiona speaking. How can I help?
+Applicant: Hello Fiona, I am a retired diesel machinist and would like to volunteer on weekends.
+Secretary: [[Q1]] Lovely! May I start with your surname? Yes, it is Calderwood, spelled C-A-L-D-E-R-W-O-O-D.
+Secretary: [[Q2]] Thank you. New volunteers pick between Platform Hospitality or our Carriage & Wagon Paint Barn beside Bridgenorth Depot.
+Applicant: [[Q3]] Put me in the Carriage Paint Barn! Saturday parties run from nine in the morning until half past four with free tea breaks.
+Applicant: [[Q4]] Is there an annual trust subscription fee for insurance? Working members pay twenty-six pounds yearly, covering newsletters and accident coverage.
+Secretary: [[Q5]] What protective clothing should I bring Saturday? Please bring steel-toed work boots and navy cotton overalls; we supply goggles and gloves.
+Applicant: [[Q6]] Do shed volunteers need medical exams? Only footplate crew and signalbox operators need triennial colour-vision eyesight checks.
+Secretary: [[Q7]] Where should volunteers park during busy steam galas? Use Crew Gravel Yard C right behind the water tower.
+Applicant: [[Q8]] Do volunteers earn free guest tickets? Logging twelve annual shifts earns four free return guest family tickets every summer.
+Secretary: [[Q9]] Please follow one key safety rule in the yard: cross live rails only via the white wooden bridge spanning Track Two.
+Applicant: [[Q10]] Understood! Please confirm my induction under Trust Card HR-602.`,
         questions: [
           {
             id: 'cd_listening_m4_lq1',
@@ -1562,17 +1562,17 @@ Applicant: [[Q10]] Crystal clear safety habit! Confirm my Saturday morning induc
           'A senior chief mechanical officer explains antique brass block-telegraph signalling, boiler coal care, and heritage safety to new trainees.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Steam Engine Shed Briefing]
-Officer: Welcome new apprentices onto our spotless red-brick Bridgenorth Engine Shed! Keep yellow safety vests zipped cleanly while coal locomotives simmer beside Inspection Pit Two!
-Officer: [[Q11]] Glance downward across Inspection Pit One: notice warm oil baths glistening underneath heavy steel coupling rods—fitters refill brass needle oilers hourly using heavy mineral steam oil so scorching journals never seize mid-grade!
-Officer: [[Q12]] Above us sits our restored 1904 Timber Signalbox—walk calmly up steep wooden treads remembering railway Golden Rule One: ONLY one moving steam locomotive ever occupies any single track block between green distant stations!
-Officer: [[Q13]] Signallers enforce absolute block separation using ornate mahogany brass bell-telegraph boxes plus locking heavy physical metal "Single-Line Token Staffs" passed hand-to-hand cleanly inside leather hoop pouches straight onto passing cab drivers!
-Officer: [[Q14]] Notice why antique mechanical signal arms hang downward only after clearing heavy cast-iron counterweights cleanly: if rusted wire cables snap violently during frost, counterweights automatically fling semaphore arms back onto red Horizontal STOP!
-Officer: [[Q15]] Behind the oil shop stands our stacked Coal Stage storing shimmering Welsh anthracite smokeless coal lumps—never scoop powdery wet garden slack, which smothers roaring fireboxes rapidly in grey ash!
-Officer: [[Q16]] Inside the Timber Upholstery Shop upstairs, skilled seamstresses hand-tuft durable authentic moquette wool seat velvet patterned precisely from 1952 archive swatch books rather than hot modern vinyl!
-Officer: [[Q17]] Beware walking swiftly past open locomotive cylinder exhaust cocks when engine drivers release warm condensed steam bursts sideways—hot white plumes hiss noisily at boot height!
-Officer: [[Q18]] Check our green painted water cranes guarding platform ends: municipal mains pipes fill overhead tank columns softly, dosed gently with softening chemicals preventing white calcium kettle scale fouling narrow copper boiler firetubes!
-Officer: [[Q19]] Remember tidy housekeeping inside shared restoration tool racks: dip wooden paintbrushes cleanly inside airtight linseed-oil jars rather than letting expensive natural hog bristles harden overnight!
-Officer: [[Q20]] Collect illustrated yard clearance whistles from Foreman Ben beside Steel Gate Five before heading back toward tea cabins!`,
+Officer: Welcome new trainees to Bridgenorth Engine Shed! Please keep your yellow vests zipped while walking near Pit Two.
+Officer: [[Q11]] Look into Inspection Pit One: fitters top up brass oilers every hour using heavy mineral steam oil so metal rods stay cool.
+Officer: [[Q12]] Above us sits our 1904 Signalbox—remember railway Golden Rule One: only one moving train occupies any track block between stations.
+Officer: [[Q13]] Signallers pass heavy metal token staffs hand-to-hand inside leather hoop pouches straight onto passing train drivers.
+Officer: [[Q14]] Notice the cast-iron counterweights on semaphore poles: if wire cables snap in frost, weights automatically return arms to horizontal STOP.
+Officer: [[Q15]] Behind the oil shop sits our Coal Stage storing clean smokeless coal lumps—never use powdery slack, which chokes fireboxes with ash.
+Officer: [[Q16]] Upstairs in the Upholstery Shop, seamstresses hand-tuft durable wool moquette seat fabric copied from 1952 patterns.
+Officer: [[Q17]] Stand clear of locomotive cylinder exhaust cocks—drivers blow out hot steam bursts sideways at boot height.
+Officer: [[Q18]] Green platform water cranes treat mains water with softeners to prevent white calcium scale inside narrow copper boiler tubes.
+Officer: [[Q19]] Keep restoration brushes clean by storing wooden bristles inside airtight linseed-oil jars overnight.
+Officer: [[Q20]] Collect yard whistles from Foreman Ben beside Steel Gate Five before walking to tea.`,
         questions: [
           {
             id: 'cd_listening_m4_lq11',
@@ -1675,18 +1675,18 @@ Officer: [[Q20]] Collect illustrated yard clearance whistles from Foreman Ben be
           'Economics students Zara and Theo evaluate local village shop spending driven by preserved steam branch trains with Dr. Grant.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Rural Tourism Economics Tutorial]
-Dr. Grant: Come in Zara and Theo. Did your summer passenger questionnaires confirm whether steam excursion riders spend real money inside rural valley shops?
-Zara: [[Q21]] Striking divide! Families stepping off standard excursion trains at Bridgenorth lingered three hours visiting independent bakeries and wool shops—yet coach-tour package riders shuffled straight off trains onto waiting motor coaches without buying a single postcard!
-Theo: [[Q22]] Also, shopkeepers beside tiny flag-stop countryside halts reported virtually zero weekday uplift until the trust printed walking loop maps connecting stations cleanly to riverside woodland tea barns!
-Dr. Grant: Crucial spatial link between stops and strolls! Did seasonal winter Santa Specials generate disproportionate annual ticket cash?
-Zara: [[Q23]] Overwhelmingly yes—four festive December weeks brought thirty-eight percent of total heritage trust cash reserves, funding boiler tube overhauls smoothly through quiet misty February workshops!
-Dr. Grant: [[Q24]] Vital cashflow buffer! How did you prevent double-counting souvenir spending across repeat enthusiast families riding monthly galas? We added unique household postcode plus visit-frequency weighting filters before multiplying annual regional economic impact!
-Theo: [[Q25]] One urgent succession threat alarmed railway directors during open interviews: average skilled volunteer boiler welder age climbed past sixty-seven while local college engineering apprentices flocked away toward digital IT firms!
-Dr. Grant: [[Q26]] Highlight paid accredited heritage welding apprenticeships loudly inside Chapter Six rather than framing volunteer recruitment purely around nostalgic hobbyists!
-Zara: [[Q27]] Another headache squeezed coal budgets abruptly: closing traditional domestic coal seams forced lines to import high-cost foreign Polish steam coal by heavy container lorry, tripling fuel invoices overnight!
-Dr. Grant: [[Q28]] Note trial evaluations burning compressed waste biomass briquettes cleanly beside coal cost sensitivity bars inside Table Four!
-Theo: [[Q29]] For Friday’s Rural Council Tourism Committee presentation, should we display track mileage maps or contrast independent shop tills on gala days?
-Dr. Grant: [[Q30]] Present anonymized village bakery till jumps on steam weekends—local councilors grant station footpath funding immediately when Main Street shopkeepers smile!`,
+Dr. Grant: Come in Zara and Theo. Did your summer surveys prove steam train visitors spend money in local valley shops?
+Zara: [[Q21]] Huge split! Independent riders at Bridgenorth lingered three hours visiting town bakeries and shops, whereas package coach-tour groups boarded buses straight away.
+Theo: [[Q22]] Tiny countryside stops saw little spending until the trust printed walking loop maps linking platforms to woodland tea barns.
+Dr. Grant: Nice geographic link. Did festive winter Santa trains generate major yearly funds?
+Zara: [[Q23]] Yes—four December weeks brought thirty-eight percent of annual cash reserves, paying for winter boiler repairs cleanly.
+Dr. Grant: [[Q24]] How did you avoid double-counting repeat fans attending monthly galas? We filtered tallies using household postcode and visit-frequency weights.
+Theo: [[Q25]] Directors worried about succession too: average volunteer welder age reached sixty-seven while younger trainees chose digital IT jobs.
+Dr. Grant: [[Q26]] Recommend paid accredited welding apprenticeships clearly in Chapter Six.
+Zara: [[Q27]] Fuel bills also jumped sharply: domestic mine closures forced lines to import pricey Polish steam coal by truck.
+Dr. Grant: [[Q28]] Add trials comparing compressed biomass briquettes beside coal costs in Table Four.
+Theo: [[Q29]] For Friday’s Rural Council Tourism Committee talk, should we display track maps or shop tills?
+Dr. Grant: [[Q30]] Show Main Street bakery till jumps on steam weekends—councilors back station footpath grants fast when shopkeepers prosper.`,
         questions: [
           {
             id: 'cd_listening_m4_lq21',
@@ -1789,17 +1789,17 @@ Dr. Grant: [[Q30]] Present anonymized village bakery till jumps on steam weekend
           'A polar history lecturer examines how Scott and Shackleton balanced harrowing geographical races alongside pioneering Antarctic meteorology and glacier science.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Antarctic Polar Expedition Lecture]
-Lecturer: Popular cinema celebrates Edwardian Antarctic explorers almost exclusively as frozen bearded adventurers marching gallantly across blank ice fields toward the South Pole—yet their ships sailed equally as floating research laboratories!
-Lecturer: [[Q31]] When Robert Falcon Scott’s wooden barque Discovery wintered inside McMurdo Sound during 1902, naval officers hauled delicate brass barographs, tide gauges, and moored magnetic variometers onto barren volcanic basalt beaches!
-Lecturer: [[Q32]] Remarkably, polar meteorologist George Simpson kept continuous spinning clockwork anemometers logging blizzards cleanly at minus forty-five Celsius simply by bathing delicate gears inside non-freezing kerosene oil!
-Lecturer: [[Q33]] Notice also an astonishing 1911 mid-winter trek often hailed as Earth’s hardest zoological mission: three weary expedition scientists walked sixty miles through pitch-black minus-sixty polar winter darkness solely to collect three unhatched Emperor penguin eggs from Cape Crozier!
-Lecturer: [[Q34]] Why risk triple frostbite over penguin eggs? Biologists mistakenly hoped reptile-to-bird evolutionary clues slept tucked inside unincubated penguin embryos—nearly costing Apsley Cherry-Garrard every tooth chattering out inside blown-away canvas tents!
-Lecturer: [[Q35]] Equally tragic irony sealed Scott’s famous returning sledge party in 1912: starving just eleven miles short of One Ton Food Depot, exhausted men dragged sixteen heavy kilograms of fossil Glossopteris seed-fern coal boulders cleanly right to their final tent!
-Lecturer: [[Q36]] Those jagged black Glossopteris leaf rocks hauled on dying backs proved dramatically afterwards that frozen Antarctica once cradled lush mild temperate swamps connected smoothly across ancient Gondwana supercontinents!
-Lecturer: [[Q37]] Logistic failures taught harsh dietary lessons too: canned ship pemmican boiled meats stripped natural fresh vitamin C out cleanly—exposing sledgers gradually to bleeding gum scurvy whenever rare fresh seal steaks ran dry inland!
-Lecturer: [[Q38]] Similarly, early expedition wool tweed coats soaked swiftly in heavy snow blizzards, freezing solid like tin armour until Norwegian explorer Roald Amundsen adopted airy loose Inuit caribou reindeer parkas venting sweaty body vapor freely outdoors!
-Lecturer: [[Q39]] Astonishingly, original glass weather thermometers and handwritten sea-ice logbooks recovered intact inside Cape Evans wooden huts help modern climate oceanographers extend Ross Sea melting baselines cleanly back past 1901!
-Lecturer: [[Q40]] Heroic-era polar expeditions thus leave an enduring dual legacy: sobering logistical humility in deadly frost paired alongside priceless century-old planetary baseline science!`,
+Lecturer: Popular books paint Edwardian Antarctic explorers simply as adventurers racing for the South Pole, yet their teams also ran important scientific laboratories.
+Lecturer: [[Q31]] When Robert Falcon Scott’s ship Discovery wintered in McMurdo Sound during 1902, officers set up barographs, tide gauges, and magnetic meters on shore.
+Lecturer: [[Q32]] Meteorologist George Simpson kept clockwork wind gauges turning smoothly at minus forty-five Celsius by bathing gears inside non-freezing kerosene oil.
+Lecturer: [[Q33]] In 1911, three scientists walked sixty miles in pitch-dark winter cold purely to collect three unhatched Emperor penguin eggs from Cape Crozier.
+Lecturer: [[Q34]] Why take that risk? Biologists mistakenly thought unhatched penguin embryos might reveal evolutionary links between reptiles and birds.
+Lecturer: [[Q35]] In 1912, Scott’s starving sledge party still hauled sixteen kilograms of heavy coal plant fossils all the way to their last camp.
+Lecturer: [[Q36]] Those ancient leaf fossils later proved frozen Antarctica once hosted mild forests linked across the supercontinent Gondwana.
+Lecturer: [[Q37]] Nutrition gaps hurt crews too: boiled tinned meats lacked vitamin C, triggering scurvy whenever fresh seal steaks ran out inland.
+Lecturer: [[Q38]] Heavy wool coats froze solid in blizzards, while Roald Amundsen succeeded using loose caribou reindeer parkas that vented body sweat.
+Lecturer: [[Q39]] Thermometers and logbooks saved inside Cape Evans huts still help modern scientists trace sea-ice melting records back past 1901.
+Lecturer: [[Q40]] Heroic-era polar expeditions therefore combine tough survival lessons with priceless century-old planetary baseline science.`,
         questions: [
           {
             id: 'cd_listening_m4_lq31',
@@ -1922,18 +1922,18 @@ Lecturer: [[Q40]] Heroic-era polar expeditions thus leave an enduring dual legac
           'A master’s engineering student calls the Campus Academic Language Clinic secretary to register for thesis proofreading workshops and speaking drop-ins.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Campus Language Clinic Desk]
-Advisor: Good morning, Academic English & Language Support Clinic, Hannah speaking. How may I assist?
-Student: Hi Hannah, I started my structural engineering dissertation this month and want to register for academic seminar fluency clinics plus pronunciation coaching.
-Advisor: [[Q1]] Gladly! Let me create a clinic profile first—could you spell your surname? Yes, it is Takahashi, spelled T-A-K-A-H-A-S-H-I.
-Advisor: [[Q2]] Thank you, Ms. Takahashi! Every full-time postgraduate qualifies free for up to six individual thirty-minute diagnostic consultations every taught semester!
-Student: [[Q3]] Free? Brilliant! What about weekly evening group workshops polishing academic hedging verbs and literature synthesis? Our popular Wednesday evening Academic Writing Salon meets inside Arts Wing Seminar 204 from five thirty to seven!
-Student: [[Q4]] Perfect window after studio! Do learners bring printed paper essay pages to individual speaking appointments, or screen drafts digitally? Email up to six hundred sample words twenty-four hours prior so tutors spot recurring passive-voice or preposition habits beforehand!
-Advisor: [[Q5]] Nice structured setup! Also, I struggle catching rapid British idiomatic jokes during lab group coffee chats—do clinics run informal listening speed workshops? Yes! Our Friday Lunchtime Regional Accents & Idiom Studio helps newcomers decode Yorkshire, Scottish, and fast everyday phrasing comfortably over herbal tea!
-Student: [[Q6]] Count me in for Fridays! Wait—what if a student misses a booked one-on-one tutorial without alerting staff? Remember our fair booking clause: two consecutive uncancelled no-shows pause self-booking privileges automatically for fourteen days so peers never lose scarce chairs!
-Advisor: [[Q7]] Fair rule. Do language clinic tutors sign official English proficiency waivers needed for PhD scholarships? No—clinics offer non-credit developmental support strictly rather than certified exam exemptions or visa assessment certificates!
-Student: [[Q8]] Got it. Also, where can I check out self-study phonetic accent CDs or quiet bilingual technical dictionaries? Borrow graded engineering glossaries right inside our clinic landing nook beside Blue Lockers Three using ordinary student library cards!
-Advisor: [[Q9]] Should anyone want peer grammar buddies between workshops, pin yellow index contact notes onto our Exchange Match Board beside Vending Corner South!
-Student: [[Q10]] Thanks Hannah! Confirm my Wednesday evening slot referencing Clinic Booking ID LC-715.`,
+Advisor: Good morning, Academic Language Support Clinic, Hannah speaking. How can I help?
+Student: Hi Hannah, I started my engineering dissertation and want to join speaking workshops and thesis clinics.
+Advisor: [[Q1]] Happy to help! Could you spell your surname first? Yes, it is Takahashi, spelled T-A-K-A-H-A-S-H-I.
+Advisor: [[Q2]] Thank you. Full-time postgraduates qualify free for up to six thirty-minute diagnostic consultations every semester.
+Student: [[Q3]] What about weekly group writing workshops? Our Wednesday evening Academic Writing Salon meets in Arts Wing Seminar 204 from five thirty.
+Student: [[Q4]] Should I bring paper pages or email drafts? Please email up to six hundred sample words twenty-four hours prior so tutors review habits beforehand.
+Advisor: [[Q5]] Do clinics help with fast informal campus English? Yes, our Friday Lunchtime Regional Accents & Idiom Studio explains local phrases over tea.
+Student: [[Q6]] What happens if someone misses a booked appointment? Two consecutive uncancelled no-shows pause self-booking privileges for fourteen days.
+Advisor: [[Q7]] Can clinic tutors sign English proficiency waivers for PhD scholarships? No, clinics provide developmental help strictly, not certified waivers or visa certificates.
+Student: [[Q8]] How can I borrow bilingual technical dictionaries? Check out engineering glossaries beside Blue Lockers Three using standard student library cards.
+Advisor: [[Q9]] Looking for a peer grammar partner? Pin yellow contact cards onto the Exchange Match Board beside Vending Corner South.
+Student: [[Q10]] Thanks! Confirm my Wednesday slot under Clinic Booking ID LC-715.`,
         questions: [
           {
             id: 'cd_listening_m5_lq1',
@@ -2036,17 +2036,17 @@ Student: [[Q10]] Thanks Hannah! Confirm my Wednesday evening slot referencing Cl
           'A senior speech coach introduces newcomers to sound-booth equipment, breathing posture stations, and oral presentation rehearsal rooms.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Speech Studio Orientation]
-Coach: Welcome inside the Campus Speech & Pronunciation Conservatory! Whether preparing crisp viva examinations or tackling everyday confidence, explore five specialist stations open freely weekdays.
-Coach: [[Q11]] Walking past foyer plants reveals Sound Mirrors A through C—acoustic curving Perspex domes letting speakers listen cleanly back to authentic throat vocal resonance rather than distorted internal jaw bone vibrations!
-Coach: [[Q12]] Inside adjoining Pitch Curve Station Two, laptops graph real-time vocal melody lines onto bright blue curves so learners practice steady warm downward statement intonation rather than nervous upward inflections!
-Coach: [[Q13]] Notice green cushioned yoga mats stored cleanly beside Cabinet D: oral coaches lead morning diaphragmatic breathing drills helping hurried presenters drop raised tight shoulders before facing terrifying lecture juries!
-Coach: [[Q14]] On Tuesday afternoons at three sharp, volunteer drama seniors facilitate playful tongue-twister vowel gyms untangling crisp minimal English distinctions like "ship" versus "sheep" without awkward lecturing!
-Coach: [[Q15]] Behind frosted glass sits Presentation Rehearsal Theater Eight equipped with authentic podium lights, slide remote clickers, and timed amber warning clocks flashing gently at minute nine!
-Coach: [[Q16]] Remember strict digital cleanliness whenever borrowing shared tabletop studio headsets: peel fresh blue single-use hygienic fabric ear covers off dispenser rolls before dropping phones into trays!
-Coach: [[Q17]] Never leave chewing gum or rattling hard mints inside vocal checkups—whispered dry clicking sounds roar loudly through ultra-sensitive studio condenser diaphragms!
-Coach: [[Q18]] Check our monthly "Three-Minute Thesis Lightning Challenge" board by Coffee Alcove Four: brave scientists earn fifty-pound book tokens simplifying dense jargon clearly onto lay ears!
-Coach: [[Q19]] If any computer microphone meter freezes muted abruptly mid-drill, toggle the small brushed aluminium mute switch tucked underneath desk monitors rather than yanking thick braided USB cables!
-Coach: [[Q20]] Pick up pocket phonemic vowel chart magnets neatly beside Wooden Coat Shelf One!`,
+Coach: Welcome to the Campus Speech Conservatory! Explore five specialist stations open weekdays to build clear confident speaking.
+Coach: [[Q11]] First, Sound Mirrors A through C curve gently so speakers hear true voice tone without distorted internal jaw bone vibrations.
+Coach: [[Q12]] Inside Pitch Curve Station Two, laptops trace vocal melodies in blue so learners practice calm downward intonation and drop nervous upward inflections.
+Coach: [[Q13]] Notice green yoga mats beside Cabinet D: coaches run morning diaphragmatic breathing drills to relax shoulders before presentations.
+Coach: [[Q14]] On Tuesday afternoons at three sharp, drama seniors lead tongue-twister vowel groups sorting pairs like "ship" and "sheep" smoothly.
+Coach: [[Q15]] Behind glass sits Theater Eight with real podium lights, clickers, and timed amber warning clocks flashing gently at minute nine.
+Coach: [[Q16]] For studio hygiene with shared headsets, please put fresh single-use blue ear covers over cushions before placing phones in trays.
+Coach: [[Q17]] Never bring chewing gum or rattling hard mints into recording booths—clicking noises roar through studio microphones.
+Coach: [[Q18]] Check our monthly "Three-Minute Thesis Challenge" board by Coffee Alcove Four: winners earn fifty-pound book tokens.
+Coach: [[Q19]] If a microphone meter freezes muted mid-session, simply toggle the small brushed aluminium mute switch underneath the monitor.
+Coach: [[Q20]] Pick up pocket phonemic vowel magnets beside Wooden Coat Shelf One before you leave.`,
         questions: [
           {
             id: 'cd_listening_m5_lq11',
@@ -2149,18 +2149,18 @@ Coach: [[Q20]] Pick up pocket phonemic vowel chart magnets neatly beside Wooden 
           'Education postgraduates Nadia and Ben discuss university lecture note-taking habits across international cohorts with Prof. Lin.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Academic Listening Supervision]
-Prof. Lin: Good afternoon Nadia and Ben. What emerged from eye-tracking sixty incoming master’s students watching fast economics lectures?
-Nadia: [[Q21]] Startling contrast! Struggling listeners stared rigidly at presenter PowerPoint bullet lists word-for-word, trying silently to copy verbatim prose—leaving zero mental bandwidth whenever lecturers improvised crucial verbal examples off-slide!
-Ben: [[Q22]] Conversely, top-scoring listeners sketched rapid two-column skeleton arrows—capturing bare causal relationships quickly while pausing neatly to tag confused timestamps with bold purple question marks for later replay!
-Prof. Lin: Neat cognitive load mastery! Did live automated classroom captions help or distract non-native freshmen?
-Nadia: [[Q23]] Mixed sword! Whenever complex technical terms like "monopsony" appeared cleanly typed onscreen, captions boosted comprehension fast—yet half the freshmen stopped glancing upward at speaker hand gestures altogether, losing sarcastic ironic warnings cleanly!
-Prof. Lin: [[Q24]] Vital nuance around multimodal cues! How did students behave once recorded lecture replay videos unlocked afterwards? Almost seventy percent replayed confusing technical segments at slower speed, yet spent three hours rewinding single lectures linearly until learning two-minute keyword search bookmarks!
-Ben: [[Q25]] Notice also one subtle instructor habit ruining comprehension abruptly: dropping verbal signpost phrases cleanly! When lecturers murmured casually without saying "however, three flaws undermine this model," non-native listeners missed crisp conceptual pivots altogether!
-Prof. Lin: [[Q26]] Recommend explicit structural signpost training workshops straight inside faculty induction manuals inside Chapter Five!
-Nadia: [[Q27]] Another cultural barrier surprised students during lively seminar Q&A rounds: polite international speakers waited patiently for tidy silence gaps before jumping in, whereas fast domestic peers interrupted smoothly mid-breath!
-Prof. Lin: [[Q28]] Suggest rotating visible chair speaking-queue hand-tokens during messy mixed-nationality group discussions inside recommendations!
-Ben: [[Q29]] For Tuesday’s Language Education Symposium, should we share eye-heatmap screenshots or show anonymized skeleton versus verbatim notebook spreads?
-Prof. Lin: [[Q30]] Display real student notebook spreads side by side—educators spot verbatim transcription overload instantly in two glances!`,
+Prof. Lin: Good afternoon Nadia and Ben. What did eye-tracking sixty master’s students watching fast economics lectures reveal?
+Nadia: [[Q21]] Clear contrast! Weak listeners stared rigidly at PowerPoint slides trying to copy verbatim prose, missing spontaneous verbal examples off-slide.
+Ben: [[Q22]] Top listeners drew rapid skeleton arrows capturing causal links and marked confused timestamps with bold purple question marks for replay later.
+Prof. Lin: Did live automated captions help or hurt non-native listeners?
+Nadia: [[Q23]] Mixed results! Captions helped spell hard terms like "monopsony," yet half the group stopped watching speaker gestures and missed ironic warnings.
+Prof. Lin: [[Q24]] How did students use recorded video replays? Almost seventy percent replayed tough clips slowly, until learning two-minute keyword search bookmarks saved hours.
+Ben: [[Q25]] One lecturer habit hurt comprehension too: dropping clear verbal signpost phrases like "however, three flaws follow" made shifts easy to miss.
+Prof. Lin: [[Q26]] Recommend explicit signpost workshops inside faculty induction manuals in Chapter Five.
+Nadia: [[Q27]] International peers also struggled in seminar Q&A because polite students waited for quiet gaps while domestic peers jumped in quickly.
+Prof. Lin: [[Q28]] Suggest passing visible chair speaking-queue hand-tokens during messy mixed-nationality seminars.
+Ben: [[Q29]] For Tuesday’s Language Education Symposium, should we show heatmaps or real student notebook spreads?
+Prof. Lin: [[Q30]] Display skeleton versus verbatim student notebook spreads side by side—educators spot copying overload in two glances.`,
         questions: [
           {
             id: 'cd_listening_m5_lq21',
@@ -2269,17 +2269,17 @@ Prof. Lin: [[Q30]] Display real student notebook spreads side by side—educator
           'An environmental archaeologist lectures at an Ancient Agriculture Seminar explaining pre-industrial desert flood-farming and mountain terrace engineering.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Ancient Agriculture Engineering Seminar]
-Lecturer: Modern agribusiness frequently views pre-industrial peasant farming as primitive hand-to-mouth guesswork—yet archaeological excavations reveal astonishing hydraulic intelligence sustaining dense ancient civilizations across blistering dry lands!
-Lecturer: [[Q31]] High along steep Peruvian Andes granite canyons, pre-Inca engineers sculpted monumental dry-stone agricultural step terraces—andenes—trapping rushing muddy mountain snowmelt gently instead of letting monsoons wash shallow hillside topsoil straight into ocean valleys!
-Lecturer: [[Q32]] Remarkably, cross-section digs inside Moray’s famous sunken circular amphitheater terraces show clever stratified stone fill: coarse gravel drainage below dark fertile river silt holds soil temperatures up to fifteen degrees warmer between bottom bowls and wind-swept upper rims—effectively creating stacked vertical crop climate incubators!
-Lecturer: [[Q33]] Across scorching Iranian plateaus lacking mighty surface rivers altogether, ancient Persian qanat builders engineered slightly sloped underground water tunnels stretching thirty miles straight into deep foothills gravel—flowing silently by gentle gravity without burning single evaporation watts!
-Lecturer: [[Q34]] Crucially, keeping qanats buried cleanly deep underground halted blistering summer sun from evaporating precious snowmelt while guaranteeing sparkling cool clean drinking springs straight into desert mud-brick towns!
-Lecturer: [[Q35]] Meanwhile, around swampy shallow Lake Texcoco outside medieval Mexico City, Aztec farmers wove rectangular floating garden islands—chinampas—out of woven reed mats staked carefully inside nitrogen-rich shallow lake mud beside quick-rooting willow trees!
-Lecturer: [[Q36]] Continuously spooning rich decayed duckweed canal sludge upward onto narrow chinampa beds delivered seven lush vegetable harvests yearly without ever exhausting soil phosphorus!
-Lecturer: [[Q37]] Similarly, dry Nabataean city dwellers at Petra carved rock cisterns and desert hillside gravel mounds catching rare three-inch winter flash cloudbursts—channeling sudden storm floods neatly down stepped limestone wadi dams straight onto thriving fig orchards!
-Lecturer: [[Q38]] Sadly, twentieth-century mechanical tractors tore down countless delicate dry-stone walls across Mediterranean hills to widen straight diesel plow lanes—unleashing catastrophic winter mudslides and dried sunken village wells!
-Lecturer: [[Q39]] Encouragingly, Andean rural communities today resurrect abandoned stone terrace canals alongside climate agronomists, buffering extreme dry El Niño droughts far reliably than imported chemical nitrogen bags alone!
-Lecturer: [[Q40]] Ancient farming marvels therefore prove true ecological permanence grows not by overpowering desert hills with brute steel, but listening gently to slope, stone, gravity, and seasonal rain!`,
+Lecturer: Modern farms sometimes assume ancient peasant farming was simple guesswork, yet archaeology reveals smart water systems across dry ancient lands.
+Lecturer: [[Q31]] Along steep Peruvian Andes granite slopes, pre-Inca builders sculpted stone step terraces called andenes to trap snowmelt gently and hold topsoil.
+Lecturer: [[Q32]] Excavations in Moray’s sunken circular terraces reveal clever stone-and-silt layering that keeps bottom bowls up to fifteen degrees warmer than upper rims.
+Lecturer: [[Q33]] Across hot Iranian deserts lacking surface rivers, Persian qanat engineers dug sloped tunnels thirty miles into foothills flowing smoothly by gravity alone.
+Lecturer: [[Q34]] Keeping qanat channels buried deep underground stopped hot sun from evaporating snowmelt and kept drinking springs clean.
+Lecturer: [[Q35]] Around shallow Lake Texcoco in ancient Mexico, Aztec growers wove floating garden beds called chinampas staked beside quick-rooting willow trees.
+Lecturer: [[Q36]] Scooping decayed duckweed canal mud upward onto narrow beds yielded seven rich vegetable harvests yearly without exhausting soil.
+Lecturer: [[Q37]] Similarly, dry Nabataean builders at Petra carved rock cisterns and desert gravel channels feeding sudden winter rain straight onto fig orchards.
+Lecturer: [[Q38]] Sadly, twentieth-century tractors flattened many old Mediterranean stone terraces to widen straight lanes, causing winter mudslides and dry wells.
+Lecturer: [[Q39]] Today, Andean farmers rebuild abandoned terrace canals alongside climate agronomists to endure dry El Niño droughts reliably.
+Lecturer: [[Q40]] Ancient farming marvels prove lasting agriculture works smoothly alongside natural slope, stone, gravity, and seasonal rain.`,
         questions: [
           {
             id: 'cd_listening_m5_lq31',

@@ -4,8 +4,12 @@
  */
 
 import { TestItem } from '../../types';
+import { GT_READING_BATCH_01 } from './gtReading/batch01';
+import { GT_READING_BATCH_02 } from './gtReading/batch02';
+import { GT_READING_BATCH_03 } from './gtReading/batch03';
+import { GT_READING_BATCH_04 } from './gtReading/batch04';
 
-export const GT_READING_TESTS: TestItem[] = [
+const GT_READING_P1_P2: TestItem[] = [
   {
     id: "cd_gt_reading_p1",
     testNumber: 1,
@@ -1472,4 +1476,12 @@ export const GT_READING_TESTS: TestItem[] = [
       ]
     }
   }
+];
+
+export const GT_READING_TESTS: TestItem[] = [
+  ...GT_READING_P1_P2,
+  ...GT_READING_BATCH_01,
+  ...GT_READING_BATCH_02,
+  ...GT_READING_BATCH_03,
+  ...GT_READING_BATCH_04
 ];

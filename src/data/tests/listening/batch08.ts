@@ -28,12 +28,12 @@ export const LISTENING_BATCH_08: TestItem[] = [
 Receptionist: Good afternoon, University Wellbeing and Counseling Reception, Hannah speaking. How can I help you today?
 Student: [[Q1]] Hi Hannah, I would like to arrange an initial consultation regarding pre-exam sleep anxiety. Let me spell my surname for your intake file: it is Gallagher, spelled G-A-L-L-A-G-H-E-R.
 Receptionist: [[Q2]] Thank you, Mr. Gallagher. Which academic faculty and degree year are you enrolled in this semester? I am in second-year Civil Engineering inside the Faculty of Technology!
-Receptionist: [[Q3]] Noted cleanly. First-time visitors meet with an intake advisor for twenty-five minutes before full counseling sessions begin—we have an opening tomorrow afternoon or Thursday morning at ten fifteen!
-Student: [[Q4]] Thursday morning at ten fifteen fits right between my morning lab and lunch! Where is the reception lounge located? Head to the Birchwood Health Annex, entering quietly through the frosted courtyard side staircase rather than the noisy main campus cafe plaza!
+Receptionist: [[Q3]] Noted cleanly. First-time visitors used to meet for fifteen minutes, however we expanded the intake advisor consultation to twenty-five minutes before full counseling sessions begin—we have an opening tomorrow afternoon or Thursday morning at ten fifteen!
+Student: [[Q4]] Thursday morning at ten fifteen fits right between my morning lab and lunch! Where is the reception lounge located? Until last spring it sat inside the Old Library Wing, though we relocated to the Birchwood Health Annex, entering quietly through the frosted courtyard side staircase rather than the noisy main campus cafe plaza!
 Student: [[Q5]] Got it—Birchwood Health Annex via the courtyard side staircase. Do I need to bring my paper medical history card or GP referral letter? Neither is needed—just bring your plastic Student Identity Card plus a completed online sleep questionnaire submitted beforehand!
 Receptionist: [[Q6]] Once you submit that brief form, our confidentiality policy keeps every note strictly separated from academic faculty transcripts unless severe immediate physical harm appears!
 Student: [[Q7]] That reassurance really helps. Could I request a senior male advisor if one works Thursday mornings, or simply whoever is available? Our senior specialist Dr. Patel handles Thursday ten-fifteen intake slots specifically for engineering and science students!
-Receptionist: [[Q8]] Also, please silence phones before stepping inside Waiting Pod Three—we offer warm lemon-ginger herbal water and noise-cancelling ear cushions there while you wait!
+Receptionist: [[Q8]] Also, please silence phones before stepping inside Waiting Pod Three—unlike the noisy main foyer with espresso machines, we offer warm lemon-ginger herbal water and noise-cancelling ear cushions there while you wait!
 Student: [[Q9]] Should something urgent crop up overnight before Thursday, which direct number connects me with after-hours listeners? Save Nightline Peer Support directly on extension 4490—volunteers answer free every night from eight until dawn!
 Receptionist: [[Q10]] Let me lock Thursday ten fifteen cleanly under Intake Reference Number WC-608.`,
         questions: [
@@ -139,16 +139,16 @@ Receptionist: [[Q10]] Let me lock Thursday ten fifteen cleanly under Intake Refe
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Student Wellbeing Program Tour]
 Coordinator: Welcome, everyone, to the Campus Wellbeing Support Orientation! Today I want to introduce practical stress-relief workshops and quiet campus sanctuaries free for all enrolled students.
-Coordinator: [[Q11]] First, look across our Monday evening workshop wall: instead of dry lectures, our most popular drop-in session teaches practical time-blocking inside ninety-minute Pomodoro study sprints!
-Coordinator: [[Q12]] Second, international postgraduates arriving without nearby family often join Wednesday Tea & Chat tables upstairs in Conservatory Room Four—no pre-registration needed, simply bring a favorite ceramic mug!
+Coordinator: [[Q11]] First, look across our Monday evening workshop wall: instead of dry lectures or cramming marathons, our most popular drop-in session teaches practical time-blocking inside ninety-minute Pomodoro study sprints!
+Coordinator: [[Q12]] Second, international postgraduates arriving without nearby family often join Wednesday Tea & Chat tables upstairs in Conservatory Room Four—no pre-registration needed, and rather than using paper cups, simply bring a favorite ceramic mug!
 Coordinator: [[Q13]] Outside behind the Chemistry Tower lies our hidden Willow Sensory Garden, redesigned last spring with fragrant lavender hedges specifically to calm exam-week nervous systems!
 Coordinator: [[Q14]] Notice the garden seating rule clearly printed on oak benches: laptops and bright phone screens stay tucked inside backpacks so resting eyes recover cleanly from glowing blue display fatigue!
 Coordinator: [[Q15]] Every Tuesday and Friday noon, certified therapy dogs—two gentle golden retrievers named Barnaby and Clover—visit the lawn pergola for twenty-minute petting rotations!
 Coordinator: [[Q16]] For students balancing heavy part-time retail jobs alongside dissertations, our Emergency Hardship Bursary Desk distributes micro-grants covering winter heating bills or unexpected dental costs!
 Coordinator: [[Q17]] Remember also our Sleep Hygiene Loan Library: students struggling with noisy shared dorm corridors can borrow white-noise bedside machines free for four full weeks!
-Coordinator: [[Q18]] Check our green digital wallboard outside Dining Hall West for red cancellation alerts whenever icy weather shifts outdoor breathing walks indoors into Studio B!
+Coordinator: [[Q18]] Check our green digital wallboard outside Dining Hall West for red cancellation alerts whenever icy weather shifts outdoor breathing walks indoors—not into Studio A which hosts choir practice, but into Studio B!
 Coordinator: [[Q19]] If you prefer anonymous online self-guided tools at midnight, download our licensed SilverCloud resilience modules using your university email domain!
-Coordinator: [[Q20]] Finally, grab one folded pocket Crisis Wallet Card from the wooden tray beside Door Two before heading to afternoon tutorials.`,
+Coordinator: [[Q20]] Finally, although the lobby stand by Door One locks at noon, grab one folded pocket Crisis Wallet Card from the wooden tray beside Door Two before heading to afternoon tutorials.`,
         questions: [
           {
             id: 'cd_listening_m6_lq11',
@@ -252,10 +252,10 @@ Coordinator: [[Q20]] Finally, grab one folded pocket Crisis Wallet Card from the
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: History Research Tutorial]
 Dr. Vance: Morning, Priya and Tomas. I finished reading your seminar draft comparing Baltic Hanseatic shipping with Venetian spice fleets. Let us strengthen three weak spots before Thursday.
-Priya: [[Q21]] Gladly! When sorting fourteenth-century Lubeck harbour tax rolls, we noticed weights listed in cryptic local barrels called lasts rather than modern metric tonnes!
+Priya: [[Q21]] Gladly! When sorting fourteenth-century Lubeck harbour tax rolls, we originally expected weights in familiar stone quintals, yet noticed weights listed in cryptic local barrels called lasts rather than modern metric tonnes!
 Tomas: [[Q22]] To avoid misreading cargo volumes, we converted herring barrels using merchants’ handbook ratios compiled around 1380—though Baltic salt weights fluctuated twelve percent between coastal ports!
 Dr. Vance: [[Q23]] Excellent archival awareness—add a crisp conversion appendix footnote explaining that port variance instead of hiding averages inside bar charts! What surprised you most comparing Mediterranean versus northern bulk shipping?
-Priya: [[Q24]] Northern Hanseatic cogs hauled cheap heavy everyday commodities—timber, salted cod, and wool cloth—whereas Genoese galleys prioritized high-margin compact luxuries like saffron, silk, and cloves!
+Priya: [[Q24]] Northern Hanseatic cogs rarely carried perishable fresh beef; instead they hauled cheap heavy everyday commodities—timber, salted cod, and wool cloth—whereas Genoese galleys prioritized high-margin compact luxuries like saffron, silk, and cloves!
 Dr. Vance: [[Q25]] Strong contrast! Yet look closely at Map Three: your red dotted shipping lines cross straight across winter alpine passes in January when snow shut caravan mule trails completely!
 Tomas: [[Q26]] Good catch—we accidentally plotted summer Brenner Pass mule tracks onto our January winter timeline! I will re-route winter spice consignments down river barges along the Rhone valley instead!
 Dr. Vance: [[Q27]] Smart fix! Also verify whether Florentine merchant bankers relied primarily on physical gold florin coin bags for cross-border wool settlements?
@@ -372,14 +372,14 @@ Tomas: [[Q30]] Priya opens with Baltic grain tariffs while I wrap up explaining 
         transcript: `[Audio Track 4 - Section 4: Economic History Lecture]
 Lecturer: Popular adventure books often portray medieval long-distance commerce as solitary camel drivers wandering blindly across endless dunes—yet surviving customs ledgers prove medieval trade ran on astonishingly disciplined logistics!
 Lecturer: [[Q31]] Take the overland Silk Road across Central Asia: neither merchants nor fragile silk bolts crossed whole continents inside single unbroken journeys; instead, goods changed hands through relay stages every few hundred miles!
-Lecturer: [[Q32]] Anchoring those arid relay highways stood stone fortified inns called caravanserais, spaced precisely one daytime camel trek—roughly thirty kilometres—apart across Persia and Anatolia!
+Lecturer: [[Q32]] Anchoring those arid relay highways stood stone fortified inns called caravanserais—not spaced fifty miles apart as romantic travelers once guessed, but spaced precisely one daytime camel trek—roughly thirty kilometres—apart across Persia and Anatolia!
 Lecturer: [[Q33]] Remarkably, rulers waived entry charges inside royal caravanserais for three consecutive days so travelling merchants received safe courtyard wells, horse fodder, and locked vaulted storerooms rent-free!
 Lecturer: [[Q34]] Further south across the Indian Ocean, sailing captains avoided rowing blindly against open swells by obeying reversing seasonal monsoon winds cleanly!
 Lecturer: [[Q35]] Between November and February, brisk northeastern monsoons pushed lateen-rigged dhows smoothly southwest toward East African ivory ports—before June southwest gales carried spiced cargoes swiftly homeward toward Gujarat!
 Lecturer: [[Q36]] Because waiting captains spent months anchored in distant ports awaiting wind reversals, cosmopolitan port enclaves evolved self-governing merchant courts settling contract quarrels fairly across religions and languages!
 Lecturer: [[Q37]] Crucially, overland silk tariffs never vanished uniformly across borders—yet predictable flat road tolls funded armed patrol garrisons that lowered robber losses far below solitary desert travel!
-Lecturer: [[Q38]] When Mongol unified rule—the Pax Mongolica—linked Black Sea ports straight to Beijing around 1280, silver metal bars replaced bulky textiles as rapid standardized exchange money!
-Lecturer: [[Q39]] Meanwhile in Europe, Flemish towns like Bruges and Champagne fairgrounds hosted quarterly cloth-credit fairs where notaries stamped binding payment treaties enforceable miles away!
+Lecturer: [[Q38]] When Mongol unified rule—the Pax Mongolica—linked Black Sea ports straight to Beijing around 1280, clumsy copper coins proved too heavy, so silver metal bars replaced bulky textiles as rapid standardized exchange money!
+Lecturer: [[Q39]] Meanwhile in Europe, Flemish towns like Bruges and Champagne fairgrounds hosted quarterly cloth-credit fairs where city clerks deferred to sworn notaries who stamped binding payment treaties enforceable miles away!
 Lecturer: [[Q40]] Ultimately, medieval trade infrastructure—combining roadside shelters, seasonal sea calendars, and notary courts—laid enduring legal blueprints still recognizable inside global maritime containers today.`,
         questions: [
           {
@@ -505,14 +505,14 @@ Lecturer: [[Q40]] Ultimately, medieval trade infrastructure—combining roadside
         transcript: `[Audio Track 1 - Section 1: Marine Park Survey Registration]
 Officer: Bayview Marine Conservation Office, Liam speaking. Are you calling regarding Saturday’s kelp survey?
 Caller: [[Q1]] Yes please! My surname is Callahan, spelled C-A-L-L-A-H-A-N, and I want to volunteer for next Saturday’s early shore count.
-Officer: [[Q2]] Great—thank you, Ms. Callahan. Because low tide peaks early Saturday morning, volunteers assemble sharply at 6:45 AM beside the Red Lantern Slipway!
+Officer: [[Q2]] Great—thank you, Ms. Callahan. Because low tide peaks early Saturday morning, volunteers used to meet beside Lighthouse Pier, however jetty repairs shifted our muster point—assemble sharply at 6:45 AM beside the Red Lantern Slipway!
 Caller: [[Q3]] 6:45 AM is fine—I live twenty minutes east. Should volunteers bring personal snorkeling masks or rubber chest waders? Bring sturdy grip-soled wellingtons if you own them; we supply insulated neoprene gloves and waterproof clipboards free!
 Caller: [[Q4]] Wonderful. Could you record my neoprene glove size as Medium? Noted—Medium insulated pairs packed cleanly. Where will the afternoon kelp specimen sorting happen if coastal wind gusts pick up? Inside the heated Timber Boathouse beside Wharf Pier Two!
-Officer: [[Q5]] Remember parking passes too: park strictly behind the Blue Oyster Cafe car-park bays rather than blocking Harbor Coastguard emergency boat lanes!
+Officer: [[Q5]] Remember parking passes too: ignore the harbor meter lanes and park strictly behind the Blue Oyster Cafe car-park bays rather than blocking Harbor Coastguard emergency boat lanes!
 Caller: [[Q6]] Understood! Does signing up for four survey weekends earn any marine reserve certification? Yes—volunteers completing four logged counts earn an official Coastal Citizen Biologist certificate plus free island ferry vouchers!
 Officer: [[Q7]] Quick medical check too: our rocky limestone kelp pools grow slick with green bladderwrack algae—do you carry any severe shellfish allergy or knee mobility issues? None at all, though I wear corrective lenses tied onto a floating glasses cord!
 Caller: [[Q8]] Wise precaution! What lunch arrangement exists after morning quadrats finish around eleven thirty? Our field kitchen serves hot vegetable lentil soup and wholemeal rolls free inside the boathouse!
-Officer: [[Q9]] Should thick sea fog roll in forcing cancellation on Friday evening, how do rangers notify registered volunteers? We broadcast live status updates before 8:00 PM Friday via our Marine Watch SMS alert group!
+Officer: [[Q9]] Should thick sea fog roll in forcing cancellation on Friday evening, how do rangers notify registered volunteers? Rather than telephoning landlines or emailing late, we broadcast live status updates before 8:00 PM Friday via our Marine Watch SMS alert group!
 Caller: [[Q10]] Add my mobile cleanly—what is my volunteer shift confirmation code? Note down Survey Pass MP-714!`,
         questions: [
           {
@@ -617,16 +617,16 @@ Caller: [[Q10]] Add my mobile cleanly—what is my volunteer shift confirmation 
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Bayview Marine Sanctuary Guidelines]
 Ranger: Welcome along Granite Headland, everyone! Before climbing down onto low-tide kelp shelves, let us review three essential marine sanctuary boundaries protecting seals, birds, and tiny rockpool crabs.
-Ranger: [[Q11]] First, look southwest across Seal Skerry reef: between May and August, harbour seals haul pupping calves onto warm dark basalt ledges—recreational kayaks and drone cameras must keep at least one hundred metres clear!
+Ranger: [[Q11]] First, look southwest across Seal Skerry reef: between May and August, harbour seals haul pupping calves onto warm dark basalt ledges—although winter hikers walk within thirty metres, summer recreational kayaks and drone cameras must keep at least one hundred metres clear!
 Ranger: [[Q12]] Why enforce strict drone bans overhead? Sudden buzzing rotor blades spook nursing mother seals into panicking off jagged ledges, often separating frightened newborn pups in rough surf!
 Ranger: [[Q13]] Second, check our Shore Explorer Map marking Zone Red as our No-Take Core Reef—removing even empty spiral periwinkle shells hurts tiny hermit crabs hunting protective coastal homes!
 Ranger: [[Q14]] Notice one gentle rule whenever lifting cool wet stones inside open rockpools: peek calmly underneath for five seconds, then tilt each heavy stone softly back into its exact original hollow!
 Ranger: [[Q15]] Overhead along steep chalk fissures, colourful puffins nest cleanly inside clay burrows—never lean camera tripods past white chain ropes guarding fragile crumbling turf edges!
-Ranger: [[Q16]] Our shore tidepool touch-tanks inside the Marine Discovery Lab run naturally chilled at nine degrees Celsius—matching cold North Atlantic winter waters so delicate sea anemones stay comfortable!
+Ranger: [[Q16]] Our shore tidepool touch-tanks inside the Marine Discovery Lab aren't warmed for tropical corals; instead they run naturally chilled at nine degrees Celsius—matching cold North Atlantic winter waters so delicate sea anemones stay comfortable!
 Ranger: [[Q17]] Look carefully at brightly painted orange marker buoys bobbing two hundred metres offshore: they define quiet speed lanes limiting pleasure boats strictly under five knots so spinning propellers spare basking sharks!
 Ranger: [[Q18]] Anyone spotting washed-up tangled plastic fishing nets should leave heavy ropes untouched and snap quick GPS map pins onto our BeachWatch reporting app instead!
 Ranger: [[Q19]] Guided fossil-hunting tide walks leave Lighthouse Steps every Sunday at two thirty sharp—no hammers needed since wind storms expose plenty of natural coiled ammonites freely!
-Ranger: [[Q20]] Before stepping down muddy steps, rinse sandy shoe soles inside the copper disinfectant footbath outside Cabin Three to prevent spreading invasive marine pondweeds.`,
+Ranger: [[Q20]] Before stepping down muddy steps, rinse sandy shoe soles inside the copper disinfectant footbath—originally beside Cabin One, now relocated outside Cabin Three—to prevent spreading invasive marine pondweeds.`,
         questions: [
           {
             id: 'cd_listening_m7_lq11',
@@ -733,11 +733,11 @@ Prof. Sato: Come on in, Leo and Nadia. How did the first thirty pilot runs of yo
 Leo: [[Q21]] Mixed results initially! Measuring visual lane-drift while participants answered rapid mental math questions showed reaction latency jumped nearly 340 milliseconds compared to silent driving!
 Nadia: [[Q22]] However, seven early student volunteers learned to game our predictable beep alerts—glancing straight toward dashboard warning corners ahead of actual stimulus onset!
 Prof. Sato: [[Q23]] Classic anticipation bias! How did you strip out predictive eye movements without forcing trials to stretch endlessly longer?
-Leo: [[Q24]] We shuffled warning intervals using random jitter delays spanning 900 to 2,400 milliseconds—suddenly false early corner glances dropped cleanly down to zero!
+Leo: [[Q24]] Fixed two-second timers failed completely, so we shuffled warning intervals using random jitter delays spanning 900 to 2,400 milliseconds—suddenly false early corner glances dropped cleanly down to zero!
 Prof. Sato: [[Q25]] Clean technical repair! Did infrared eye-trackers capture crisp pupil dilation readings from every volunteer equally well?
 Nadia: [[Q26]] Almost everyone—except four heavy-mascara wearers and two tall participants wearing thick anti-glare blue-filter spectacles whose lenses bounced infrared beams sideways!
 Prof. Sato: [[Q27]] Smart screening catch: advise morning participants beforehand to swap anti-glare coatings for simple clear contact lenses where possible, and note exclusion counts transparently inside Methods! What about fatigue across twenty-minute sessions?
-Leo: [[Q28]] Interestingly, reaction error clusters didn’t climb steadily line-by-line—mistakes spiked abruptly inside minute fourteen right before recovery dips when participants grabbed water breaks!
+Leo: [[Q28]] Interestingly, reaction error clusters didn’t climb steadily line-by-line or peak at minute eighteen—mistakes spiked abruptly inside minute fourteen right before recovery dips when participants grabbed water breaks!
 Prof. Sato: [[Q29]] Inserting a mandatory two-minute blink break at minute ten will normalize alertness cleanly across Group A and Group B! Have you picked which journal graphs best illustrate pupil strain?
 Nadia: [[Q30]] Rather than dense crowded scatter plots, we built smooth colour-shaded error ribbons comparing baseline drives against high cognitive-load curves cleanly!`,
         questions: [
@@ -849,14 +849,14 @@ Nadia: [[Q30]] Rather than dense crowded scatter plots, we built smooth colour-s
         audioDurationSeconds: 230,
         transcript: `[Audio Track 4 - Section 4: Cognitive Science Lecture]
 Lecturer: Walk across any busy airport terminal checking boarding gates while memorizing a six-digit security PIN and juggling gate announcements—you are pushing human working memory right against its tight biological ceiling!
-Lecturer: [[Q31]] Unlike vast lifelong autobiographical storage tucked across cortical networks, active working memory acts like a tiny mental scratchpad retaining fragile impressions scarcely twenty seconds unless actively rehearsed!
+Lecturer: [[Q31]] Unlike vast lifelong autobiographical storage tucked across cortical networks, active working memory isn't durable for minutes; instead it acts like a tiny mental scratchpad retaining fragile impressions scarcely twenty seconds unless actively rehearsed!
 Lecturer: [[Q32]] Way back in 1956, psychologist George Miller famously summarized capacity around seven plus-or-minus two items—though modern rigorous experiments excluding silent repetition place true raw visual slots closer to four distinct chunks!
 Lecturer: [[Q33]] Thankfully, skilled brains bypass strict four-slot ceilings effortlessly through chunking: compressing separate chaotic digits 1-9-4-5 into one single meaningful historical year doubles immediate mental workspace cleanly!
 Lecturer: [[Q34]] Alan Baddeley later proved working memory isn’t a single gray box at all, separating silent inner speech inside the phonological loop from rotating mental maps inside a visuospatial sketchpad!
 Lecturer: [[Q35]] Notice everyday driving proof: motorists chat seamlessly while spotting red brake lights cleanly—yet reading silent street billboards scrambles driving lane tracking because two competing visual streams collide inside one shared sketchpad!
-Lecturer: [[Q36]] Cognitive load researchers distinguish two opposite mental burdens: intrinsic load driven by genuinely difficult chemistry formulas versus extraneous load inflicted purely by cluttered, badly designed textbook layouts!
+Lecturer: [[Q36]] Cognitive load researchers distinguish two opposite mental burdens: intrinsic load driven by genuinely difficult chemistry formulas versus extraneous load—not exam nervousness, but mental clutter inflicted purely by badly designed textbook layouts!
 Lecturer: [[Q37]] Crucially, burying simple diagrams beneath redundant word-for-word slide paragraphs creates split-attention failure—forcing exhausted novices to jump eyes endlessly back and forth instead of grasping core links!
-Lecturer: [[Q38]] Even stranger lies the attentional blink effect: when spotting one brief bold target flashed inside rapid streams, brains temporarily go blind for roughly 300 milliseconds while consolidating that first prize!
+Lecturer: [[Q38]] Even stranger lies the attentional blink effect: when spotting one brief bold target flashed inside rapid streams, brains temporarily go blind—not for a full second as laypeople guess, but for roughly 300 milliseconds while consolidating that first prize!
 Lecturer: [[Q39]] Thankfully, disciplined mindfulness training and slow rhythmic breathing reduce impulsive mental wandering—freeing scarce executive control cleanly for tricky deductive reasoning!
 Lecturer: [[Q40]] Understanding these fragile cognitive bottlenecks transforms teaching slides and airplane cockpits alike: crisp visual restraint always beats noisy informational abundance.`,
         questions: [
@@ -983,14 +983,14 @@ Lecturer: [[Q40]] Understanding these fragile cognitive bottlenecks transforms t
         transcript: `[Audio Track 1 - Section 1: Library Digitization Volunteers]
 Archivist: Good morning, Westgate Civic Library Local Studies Desk, Arthur speaking. How may I assist?
 Caller: [[Q1]] Morning Arthur! I saw your flyer seeking weekly volunteers to scan historic parish directories. My surname is Whitaker, spelled W-H-I-T-A-K-E-R.
-Archivist: [[Q2]] Pleased to meet you, Mrs. Whitaker! We hold training shifts every Tuesday morning from 9:30 AM until 12:30 PM inside our basement Digitization Studio!
+Archivist: [[Q2]] Pleased to meet you, Mrs. Whitaker! Although evening clubs meet Thursdays, we hold training shifts every Tuesday morning from 9:30 AM until 12:30 PM inside our basement Digitization Studio!
 Caller: [[Q3]] Tuesday mornings suit me ideally. Should I buy crisp white cotton inspection gloves before my first training morning? Actually skip soft cotton—modern archivists handle dry paper strictly with bare washed hands or thin nitrile gloves so fibers never snag brittle edges!
 Caller: [[Q4]] Good to know—no snagging cotton! What rare collections are currently queued on flatbed overhead scanners? Mostly 1920s street trade directories plus fragile hand-tinted railway construction blueprints!
-Archivist: [[Q5]] Because the basement vault stays climate-cooled to protect old vellum bindings at sixteen degrees Celsius, remember to pack a warm cardigan or fleece jumper!
+Archivist: [[Q5]] Because the basement vault isn't kept at cozy office warmth, staying climate-cooled instead to protect old vellum bindings at sixteen degrees Celsius, remember to pack a warm cardigan or fleece jumper!
 Caller: [[Q6]] Thank you for the tip! Could you check whether parking beneath Market Lane Square validates volunteer tickets cleanly? Simply scan your Volunteer Security Badge at Exit Kiosk B to enjoy four hours free daily!
-Archivist: [[Q7]] Note one snack rule down in Basement Vault One: leave coffee flasks upstairs inside Staff Locker Nine—not a drop of liquid sits near hundred-year-old maps!
+Archivist: [[Q7]] Note one snack rule down in Basement Vault One: rather than using unlocked hallway coat hooks, leave coffee flasks upstairs inside Staff Locker Nine—not a drop of liquid sits near hundred-year-old maps!
 Caller: [[Q8]] Naturally! Will volunteers type full optical transcriptions by hand, or mainly verify automated character scans? Mainly correct funny OCR spelling mistakes—like old printer letter S looking like F!
-Archivist: [[Q9]] Exactly! Whenever you need help decoding faded Victorian handwriting, tap Senior Cataloguer Evelyn on Desk Three!
+Archivist: [[Q9]] Exactly! Rather than disturbing reception at Desk One, whenever you need help decoding faded Victorian handwriting, tap Senior Cataloguer Evelyn on Desk Three!
 Caller: [[Q10]] I cannot wait to begin Tuesday—could I have my induction confirmation number? Write down Archive Volunteer Code LD-829!`,
         questions: [
           {
@@ -1095,15 +1095,15 @@ Caller: [[Q10]] I cannot wait to begin Tuesday—could I have my induction confi
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Digitization Lab Workflow Tour]
 Manager: Welcome downstairs into Westgate Digitization Studio! Look along these three camera rigs—notice none use heavy squashing glass lid scanners!
-Manager: [[Q11]] Instead, leather-bound parish registers rest delicately atop foam-padded V-shaped wooden cradles opening merely 110 degrees so fragile stitched spines never snap backward!
+Manager: [[Q11]] Instead of flat 180-degree plates, leather-bound parish registers rest delicately atop foam-padded V-shaped wooden cradles opening merely 110 degrees so fragile stitched spines never snap backward!
 Manager: [[Q12]] Overhead dual-lens DSLR cameras illuminate pages using ultra-cool flicker-free LED lamps producing zero ultraviolet rays that otherwise fade handwritten iron-gall inks!
-Manager: [[Q13]] Notice every digital master frame saves first as an uncompressed archival TIFF file before smaller lightweight JPEG thumbnails generate automatically for web searches!
+Manager: [[Q13]] Notice we never save lossy compressed files first; every digital master frame saves first as an uncompressed archival TIFF file before smaller lightweight JPEG thumbnails generate automatically for web searches!
 Manager: [[Q14]] Never invent clever filename shortcuts on drives—each scan obeys strict standardized naming linking year, box code, and page sequence cleanly without spaces!
 Manager: [[Q15]] Behind that red partition sit two vintage microfilm reader-scanners converting dusty 1950s shipping reels onto searchable cloud databases!
 Manager: [[Q16]] Our tiniest local mystery remains the 1894 Mayor’s Guestbook—half its faded pencil signatures stayed unreadable until soft angled raking lights cast sharp tiny surface shadows!
 Manager: [[Q17]] On Fridays between three and five, local school teenagers join our Crowdsourced Tagging Club clicking street occupations and bicycle shop adverts directly onto digital maps!
-Manager: [[Q18]] Anyone wishing to borrow scanned family photo prints for genealogy exhibits pays solely minimal ink fees if printing larger than A3 size—ordinary USB transfers cost zero!
-Manager: [[Q19]] Mark your diaries for November 14th too: our interactive digital street map table opens publicly inside the sunlit Reading Rotunda upstairs!
+Manager: [[Q18]] Anyone wishing to borrow scanned family photo prints for genealogy exhibits isn't billed for small snapshots; guests pay solely minimal ink fees if printing larger than A3 size—ordinary USB transfers cost zero!
+Manager: [[Q19]] Mark your diaries for November 14th too: rather than squeezing into the basement studio, our interactive digital street map table opens publicly inside the sunlit Reading Rotunda upstairs!
 Manager: [[Q20]] Before logging off shifts, verify green checksum circles beside every uploaded batch folder—confirming zero corrupted pixels drifted during transfers.`,
         questions: [
           {
@@ -1209,11 +1209,11 @@ Manager: [[Q20]] Before logging off shifts, verify green checksum circles beside
         transcript: `[Audio Track 3 - Section 3: Architecture Studio Critique]
 Prof. Keller: Take a seat, Farah and Ben. Your scale models comparing narrow shaded apartment alleys against open sunlit plazas look sharp—let us inspect thermal discrepancies carefully.
 Farah: [[Q21]] Thanks! Testing balsa-wood 1:50 courtyard blocks inside our lab wind tunnel showed shaded alleys lowered peak afternoon air temperatures nearly 4.5 degrees Celsius cleanly!
-Ben: [[Q22]] Yet during real downtown street monitoring last July, tiny white thermometer loggers bolted onto south brick walls read six degrees hotter than official airport weather vanes!
+Ben: [[Q22]] Yet during real downtown street monitoring last July, tiny white thermometer loggers bolted onto south brick walls didn't match official town sensors—they read six degrees hotter than official airport weather vanes!
 Prof. Keller: [[Q23]] Classic urban radiation trap! Did you shield miniature field loggers inside ventilated louvred radiation boxes, or bolt bare plastic cylinders straight against dark sunbaked brick?
 Farah: [[Q24]] Caught red-handed—our cheap sensors lacked white louvred shields, so direct afternoon sunlight baked the sensor casings artificially higher!
 Prof. Keller: [[Q25]] Good lesson—re-run August comparative logger checks inside reflective double-cup ventilated shields! What about wind speed across rooftop parapet heights?
-Ben: [[Q26]] Surprisingly, adding small stepped cedar pergolas across fourth-floor roof terraces cut gusty winter corner downdrafts by thirty-eight percent without starving downstairs plants of morning sky light!
+Ben: [[Q26]] Surprisingly, adding small stepped cedar pergolas across fourth-floor roof terraces didn't trap heat; instead they cut gusty winter corner downdrafts by thirty-eight percent without starving downstairs plants of morning sky light!
 Prof. Keller: [[Q27]] Smart finding—check whether municipal wind planners already mandate porous timber canopies around new high-rise plinths! How did thermal infrared drones handle shiny stainless courtyard railings?
 Farah: [[Q28]] Nightmarishly—polished metal acted like cold thermal mirrors reflecting blue chilly empty sky instead of true warm sidewalk surface heat!
 Prof. Keller: [[Q29]] Mention emissivity glare directly inside your drone limitations paragraph—matting tape strips solve calibration checks cleanly! Who reviews structural wind loads on canvas sails?
@@ -1322,13 +1322,13 @@ Ben: [[Q30]] Structural lecturer Dr. Novak booked us Tuesday at three to audit s
         transcript: `[Audio Track 4 - Section 4: Microclimate Architecture Lecture]
 Lecturer: Before noisy electrical air-conditioning compressors reshaped concrete skylines during the 1950s, master builders across arid civilizations cooled dense towns cleanly using nothing beyond local earth, shadow, and gentle air physics!
 Lecturer: [[Q31]] Consider downtown asphalt hubs today: dark heat-trapping pavements soak intense solar noon rays all day, creating sprawling urban heat islands hovering up to five degrees warmer overnight than nearby meadows!
-Lecturer: [[Q32]] Centuries earlier across Iranian desert cities like Yazd, brick towers called badgirs—or windcatchers—rose proudly above flat clay rooftops to scoop clean high-altitude breezes downward into shaded living quarters!
+Lecturer: [[Q32]] Centuries earlier across Iranian desert cities like Yazd, tall masonry domes alone weren't enough, so brick towers called badgirs—or windcatchers—rose proudly above flat clay rooftops to scoop clean high-altitude breezes downward into shaded living quarters!
 Lecturer: [[Q33]] Cleverly, hot dry gusts plunging inside vertical windcatcher shafts swept across porous clay water jugs or sunken courtyard pools, dropping room air temperatures effortlessly via rapid evaporative cooling!
-Lecturer: [[Q34]] Equally vital lies surface reflectivity—known technically as albedo: simply brushing bright white chalk limewash onto dark stone terraces bounces eighty percent of blistering noon sunshine instantly skyward!
+Lecturer: [[Q34]] Equally vital lies surface reflectivity—not stone thickness, but what physicists call albedo: simply brushing bright white chalk limewash onto dark stone terraces bounces eighty percent of blistering noon sunshine instantly skyward!
 Lecturer: [[Q35]] Notice Mediterranean village alleys too: tightly packed narrow whitewashed canyons block harsh direct midday sunlight cleanly, casting crisp overlapping roof shadows across stone cobbles while preserving cool stagnant morning air pockets!
 Lecturer: [[Q36]] Meanwhile, thick adobe mudbrick walls deploy high thermal mass—absorbing scorching daytime exterior heat so slowly that warmth peaks indoors around midnight when cool starry desert night air flushes rooms clean!
 Lecturer: [[Q37]] Sadly, blind glass curtain skyscrapers built inside humid tropical capitals act oppositely like parked greenhouses—trapping shortwave glare indoors while dumping roaring exhaust heat back onto sweating sidewalk pedestrians!
-Lecturer: [[Q38]] Modern pioneering cities like Medellin have reversed downtown warmth systematically by weaving shaded green corridors of native rainforest canopies along concrete avenue medians—cooling street corridors over two degrees cleanly!
+Lecturer: [[Q38]] Modern pioneering cities like Medellin—rather than adding electric chillers—have reversed downtown warmth systematically by weaving shaded green corridors of native rainforest canopies along concrete avenue medians—cooling street corridors over two degrees cleanly!
 Lecturer: [[Q39]] Rooftop structural engineers increasingly champion blue-green sponge roofs storing sudden storm cloudbursts inside lightweight porous mineral blankets that cool top apartments passively all week!
 Lecturer: [[Q40]] Ultimately, climate-resilient urban architecture requires discarding universal glass blueprints in favor of bespoke local geometry tuned respectfully to sun angles, humidity, and neighborhood winds.`,
         questions: [
@@ -1455,14 +1455,14 @@ Lecturer: [[Q40]] Ultimately, climate-resilient urban architecture requires disc
         transcript: `[Audio Track 1 - Section 1: Community Farm Volunteer Sign-up]
 Coordinator: Good afternoon, Greenvale Community Farm Office, Grace speaking. Looking to join our Sunday volunteer crew?
 Caller: [[Q1]] Hi Grace, yes! My surname is Sanderson, spelled S-A-N-D-E-R-S-O-N, and I would love to help harvest heritage tomatoes this weekend.
-Coordinator: [[Q2]] Welcome aboard, Mr. Sanderson! Sunday crews gather at 8:45 AM sharp outside our timber Packing Barn at the north orchard lane!
+Coordinator: [[Q2]] Welcome aboard, Mr. Sanderson! Unlike weekday crews meeting at the South Greenhouse, Sunday crews gather at 8:45 AM sharp outside our timber Packing Barn at the north orchard lane!
 Caller: [[Q3]] Great! Since muddy irrigation lines cross lower clay fields, should volunteers bring gardening gloves and rubber wellingtons? Yes please—wear sturdy waterproof boots and tough gloves; we provide sharp secateurs, kneeling mats, and sun hats!
 Coordinator: [[Q4]] Also check tetanus health cover briefly: working closely with rich organic manure compost makes an up-to-date tetanus shot strongly advised before digging soil beds!
-Caller: [[Q5]] Mine was updated last spring at campus health! How do cyclists or non-drivers reach the north orchard gate safely from town? Catch our yellow Minibus Shuttle departing Oak Market Bus Stop Two every Sunday at 8:20 AM sharp!
+Caller: [[Q5]] Mine was updated last spring at campus health! How do cyclists or non-drivers reach the north orchard gate safely from town? Skip the slow nine o'clock town bus and catch our yellow Minibus Shuttle departing Oak Market Bus Stop Two every Sunday at 8:20 AM sharp!
 Coordinator: [[Q6]] Thank you—8:20 AM at Stop Two! Does our volunteer lunch break mean packing cold sandwiches, or is hot food available on-site? Stay after noon for complimentary wood-fired vegetable soup plus crusty farm sourdough!
-Caller: [[Q7]] Sounds amazing! Can student helpers pack home surplus crooked carrots or bruised apples after shifting crates? Every helper takes home one complimentary 3-kilogram seasonal Harvest Tote Box!
+Caller: [[Q7]] Sounds amazing! Can student helpers pack home surplus crooked carrots or bruised apples after shifting crates? Although ten-kilo boxes go solely to subscribers, every helper takes home one complimentary 3-kilogram seasonal Harvest Tote Box!
 Coordinator: [[Q8]] Before lifting heavy wooden kale crates, remember our rule near Polytunnel Six: keep glass water bottles outside polytunnels—pack stainless metal flasks solely!
-Caller: [[Q9]] Understood cleanly. Should soaking heavy downpours flood clay beds Sunday morning, who messages us before leaving home? Field supervisor Marcus texts cancel alerts directly at 7:30 AM!
+Caller: [[Q9]] Understood cleanly. Should soaking heavy downpours flood clay beds Sunday morning, who messages us before leaving home? Don't wait on office coordinator emails; field supervisor Marcus texts cancel alerts directly at 7:30 AM!
 Coordinator: [[Q10]] Let me file your Sunday seat cleanly under Harvest Crew Code GF-905.`,
         questions: [
           {
@@ -1561,15 +1561,15 @@ Coordinator: [[Q10]] Let me file your Sunday seat cleanly under Harvest Crew Cod
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Organic Farm Field Walk]
 Grower: Morning, everyone! Let us walk past the wooden cold-frames so you see exactly how Greenvale farms six acres cleanly without synthetic chemical sprays.
-Grower: [[Q11]] Glance down Row One: instead of drenching crisp cabbages in pesticides, we interplant bright orange marigold flowers whose spicy scent confuses cabbage moths while drawing helpful ladybirds!
-Grower: [[Q12]] Behind our apple trees stand three steaming oak-plank compost bays—once internal centers hit sixty degrees Celsius, natural microbial heat kills stubborn dandelion weeds cleanly!
-Grower: [[Q13]] Notice black punctured irrigation hoses lying right underneath straw mulch: low-pressure drip lines feed cool well-water directly onto roots, slashing evaporation waste forty-five percent!
+Grower: [[Q11]] Glance down Row One: instead of drenching crisp cabbages in pesticides or wrapping fine mesh, we interplant bright orange marigold flowers whose spicy scent confuses cabbage moths while drawing helpful ladybirds!
+Grower: [[Q12]] Behind our apple trees stand three steaming oak-plank compost bays—mild forty-degree piles fail to neutralize roots, however once internal centers hit sixty degrees Celsius, natural microbial heat kills stubborn dandelion weeds cleanly!
+Grower: [[Q13]] Notice black punctured irrigation hoses lying right underneath straw mulch: overhead sprinklers lose half their mist to wind, whereas low-pressure drip lines feed cool well-water directly onto roots, slashing evaporation waste forty-five percent!
 Grower: [[Q14]] Never walk boots straight across raised purple onion beds—always keep weight cleanly along sunken woodchip paths so delicate soil pores stay fluffy and aerated!
 Grower: [[Q15]] Inside Glasshouse Two, avoid touching fuzzy stinging nettles left deliberately in far clay pots—caterpillars feeding there mature into essential orchard peacock butterflies!
 Grower: [[Q16]] Look over at our solar-powered egg-laying chicken tractor sliding weekly over harvested kale stubble: busy hens scratch out wireworm grubs while dropping rich natural fertilizer!
 Grower: [[Q17]] When trimming tomato vines, dip pruning blades inside pine-oil trays between rows so fungal leaf blight never jumps quietly from infected stalks onto healthy neighbors!
 Grower: [[Q18]] Check our chalkboard outside the Packing Shed every morning: red circles beside crates mean pick exclusively plump ripe fruit for Tuesday’s city hospital boxes!
-Grower: [[Q19]] Local school families love our self-serve Roadside Honesty Stall beside Gate Four—simply drop coins into the padlocked green milk churn or tap contactless QR plaques!
+Grower: [[Q19]] Local school families love our self-serve Roadside Honesty Stall beside Gate Four—don't look for a digital cash drawer; simply drop coins into the padlocked green milk churn or tap contactless QR plaques!
 Grower: [[Q20]] Finally, please scrape thick mud off spades with wire brushes before hanging handles inside Tool Rack C so clean dry steel survives winter rust-free.`,
         questions: [
           {
@@ -1675,11 +1675,11 @@ Grower: [[Q20]] Finally, please scrape thick mud off spades with wire brushes be
         transcript: `[Audio Track 3 - Section 3: Materials Science Lab Consultation]
 Dr. Kapoor: Morning, Devon and Mei. Let us look closely at your titanium-dioxide silica nanocoating tests meant to keep outdoor solar glass dust-free.
 Devon: [[Q21]] Our first dip-coated glass slides looked amazing visually—water droplets balled right up at crisp 158-degree contact angles, rolling off specks effortlessly!
-Mei: [[Q22]] Yet inside Tuesday’s humid accelerated salt-fog chamber, two test batches peeled loose within thirty-six hours, leaving dull chalky streaks across corners!
+Mei: [[Q22]] Yet inside Tuesday’s humid accelerated salt-fog chamber, rather than surviving the full week, two test batches peeled loose within thirty-six hours, leaving dull chalky streaks across corners!
 Dr. Kapoor: [[Q23]] Ouch—adhesion delamination! Did you scrub raw glass substrates solely with warm soap water before dipping, or run chemical plasma etching first?
 Devon: [[Q24]] Soap plus simple acetone rinse—we skipped high-energy oxygen plasma cleaning thinking lab oven baking afterward would bond nanoparticles permanently!
 Dr. Kapoor: [[Q25]] There lies your missing anchor—oxygen plasma stripping carves microscopic hydroxyl hooks onto silica glass so nano-layers grip permanently through harsh sea mist! How did UV aging lamps treat polymer binders?
-Mei: [[Q26]] Silicone-modified binders stayed transparent cleanly after 400 lamp hours, whereas cheap acrylic resin binders yellowed badly, slashing solar light transmission nine percent!
+Mei: [[Q26]] Silicone-modified binders stayed transparent cleanly after 400 lamp hours, whereas cheap acrylic resin binders yellowed badly, slashing solar light transmission nine percent—and worsening steadily after two days!
 Dr. Kapoor: [[Q27]] Drop acrylic controls completely from Prototype Two, benchmark silicone-silica coats cleanly, and use a motorized vertical lift set to two millimetres per second!
 Devon: [[Q28]] Smart mechanical call—our early electron microscope images revealed slow manual hand-withdrawal left heavy wavy ripples along bottom rims!
 Dr. Kapoor: [[Q29]] Textbook coating discipline! Remember when presenting next Thursday at the Industry Showcase, bring clear tilted video clips of muddy sand washing right off dipped glass rather than solely tiny SEM grayscale snaps!
@@ -1788,13 +1788,13 @@ Mei: [[Q30]] Smart idea—I also baked two tiny scratch-resistant titanium alloy
         transcript: `[Audio Track 4 - Section 4: Nanotech Materials Lecture]
 Lecturer: Nature spent nearly four billion years perfecting microscopic material engineering at nanometer scales—a single billionth of a meter—inspiring scientists today to replicate biological brilliance inside factories!
 Lecturer: [[Q31]] Take the humble sacred lotus leaf thriving spotless inside muddy Asian swamps: scanning microscopes in the 1970s revealed tiny waxy bumps topped by microscopic hairs trapping air cushions beneath droplets!
-Lecturer: [[Q32]] Because spherical water pearls perch purely atop microscopic air peaks rather than wetting smooth flat skin, rolling raindrops sweep sticky mud grains cleanly off—known as the Lotus Effect!
+Lecturer: [[Q32]] Because spherical water pearls perch purely atop microscopic air peaks rather than wetting smooth flat skin, rolling raindrops sweep sticky mud grains cleanly off—a self-cleaning action once dismissed as simple wax sheen, now known as the Lotus Effect!
 Lecturer: [[Q33]] Elsewhere across coastal sea cliffs, shimmering blue shark skin exhibits ribbed diamond scales—called dermal denticles—disrupting turbulent water drag so swiftly that microscopic barnacles fail to grip hull paint!
-Lecturer: [[Q34]] Inspired directly by shark denticles, marine cargo lines sticking grooved silicone riblet films across container hulls cut diesel ocean fuel consumption by roughly five percent!
+Lecturer: [[Q34]] Inspired directly by shark denticles, marine cargo lines sticking grooved silicone riblet films across container hulls haven't doubled top speed, yet still cut diesel ocean fuel consumption by roughly five percent!
 Lecturer: [[Q35]] Equally astonishing are gecko toes clinging effortlessly upside-down across spotless laboratory glass—relying purely on billions of microscopic spatula tips exploiting weak electrical van der Waals forces without glue!
 Lecturer: [[Q36]] Aerospace engineers are translating synthetic carbon-nanotube gecko pads onto orbital inspection robots gripping smooth satellite hulls where sticky chemical glues freeze stiff in vacuum cold!
 Lecturer: [[Q37]] Beyond surface grips, polymer chemists embed microscopic brittle capsules loaded with liquid resin inside wind-turbine blades; whenever tiny fatigue cracks snap capsules open, healing glue hardens inside gaps automatically!
-Lecturer: [[Q38]] Yet industrial nanoscience faces stern toxicity hurdles: microscopic airborne carbon nanotubes shaped like stiff needle fibers pose deep lung inflammation risks closely mimicking vintage asbestos dust!
+Lecturer: [[Q38]] Yet industrial nanoscience faces stern toxicity hurdles: microscopic airborne carbon nanotubes shaped like stiff needle fibers aren't harmless carbon soot; instead they pose deep lung inflammation risks closely mimicking vintage asbestos dust!
 Lecturer: [[Q39]] Furthermore, consumers distrust fragile nanocoatings scratched away easily by brisk car brushes—pushing labs toward durable ceramic-matrix composites embedding wear-resistant silica spheres deeply throughout coatings!
 Lecturer: [[Q40]] Ultimately, successful nanotech manufacturing balances dazzling nanoscale magic carefully against rugged manufacturing cost, environmental recycling, and strict factory worker breathing safeguards.`,
         questions: [
@@ -1921,14 +1921,14 @@ Lecturer: [[Q40]] Ultimately, successful nanotech manufacturing balances dazzlin
         transcript: `[Audio Track 1 - Section 1: Sports Center Membership Desk]
 Clerk: Good morning, Varsity Sports Pavilion, Connor speaking. How may I assist you?
 Student: [[Q1]] Hi Connor! I am a newly arrived MSc student wanting an off-peak gym and pool pass. Could I give you my surname? Yes—it is Lindqvist, spelled L-I-N-D-Q-V-I-S-T.
-Clerk: [[Q2]] Thank you, Ms. Lindqvist! Our Off-Peak Postgraduate Term Membership costs ninety-four pounds total, unlocking gyms weekdays from opening until 3:30 PM plus weekends anytime!
-Student: [[Q3]] Ninety-four pounds fits my stipend well! What extra deposit unlocks waterproof digital locker wristbands? Simply leave a refundable fifteen-pound key deposit at Desk One—wristbands open turnstiles and changing lockers smoothly!
+Clerk: [[Q2]] Thank you, Ms. Lindqvist! Whereas Full Peak passes charge one hundred forty pounds, our Off-Peak Postgraduate Term Membership costs ninety-four pounds total, unlocking gyms weekdays from opening until 3:30 PM plus weekends anytime!
+Student: [[Q3]] Ninety-four pounds fits my stipend well! What extra deposit unlocks waterproof digital locker wristbands? Rather than the twenty-pound library fee, simply leave a refundable fifteen-pound key deposit at Desk One—wristbands open turnstiles and changing lockers smoothly!
 Clerk: [[Q4]] Before lifting free weights inside Strength Suite Two, every newcomer completes one quick twenty-minute safety induction—morning inductions start Tuesday at eight thirty or Thursday noon!
 Student: [[Q5]] Thursday noon works brilliantly! Do I need a signed doctor’s note before joining gentle lap swimming? Only if checking “Yes” on chest pain or fainting boxes inside our digital health form—otherwise just bring indoor trainers and a cotton sweat towel!
 Clerk: [[Q6]] Good reminder—outdoor muddy trail shoes stay strictly inside cubbies off blue rubber weights floors! Wait—does the ninety-four-pound tier include Saturday afternoon badminton courts? Court hire adds four pounds per hour shared between four friends!
-Student: [[Q7]] Very reasonable! Is there any quiet lane specifically reserved for slower breaststroke swimmers avoiding racing butterfly athletes? Look for Slow Lane One right beside window curtains—marked clearly with green wall placards!
+Student: [[Q7]] Very reasonable! Is there any quiet lane specifically reserved for slower breaststroke swimmers avoiding racing butterfly athletes? Ignore the blue sprint tracks and look for Slow Lane One right beside window curtains—marked clearly with green wall placards!
 Clerk: [[Q8]] Notice our changing hall coin policy too: bring zero coins because wristbands latch lockers digitally—though forget wristbands overnight and security charges five pounds for spare lock overrides!
-Student: [[Q9]] Should I fancy booking early-morning rowing machine clinics later, which staff member coordinates beginner sculling workshops? Ask Coach Miriam upstairs at Boathouse Reception!
+Student: [[Q9]] Should I fancy booking early-morning rowing machine clinics later, which staff member coordinates beginner sculling workshops? Wait—don't email Coach Gareth who trains varsity crews; ask Coach Miriam upstairs at Boathouse Reception!
 Clerk: [[Q10]] Let me lock Thursday noon cleanly under Membership Reference SP-102.`,
         questions: [
           {
@@ -2027,15 +2027,15 @@ Clerk: [[Q10]] Let me lock Thursday noon cleanly under Membership Reference SP-1
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Sports Pavilion Facilities Guide]
 Supervisor: Welcome through our glass atrium! Over the next eight minutes, let us walk quickly past five upgraded athletic wings so you feel right at home day one.
-Supervisor: [[Q11]] Look straight ahead into our Olympic pool gallery: twenty-five-metre water stays heated to precisely twenty-eight degrees Celsius while rooftop heat-recovery pumps recycle shower warmth back underground!
+Supervisor: [[Q11]] Look straight ahead into our Olympic pool gallery: twenty-five-metre water isn't kept at brisk racing twenty-four degrees; instead it stays heated to precisely twenty-eight degrees Celsius while rooftop heat-recovery pumps recycle shower warmth back underground!
 Supervisor: [[Q12]] To your left climbs our fourteen-metre indoor bouldering wall—notice thick blue foam crash mats lining floors cleanly, meaning beginners climb freely without rope harnesses or heavy metal karabiners!
 Supervisor: [[Q13]] Remember one footwear hygiene rule inside the bouldering pit: barefoot climbing stays strictly banned for skin safety—rent sanitized rubber climbing shoes at Desk Two for three pounds!
 Supervisor: [[Q14]] Upstairs past Spin Studio Five stands our popular Ergometer Rowing Balcony hosting synchronized team screen races synced directly onto live lake-course avatars!
 Supervisor: [[Q15]] Watch hallway etiquette around glass-backed Squash Courts One through Four: players wearing non-marking white rubber soles enter softly only when red court lights switch green between rallies!
-Supervisor: [[Q16]] Need ankle strapping after muddy intramural rugby? Registered members get free fifteen-minute Tuesday injury triage assessments inside Physiotherapy Clinic Room 14!
+Supervisor: [[Q16]] Need ankle strapping after muddy intramural rugby? Rather than waiting until Friday appointments, registered members get free fifteen-minute Tuesday injury triage assessments inside Physiotherapy Clinic Room 14!
 Supervisor: [[Q17]] Outside near our sunlit courtyard, ninety sheltered vertical bicycle hooks lock inside fenced keycard cages monitored continuously by infrared CCTV security cameras!
 Supervisor: [[Q18]] Check stainless steel refill fountains positioned beside every studio door—no disposable single-use water bottles sell anywhere inside pavilion vending corners!
-Supervisor: [[Q19]] If late essay deadlines force overnight study crunches, note that Wednesday evening maintenance closes swimming pools cleanly early at eight thirty sharp for weekly chlorine balance checks!
+Supervisor: [[Q19]] If late essay deadlines force overnight study crunches, note that although weight rooms run until ten, Wednesday evening maintenance closes swimming pools cleanly early at eight thirty sharp for weekly chlorine balance checks!
 Supervisor: [[Q20]] Grab printed seasonal timetable booklets from bright orange podium stands near Exit Gate B before joining afternoon stretching classes!`,
         questions: [
           {
@@ -2141,13 +2141,13 @@ Supervisor: [[Q20]] Grab printed seasonal timetable booklets from bright orange 
         transcript: `[Audio Track 3 - Section 3: Evolutionary Biology Data Critique]
 Prof. Aldridge: Welcome back, Chloe and Tariq. Comparing 1977 drought finch beak shifts against wet 1983 recovery cohorts looks deeply promising—let us catch measurement errors early.
 Chloe: [[Q21]] Thanks! Auditing sixty dusty museum drawer specimens first revealed mean beak depth jumped nearly 0.5 millimetres immediately after soft small grass seeds vanished!
-Tariq: [[Q22]] However, when pairing our fresh measurements with archived 1978 student field sheets, five bird IDs varied wildly—by nearly two full millimetres across exact identical rings!
+Tariq: [[Q22]] However, when pairing our fresh measurements with archived 1978 student field sheets, most matched closely, yet five bird IDs varied wildly—by nearly two full millimetres across exact identical rings!
 Prof. Aldridge: [[Q23]] Suspicious leap! Check first whether two recorders pinched soft fleshy nostril corners instead of crisp rigid keratin bases when locking vernier calipers!
 Chloe: [[Q24]] Bingo—1978 notebook margins specifically warned rookie summer interns slipped brass caliper jaws past keratin bases onto soft feathers!
 Prof. Aldridge: [[Q25]] Flag those five fuzzy intern rows inside an outlier table rather than deleting original museum records silently! How did cactus spine wear affect winter seed cracking?
 Tariq: [[Q26]] Surprisingly, probing sweet cactus pulp chipped narrow pointed beak tips slightly shorter during dry months—making birds appear micro-evolved unless checked under twenty-power hand lenses!
 Prof. Aldridge: [[Q27]] Brilliant morphological nuance! Include one close-up macro photo comparing blunt worn tips against natural juvenile shapes! What statistical model checks rainfall lag cleanly?
-Chloe: [[Q28]] Rather than grouping whole calendar years clumsily together, sliding three-month lagged rainfall predictors explained sixty-four percent of offspring survival cleanly!
+Chloe: [[Q28]] Rather than grouping whole calendar years clumsily together—which explained barely twenty percent—sliding three-month lagged rainfall predictors explained sixty-four percent of offspring survival cleanly!
 Prof. Aldridge: [[Q29]] Impressive fit! Remember our Department Poster Symposium falls next Thursday afternoon—print crisp high-contrast black-and-yellow finch silhouettes above your regression graph so busy judges spot island lineages fast!
 Tariq: [[Q30]] Already drafted—and I uploaded cleaned CSV data scripts onto our department GitHub folder for peer code review tonight!`,
         questions: [
@@ -2255,11 +2255,11 @@ Tariq: [[Q30]] Already drafted—and I uploaded cleaned CSV data scripts onto ou
 Lecturer: Stepping ashore on volcanic oceanic islands separated by hundreds of miles of empty blue sea, nineteenth-century naturalists stumbled upon nature’s most vivid evolutionary laboratories!
 Lecturer: [[Q31]] When a handful of stray ancestral mainland finches or honeycreepers blown off course by tropical cyclones settle empty volcanic valleys, descendants diversify explosively into distinct feeding specialists—a process termed adaptive radiation!
 Lecturer: [[Q32]] Freed from tough mainland woodpeckers and hawks, isolated colonists evolve radical tools cleanly—witness Hawaii’s akiapolaau honeycreeper wielding one stubby lower chisel to pound bark while probing grubs with its curved upper needle!
-Lecturer: [[Q33]] Yet equally startling lies the opposite mirror image—convergent evolution: unrelated marsupial gliders across Australian gum forests evolved silky gliding skin membranes virtually identical to placental flying squirrels across Canadian pines!
+Lecturer: [[Q33]] Yet equally startling lies the opposite mirror image—not common ancestry, but convergent evolution: unrelated marsupial gliders across Australian gum forests evolved silky gliding skin membranes virtually identical to placental flying squirrels across Canadian pines!
 Lecturer: [[Q34]] Why paint unrelated mammals into nearly identical bodies? Unforgiving physical laws of aerodynamics reward precisely matching wing shapes whenever climbing tree canopy dwellers leap between scattered branches!
-Lecturer: [[Q35]] Stranger still is the weird Island Rule shaping animal size extremes: hungry stranded elephants shrink down toward pony stature—known as insular dwarfism—because barren island pastures cannot sustain giant herds!
+Lecturer: [[Q35]] Stranger still is the weird Island Rule shaping animal size extremes: rather than growing ever larger like stranded reptiles, hungry isolated elephants shrink down toward pony stature—known as insular dwarfism—because barren island pastures cannot sustain giant herds!
 Lecturer: [[Q36]] Conversely, timid tiny island rodents freed from hunting mainland foxes swell surprisingly toward rabbit proportions—termed insular gigantism—allowing safe plump bodies to hoard winter fat comfortably!
-Lecturer: [[Q37]] Crucially, modern genomic sequencing confirms rapid evolution isn’t confined strictly to million-year fossils: heavy ivory poaching pressure drove African elephant populations toward high tuskless birth percentages inside barely forty years!
+Lecturer: [[Q37]] Crucially, modern genomic sequencing confirms rapid evolution isn’t confined strictly to million-year fossils as nineteenth-century scholars assumed: heavy ivory poaching pressure drove African elephant populations toward high tuskless birth percentages inside barely forty years!
 Lecturer: [[Q38]] Similarly, polluted urban harbour killifish evolved genetic tolerance surviving toxic chemical concentrations eight thousand times deadlier than rural river cousins could endure!
 Lecturer: [[Q39]] Sadly, ultra-specialized island birds pay fatal vulnerability bills whenever humans drop climbing ship rats ashore—having lost fearful escape instincts over calm predator-free millennia!
 Lecturer: [[Q40]] Protecting genetic variation across wild corridors thus safeguards raw evolutionary toolkits letting living creatures continuously rewrite survival blueprints on a warming planet.`,

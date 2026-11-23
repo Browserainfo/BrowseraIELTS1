@@ -4,14 +4,22 @@
  */
 
 import {
+  LISTENING_FINAL_REVIEW_SECONDS,
+  LISTENING_SECTION_PREP_SECONDS,
   buildListeningChunks,
   buildOrderedEnglishVoicePool,
+  buildSectionIntroNarration,
+  buildSectionOutroNarration,
+  buildSectionStartRecordingCue,
   calculateChunkProgressPercent,
   estimateSpeechDurationSeconds,
   formatAudioTime,
   getChunkStallTimeoutMs,
+  getListeningQuestionRange,
   isRealAudioUrl,
+  pickFemaleNarratorVoice,
   pickPreferredVoices,
+  shouldStartListeningRecording,
   splitTextSafely
 } from './listeningAudio';
 import { LISTENING_TESTS } from '../data/tests/listeningTests';
@@ -239,6 +247,84 @@ assert(ar2.start === 14 && ar2.end === 26, 'Academic Passage 2 range is Q14–26
 assert(ar3.start === 27 && ar3.end === 40, 'Academic Passage 3 range is Q27–40');
 assert(findPassageIndexForQuestion(acPassages, 13) === 0 && findPassageIndexForQuestion(acPassages, 14) === 1, 'Academic Q13/Q14 map to Passages 1 and 2');
 assert(findPassageIndexForQuestion(acPassages, 26) === 1 && findPassageIndexForQuestion(acPassages, 27) === 2, 'Academic Q26/Q27 map to Passages 2 and 3');
+
+console.log('\n--- SUITE 6: OFFICIAL 4-SECTION NARRATOR, 30s PREP GUARD & FEMALE VOICE SELECTION ---');
+assert(LISTENING_SECTION_PREP_SECONDS === 30, 'Section reading preparation countdown defaults to exactly 30 seconds');
+assert(LISTENING_FINAL_REVIEW_SECONDS === 120, 'Final Listening review countdown after Section 4 defaults to 120 seconds');
+
+const mixedOsVoices = [
+  { name: 'Microsoft George - English (United Kingdom)', lang: 'en-GB', localService: true },
+  { name: 'Microsoft Ryan Online (Natural) - English (United Kingdom)', lang: 'en-GB', localService: false },
+  { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB', localService: false },
+  { name: 'Microsoft David - English (United States)', lang: 'en-US', localService: true }
+] as SpeechSynthesisVoice[];
+const femalePick = pickFemaleNarratorVoice(mixedOsVoices);
+assert(
+  Boolean(femalePick.voice?.name.includes('Sonia')) && femalePick.isConfirmedFemale === true,
+  'Selects female UK narrator voice (Sonia) over local male voices (George/David/Ryan)'
+);
+
+const maleOnlyVoices = [
+  { name: 'Microsoft George - English (United Kingdom)', lang: 'en-GB', localService: true },
+  { name: 'Daniel', lang: 'en-GB', localService: true }
+] as SpeechSynthesisVoice[];
+const fallbackFemalePick = pickFemaleNarratorVoice(maleOnlyVoices);
+assert(
+  Boolean(fallbackFemalePick.voice) && fallbackFemalePick.isConfirmedFemale === false,
+  'Flags isConfirmedFemale=false gracefully when OS only exposes male voices so higher female pitch register applies'
+);
+
+assert(!shouldStartListeningRecording('idle', 30), 'Blocks section recording while stage is idle');
+assert(!shouldStartListeningRecording('intro', 30), 'Blocks section recording during female narrator intro');
+assert(!shouldStartListeningRecording('reading_prep', 30), 'Blocks section recording at 30s reading countdown start');
+assert(!shouldStartListeningRecording('reading_prep', 1), 'Blocks section recording while 1s remains in reading countdown');
+assert(!shouldStartListeningRecording('reading_prep', 0), 'Blocks section recording until stage explicitly enters playing_section');
+assert(!shouldStartListeningRecording('starting_recording', 0), 'Waits for starting_recording cue before playing audio');
+assert(!shouldStartListeningRecording('playing_section', 5), 'Never starts recording if prepSecondsRemaining > 0');
+assert(shouldStartListeningRecording('playing_section', 0), 'Allows section recording ONLY after 30s countdown hits 0 and stage is playing_section');
+
+const firstTestSections = LISTENING_TESTS[0].listeningData!.sections;
+for (let secIdx = 0; secIdx < 4; secIdx++) {
+  const sec = firstTestSections[secIdx];
+  const secNum = secIdx + 1;
+  const { start, end } = getListeningQuestionRange(secIdx);
+  assert(start === secIdx * 10 + 1 && end === secIdx * 10 + 10, `Section ${secNum} range maps cleanly to Q${start}–${end}`);
+
+  const introLines = buildSectionIntroNarration(secNum, 4, sec.audioScenario);
+  const joinedIntro = introLines.join(' ');
+  assert(introLines.every(line => line.length <= 155), `Section ${secNum} intro lines obey <= 155 char cap`);
+  assert(
+    joinedIntro.includes(`Section ${secNum}`) &&
+      joinedIntro.includes(`Questions ${start} to ${end}`) &&
+      joinedIntro.includes('30 seconds'),
+    `Section ${secNum} female narrator introduces Section ${secNum}, Q${start}–${end}, and 30-second reading window`
+  );
+
+  const cueLines = buildSectionStartRecordingCue(secNum);
+  assert(
+    cueLines.join(' ').includes(`Questions ${start} to ${end}`),
+    `Section ${secNum} post-countdown cue references Questions ${start} to ${end}`
+  );
+
+  const outroLines = buildSectionOutroNarration(secNum, 4);
+  const joinedOutro = outroLines.join(' ');
+  assert(outroLines.every(line => line.length <= 155), `Section ${secNum} outro lines obey <= 155 char cap`);
+  if (secNum < 4) {
+    const nextRange = getListeningQuestionRange(secIdx + 1);
+    assert(
+      joinedOutro.includes(`end of Section ${secNum}`) &&
+        joinedOutro.includes(`Section ${secNum + 1}, Questions ${nextRange.start} to ${nextRange.end}`),
+      `Section ${secNum} outro announces completion and introduces Section ${secNum + 1} (Q${nextRange.start}–${nextRange.end})`
+    );
+  } else {
+    assert(
+      joinedOutro.includes('end of Section 4') &&
+        joinedOutro.includes('end of the Listening test') &&
+        joinedOutro.includes('two minutes to check all your answers'),
+      'Section 4 outro announces test completion and 2-minute final review period'
+    );
+  }
+}
 
 console.log(`\nListening & GT Passage Tests Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) {

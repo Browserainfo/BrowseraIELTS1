@@ -28,13 +28,13 @@ export const LISTENING_BATCH_09: TestItem[] = [
 Advisor: Good morning, University Travel Insurance Desk, Martin speaking. How can I assist you?
 Student: [[Q1]] Hi Martin! I am departing next month for three weeks of glacier stream fieldwork in Peru and need to register under the university expedition policy. My surname is Donnelly, spelled D-O-N-N-E-L-L-Y.
 Advisor: [[Q2]] Thank you, Ms. Donnelly. University core student cover is free for approved dissertation travel—provided you declare exact trek altitudes because standard policies cap trekking strictly below three thousand metres!
-Student: [[Q3]] Ah—our valley sampling huts sit at 3,800 metres! Does adding the High-Altitude Rider carry an extra fee? Yes—adding mountain altitude extension up to 4,500 metres costs twenty-six pounds flat for the full trip!
+Student: [[Q3]] Ah—our valley sampling huts sit at 3,800 metres! Does adding the High-Altitude Rider carry an extra fee? Yes—although private climbing clubs charge eighty pounds, adding mountain altitude extension up to 4,500 metres costs twenty-six pounds flat for the full trip!
 Advisor: [[Q4]] Worth every penny! Should I list our department’s waterproof flow-meter laptop and DSLR lens separately? Personal electronics cap at £750 unless you upload serial receipts to cover lab equipment up to £2,500!
 Student: [[Q5]] I will upload those receipts tonight. What happens if muddy hillside buses delay internal flights—does the policy cover alternative jeep hire? Yes—delay compensation activates automatically after six documented consecutive hours!
-Advisor: [[Q6]] Check one medical detail too: remember our 24-hour emergency evacuation hotline operates out of Zurich—save international collect number +41 44 500 9210 inside your offline phone wallet!
+Advisor: [[Q6]] Check one medical detail too: remember our 24-hour emergency evacuation hotline used to route through Geneva, yet now operates out of Zurich—save international collect number +41 44 500 9210 inside your offline phone wallet!
 Student: [[Q7]] Saving that straightaway! Can students settle local clinic prescriptions upfront on personal credit cards and submit scans later? Keep itemized stamped pharmacy receipts under £150; anything larger requires pre-authorization before discharge!
 Advisor: [[Q8]] Notice baggage rules on domestic propeller flights too: unattended equipment locked inside canvas backpacks on open bus roofs voids theft claims—use hard padlocked Pelican cases inside cabins!
-Student: [[Q9]] Good advice—I already packed our yellow hard case! Who signs my final departmental travel risk sheet before certificates email through? Your Faculty Safety Officer, Dr. Alvarez, signs Room 304 waivers Tuesday afternoons!
+Student: [[Q9]] Good advice—I already packed our yellow hard case! Who signs my final departmental travel risk sheet before certificates email through? Don't drop forms with undergraduate desk clerks; your Faculty Safety Officer, Dr. Alvarez, signs Room 304 waivers Tuesday afternoons!
 Advisor: [[Q10]] Let me hold your provisional Peru expedition file open under Policy Code TI-114.`,
         questions: [
           {
@@ -136,11 +136,11 @@ Engineer: Good afternoon, neighbors! Welcome to Elmbridge Detention Park—once 
 Engineer: [[Q11]] Notice the speckled driveway bricks underfoot at Park Entrance North: wide sandy gaps filled with crushed granite gravel drain heavy downpours straight underground rather than shooting greasy street puddles down gutters!
 Engineer: [[Q12]] Walk beside the sunken pebble ditch along Oak Crescent: rather than ugly concrete drains, terraced bioswale channels packed with deep-rooted yellow iris plants filter oily road soot naturally out of rainwater!
 Engineer: [[Q13]] Glance across that low sunken baseball meadow ahead: during dry August weekends children kick soccer balls cleanly across sunny turf—while heavy November winter storms fill the bowl gently into a safe temporary lake!
-Engineer: [[Q14]] Never mistake smooth grassy embankment slopes around Sluice Bridge for sunny picnic lawns after yellow sirens sound—stay uphill past blue steel marker posts whenever automatic flood gates open!
+Engineer: [[Q14]] Never mistake smooth grassy embankment slopes around Sluice Bridge for sunny picnic lawns after yellow sirens sound—ignore old yellow wooden flags and stay uphill past blue steel marker posts whenever automatic flood gates open!
 Engineer: [[Q15]] Overhead on the library roof terrace sit bright silver rainwater cisterns watering summer street trees while relieving downstream Victorian brick sewers during sudden afternoon cloudbursts!
 Engineer: [[Q16]] Look carefully into our crystal clearing pond beside Reed Deck: floating foam-anchored raft planters hold hungry marsh sedges whose dangling roots strip excess garden lawn nitrogen out of storm water!
 Engineer: [[Q17]] Local primary classes love inspecting our Brass Tide Gauge bolted onto Bridge Pillar Two—notching marks showing how smoothly 2022 winter floods subsided twenty-four hours faster than old culvert days!
-Engineer: [[Q18]] Cyclists riding commuting commuter lanes must slow below ten miles per hour along wet wooden boardwalk ramps where autumn willow leaves occasionally turn slick!
+Engineer: [[Q18]] Cyclists riding commuting lanes used to coast at fifteen miles per hour, yet must slow below ten miles per hour along wet wooden boardwalk ramps where autumn willow leaves occasionally turn slick!
 Engineer: [[Q19]] Remember our volunteer Stream-Watch Saturdays every first morning of each month: neighbors clear floating plastic drink bottles trapped cleanly behind metal leaf screens!
 Engineer: [[Q20]] Pick up folded drainage engineering flyers inside weatherproof cedar boxes beside Bench Seven before strolling homeward.`,
         questions: [
@@ -249,7 +249,7 @@ Dr. Morris: Sit down, Zara and Owen. Your hydrographs comparing asphalt schoolya
 Zara: [[Q21]] We spotted that flat line too! Across four hours of pouring Tuesday rain, Tipping Gauge Three along Market High Street logged zero extra rainfall tips past midnight!
 Owen: [[Q22]] Cycling back Wednesday morning to inspect its funnel cylinder, I pulled out two soggy plane-tree autumn leaves wedged tightly across the brass mesh filter cone!
 Dr. Morris: Classic leaf-choke failure! Never guess smooth fake numbers into clogged gauge gaps—how should you reconstruct true midnight storm intensity honestly?
-Zara: [[Q23]] Can we interpolate rainfall rates using the pristine municipal Met Office radar station standing 600 metres north at the fire hall?
+Zara: [[Q23]] Can we interpolate rainfall rates using the pristine municipal Met Office radar station—not the unreliable harbour mast two kilometres west, rather the station standing 600 metres north at the fire hall?
 Dr. Morris: [[Q24]] Exactly right—cross-calibrate missing hours against that nearby radar grid and print subtle hatched bars clearly showing imputed intervals inside Figure Two! How did underground sewer pipe ultrasonic flow meters behave?
 Owen: [[Q25]] Our ceiling ultrasonic flow meters worked wonderfully during gentle drizzle!
 Owen: [[Q26]] Yet inside roaring peak thunderstorm surges, floating cardboard boxes fooled echoes into reporting shallower water heights!
@@ -370,10 +370,10 @@ Lecturer: Walk outside into a lush mossy woodland during a roaring summer thunde
 Lecturer: [[Q31]] Now pave that identical hillside beneath sealed asphalt driveways, tiled supermarket roofs, and concrete plazas: impervious surfaces prevent soaking completely, turning mild storms into roaring muddy flash torrents within minutes!
 Lecturer: [[Q32]] Nineteenth-century Victorian municipal engineers fought smelly industrial streams using one ruthless recipe: straighten curving reed beds inside buried brick pipes—known technically as culverting—so grey factories could pave safely overhead!
 Lecturer: [[Q33]] Sadly, trapped streams jammed neatly inside smooth underground concrete tubes shoot flood crests downstream three times faster—causing violent explosive river rises wherever constricted exit mouths clog with timber branches!
-Lecturer: [[Q34]] Worse still, sealing suburban landscapes starves deep underground aquifers cleanly of seasonal winter recharge, leaving summer wells parched precisely during July droughts!
+Lecturer: [[Q34]] Worse still, sealing suburban landscapes doesn't merely boost puddle glare—instead it starves deep underground aquifers cleanly of seasonal winter recharge, leaving summer wells parched precisely during July droughts!
 Lecturer: [[Q35]] Recognizing dual flood-and-drought threats, Chinese landscape planner Yu Kongjian pioneered the global Sponge City blueprint—treating rainfall not as nuisance waste to expel rapidly, but precious blue treasure to slow, cleanse, and store locally!
 Lecturer: [[Q36]] Take Seoul’s celebrated Cheonggyecheon restoration in South Korea: bold urban planners tore down a crumbling multi-lane elevated highway slab—exposing or daylighting six miles of buried concrete river back into sunlit stone trails!
-Lecturer: [[Q37]] Beyond stopping downtown floods, daylighting Cheonggyecheon cooled neighboring street heat by three degrees while tripling native fish and water-bird counts inside five short years!
+Lecturer: [[Q37]] Beyond stopping downtown floods, daylighting Cheonggyecheon didn't leave street temperatures unchanged; instead it cooled neighboring street heat by three degrees while tripling native fish and water-bird counts inside five short years!
 Lecturer: [[Q38]] Even dense flat apartment courtyards deploy porous concrete—specially mixed cement omitting fine sand particles so interconnected pebble voids drink cloudburst water rapidly straight down into stone gravel beds!
 Lecturer: [[Q39]] Yet sponge engineering faces one mundane municipal obstacle: porous pavements choke fast with sticky autumn mud unless city crews run specialized high-pressure vacuum sweepers twice yearly!
 Lecturer: [[Q40]] Ultimately, shifting from rigid grey concrete drainpipes toward living blue-green sponge networks turns hostile storm weather into thriving neighborhood cooling sanctuaries.`,
@@ -502,12 +502,12 @@ Lecturer: [[Q40]] Ultimately, shifting from rigid grey concrete drainpipes towar
 Coordinator: Hello, Civic Independent Film Festival Crew Desk, Tessa speaking. How can I help?
 Caller: [[Q1]] Hi Tessa! I would love to sign up for three evening screening shifts next week. My surname is Kovacs, spelled K-O-V-A-C-S.
 Coordinator: [[Q2]] Lovely, Ms. Kovacs! Have you worked live cinema ushering before, or would you prefer managing our courtyard Q&A guest pass desk? Actually, I speak fluent Polish and German—so assisting bilingual subtitle booth coordinators sounds super exciting!
-Coordinator: [[Q3]] Fantastic bonus! Our Festival Opening Week runs Tuesday through Sunday, and volunteers work minimum shifts of four continuous hours starting either at 1:00 PM or 5:30 PM!
+Coordinator: [[Q3]] Fantastic bonus! Our Festival Opening Week runs Tuesday through Sunday, and rather than short two-hour ushering stints, volunteers work minimum shifts of four continuous hours starting either at 1:00 PM or 5:30 PM!
 Caller: [[Q4]] Put me down for the 5:30 PM evening blocks Tuesday, Thursday, and Friday please! Should volunteers follow a strict black suit dress code? Nothing formal—just wear comfortable dark trainers plus the bright marigold cotton T-shirt we issue at induction!
 Coordinator: [[Q5]] Note one non-negotiable booth rule near screen doors: silence phones onto airplane mode before stepping inside screening auditoriums—even faint screen glow triggers automatic director complaints!
 Caller: [[Q6]] Naturally! Does volunteer service include complimentary tickets to watch morning documentary premieres off-shift? Yes—every completed shift earns two standby screening vouchers plus free toasted paninis at our Green Room cafe!
-Coordinator: [[Q7]] Wonderful perk! Where should incoming crew collect laminated lanyard passes ahead of Tuesday evening doors? Pop past Box Office Window Four at the Art Deco Arcade entrance between eleven and four Monday!
-Caller: [[Q8]] Got it—Arcade Window Four on Monday! What if late festival buses strand helpers after midnight closing galas? Show your volunteer lanyard on Festival Night Shuttle Route 9 for free doorstep rides home!
+Coordinator: [[Q7]] Wonderful perk! Where should incoming crew collect laminated lanyard passes ahead of Tuesday evening doors? Skip the noisy main lobby desk and pop past Box Office Window Four at the Art Deco Arcade entrance between eleven and four Monday!
+Caller: [[Q8]] Got it—Arcade Window Four on Monday! What if late festival buses strand helpers after midnight closing galas? City Route 4 stops running early, so show your volunteer lanyard on Festival Night Shuttle Route 9 for free doorstep rides home!
 Coordinator: [[Q9]] Who serves as immediate shift supervisor if confused guests misplace printed passes during sold-out screenings? Call Floor Lead Hassan straight on backstage radio Channel Two!
 Caller: [[Q10]] Saving Channel Two cleanly—could I grab my crew confirmation reference? Jot down Festival Shift ID FF-126!`,
         questions: [
@@ -607,12 +607,12 @@ Caller: [[Q10]] Saving Channel Two cleanly—could I grab my crew confirmation r
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Festival Cinema Steward Briefing]
 Director: Welcome inside Screen One, everyone! With sixty-eight indie films squeezed across six days, crisp twenty-minute hall turnovers keep our entire festival running like clockwork.
-Director: [[Q11]] Remember first how our standby queue works outside Lobby Doors: empty reserved press seats unlock precisely ten minutes before curtain time—never hold aisle corners open later for stragglers!
+Director: [[Q11]] Remember first how our standby queue works outside Lobby Doors: empty reserved press seats no longer wait until curtain up; instead they unlock precisely ten minutes before curtain time—never hold aisle corners open later for stragglers!
 Director: [[Q12]] Walk calmly down center stair treads scanning under plush velvet seats after credits roll—last autumn stewards rescued nineteen dropped glasses cases plus three lost passports!
 Director: [[Q13]] Notice Thursday morning’s special Sensory-Friendly screening of animated shorts: overhead ceiling spotlights stay dimmed gently at thirty percent brightness while sharp booming subwoofer speakers dial noticeably lower!
 Director: [[Q14]] During live director Q&A sessions afterward, stewards jogging up tiered balcony rows must mute handheld cordless microphones cleanly whenever handing grips between eager audience questioners!
 Director: [[Q15]] Never let eager smartphone reviewers block Side Fire Corridor C to film live stage monologues—tripods and selfie sticks stay outside heavy oak lobby curtains permanently!
-Director: [[Q16]] Look up briefly toward Projection Booth Glass: Friday night’s classic noir retrospective runs straight from rare vintage 35-millimetre nitrate-safe celluloid reels—so report flickering audio pops instantly!
+Director: [[Q16]] Look up briefly toward Projection Booth Glass: unlike Thursday’s digital restorations, Friday night’s classic noir retrospective runs straight from rare vintage 35-millimetre nitrate-safe celluloid reels—so report flickering audio pops instantly!
 Director: [[Q17]] Outside inside Courtyard Pavilion stands our Acoustic Listening Corner where guests hear isolated Foley studio demonstrations—tapping frozen cabbages and crinkling cellophane for storm sounds!
 Director: [[Q18]] Check our green QR-code wall cards beside coat check booths: encourage guests to scan instant star ratings before stepping onto street pavements rather than clogging foyer exit stairs!
 Director: [[Q19]] Drop unclaimed umbrellas, gloves, or cinema scarves cleanly into the locked Oak Chest behind Reception Counter B rather than propping items loosely atop radiator ledges!
@@ -728,7 +728,7 @@ Prof. Wu: [[Q24]] Split high-amperage thruster power along opposite outer port t
 Mei: [[Q25]] Cheap compressible rubber foam sleeves crushed flat past fifteen metres, sinking our tail six degrees!
 Mei: [[Q26]] By contrast, our yellow hollow ceramic-glass syntactic foam blocks kept neutral buoyancy dead steady!
 Prof. Wu: Toss rubber sleeves out permanently—stick strictly with hollow ceramic-glass syntactic foam blocks! How did emergency drop-weight recovery perform during simulated blackout checks?
-Kieran: [[Q27]] Magnificently—cutting electromagnet power released a two-kilogram steel keel slab cleanly!
+Kieran: [[Q27]] Magnificently—instead of using heavy five-kilo lead ballast plates, cutting electromagnet power released a two-kilogram steel keel slab cleanly!
 Kieran: [[Q28]] That instant keel drop floated the yellow drone safely back toward ceiling floodlights inside fourteen seconds!
 Prof. Wu: [[Q29]] Crucial safety proof for next month’s harbor dock demonstration! Remember when submitting Friday’s hardware diagram, color-code failsafe burn-wire release links prominently in crisp scarlet orange!
 Mei: [[Q30]] Done—and I already emailed technician Dave to machine spare brass propeller shear-pins before next Monday’s sea-pier trial!`,
@@ -837,12 +837,12 @@ Mei: [[Q30]] Done—and I already emailed technician Dave to machine spare brass
 Lecturer: Plunge four miles straight down beneath sunlit ocean waves into crushing pitch-black abyssal plains, and ambient water squeezes hulls harder than fifty stacked jumbo jets resting upon your thumbnail!
 Lecturer: [[Q31]] Remarkably, because thick seawater absorbs ordinary Wi-Fi radio waves and GPS satellite beams within mere metres, submerged robots operate totally blind to surface radio links unless trailing miles of heavy fiber tether!
 Lecturer: [[Q32]] Early heavy remotely operated vehicles dangled nervously beneath expensive research ships on multi-kilometre steel cables—vulnerable whenever sudden surface gales snapped tethers or tangled propellers!
-Lecturer: [[Q33]] Modern untethered autonomous underwater vehicles—AUVs—discard trailing umbilicals completely, cruising freely above jagged volcanic seafloors using onboard lithium banks and clever pre-programmed survey grids!
+Lecturer: [[Q33]] Modern untethered autonomous underwater vehicles—AUVs—don't drag fragile ship cables; instead they discard trailing umbilicals completely, cruising freely above jagged volcanic seafloors using onboard lithium banks and clever pre-programmed survey grids!
 Lecturer: [[Q34]] How do untethered explorers avoid slamming blindly into black basalt spires without GPS? They bounce crisp underwater acoustic sonar chimes toward anchored seafloor beacon transponders—calculating exact position cleanly via sound speed!
 Lecturer: [[Q35]] Protecting delicate camera chips under eleven-kilometre trench pressures demands sleek curved titanium spheres—because spherical metal walls distribute brutal crushing external load uniformly without flat weak plate corners!
 Lecturer: [[Q36]] Yet rigid steel mechanical pinchers deployed on classic submersibles turned out clumsily brutal—routinely snapping fragile glass sea sponges and rare translucent jellyfish samples right in half!
 Lecturer: [[Q37]] To solve clumsy claw trauma, Harvard marine engineers molded squishy soft silicone robotic grippers inflated gently with seawater pumps—scooping delicate coral polyps gently upward completely unharmed!
-Lecturer: [[Q38]] Stranger still are bionic swimming fish bots modeled seamlessly after flexible rubber manta-ray wings rather than noisy whirring metal propellers—gliding silently inches past shy octopus dens!
+Lecturer: [[Q38]] Stranger still are bionic swimming fish bots—rather than copying jerky tuna tails—modeled seamlessly after flexible rubber manta-ray wings rather than noisy whirring metal propellers—gliding silently inches past shy octopus dens!
 Lecturer: [[Q39]] Meanwhile, hovering robotic explorers hunting smoking deep black-smoker hydrothermal vents carry onboard mass spectrometers sniffing hot copper sulfide clouds directly inside icy midnight waters!
 Lecturer: [[Q40]] Ultimately, uniting spherical titanium toughness with jellyfish-soft silicone touch transforms remote robotic probes into respectful silent witnesses across Earth’s least mapped frontier.`,
         questions: [
@@ -969,13 +969,13 @@ Lecturer: [[Q40]] Ultimately, uniting spherical titanium toughness with jellyfis
         transcript: `[Audio Track 1 - Section 1: Entrepreneurship Seed Grant Desk]
 Advisor: Good afternoon, Foundry Enterprise Innovation Desk, Claire speaking. How can I assist?
 Student: [[Q1]] Hi Claire! I want to enter my smart braille-labeling app prototype into this spring’s Seed Micro-Grant track. My surname is Brennan, spelled B-R-E-N-N-A-N.
-Advisor: [[Q2]] Lovely concept, Mr. Brennan! Let me clarify tiers first: early Idea Discovery awards grant £500, whereas live working Proof-of-Concept software teams apply up to £2,500 maximum!
+Advisor: [[Q2]] Lovely concept, Mr. Brennan! Let me clarify tiers first: early Idea Discovery awards grant £500—far too small for live beta trials—whereas working Proof-of-Concept software teams apply up to £2,500 maximum!
 Student: [[Q3]] We already have working beta users, so we will apply for the £2,500 tier! Can student grants spend money on overseas social media advertisements? No—hardware sensors, cloud servers, and usability accessibility testing qualify cleanly, whereas paid consumer ad campaigns sit excluded!
-Advisor: [[Q4]] Fair enough—cloud servers and user testing are our biggest costs anyway! When is the absolute deadline for uploading our concise 4-page business budget PDF? Portal locks automatically at five o’clock sharp on Friday, March 19th!
+Advisor: [[Q4]] Fair enough—cloud servers and user testing are our biggest costs anyway! When is the absolute deadline for uploading our concise 4-page business budget PDF? Although draft workshops close March 12th, the portal locks automatically at five o’clock sharp on Friday, March 19th!
 Student: [[Q5]] March 19th gives us twelve full days! Do sole student founders qualify, or must teams include at least two enrolled co-founders? Solo founders qualify freely—though pairing one design or finance peer lifts judge rubric scores noticeably!
-Advisor: [[Q6]] Good tip—my classmate Priya handles UX design! Once shortlisted, how many crisp minutes do finalists get on stage during Demo Pitch Evening? You pitch smoothly for four minutes flat, followed strictly by three minutes of rapid investor questions!
+Advisor: [[Q6]] Good tip—my classmate Priya handles UX design! Once shortlisted, how many crisp minutes do finalists get on stage during Demo Pitch Evening? Unlike ten-minute academic seminars, you pitch smoothly for four minutes flat, followed strictly by three minutes of rapid investor questions!
 Student: [[Q7]] Four minutes pitch, three minutes Q&A! Does winning grant cash require handing ten percent company equity straight back to the university? Zero equity taken—non-dilutive civic enterprise funds let founders retain 100 percent intellectual ownership!
-Advisor: [[Q8]] Amazing! Could we book free legal review regarding software open-source licensing ahead of pitching? Drop past Patent Clinic Room 208 any Wednesday afternoon between two and four for thirty-minute legal checks!
+Advisor: [[Q8]] Amazing! Could we book free legal review regarding software open-source licensing ahead of pitching? Skip the main law library counter and drop past Patent Clinic Room 208 any Wednesday afternoon between two and four for thirty-minute legal checks!
 Student: [[Q9]] Definitely visiting Wednesday! Who can pair us with one alumni product mentor familiar with assistive accessibility software? Email Hub Coordinator Sanjay—he matches founders across ninety alumni executives!
 Advisor: [[Q10]] Let me open your provisional application portal under Grant Reference EG-138.`,
         questions: [
@@ -1081,15 +1081,15 @@ Advisor: [[Q10]] Let me open your provisional application portal under Grant Ref
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Enterprise Incubator Walkthrough]
 Manager: Welcome inside Foundry Enterprise Hub! Everything on these three sunlit floors helps student ideas sprint cleanly from crumpled coffee-shop sketches toward testable commercial realities.
-Manager: [[Q11]] Glance left into our open Rapid Maker Lab: six enclosed resin 3D printers run continuously overnight—remember every build print exceeding five hours requires a green heat-safety sticker signed beforehand!
-Manager: [[Q12]] Behind that frosted partition sit two soundproofed video Pitch Pods fitted with warm key lights and lapel microphones so founders record crisp crisp customer demo clips smoothly!
+Manager: [[Q11]] Glance left into our open Rapid Maker Lab: six enclosed resin 3D printers run continuously overnight—although short two-hour jobs need no tag, every build print exceeding five hours requires a green heat-safety sticker signed beforehand!
+Manager: [[Q12]] Behind that frosted partition sit two soundproofed video Pitch Pods fitted with warm key lights and lapel microphones so founders record crisp customer demo clips smoothly!
 Manager: [[Q13]] Notice our clean-desk policy across shared Oak Co-Working Tables: clear mugs and laptop chargers before leaving at six so evening coding workshops slide tables cleanly together!
-Manager: [[Q14]] Need quick candid feedback on cluttered app buttons before paying real recruiters? Every Thursday lunch features open Pizza & Prototype critique circles upstairs on Mezzanine Two!
+Manager: [[Q14]] Need quick candid feedback on cluttered app buttons before paying real recruiters? Rather than waiting for Monday mentor panels, every Thursday lunch features open Pizza & Prototype critique circles upstairs on Mezzanine Two!
 Manager: [[Q15]] Check our green User Research Fund drawer behind Reception: shortlisted teams borrow twenty-pound bookstore gift tokens smoothly to thank campus volunteers testing beta software!
-Manager: [[Q16]] Look carefully at the glass noticeboard outside Boardroom One: our resident patent attorney reserves quiet one-on-one trademark naming audits every Tuesday morning!
+Manager: [[Q16]] Look carefully at the glass noticeboard outside Boardroom One: instead of offering general tax filings, our resident patent attorney reserves quiet one-on-one trademark naming audits every Tuesday morning!
 Manager: [[Q17]] Keep strict privacy etiquette around whiteboards in Shared Project Bays—never photograph neighboring teams’ financial customer charts posted near glass walls!
 Manager: [[Q18]] Every third Friday night hosts Founder Failure Stories where real local CEOs walk candidly through embarrassing early product mistakes—far richer lessons than glossy magazine profiles!
-Manager: [[Q19]] Cyclists commuting late enjoy heated battery charging lockers beneath Stairwell East exclusively for electric cargo bikes and folding scooters!
+Manager: [[Q19]] Cyclists commuting late enjoy heated battery charging lockers beneath Stairwell East—not the West Gate bike shed—exclusively for electric cargo bikes and folding scooters!
 Manager: [[Q20]] Pick up magnetic blue access fobs at Security Desk C after signing short workshop soldering pledges.`,
         questions: [
           {
@@ -1195,13 +1195,13 @@ Manager: [[Q20]] Pick up magnetic blue access fobs at Security Desk C after sign
         transcript: `[Audio Track 3 - Section 3: Astrophysics Observatory Seminar]
 Dr. Singh: Morning, Mateo and Freya. Let us examine those crisp magenta hydrogen-alpha solar telescope frames you stacked across Monday’s active sunspot belt!
 Mateo: [[Q21]] Good news first—using rapid lucky-imaging bursts of five hundred frames per minute let software pick the sharpest five percent unaffected by shimmering warm roof air!
-Freya: [[Q22]] Yet comparing Monday’s big bright filament surge against satellite GOES X-ray flare spikes revealed an annoying eighteen-minute clock shift across all timestamps!
+Freya: [[Q22]] Yet comparing Monday’s big bright filament surge against satellite GOES X-ray flare spikes didn't show a mild one-second offset—instead it revealed an annoying eighteen-minute clock shift across all timestamps!
 Dr. Singh: Oops—computer clock drift! Did your rooftop dome laptop sync against atomic internet NTP servers beforehand, or run off sleepy internal BIOS batteries?
 Mateo: [[Q23]] Internal clock battery—observatory dome Wi-Fi dropped right before morning transit, leaving our laptop lagging behind Universal Time!
 Dr. Singh: [[Q24]] Plug a cheap USB GPS dongle straight onto telescope laptops next month for sub-second atomic satellite ticks!
 Dr. Singh: [[Q25]] Those atomic satellite ticks stamp every raw FITS header accurately! How did flare brightness saturation behave?
 Freya: [[Q26]] Roughly four core flare pixels maxed out white at 65,535 counts—clipping peak explosion radiance curves flat right during impulsive burst rise!
-Dr. Singh: [[Q27]] Drop camera exposure down smoothly from twelve milliseconds toward four milliseconds whenever bright active beta-gamma sunspot clusters twist tightly together! What did radio antenna logs show?
+Dr. Singh: [[Q27]] Drop camera exposure down smoothly from twelve milliseconds toward four milliseconds—never twenty milliseconds which blows out bright cores—whenever active beta-gamma sunspot clusters twist tightly together! What did radio antenna logs show?
 Mateo: [[Q28]] Thrillingly, our backyard dipole radio dish picked up sweeping Type II solar shock static bursts four minutes after peak optical brightening—matching outward shockwaves ripping across solar plasma!
 Dr. Singh: [[Q29]] Textbook multi-wavelength evidence! Stack optical hydrogen frames cleanly above aligned radio waterfall plots on Poster Two so astronomy judges trace cause-to-shock sequence instantaneously!
 Freya: [[Q30]] Done—and Mateo wrote Python dark-frame subtraction notes clearly inside Appendix B to clean hot camera pixel noise cleanly!`,
@@ -1308,15 +1308,15 @@ Freya: [[Q30]] Done—and Mateo wrote Python dark-frame subtraction notes clearl
         audioDurationSeconds: 235,
         transcript: `[Audio Track 4 - Section 4: Solar Physics Lecture]
 Lecturer: Gazing lazily through eclipse filters, Earth’s bright Sun appears like one calm golden lamp—yet beneath dazzling photosphere clouds rages a churning magnetized plasma furnace capable of knocking terrestrial power grids completely dark!
-Lecturer: [[Q31]] Unlike solid spinning rocky worlds like Earth, the gaseous Sun rotates faster along its bulging waist equator—roughly twenty-five days—than sluggish icy poles needing thirty-four days, tangling magnetic ropes like twisted rubber bands!
+Lecturer: [[Q31]] Unlike solid spinning rocky worlds like Earth, the gaseous Sun never spins like a rigid ball: instead it rotates faster along its bulging waist equator—roughly twenty-five days—than sluggish icy poles needing thirty-four days, tangling magnetic ropes like twisted rubber bands!
 Lecturer: [[Q32]] Wherever tangled magnetic loops poke aggressively outward through boiling surface plasma, intense magnetic pressure chokes rising hot convective heat—etching cool dark charcoal craters famously spotted by astronomers as sunspots!
 Lecturer: [[Q33]] Every eleven years or so, twisted solar magnetic polarity flips smoothly north-for-south—producing the classic solar cycle alternating between sleepy spotless calm and stormy explosive sunspot maximums!
 Lecturer: [[Q34]] When strained magnetic arch loops bend too sharply over crowded sunspots, opposite magnetic lines suddenly snap and splice cleanly together—an explosive energy blast termed magnetic reconnection!
 Lecturer: [[Q35]] Violent reconnection hurls billion-ton glowing plasma bubbles called coronal mass ejections—CMEs—hurtling outward past planets faster than two thousand kilometres per second!
-Lecturer: [[Q36]] Most famously in September 1859, British amateur astronomer Richard Carrington sketched a dazzling white solar flare; barely seventeen hours later, fiery auroral curtains shimmered brightly above tropical Cuba while telegraph keys sparked paper fires!
+Lecturer: [[Q36]] Most famously in September 1859, British amateur astronomer Richard Carrington sketched a dazzling white solar flare; barely seventeen hours later, fiery auroral curtains shimmered brightly above tropical Cuba while ordinary telegraph keys—long before modern phone lines existed—sparked paper fires!
 Lecturer: [[Q37]] Why worry inside modern digital cities? Surging geomagnetic currents induced silently along mile-long copper high-voltage transmission towers overheat multi-ton step-up substation transformers—melting copper windings slowly over hours!
 Lecturer: [[Q38]] Even worse, harsh high-energy solar protons slam directly into GPS navigation satellites orbiting twenty thousand kilometres up—triggering phantom computer memory bit-flips and swelling upper atmospheric air drag on orbital craft!
-Lecturer: [[Q39]] Fortunately, space weather sentinel probes parked cleanly at Lagrange Point L1 one million miles sunward grant terrestrial electrical operators roughly forty minutes’ magnetic polarity warning ahead of impact!
+Lecturer: [[Q39]] Fortunately, space weather sentinel probes parked cleanly at Lagrange Point L1 one million miles sunward grant terrestrial electrical operators not hours of advance warning, rather roughly forty minutes’ magnetic polarity warning ahead of impact!
 Lecturer: [[Q40]] Armed with real-time L1 magnetic previews, grid dispatchers calmly split linked circuits and drop transformer stress safely until violent solar gusts sweep harmlessly past our protective planetary shield.`,
         questions: [
           {
@@ -1442,9 +1442,9 @@ Lecturer: [[Q40]] Armed with real-time L1 magnetic previews, grid dispatchers ca
         transcript: `[Audio Track 1 - Section 1: Harborview Room Hire Desk]
 Steward: Good afternoon, Harborview Community Center Office, Nadia speaking. How may I assist?
 Caller: [[Q1]] Hi Nadia! I lead our 35-member community chamber choir and want to hire a bright room Wednesday evenings starting October. My surname is Kowalski, spelled K-O-W-A-L-S-K-I.
-Steward: [[Q2]] Nice to speak with you, Mr. Kowalski! Our Cedar Assembly Hall seats eighty comfortably with warm wooden wall baffles ideal for acoustic choral blend at fifty-two pounds per evening!
+Steward: [[Q2]] Nice to speak with you, Mr. Kowalski! Whereas weekend concert halls charge ninety pounds, our Cedar Assembly Hall seats eighty comfortably with warm wooden wall baffles ideal for acoustic choral blend at fifty-two pounds per evening!
 Caller: [[Q3]] Fifty-two pounds fits our subscription budget! Do regular Wednesday hirers gain access to an upright acoustic piano inside Cedar Hall? Yes—our Yamaha upright rolls easily off stage, and we tune strings freshly every September and February!
-Caller: [[Q4]] Wonderful! May our librarian lock folding wire sheet-music stands safely inside a hallway cupboard overnight rather than lugging bags weekly? Regular term hirers rent dedicated lockable Locker Cabinet Five free when booking twelve weeks upfront!
+Caller: [[Q4]] Wonderful! May our librarian lock folding wire sheet-music stands safely inside a hallway cupboard overnight rather than lugging bags weekly? Single-night hirers carry gear home, however regular term hirers rent dedicated lockable Locker Cabinet Five free when booking twelve weeks upfront!
 Steward: [[Q5]] Note one flooring rule inside Cedar Hall: keep sharp pointed stiletto shoe heels and muddy hiking boots cleanly off the newly varnished maple floor!
 Caller: [[Q6]] Understood—choir members wear clean flats anyway! What deposit secures instant Wednesday kitchen urn kettle use for interval chamomile tea? Simply leave a refundable twenty-five-pound kitchen fob bond cleanly—plus pack your own biodegradable paper cups!
 Steward: [[Q7]] Check acoustic evening times carefully too: singing must wind down cleanly by 9:45 PM so elderly caretakers lock gates quietly ahead of ten o’clock neighborhood limits!
@@ -1548,14 +1548,14 @@ Caller: [[Q10]] Saving Graham’s note cleanly—what booking number holds our W
         audioDurationSeconds: 215,
         transcript: `[Audio Track 2 - Section 2: Harborview Center Eco-Guide]
 Steward: Welcome around Harborview Civic Center! Before picking up room swipe keys, let me point out five neighborhood green amenities added during last year’s solar refit.
-Steward: [[Q11]] First, glance beside Reception Desk A: rather than old harsh fluorescent strips, crisp motion-dimming skylight tubes harvest natural grey daylight down into our ground-floor windowless arts corridor!
+Steward: [[Q11]] First, glance beside Reception Desk A: rather than old harsh fluorescent strips or noisy ceiling spotlights, crisp motion-dimming skylight tubes harvest natural grey daylight down into our ground-floor windowless arts corridor!
 Steward: [[Q12]] Walk calmly into our shared Community Kitchenette: skip disposable plastic bottled milk—we partner locally with Clover Dairy delivering reusable glass cream bottles returned straight into blue doorstep crates!
 Steward: [[Q13]] Check carefully above sink recycling bins: greasy leftover pizza boxes spoil crisp paper recycling bales—flatten greasy cardboard strictly into brown garden food-waste compost tubs instead!
 Steward: [[Q14]] Outside past Sliding Patio Two blooms our volunteer Apothecary Herb Patio—choir groups and seniors freely snip sprigs of fragrant rosemary and peppermint for evening hot mugs!
 Steward: [[Q15]] Need heavy acoustic folding screens moved for weekend portrait workshops? Never drag rubber casters forcefully over carpet tiles—lift safety lever pins cleanly first so brakes release smoothly!
 Steward: [[Q16]] Notice our quiet Tool Lending Shed beside Alley Gate Four: neighborhood apartment dwellers borrow electric cordless drills and wallpaper steamers weekends for just two pounds!
 Steward: [[Q17]] On rainy Saturday mornings, our Main Foyer hosts a zero-packaging Book & Boardgame Swap Shelf—bring one crisp unread paperback home free without swiping cards!
-Steward: [[Q18]] Check green thermometer plaques beside radiators before cranking dial knobs wildly upward: automated ground-source heat pumps balance hall warmth steadily at twenty degrees Celsius!
+Steward: [[Q18]] Check green thermometer plaques beside radiators before cranking dial knobs wildly upward: rather than overheating rooms to twenty-four degrees, automated ground-source heat pumps balance hall warmth steadily at twenty degrees Celsius!
 Steward: [[Q19]] Remember strict parking ethics along narrow Maple Terrace outside: reserve front curb bays strictly for community minibus drop-offs carrying wheelchair passengers safely!
 Steward: [[Q20]] Drop your room evaluation postcards cleanly inside the bright yellow Feedback Postbox mounted beside Front Porch Pillar One before departing tonight.`,
         questions: [
@@ -1662,7 +1662,7 @@ Steward: [[Q20]] Drop your room evaluation postcards cleanly inside the bright y
         transcript: `[Audio Track 3 - Section 3: Forestry Field Research Critique]
 Dr. Brooks: Come in, Tara and Jonas. Your forest regeneration surveys comparing fenced deer-exclosure oak groves against open grazed woodland look rich—let us spot tricky sampling quirks.
 Tara: [[Q21]] Gladly! Measuring thirty paired forest plots showed young oak saplings inside two-metre wire deer fences grew forty-two centimetres taller after just two springs!
-Jonas: [[Q22]] However, checking dry south-facing ridge plots, nearly a third of protected fenced oaks still browned fatally during June heatwaves—even without hungry roe deer nipping shoots!
+Jonas: [[Q22]] However, checking dry south-facing ridge plots, nearly a third of protected fenced oaks didn't wait for late August dryness—they browned fatally during June heatwaves—even without hungry roe deer nipping shoots!
 Dr. Brooks: [[Q23]] Classic moisture stress paradox! Did fenced south-ridge plots carry thick thorny blackberry bramble thickets competing beside seedlings, or bare mineral clay?
 Tara: [[Q24]] Thick knee-high bramble! Without hungry deer nibbling fast weeds down gently, wild blackberry runners exploded upward—smothering tiny oak saplings out of midday light and summer soil rain!
 Dr. Brooks: [[Q25]] Brilliant biological trade-off—highlight unwanted weed release squarely inside your management discussion rather than preaching blind fencing everywhere! What showed up in root fungus slides?
@@ -1775,7 +1775,7 @@ Jonas: [[Q30]] Dual stacked bar graphs paired with crisp autumn drone orthophoto
         transcript: `[Audio Track 4 - Section 4: Forest Ecology Lecture]
 Lecturer: Walk beneath soaring thousand-year-old coastal firs and mossy redwoods, and most hikers gaze upward at cathedral green crowns—overlooking an equally vast living economy bustling unseen right beneath their boots!
 Lecturer: [[Q31]] Across nearly ninety percent of forest trees, fine root hairs weave tightly into microscopic hair-thin fungal filaments called hyphae—forging a glowing two-way trade network popularly nicknamed the Wood-Wide Web!
-Lecturer: [[Q32]] Why strike underground bargains with soil mushrooms? Sunlit towering trees manufacture surplus liquid carbon sugars cleanly via photosynthesis and pump carbon downward—receiving scarce rocky phosphorus and water mined skillfully from microscopic stone pores in return!
+Lecturer: [[Q32]] Why strike underground bargains with soil mushrooms? Sunlit towering trees manufacture surplus liquid carbon sugars cleanly via photosynthesis and pump carbon downward—receiving not ordinary topsoil nitrogen alone, but scarce rocky phosphorus and water mined skillfully from microscopic stone pores in return!
 Lecturer: [[Q33]] Fascinating isotope-tracing trials led by Canadian ecologist Suzanne Simard proved shaded birch saplings actually receive measurable winter carbon donations pumped straight from sunlit Douglas fir neighbors!
 Lecturer: [[Q34]] Yet cautious biologists remind students not to romanticize peaceful woodland harmony too blindly—aggressive root fungi routinely hoard nutrients greedily whenever drought stress sharpens competition!
 Lecturer: [[Q35]] Equally vital atop mossy floors sit decaying fallen giants known as nurse logs: acting like soggy damp sponges, rotting cedar trunks shield tiny sprouting hemlock seedlings far above freezing clay puddles and hungry soil beetles!
@@ -1909,12 +1909,12 @@ Lecturer: [[Q40]] Ultimately, smart woodland stewardship shifts away from tidy u
 Manager: Good morning, Meadowbrook Veterinary Hospital Administration, Clara speaking. How may I assist?
 Student: [[Q1]] Morning Clara! I was accepted onto your July undergraduate shadowing rota and want to verify paperwork ahead of Monday. My surname is Morrison, spelled M-O-R-R-I-S-O-N.
 Manager: [[Q2]] Glad you called, Ms. Morrison! First, remember clinical shifts run Tuesday through Saturday starting sharply at 7:45 AM for morning kennel rounds!
-Student: [[Q3]] 7:45 AM works well—I catch the early commuter train. Should summer interns purchase dark green scrub tunics beforehand? Simply pick your size at Reception—we lend crisp teal cotton scrubs free provided you bring washable closed-toe rubber clogs!
+Student: [[Q3]] 7:45 AM works well—I catch the early commuter train. Should summer interns purchase dark green scrub tunics beforehand? Skip buying navy or green tunics—simply pick your size at Reception, where we lend crisp teal cotton scrubs free provided you bring washable closed-toe rubber clogs!
 Manager: [[Q4]] Perfect—already own washable theatre clogs! Check one mandatory vaccine detail too: our county veterinary safety board requires verified pre-exposure rabies protection dates uploaded before handling stray wildlife!
 Student: [[Q5]] My university nurse emailed my signed rabies certificate yesterday! Will shadowing students assist inside sterile operating theaters, or stick mostly to morning triage reception? You observe orthopedic and dental surgeries cleanly every morning from sterile green corner stools—though never touch draped tables unless scrubbed!
 Manager: [[Q6]] Exciting! Could I request joining at least two calm afternoon exotic rabbit and tortoise clinics if space opens? Dr. Patel runs Pocket-Pet Consults Wednesdays between two and five—I will pencil you right onto his schedule!
 Student: [[Q7]] Wonderful! Are overnight midnight emergency shifts expected from undergraduate shadows? Strictly optional—senior students wanting acute crisis exposure occasionally pair Saturday night vets till midnight, though never mandatory!
-Manager: [[Q8]] Good to know! Check lunch options during forty-five-minute midday breaks: leave packed sandwiches inside Staff Kitchen Fridge Two—avoid mixing animal diagnostic urine tubes near kitchen shelves obviously!
+Manager: [[Q8]] Good to know! Check lunch options during forty-five-minute midday breaks: never use Reception Fridge One—leave packed sandwiches inside Staff Kitchen Fridge Two and avoid mixing animal diagnostic urine tubes near kitchen shelves obviously!
 Student: [[Q9]] Definitely keeping lab samples well clear! Who welcomes incoming summer trainees at Back Staff Door Four at 7:45 AM sharp Monday? Head Nurse Simon meets newcomers with digital X-ray radiation badges!
 Manager: [[Q10]] Let me lock your July start cleanly under Placement Code MV-159.`,
         questions: [
@@ -2023,12 +2023,12 @@ Head Nurse: Welcome behind Reception, trainees! Meadowbrook treats forty furry a
 Head Nurse: [[Q11]] Glance left down Glass Corridor One: that sealed purple-door Isolation Ward treats contagious parvovirus puppies—step strictly onto chlorine disinfectant shoe mats before and after unlocking latches!
 Head Nurse: [[Q12]] Walk calmly past our Feline Cat-Only Recovery Suite: notice subtle lavender pheromone wall diffusers keeping tense cats calm away from barking terrier wards downstairs!
 Head Nurse: [[Q13]] Check white laminated Dry-Erase Cages carefully before opening latch doors—red star magnets warn handlers gently when frightened injured strays bite impulsively!
-Head Nurse: [[Q14]] Inside Digital Radiography Suite Three, never hang heavy lead rubber protective aprons carelessly over sharp hooks—lay panels flat on padded steel racks so protective inner lead never cracks!
+Head Nurse: [[Q14]] Inside Digital Radiography Suite Three, never hang heavy lead rubber protective aprons carelessly over sharp wall hooks—although hooks look tidy, always lay panels flat on padded steel racks so protective inner lead never cracks!
 Head Nurse: [[Q15]] Walk quietly around our dim Avian & Tortoise Wing upstairs: injured hawks and budgies suffer dangerous heart shock easily from sudden noisy shouting or clattering steel bowls!
 Head Nurse: [[Q16]] Notice two color-coded laundry baskets outside Surgery Wash: toss blood-stained theater sheets straight inside crimson biohazard sacks rather than ordinary soapy towel drums!
 Head Nurse: [[Q17]] Peek quickly at our locked Controlled Pharmacy Cabinet beside Dispensary Scale B: two certified nurses always co-sign painkiller vials cleanly inside bound green ledgers!
 Head Nurse: [[Q18]] Remember safe client reception etiquette: never share private owner billing balances or bad lab test previews softly across busy waiting chairs—invite families gently inside Consultation Room Five!
-Head Nurse: [[Q19]] Every Friday noon hosts quick twenty-minute Case-Study Coffee Rounds where vets review tricky heart ultrasound clips honestly across teams!
+Head Nurse: [[Q19]] Every Friday noon hosts quick twenty-minute Case-Study Coffee Rounds—replacing hour-long office briefings—where vets review tricky heart ultrasound clips honestly across teams!
 Head Nurse: [[Q20]] Clip your personal radiation dosimeter badge cleanly onto left scrub collars before stepping past Line Yellow into diagnostics.`,
         questions: [
           {
@@ -2133,7 +2133,7 @@ Head Nurse: [[Q20]] Clip your personal radiation dosimeter badge cleanly onto le
         audioDurationSeconds: 225,
         transcript: `[Audio Track 3 - Section 3: Lithics Lab Seminar]
 Dr. Grant: Welcome back, Amira and Declan. Your microscope polish photographs comparing fresh experimental flint replicas against 18,000-year-old cave blades look remarkably crisp—let us check anomalies!
-Amira: [[Q21]] Thank you! After scraping dried elk hides forty minutes using hand-knapped Wiltshire chalk flint, tiny bright greasy bevel polishes matched our Upper Paleolithic blade Number Twelve almost stroke for stroke!
+Amira: [[Q21]] Thank you! Ten minutes of brief test rubbing barely marked stone edges, however after scraping dried elk hides forty minutes using hand-knapped Wiltshire chalk flint, tiny bright greasy bevel polishes matched our Upper Paleolithic blade Number Twelve almost stroke for stroke!
 Declan: [[Q22]] Yet two freshly knapped control blades stored neatly inside blue foam museum drawers somehow showed strange silvery streaks across clean glassy edges before ever touching bone or hide!
 Dr. Grant: Ah—beware sneaky modern handling polish! Did undergraduate volunteers accidentally rub bare flint flakes inside crowded canvas collecting sacks, or inspect them with brass metal calipers?
 Amira: [[Q23]] Both—actually I used pointed stainless steel tweezers to lift flakes out of ultrasonic acetone baths, leaving microscopic metallic scratch lines!
@@ -2252,7 +2252,7 @@ Lecturer: [[Q32]] Maintaining bilateral teardrop symmetry required holding clear
 Lecturer: [[Q33]] By 300,000 years past emerged an even subtler intellectual leap called the Levallois technique—where stone knappers carefully sculpted convex dome ridges onto tortoise-shaped flint cores beforehand!
 Lecturer: [[Q34]] Why invest twenty minutes trimming a rough core dome? One final decisive hammer strike popped off a razor-sharp predetermined oval spear point cleanly in a single instant—maximizing precious stone economy!
 Lecturer: [[Q35]] Even cleverer was prehistoric composite hafting—lashing tiny triangular flint blades onto smooth ash wood shafts using waterproof natural birch-bark tar cooked underground in low-oxygen ash pits!
-Lecturer: [[Q36]] Experimental archaeologists recently proved distilling waterproof black birch pitch cleanly without clay pottery required careful two-hundred-degree temperature balance—proving Neanderthal pyrotechnologists mastered complex low-oxygen fire chemistry!
+Lecturer: [[Q36]] Experimental archaeologists recently proved distilling waterproof black birch pitch cleanly without clay pottery wasn't achieved over open windy campfires; instead it required careful two-hundred-degree heat inside low-oxygen ash pits—proving Neanderthal pyrotechnologists mastered complex fire chemistry!
 Lecturer: [[Q37]] Beyond large mammoth hunts, coastal South African caves like Pinnacle Point reveal 160,000-year-old hearths packed with roasted brown mussels and red ochre—showing early humans mastered monthly ocean low-tide calendars!
 Lecturer: [[Q38]] Meanwhile, microscopic tooth-plaque DNA and bone needles carved finely from mammoth ivory around 35,000 BCE tell stories of tailored fitted parkas keeping Ice Age hunters cozy through howling tundra blizzards!
 Lecturer: [[Q39]] Sadly, ancient bone-pit survival leaned almost totally toward durable rock and ivory—hiding ninety percent of fragile woven rush baskets, wooden digging sticks, and sinew fishing nets destroyed silently by time!

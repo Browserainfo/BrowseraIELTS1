@@ -25,19 +25,19 @@ export const LISTENING_BATCH_03: TestItem[] = [
           'A school history teacher phones the Town Heritage Museum front desk to reserve tickets and audio handsets for a weekend textile gallery visit.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Heritage Museum Booking Desk]
-Receptionist: Good morning, Mercer Town Heritage Museum, Tariq speaking. How may I assist you?
-Visitor: Hello Tariq, I would like to reserve exhibition passes and audio guides for a visiting adult adult-learning history club next weekend.
-Receptionist: [[Q1]] Certainly. Could I start by taking your family name for the booking folio? Yes, it is Pendelton, spelled P-E-N-D-E-L-T-O-N.
-Receptionist: [[Q2]] Got that. You are booking for the Weaving & Industrial Looms special showcase—adult concession tickets cost nine pounds fifty when bought as a group of ten or more.
+Receptionist: Good morning, Mercer Town Heritage Museum, Tariq speaking. How may I assist your club today?
+Visitor: Hello Tariq, I would like to reserve exhibition passes and audio guides for an adult-learning history club visiting next weekend.
+Receptionist: [[Q1]] Certainly. Could I start by taking your family name—wait, let me verify the ending letters? Yes, it is Pendelton ending O-N rather than E-N, spelled P-E-N-D-E-L-T-O-N.
+Receptionist: [[Q2]] Got that. You are skipping our Roman Coins wing to book the Weaving & Industrial Looms special showcase—group tickets cost nine pounds fifty for ten or more visitors.
 Visitor: Wait—two attendees are blind and need sensory-tactile tours. Does your museum provide specialized headsets?
-Receptionist: [[Q3]] Yes, our tactile audio descriptions come preloaded on yellow handsets free of charge, alongside raised-line relief booklets at no extra cost.
-Visitor: [[Q4]] Wonderful. When is the last timed entry slot permitted on Sunday afternoons? Last exhibition admission enters promptly at 15:45 before galleries close at five.
-Visitor: [[Q5]] Should we pick up our paper tickets at the West Cloister desk or the main marble rotunda? Please bring your reference email straight to Desk Two inside the main rotunda.
-Visitor: [[Q6]] Are camera flashes allowed inside the historic wool-dyeing tapestries wing? Non-flash smartphone photographs are fine for personal use, though tripods and flashes remain banned to protect natural vegetable dyes.
-Receptionist: [[Q7]] If any group members prefer sitting partway through the galleries, foldable lightweight stools hang on steel racks inside every corner archway.
-Visitor: [[Q8]] Do you offer reserved café tables for a fifteen-person cream tea after the tour? Yes, the Courtyard Tearoom holds afternoon slots if booked by Wednesday midday—note they serve everything on vintage bone china.
-Receptionist: [[Q9]] One gentle reminder: heavy umbrella stands sit inside the stone porch because damp umbrellas cannot be carried near exposed wooden spinning frames.
-Visitor: [[Q10]] Thanks so much! What payment method covers the group deposit today? You can pay by corporate debit card over our secure phone terminal or request an electronic council invoice quoting HM-309.`,
+Receptionist: [[Q3]] Rather than standard grey adult handsets, tactile audio descriptions come preloaded on bright yellow handsets alongside raised-line booklets free of charge.
+Visitor: [[Q4]] Wonderful. When is the last timed entry permitted on Sunday? Weekdays admit guests until 16:30, however Sunday last exhibition admission enters promptly at 15:45 before galleries close at five.
+Visitor: [[Q5]] Should we pick up tickets at the West Cloister counter? That desk closed for conservation; please bring your reference email straight to Desk Two inside the main rotunda.
+Visitor: [[Q6]] Are smartphone cameras banned near historic wool-dyeing tapestries? Non-flash photographs are fine for personal use, though flashes remain banned to protect natural vegetable dyes.
+Receptionist: [[Q7]] If any group members tire standing inside galleries, foldable lightweight stools hang on steel racks inside every corner archway.
+Visitor: [[Q8]] Do you offer café reservations after the tour? Previously Courtyard Tearoom bookings closed Thursday afternoon, although baker staffing changed deadlines so slots must be booked by Wednesday midday.
+Receptionist: [[Q9]] One gentle reminder: stone porch racks must hold all wet umbrellas rather than tiled corridors because moisture threatens exposed wooden spinning frames inside.
+Visitor: [[Q10]] Thanks so much! How should our treasurer settle the council deposit today? Rather than mailing paper cheques, request an electronic council invoice quoting HM-309 instead of last year's club code.`,
         questions: [
           {
             id: 'cd_listening_p11_lq1',
@@ -140,17 +140,17 @@ Visitor: [[Q10]] Thanks so much! What payment method covers the group deposit to
           'A museum curator introduces visitors to newly restored gallery halls, audio guide triggers, and family craft rooms.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Museum Foyer Welcome]
-Curator: Welcome visitors to our newly refurbished East Cloister Wing, reopening today after a two-year climate-control upgrade!
-Curator: [[Q11]] Your infrared audio guide wand switches tracks automatically whenever you step inside two metres of brass floor studs beside each oak pedestal.
-Curator: [[Q12]] Inside Gallery One, examine our centerpiece silver civic mace hallmarked in 1588—surviving intact only because town bakers hid it inside flour barrels during siege unrest.
-Curator: [[Q13]] Notice the pale charcoal felt lining inside modern display cabinets contains specialized sulfur-absorbing zinc mesh preventing silver plates from darkening.
+Curator: Welcome visitors to our newly refurbished East Cloister Wing, reopening today after a two-year climate-control upgrade! Let us note several gallery highlights before you enter.
+Curator: [[Q11]] Contrary to older handheld players requiring manual keypad numbers, your infrared audio guide triggers automatically whenever you step near brass floor studs beside each pedestal.
+Curator: [[Q12]] Inside Gallery One, examine our centerpiece silver civic mace hallmarked in 1588—rather than sitting inside castle vaults, it survived because town bakers hid it inside flour barrels during siege unrest.
+Curator: [[Q13]] Notice the pale charcoal felt lining inside modern display cabinets contains specialized sulfur-absorbing zinc mesh preventing silver plates from tarnishing dark.
 Curator: [[Q14]] Turning into Room Three brings you face-to-face with merchant wax seals carved in bone and boxwood alongside genuine parchment dockyard ledgers.
-Curator: [[Q15]] Overhead, blackened oak roof rafters reveal subtle scorch marks traced by conservation dendrochronologists to a bakehouse chimney fire in 1642.
-Curator: [[Q16]] In the Children’s Craft Attic upstairs, volunteer printmakers help families ink simple woodblock coat-of-arms stamps every Saturday afternoon between one and four.
+Curator: [[Q15]] Overhead, blackened oak roof rafters reveal subtle scorch marks; local folklore blamed a rooftop lightning strike, yet dendrochronologists traced burns to a bakehouse chimney fire in 1642.
+Curator: [[Q16]] In the Children’s Craft Attic upstairs, skip clay wheel benches this month—instead, volunteer printmakers help families ink simple woodblock coat-of-arms stamps every Saturday afternoon between one and four.
 Curator: [[Q17]] Do not miss our listening alcove beneath the belfry stairs, playing authentic reconstructed cathedral bell chimes recorded on bronze replicas.
-Curator: [[Q18]] Watch out on the spiral stone stairs leading back down toward the shop—seventeenth-century steps slope gently inward and hold worn shallow treads.
-Curator: [[Q19]] If your audio headset battery indicator blinks amber halfway through Room Five, swap it instantly at the curator booth beside the glass lift.
-Curator: [[Q20]] Before walking outside, check the illuminated stone sundial embedded inside the courtyard lawn—calibrated precisely for local solar noon!`,
+Curator: [[Q18]] Watch out on the spiral stone stairs heading down toward the shop—wait, do not blame fresh polish or rain puddles; seventeenth-century steps slope gently inward with worn shallow treads.
+Curator: [[Q19]] If your audio headset battery indicator blinks amber halfway through Room Five rather than glowing green, swap it instantly at the curator booth beside the glass lift.
+Curator: [[Q20]] Before walking outside, inspect the illuminated stone sundial embedded inside the courtyard lawn—calibrated precisely for local solar noon rather than clock daylight saving.`,
         questions: [
           {
             id: 'cd_listening_p11_lq11',
@@ -253,19 +253,19 @@ Curator: [[Q20]] Before walking outside, check the illuminated stone sundial emb
           'Museum studies students Hannah and Vikram discuss eye-tracking and audio-tour usability trials with tutor Dr. Bell.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Heritage Interpretation Seminar]
-Dr. Bell: Good afternoon Hannah and Vikram. What insights emerged from observing eighty museum visitors using digital audio guides?
-Hannah: [[Q21]] Contrary to curator expectations, audio clips exceeding ninety seconds caused seventy percent of listeners to wander toward the next case before narration finished.
-Vikram: [[Q22]] Short forty-five-second layered stops—letting curious visitors press "two" only if they wanted metallurgical detail—boosted completion rates dramatically.
-Dr. Bell: Crisp pacing lesson! Did handheld wands perform differently than QR codes scanned on guests’ personal phones?
-Hannah: [[Q23]] Surprisingly, phone QR codes scored lower because underground stone vaults blocked mobile cellular signal and visitors struggled typing Wi-Fi passwords in dim corridors.
-Dr. Bell: Crucial infrastructure detail! How did you capture engagement objectively beyond post-visit satisfaction surveys?
-Vikram: [[Q24]] We used discreet stopwatches at two gallery corners to record exhibit dwell duration alongside anonymized headset button-press logs.
-Dr. Bell: [[Q25]] When interpreting child visitors’ trails, distinguish solitary school pupils following worksheets from relaxed family groups chatting aloud.
-Hannah: [[Q26]] Good point—parents consistently paused audio tracks to read simpler wall labels aloud to seven-year-olds rather than sharing single earpieces.
-Vikram: [[Q27]] Speaking of sound bleed, museum docents disliked open speakerphone settings along narrow medieval rooms because overlapping voices spoiled quiet atmosphere.
-Dr. Bell: [[Q28]] Have you looked into bone-conduction headsets, leaving ears uncovered so friends talk normally while hearing narration? Vikram tested two prototypes yesterday and wants to propose a six-month museum loan pilot.
-Hannah: [[Q29]] For our final exhibition design brief, should we include cost breakdowns for cleaning wipes and charging cradles too?
-Dr. Bell: [[Q30]] Definitely add operational maintenance costs alongside script-writing hours, then circulate your executive recommendation deck before Tuesday’s board meeting.`,
+Dr. Bell: Good afternoon Hannah and Vikram. What insights emerged from observing eighty museum visitors using digital audio guides across five medieval halls?
+Hannah: [[Q21]] Contrary to curator assumptions that visitors wanted three-minute essays, clips exceeding ninety seconds caused seventy percent of listeners to wander away before narration finished.
+Vikram: [[Q22]] Short forty-five-second layered stops—letting curious guests press "two" only if they wanted deeper metallurgical detail—boosted full completion rates dramatically.
+Dr. Bell: Crisp pacing lesson! Did handheld wands perform worse than QR codes scanned on guests’ personal smartphones?
+Hannah: [[Q23]] Actually, phone QR codes fared poorly—not because printed ink faded, rather thick stone vaults blocked mobile cellular signal and dim corridors complicated Wi-Fi login typing.
+Dr. Bell: Crucial infrastructure detail! How did you measure engagement objectively beyond post-visit satisfaction surveys?
+Vikram: [[Q24]] Rather than trusting self-reported memories, we timed exhibit dwell duration from gallery corners alongside anonymized headset button-press logs.
+Dr. Bell: [[Q25]] When interpreting young visitors’ paths, distinguish solitary school pupils clutching worksheets from relaxed family groups chatting aloud through rooms.
+Hannah: [[Q26]] Good point—instead of sharing single earpieces, parents paused tracks to read simpler wall labels aloud to seven-year-olds.
+Vikram: [[Q27]] Speaking of sound bleed, museum docents strongly disliked open speakerphone settings along narrow medieval rooms—not over battery drain, rather overlapping voices spoiled calm atmosphere.
+Dr. Bell: [[Q28]] Have you explored bone-conduction headsets leaving ears uncovered so friends talk normally while hearing narration? Vikram tested prototypes yesterday for a proposed six-month pilot.
+Hannah: [[Q29]] For our exhibition brief, should we list script salaries alone or include cleaning wipes and charging cradles too?
+Dr. Bell: [[Q30]] Definitely include operational upkeep items, then circulate your executive recommendation deck before Tuesday’s board meeting instead of waiting until Friday.`,
         questions: [
           {
             id: 'cd_listening_p11_lq21',
@@ -369,16 +369,16 @@ Dr. Bell: [[Q30]] Definitely add operational maintenance costs alongside script-
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Heritage Museum Conservation]
 Lecturer: Converting historic castles, banks, and railway halls into public museums poses an acute paradox: preserving silent stone grandeur without drowning visitors in deafening echoes.
-Lecturer: [[Q31]] Bare limestone walls, vaulted ceilings, and parquet oak floors reflect sound waves repeatedly, pushing background chatter past seventy decibels whenever tour coaches arrive.
-Lecturer: [[Q32]] Unlike modern multiplexes, conservation charters strictly prohibit gluing perforated plastic acoustic tiles across gilded cornices or medieval murals.
-Lecturer: [[Q33]] Clever acoustic engineers therefore hide sound traps inside reversible upholstery—draping heavy woven tapestries over discreet mineral-wool frames inches clear of stone walls.
-Lecturer: [[Q34]] Underneath visitor feet, unsealed lime-mortar galleries benefit from breathable hand-tufted sisal runners that soften heel clatter without trapping rising damp moisture.
+Lecturer: [[Q31]] Bare limestone walls, vaulted ceilings, and parquet floors reflect sound waves repeatedly, pushing crowd chatter past seventy decibels whenever tour groups arrive.
+Lecturer: [[Q32]] Unlike modern cinemas, heritage charters strictly forbid gluing perforated plastic acoustic tiles across gilded cornices or historic painted murals.
+Lecturer: [[Q33]] Rather than leaving stone halls unbuffered, clever engineers hide sound traps behind reversible upholstery—draping heavy woven tapestries over discreet mineral-wool frames inches clear of walls.
+Lecturer: [[Q34]] Underneath feet, although rubber mats cause static or seal ground vapor, unsealed lime-mortar galleries thrive with breathable sisal runners quieting footsteps without trapping rising damp.
 Lecturer: [[Q35]] Microclimate preservation demands parallel vigilance: winter heating spikes can crack seventeenth-century oak altarpieces within forty-eight hours of low humidity.
-Lecturer: [[Q36]] Consequently, modern heritage installations enclose fragile wood carvings inside buffered silica-brick micro-cases holding steady fifty percent relative humidity passively.
-Lecturer: [[Q37]] Lighting poses an equally delicate equation: sunlight streams fade silk banners irreversibly, measured cumulatively as total annual lux-hours across seasons.
-Lecturer: [[Q38]] Motion-activated ultraviolet-filtered LED spotlights now illuminate display alcoves only as visitors walk inside sensor range, slashing cumulative textile light damage by sixty percent.
-Lecturer: [[Q39]] Equally transformative are hidden structural steel trusses slipped behind decorative plaster arches, allowing heavy bronze cannons to stand safely above timber joists.
-Lecturer: [[Q40]] Ultimately, the finest conservation engineering stays completely invisible—leaving guests absorbed wholly in craft and story rather than environmental machinery.`,
+Lecturer: [[Q36]] Consequently, rather than loud mechanical wall fans, modern installations enclose fragile carvings inside buffered silica-brick micro-cases holding steady fifty percent relative humidity passively.
+Lecturer: [[Q37]] Lighting poses an equally delicate balance: sunlight streams fade silk banners irreversibly, tracked cumulatively as total annual lux-hours across seasons.
+Lecturer: [[Q38]] Whereas continuous dimmed halogens trimmed fading by barely twenty-five percent, motion-activated ultraviolet-filtered LED spotlights slash cumulative textile light damage by sixty percent.
+Lecturer: [[Q39]] Equally transformative are hidden structural steel trusses slipped behind decorative plaster arches, allowing heavy bronze cannons to stand safely above old timber joists.
+Lecturer: [[Q40]] Ultimately, rather than prominent digital gauges beside every canvas, the finest conservation engineering remains wholly invisible so guests stay absorbed in craft and story.`,
         questions: [
           {
             id: 'cd_listening_p11_lq31',
@@ -501,19 +501,19 @@ Lecturer: [[Q40]] Ultimately, the finest conservation engineering stays complete
           'A graduate engineering delegate telephones the Nordic Clean Energy Symposium Secretariat to finalize badge options and hotel allocation.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Conference Secretariat Desk]
-Agent: Good afternoon, European Renewable Energy Symposium Secretariat, Anders speaking. How can I assist?
+Agent: Good afternoon, European Renewable Energy Symposium Secretariat, Anders speaking. How can I assist your delegate registration today?
 Delegate: Hello Anders, I submitted an abstract on offshore wind gearbox sensors and now need to finalize delegate tickets and accommodation.
-Agent: [[Q1]] Glad to help. Could you confirm your surname for the speaker roster? Yes, it is Lindstrom, spelled L-I-N-D-S-T-R-O-M.
-Agent: [[Q2]] Thank you, Ms. Lindstrom. Your presenter abstract cleared peer review, qualifying you for the Early-Bird Academic rate of 245 euros instead of the commercial tariff.
+Agent: [[Q1]] Glad to help. Could you confirm your surname—wait, let me verify the vowel carefully? Yes, it is Lindstrom with an O rather than U, spelled L-I-N-D-S-T-R-O-M.
+Agent: [[Q2]] Thank you, Ms. Lindstrom. Commercial tickets cost 410 euros, whereas your approved presenter abstract qualifies for the Early-Bird Academic rate of 245 euros.
 Delegate: Terrific! Does that academic fee cover admission to Wednesday’s harbor wind-turbine field excursion?
-Agent: [[Q3]] Morning keynote panels and lunches are included, while the chartered boat visit carries an optional supplement of 38 euros covering safety lifejackets.
-Delegate: [[Q4]] Add me onto the boat list too, please. Which partner hotel still has walkable single rooms near the Congress Center? The Seaside Quay Inn sits four hundred metres away and holds conference rooms at ninety-two euros nightly including breakfast.
-Delegate: [[Q5]] Perfect—book Tuesday through Friday nights there. Will I need steel-toed footwear or my own high-visibility vest for the harbor turbine pier? Our marine safety partner supplies hardhats and vests, though every guest must wear flat closed-toe walking shoes.
-Agent: [[Q6]] Before your Thursday oral presentation in Hall D, drop your slide deck onto USB-C at the Speaker Ready Room by 08:15 sharp.
-Delegate: [[Q7]] Understood. Also, I follow a strictly dairy-free vegan diet—do gala banquet caterers handle allergies separately? Yes, we assign green plate tokens at registration so kitchen stewards bring labeled meals straight to your table.
-Agent: [[Q8]] Do you require an airport shuttle pass upon landing on Tuesday? Our zero-emission electric coach loop picks delegates up outside Arrival Terminal Two every thirty minutes using badge QR scans.
-Delegate: [[Q9]] Helpful! If my airline shifts my departure back by one day, what is the hotel cancellation cutoff? Seaside Quay permits free room-date alterations until seventy-two hours prior to check-in.
-Agent: [[Q10]] One last note: pick up your embossed bamboo delegate lanyard from Express Kiosk Four using registration pin RE-816.`,
+Agent: [[Q3]] Morning keynote panels and lunches are included, while the chartered boat visit—originally budgeted at fifty euros—carries a reduced supplement of 38 euros covering safety gear.
+Delegate: [[Q4]] Add me onto the boat list, please. Which partner hotel still holds rooms? Harbour Tower Hotel sold out yesterday, so Seaside Quay Inn four hundred metres away holds rooms at ninety-two euros nightly.
+Delegate: [[Q5]] Perfect—book Tuesday through Friday nights there. Should I pack heavy steel-toed boots for the turbine pier? Marine partners supply hardhats and vests, though every guest must wear flat closed-toe walking shoes.
+Agent: [[Q6]] Before your Thursday presentation in Hall D, rather than waiting until nine o'clock, drop your slide deck at the Speaker Ready Room by 08:15 sharp.
+Delegate: [[Q7]] Understood. Also, I follow a dairy-free vegan diet—do caterers flag meals automatically? Blue wristbands used to mark meals, however this year we issue green plate tokens at registration.
+Agent: [[Q8]] Do you require an airport shuttle pass Tuesday? Actually, coaches switched off the old hourly timetable—our zero-emission shuttle leaves Terminal Two every thirty minutes using badge QR scans.
+Delegate: [[Q9]] Helpful! What if my airline shifts departure? Standard bookings lock rooms seven days out, whereas conference guests enjoy free alterations until seventy-two hours prior to check-in.
+Agent: [[Q10]] One last note: collect your bamboo badge from Express Kiosk Four quoting registration pin RE-816 rather than your earlier abstract ID.`,
         questions: [
           {
             id: 'cd_listening_p12_lq1',
@@ -616,17 +616,17 @@ Agent: [[Q10]] One last note: pick up your embossed bamboo delegate lanyard from
           'A senior marine engineer briefs symposium delegates visiting an indoor hydrodynamic testing facility.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Hydrodynamic Lab Briefing]
-Engineer: Welcome delegates to our Coastal Wave & Tidal Research Basin! Keep yellow floor lines between yourselves and water channels at all times.
-Engineer: [[Q11]] This concrete tank measures sixty metres long and circulates forty million litres of filtered seawater past submerged rotor models using four underwater thrusters.
-Engineer: [[Q12]] Unlike breezy wind blades spinning in thin air, marine turbines harness water eight hundred times denser, allowing far smaller rotor diameters for equal kilowatt output.
-Engineer: [[Q13]] Observe the glass viewing wall to your right—currently our team runs scale fatigue trials on composite tidal blades coated with copper-free silicone anti-fouling paint.
-Engineer: [[Q14]] Conventional toxic tin paints once prevented barnacles from clinging onto slow underwater blades, yet leaching damaged coastal shellfish nurseries severely.
-Engineer: [[Q15]] Overhead, high-speed optical cameras track tiny white plastic tracer spheres injected upstream to map swirling blade-tip turbulence safely.
-Engineer: [[Q16]] Acoustic hydrophones bolted onto tank concrete walls check low-frequency gear hum so full-scale coastal reefs never confuse harbor seals or foraging porpoises.
-Engineer: [[Q17]] At eleven thirty our wave-maker wall switches on briefly to simulate North Atlantic four-metre storm swells—hold railings securely if spray drifts over catwalks.
-Engineer: [[Q18]] Next door sits the Grid Battery Simulator Bay housing commercial flywheel banks capable of smoothing thirty-second tidal slack intervals smoothly.
-Engineer: [[Q19]] Remember: mobile phones stay inside zipped pockets near the water tank edge because dropped electronics cannot be retrieved from deep thruster grates safely.
-Engineer: [[Q20]] Our thirty-minute walking circuit wraps up in the dry Telemetry Gallery where free Nordic cardamom coffee awaits on table banners!`,
+Engineer: Welcome delegates to our Coastal Wave & Tidal Research Basin! Keep yellow floor lines between yourselves and deep water channels at all times during active runs.
+Engineer: [[Q11]] Originally sketched at forty metres in early plans, this concrete tank actually spans sixty metres long and circulates forty million litres of filtered seawater using four submerged thrusters.
+Engineer: [[Q12]] Unlike breezy wind blades spinning in thin air, marine turbines harness water eight hundred times denser, allowing compact rotor diameters for equal kilowatt output.
+Engineer: [[Q13]] Observe the glass viewing wall right—rather than acrylic resin, our team currently runs fatigue trials on composite tidal blades coated with copper-free silicone anti-fouling paint.
+Engineer: [[Q14]] Conventional toxic tin paints once blocked barnacles cheaply, however chemical leaching severely harmed coastal shellfish nurseries.
+Engineer: [[Q15]] Overhead, high-speed optical cameras track tiny white plastic tracer spheres injected upstream so engineers map swirling blade-tip turbulence cleanly.
+Engineer: [[Q16]] Acoustic hydrophones bolted onto concrete walls monitor gear hum so full-scale coastal reefs never disorient harbor seals or foraging porpoises.
+Engineer: [[Q17]] At eleven thirty—wait, let us check the safety bell—our wave-maker shifts past gentle two-metre ripples to simulate North Atlantic four-metre storm swells cleanly.
+Engineer: [[Q18]] Rather than housing desalination plants nearby, next door sits the Grid Battery Simulator Bay with flywheel banks capable of smoothing thirty-second tidal slack intervals.
+Engineer: [[Q19]] Remember: mobile phones stay zipped inside pockets near tank railings—not due to camera flashes, rather dropped devices cannot be recovered from deep thruster grates.
+Engineer: [[Q20]] Our thirty-minute walking circuit concludes inside the dry Telemetry Gallery where Nordic cardamom coffee awaits beside technical displays.`,
         questions: [
           {
             id: 'cd_listening_p12_lq11',
@@ -735,19 +735,19 @@ Engineer: [[Q20]] Our thirty-minute walking circuit wraps up in the dry Telemetr
           'Energy engineering postgraduates Tomas and Farah discuss battery degradation field measurements with supervisor Prof. Larsen.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Island Microgrid Review]
-Prof. Larsen: Welcome back, Tomas and Farah. How did your autumn microgrid audit on the Outer Isles turn out?
-Tomas: [[Q21]] Installing shared village lithium-iron-phosphate batteries alongside rooftop wind cut imported diesel generator fuel consumption by sixty-eight percent across winter storms.
-Farah: [[Q22]] However, coastal salt fog corroded outdoor inverter cooling fans twice faster than manufacturer laboratory manuals ever predicted.
-Prof. Larsen: Real-world weather beats spec sheets! How did household appliance habits change once villagers knew batteries reached full charge?
-Tomas: [[Q23]] Interestingly, dynamic green amber lamps inside farmhouse kitchens encouraged families to run immersion water heaters and washing machines voluntarily during windy afternoons.
-Prof. Larsen: Smart behavioral feedback! Did thermal efficiency drop sharply inside unheated battery sheds during February frosts?
-Farah: [[Q24]] Bare shipping containers plunged near zero Celsius, cutting battery acceptance speed until island technicians lined walls with recycled sheep-wool insulation.
-Prof. Larsen: [[Q25]] When modeling payback horizons in Chapter Six, separate upfront shipping-barge installation freight from recurring software telemetry fees.
+Prof. Larsen: Welcome back, Tomas and Farah. How did your autumn microgrid audit across the Outer Isles turn out after stormy weather arrived?
+Tomas: [[Q21]] Installing shared village lithium-iron-phosphate batteries alongside rooftop wind cut imported diesel fuel consumption by sixty-eight percent across winter storms, beating our forty-percent forecast.
+Farah: [[Q22]] However, contrary to sheltered mainland estimates, coastal salt fog corroded outdoor inverter cooling fans twice faster than manufacturer laboratory manuals ever predicted.
+Prof. Larsen: Real-world weather beats spec sheets! How did household appliance habits change once villagers noticed surplus power?
+Tomas: [[Q23]] Rather than ignoring wall meters, dynamic amber lamps in kitchens led families to shift laundry and water heating deliberately into windy afternoon surpluses.
+Prof. Larsen: Smart behavioral feedback! Did thermal efficiency hold steady inside unheated battery sheds during February frosts?
+Farah: [[Q24]] Initially planners assumed cheap fiberglass foam sufficed, yet freezing sheds slowed battery charging until island technicians lined walls with recycled sheep-wool insulation.
+Prof. Larsen: [[Q25]] When modeling payback horizons in Chapter Six, avoid merging equipment costs carelessly; split barge installation freight from recurring software telemetry fees.
 Tomas: [[Q26]] Definitely—helicopters and crane barges added nearly twenty-two percent onto hardware invoices alone on outlying islands lacking deep-water piers.
-Farah: [[Q27]] Regarding electric vehicle integration, residents asked whether idle fishing vans could supply emergency backup watts during blackouts via bidirectional chargers.
-Prof. Larsen: [[Q28]] Test whether cold lithium-ion van warranties permit vehicle-to-grid discharge before recommending that policy blindly.
-Tomas: [[Q29]] Good warning! Our comparison table already contrasts sodium-ion chemistry for stationary island storage because sodium survives freezing temperatures far better.
-Prof. Larsen: [[Q30]] Expand that sodium-ion safety paragraph slightly, then email your formatted conference poster to Oslo by Friday noon.`,
+Farah: [[Q27]] Regarding electric vehicle integration, residents asked whether parked fishing vans could supply emergency backup watts during blackouts via bidirectional chargers.
+Prof. Larsen: [[Q28]] Before proposing vehicle-to-grid backups blindly, test whether cold commercial van warranties actually permit frequent bidirectional discharge.
+Tomas: [[Q29]] Good warning! Our comparison table already contrasts sodium-ion chemistry for stationary storage because sodium tolerates freezing temperatures far better.
+Prof. Larsen: [[Q30]] Expand that sodium-ion safety paragraph slightly, then email your formatted conference poster to Oslo by Friday noon instead of Monday.`,
         questions: [
           {
             id: 'cd_listening_p12_lq21',
@@ -850,17 +850,17 @@ Prof. Larsen: [[Q30]] Expand that sodium-ion safety paragraph slightly, then ema
           'An electrical systems professor lectures on long-distance subsea transmission lines linking distant wind farms and solar deserts to metropolitan grids.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Subsea Grid Engineering Lecture]
-Lecturer: Generating abundant clean wind or alpine hydro power solves only half our climate equation; moving gigawatts hundreds of kilometres across seas demands specialized cable physics.
-Lecturer: [[Q31]] Standard household electricity runs on alternating current, where oscillating waves reverse direction fifty or sixty times every single second.
-Lecturer: [[Q32]] Underground or beneath deep ocean floors, however, dense insulating shields around alternating cables create intense electrical capacitance, soaking up power before it ever arrives ashore.
-Lecturer: [[Q33]] Past roughly eighty kilometres underwater, alternating current loses virtually every watt just charging and discharging its own cable jacket.
-Lecturer: [[Q34]] Engineers solve that bottleneck using High-Voltage Direct Current—HVDC—which feeds steady one-way current through massive armoured copper conductors spanning over seven hundred kilometres.
-Lecturer: [[Q35]] Notice the trade-off: colossal solid-state converter stations at each shoreline cost hundreds of millions to transform direct current back into city grid waves.
-Lecturer: [[Q36]] Laying these heavy ropes across jagged seabed canyons requires specialized dynamic cable-laying vessels equipped with robotic water-jet trenchers.
-Lecturer: [[Q37]] Where seabed granite prohibits burying cables safely, crews dump tons of protective graded quarry boulders over exposed conduits to shield against dragging fishing trawler anchors.
-Lecturer: [[Q38]] Even well-armoured subsea interconnectors face a modern vulnerability: specialized cable-repair ships are scarce worldwide, meaning severed lines can wait four months for summer weather windows.
-Lecturer: [[Q39]] Strategically, cross-border interconnectors unlock immense sharing benefits—letting sunny Mediterranean noon exports balance stormy North Sea evening wind lulls effortlessly.
-Lecturer: [[Q40]] Future continental supergrids will rely on multi-terminal offshore hubs meshing wind clusters seamlessly with coastal battery parks across international waters.`,
+Lecturer: Generating abundant clean wind or alpine hydro power solves only half our climate equation; moving gigawatts across oceans demands specialized cable physics.
+Lecturer: [[Q31]] Standard household grids run on alternating current, where oscillating waves reverse direction fifty or sixty times every single second.
+Lecturer: [[Q32]] Underground or beneath deep ocean floors, however, dense insulating shields around alternating cables generate intense electrical capacitance, soaking up power before it arrives ashore.
+Lecturer: [[Q33]] Although overland transmission crosses five hundred kilometres smoothly, past roughly eighty kilometres underwater alternating current wastes virtually every watt charging its own cable jacket.
+Lecturer: [[Q34]] Engineers overcome that bottleneck using High-Voltage Direct Current—HVDC—feeding steady one-way current through massive armoured copper conductors spanning over seven hundred kilometres.
+Lecturer: [[Q35]] Notice why short coastal runs stay uneconomic: solid-state onshore converter stations at each shoreline cost hundreds of millions to transform direct current back into city waves.
+Lecturer: [[Q36]] Laying these heavy ropes across jagged seabed canyons requires dynamic cable-laying vessels deploying robotic water-jet trenchers rather than human divers.
+Lecturer: [[Q37]] Where seabed granite prevents burying lines safely, crews dump graded quarry boulders over exposed conduits to deflect dragging fishing trawler anchors.
+Lecturer: [[Q38]] Contrary to assumptions that forging copper splices causes four-month outages, delays happen because cable-repair vessels remain scarce worldwide and await calm summer weather windows.
+Lecturer: [[Q39]] Strategically, cross-border interconnectors unlock immense sharing benefits—letting sunny Mediterranean noon exports offset stormy North Sea evening wind lulls effortlessly.
+Lecturer: [[Q40]] Future continental supergrids will rely on multi-terminal offshore hubs meshing wind clusters cleanly with coastal battery parks across international waters.`,
         questions: [
           {
             id: 'cd_listening_p12_lq31',
@@ -977,19 +977,19 @@ Lecturer: [[Q40]] Future continental supergrids will rely on multi-terminal offs
           'A commuting student telephones the municipal bike-share helpdesk to activate an annual student pass and report a broken docking station.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: MetroCycle Support Desk]
-Advisor: Hello, MetroCycle City Bike Hire, Carmen speaking. How can I assist you?
+Advisor: Hello, MetroCycle City Bike Hire, Carmen speaking. How can I assist your commute today?
 Rider: Hi Carmen, I just started an evening architecture class across town and want to register for the annual student bike-share tariff.
-Advisor: [[Q1]] Great choice! First, may I record your surname on the registration panel? Yes, it is Redford, spelled R-E-D-F-O-R-D.
-Advisor: [[Q2]] Thank you, Mr. Redford. With a valid university email address, our annual Student Pedal Pass drops from ninety to 54 pounds per year.
-Rider: Nice savings! How long may I ride each hired bike before per-minute overtime charges trigger?
-Advisor: [[Q3]] Every unlocked trip includes the first forty-five minutes free, whether you ride standard mechanical three-speeds or step-through frames.
-Rider: [[Q4]] What about the blue electric-assist bikes appearing near the train station racks? Electric-assist cycles add a flat surcharge of one pound fifty per trip on top of standard membership.
-Rider: [[Q5]] Got it. What if the dock beside my architecture studio is completely full when I arrive at nine? Simply tap the touch-kiosk beside the rack and choose "Full Station" to get fifteen extra free minutes to ride to the nearest empty bay.
-Advisor: [[Q6]] Watch out for red warning lights blinking along frame locks—if you accidentally undock a cycle with a soft tyre or crooked saddle, re-dock within two minutes and press the wrench button on the cradle so engineers inspect it free of charge.
-Rider: [[Q7]] Speaking of safety, do the bikes carry front dynamo lights automatically? Yes, hub dynamos switch both front white beams and rear red beacons on automatically whenever wheels turn.
-Rider: [[Q8]] And are cycling helmets available for student discount locally? Present your MetroCycle pass at Swift Spokes Shop on Guildhall Alley for twenty-five percent off certified urban helmets and reflective ankle bands.
-Advisor: [[Q9]] One vital parking rule: always push the front steel triangle squarely into the dock until you hear a sharp double chime and see the solid green LED—never leave cycles leaning unlocked beside bushes.
-Rider: [[Q10]] Thanks! Which customer reference code unlocks my complimentary two-hour weekend maintenance clinic? Enter promo code SPIN-902 under Workshops inside the app.`,
+Advisor: [[Q1]] Great choice! First, let me double-check your surname—sorry, did you say Radford with an A? No, it is Redford with an E, spelled R-E-D-F-O-R-D.
+Advisor: [[Q2]] Thank you, Mr. Redford. Regular public passes run ninety pounds annually, whereas with a valid university email our Student Pedal Pass drops to 54 pounds per year.
+Rider: Nice savings! Last summer free trips ended at thirty minutes—how long do students ride before overtime charges trigger now?
+Advisor: [[Q3]] Every unlocked trip now includes the first forty-five minutes free, whether you ride standard mechanical three-speeds or step-through frames.
+Rider: [[Q4]] What about the blue electric-assist bikes near the train station racks? Wait—commuter passes do not include e-bikes free; electric-assist cycles add one pound fifty per trip.
+Rider: [[Q5]] Got it. What if the dock beside my architecture studio is packed when I arrive at nine? Tap the kiosk beside the rack and choose "Full Station" for fifteen extra minutes to find a nearby bay.
+Advisor: [[Q6]] Watch out for red lights on locks—never abandon a punctured cycle outside a shop; re-dock within two minutes and press the cradle wrench button so engineers inspect it free.
+Rider: [[Q7]] Speaking of safety, must riders attach disposable clip-on lamps? No, hub dynamos switch both front white beams and rear red beacons on automatically whenever wheels turn.
+Rider: [[Q8]] And are helmets discounted locally? Present your MetroCycle pass at Swift Spokes Shop on Guildhall Alley—not Castle Road—for twenty-five percent off urban helmets.
+Advisor: [[Q9]] Wait—paper slips no longer confirm docking; push the front triangle squarely in until you hear a sharp double chime and see the solid green LED.
+Rider: [[Q10]] Thanks! What code unlocks the free weekend repair clinic? Enter promo code SPIN-902 under Workshops inside the app rather than at checkout.`,
         questions: [
           {
             id: 'cd_listening_p13_lq1',
@@ -1092,17 +1092,17 @@ Rider: [[Q10]] Thanks! Which customer reference code unlocks my complimentary tw
           'A municipal road-safety officer briefs first-year cyclists on protected junction priorities, blind spots, and winter bike care.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Cycle Safety Roadshow]
-Officer: Good afternoon riders! As autumn evenings turn darker, let us review key street hazards around our university district.
-Officer: [[Q11]] First, never hug parked car doors closer than one full metre—sudden driver door swings account for one in five minor urban cycling tumbles.
-Officer: [[Q12]] Along Castle Boulevard, our city installed concrete kerbs raising green cycle tracks directly flush with pedestrian walkways rather than sunken asphalt gutters.
-Officer: [[Q13]] At major multi-lane traffic roundabouts, obey the special yellow signal cyclists phase, giving bikes a clean five-second head start ahead of turning lorries.
-Officer: [[Q14]] On shared riverside towpaths, remember pedestrians hold absolute priority—sound one courteous brass bell ring rather than startling walkers at high speed.
-Officer: [[Q15]] Heavy delivery vans carry lethal left-side blind spots along narrow corner curbs, so hang firmly back behind rear mudflaps whenever large vehicles indicate turns.
-Officer: [[Q16]] For personal security, lock frames with a hardened steel D-lock passing through both rear triangle and immovable stand—thin braided cables get snipped in four seconds.
-Officer: [[Q17]] Every Wednesday lunchtime during October, mechanics run free brake-pad and chain oiling checks inside the Science Courtyard marquee.
-Officer: [[Q18]] Be mindful of autumn rain hazard one: wet cast-iron tram rails and glossy painted road arrows turn slicker than ice when braking abruptly upright.
-Officer: [[Q19]] Register your frame serial number free at police security stalls today so recovered stolen cycles trace swiftly back to owners.
-Officer: [[Q20]] Before walking off, test your trouser-leg visibility by holding your palm beside the fluorescent slap-band sampler bin near the north marquee post.`,
+Officer: Good afternoon riders! As autumn evenings turn darker, let us clarify crucial street hazards and safety updates around our university district.
+Officer: [[Q11]] First, avoid riding close beside parked vehicles—never hug car doors closer than one full metre, because sudden door swings account for one in five minor tumbles.
+Officer: [[Q12]] Along Castle Boulevard, rather than sunken painted gutters, our city installed solid concrete kerbs raising green cycle tracks flush with walkways.
+Officer: [[Q13]] At busy multi-lane traffic roundabouts, obey the special yellow cyclists phase, giving bikes a clean five-second head start ahead of turning lorries.
+Officer: [[Q14]] On shared riverside towpaths, you do not have to dismount altogether, yet pedestrians hold absolute priority—sound one polite brass bell ring rather than startling walkers at speed.
+Officer: [[Q15]] Heavy delivery vans carry deadly left-side blind spots along narrow corner curbs, so stay firmly back behind rear mudflaps whenever large vehicles indicate turns.
+Officer: [[Q16]] For theft deterrence, avoid thin braided cables snipped in four seconds; lock frames with a hardened steel D-lock passing through both rear triangle and immovable stand.
+Officer: [[Q17]] Wait—our September flyers listed Engineering Yard, however October’s free Wednesday brake-pad and oiling clinics moved into the Science Courtyard marquee.
+Officer: [[Q18]] Beware wet-weather hazard one: unlike dry rough cobbles, wet cast-iron tram rails and glossy painted road arrows turn slicker than ice when braking abruptly upright.
+Officer: [[Q19]] Register your frame serial number free at police stalls today so recovered stolen cycles trace swiftly back to legitimate owners.
+Officer: [[Q20]] Before walking off, grab a fluorescent slap-band from the sampler bin beside the north marquee post rather than dark wristbands.`,
         questions: [
           {
             id: 'cd_listening_p13_lq11',
@@ -1205,19 +1205,19 @@ Officer: [[Q20]] Before walking off, test your trouser-leg visibility by holding
           'Operations management students Mei and Leo discuss dock-emptying imbalance curves with supervisor Prof. Singh.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Transport Operations Seminar]
-Prof. Singh: Hello Mei and Leo. Did your municipal telemetry files explain why bike-share racks keep overflowing downtown while hilltop suburbs stay barren?
-Mei: [[Q21]] Overwhelmingly yes—commuters ride effortlessly downhill every morning toward waterfront offices, then refuse to pedal steep seven-percent hills home in evening rain, boarding buses instead.
-Leo: [[Q22]] As a result, diesel flatbed vans burned hours hauling empty frames back uphill daily, erasing nearly a quarter of the scheme’s net carbon savings.
-Prof. Singh: Irony at its clearest! Did introducing lightweight e-bikes reverse uphill abandonment?
-Mei: [[Q23]] Dramatic shift—three months after adding fifty percent battery-assisted bikes, evening uphill returns climbed sixty-two percent as sweaty climbs vanished.
-Prof. Singh: [[Q24]] Fascinating elasticity! How did operators motivate ordinary pedal riders to rebalance docks cheaply without dispatch trucks? Our app rolled out "Angel Credits," awarding free coffee vouchers whenever users moved a bike from a packed dock onto an empty hill stand.
-Leo: [[Q25]] Unfortunately, clever commuters occasionally gamed incentives by riding two blocks simply to bounce bikes between adjacent crowded racks until engineers built minimum distance filters.
+Prof. Singh: Hello Mei and Leo. Did your municipal telemetry files explain why downtown bike-share racks overflow every morning while hilltop suburbs stay empty?
+Mei: [[Q21]] Contrary to assumptions that suburban offices lacked sheds, commuters coast downhill effortlessly mornings then board buses instead of pedaling steep seven-percent hills home in evening rain.
+Leo: [[Q22]] As a result, diesel flatbed vans burned hours hauling empty frames uphill daily, erasing nearly a quarter of the scheme’s net carbon savings.
+Prof. Singh: Irony at its clearest! Did introducing lightweight e-bikes reverse uphill abandonment noticeably?
+Mei: [[Q23]] Dramatic shift—although skeptics doubted battery adoption, three months after adding e-bikes evening uphill returns climbed sixty-two percent as sweaty climbs vanished.
+Prof. Singh: [[Q24]] Fascinating elasticity! Instead of hiring extra van crews, operators rolled out "Angel Credits," awarding free coffee vouchers when riders moved bikes from packed downtown stands up to empty hills.
+Leo: [[Q25]] Unfortunately, clever commuters initially gamed rewards by bouncing bikes two blocks between adjacent racks until engineers introduced minimum distance checks.
 Prof. Singh: Classic principal-agent mischief! What about dockless bikes parked freely on pavements versus fixed solar-kiosk bays?
-Mei: [[Q26]] Dockless scooters littered tactile paving slabs near hospital gates, prompting council fines, whereas painted virtual-geofence boxes kept sidewalks tidy without costly concrete digging.
-Prof. Singh: [[Q27]] When charting fleet maintenance downtime in Appendix B, isolate summer flat-tyre peaks from cold winter battery decay.
+Mei: [[Q26]] Free-floating bikes triggered council fines near hospitals, whereas painted virtual-geofence boxes kept sidewalks tidy without costly concrete digging.
+Prof. Singh: [[Q27]] When charting fleet maintenance downtime in Appendix B, avoid merging all repairs; isolate summer flat-tyre peaks from cold winter battery decay.
 Leo: [[Q28]] True—frozen December mornings shrank lithium range thirty percent until depots rotated warm batteries indoors overnight.
-Mei: [[Q29]] For Friday’s transport authority presentation, should we simulate adding six extra hilltop racks or subsidising Angel Credit vouchers?
-Prof. Singh: [[Q30]] Model both side by side over a five-year horizon—city treasurers decide quickly when capital hardware outlays contrast against variable rider nudges.`,
+Mei: [[Q29]] For Friday’s transport presentation, should we propose total private leasing or compare adding hilltop racks against Angel Credit subsidies?
+Prof. Singh: [[Q30]] Model both extra racks and credit nudges side by side over a five-year horizon—treasurers decide swiftly when hardware outlays contrast against variable rider incentives.`,
         questions: [
           {
             id: 'cd_listening_p13_lq21',
@@ -1321,16 +1321,16 @@ Prof. Singh: [[Q30]] Model both side by side over a five-year horizon—city tre
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Urban Cycling Design History]
 Lecturer: Visitors walking through Utrecht or Delft often assume flat geography and lifelong cultural habits alone explain why cycles outnumber cars there.
-Lecturer: [[Q31]] Historical archives prove otherwise: throughout the booming 1960s, Dutch municipalities demolished medieval canals and trees furiously to widen four-lane motor expressways straight through market squares.
+Lecturer: [[Q31]] Historical archives prove otherwise: throughout the booming 1960s, Dutch planners demolished historic buildings and filled medieval canals furiously to widen four-lane motor expressways across squares.
 Lecturer: [[Q32]] Cycling shares plunged steadily until 1971, when record street fatalities killed over three thousand citizens—among them hundreds of schoolchildren walking home.
-Lecturer: [[Q33]] Outraged parents formed "Stop de Kindermoord," staging mass street picnics across narrow shopping alleys to demand traffic-calmed residential courtyards.
-Lecturer: [[Q34]] Shortly afterward, the 1973 oil shock triggered car-free Sundays, letting millions experience how astonishingly quiet stone boulevards felt without roaring engines.
-Lecturer: [[Q35]] Crucially, engineers rejected painted white lane stripes wedged between fast trucks, adopting instead continuous raised brick paths separated by planted tree verges.
-Lecturer: [[Q36]] At signalized intersections, Dutch designers recessed car stop-lines five metres back behind sweeping corner islands, placing turning drivers perpendicular so cyclists sit unmistakably inside direct windshield sightlines.
-Lecturer: [[Q37]] Residential side streets became "woonerf" living zones—eliminating tall curbs altogether while meandering flower planters force cars below brisk jogging pace.
-Lecturer: [[Q38]] Even nationwide rail terminals transformed: Utrecht Central built an underground multi-tier bicycle vault cradling twelve thousand five hundred stalls connected smoothly onto escalators.
-Lecturer: [[Q39]] Skeptics still note rainy winter hills challenge non-European cities, yet Zurich and San Francisco prove pedal-assist motors plus weatherproof rain capes overcome both slopes and drizzle rapidly.
-Lecturer: [[Q40]] Ultimately, flourishing cycling cities stem not from national DNA, but from courageous street-space allocation valuing human life above maximum intersection car throughput.`,
+Lecturer: [[Q33]] Outraged parents formed "Stop de Kindermoord," rather than quiet petitions staging mass street picnics across shopping alleys to demand traffic-calmed residential courtyards.
+Lecturer: [[Q34]] Shortly afterward, the 1973 oil shock triggered car-free Sundays, letting millions experience firsthand how astonishingly quiet stone boulevards felt without roaring engines.
+Lecturer: [[Q35]] Crucially, engineers rejected painted white lane stripes wedged beside fast trucks, adopting instead continuous raised brick paths separated by planted tree verges.
+Lecturer: [[Q36]] At signalized intersections, Dutch designers recessed car stop-lines five metres back behind corner islands, turning vehicles perpendicular so cyclists sit squarely inside direct windshield sightlines.
+Lecturer: [[Q37]] Residential side streets became "woonerf" living zones—eliminating tall curbs altogether while meandering flower planters slow cars below brisk jogging pace.
+Lecturer: [[Q38]] Even nationwide rail terminals transformed: Utrecht Central built an underground multi-tier bicycle vault cradling twelve thousand five hundred stalls linked directly onto escalators.
+Lecturer: [[Q39]] Skeptics claim rainy hilly cities cannot replicate Holland without heated concrete tunnels, yet Zurich and San Francisco prove pedal-assist motors plus rain capes overcome hills and drizzle rapidly.
+Lecturer: [[Q40]] Ultimately, flourishing cycling cities stem not from flat geography or national DNA, but from street allocation prioritizing human life over maximum car throughput.`,
         questions: [
           {
             id: 'cd_listening_p13_lq31',
@@ -1453,18 +1453,18 @@ Lecturer: [[Q40]] Ultimately, flourishing cycling cities stem not from national 
           'A biology undergraduate phones the Northumbrian Marine Field Station steward to reserve waterproof kit and ferry transfers.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Marine Field Station Logistics]
-Steward: Good morning, Seahouses Coastal Field Lab, Callum speaking. How can I help?
+Steward: Good morning, Seahouses Coastal Field Lab, Callum speaking. How can I help your Monday arrival?
 Student: Hi Callum, I am joining Dr. Patel’s second-year rocky shore ecology field week next Monday and need to confirm equipment hire.
-Steward: [[Q1]] Certainly! Let me find your bunk and wet-gear allocation—what is your surname? It is McAllister, spelled M-C-A-L-L-I-S-T-E-R.
-Steward: [[Q2]] Got you right here on Cabin Three’s list. First, check footwear: we supply ankle neoprene bootees, though you must state your European shoe size before Thursday so pairs match—I take size forty-two.
-Student: [[Q3]] Noted—forty-two goes into your locker bag. Do students pay extra for five-millimetre intertidal chest waders and storm jackets? Full chest waders and oilskin smocks carry a refundable gear deposit of forty pounds paid on arrival.
-Student: [[Q4]] Easy enough. Should I pack personal plastic quadrat sampling frames or plankton dip nets? Do not clutter your rucksack—every lab table supplies calibrated half-metre aluminum quadrats and hand refractometers.
-Steward: [[Q5]] What you MUST pack privately is a bright waterproof headtorch for pre-dawn low-tide kelp surveys at 05:30 Tuesday morning.
-Student: [[Q6]] Good reminder! Are laptops safe inside coastal wooden bunkhouses during Atlantic gales? Rooms stay bone dry, though bring a rigid waterproof dry-bag whenever ferrying tablets onto slippery basalt reefs.
-Steward: [[Q7]] Also remember strict specimen ethics: digital macro rulers photograph crabs cleanly on location, since taking live shellfish off headland rocks is banned without special ministry tags.
-Student: [[Q8]] When does our charter coach drop students at the Harbor Slipway next Monday? Our boat leaves Slipway West at 14:15 sharp, directly after the coastal weather forecast check.
-Steward: [[Q9]] Should heavy swells halt ferry crossings altogether, we pivot seamlessly into our heated Indoor Seawater Mesocosm room for live urchin fertilization microscopy.
-Student: [[Q10]] Thanks Callum! Which field station email handles dietary allergy notes for shared evening stews? Send food alerts directly to steward@seahouseslab.org quoting Trip ID MB-418.`,
+Steward: [[Q1]] Certainly! Let me find your bunk and wet-gear allocation—sorry, did you say MacAllister with an A? No, it is McAllister starting M-C, spelled M-C-A-L-L-I-S-T-E-R.
+Steward: [[Q2]] Got you on Cabin Three’s list. First, check footwear: we supply ankle neoprene bootees, though you must state your European shoe size—actually forty-one ran tight last month, so put me down for size forty-two.
+Student: [[Q3]] Noted—forty-two goes into your bag. Do students pay rental fees for chest waders? Previously hire cost twenty pounds, however current policy waives rent and only asks a refundable deposit of forty pounds on arrival.
+Student: [[Q4]] Easy enough. Should I pack personal plastic sampling frames? Do not clutter your rucksack—every lab table already supplies calibrated aluminum quadrats and hand refractometers.
+Steward: [[Q5]] What you MUST pack privately—since station torches remain reserved for wardens—is a bright waterproof headtorch for 05:30 low-tide kelp surveys.
+Student: [[Q6]] Good reminder! Are laptops safe inside coastal bunkhouses? Rooms stay dry, though pack a rigid waterproof dry-bag whenever ferrying tablets onto slippery basalt reefs.
+Steward: [[Q7]] Remember strict specimen ethics too: rather than bringing shellfish indoors for tank study, photograph crabs cleanly outdoors because removing live species without ministry tags is prohibited.
+Student: [[Q8]] When does our ferry leave Monday? Wait—our spring schedule listed 13:30, however afternoon tide windows shifted so our boat leaves Slipway West at 14:15 sharp.
+Steward: [[Q9]] Should heavy swells halt ferry crossings altogether, rather than museum lectures, we pivot straight into our Indoor Seawater Mesocosm room for live urchin microscopy.
+Student: [[Q10]] Thanks Callum! Where do dietary allergies go? Email steward@seahouseslab.org quoting Trip ID MB-418 rather than your student registration number.`,
         questions: [
           {
             id: 'cd_listening_p14_lq1',
@@ -1567,17 +1567,17 @@ Student: [[Q10]] Thanks Callum! Which field station email handles dietary allerg
           'A field station warden briefs arriving biology students on tidal hazard clocks, barnacle footing, and wet-lab microscope etiquette.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Slipway Field Briefing]
-Warden: Welcome to Seahouses Station! Before stepping onto tomorrow’s glistening kelp beds, absorb five golden safety rules that prevent sprained ankles and stranded boats.
-Warden: [[Q11]] Rule one: never turn your back toward breaking whitewater waves while kneeling beside deep gullies—one rogue Atlantic swell can sweep buckets away silently.
-Warden: [[Q12]] Always check chalk tide clocks mounted by the boathouse exit; buddy pairs must begin walking shoreward precisely ninety minutes before predicted incoming flood slack.
-Warden: [[Q13]] Notice black rubber seaweed covering lower reef shelves turns almost frictionless, whereas rough pale barnacle crusts provide dependable boot grip between boulders.
-Warden: [[Q14]] Carry dry laminated field identification cards hooked onto brass neck lanyards so soggy wind gusts never scatter wet paper sheets across pools.
-Warden: [[Q15]] Inside the wet sorting lab back indoors, rinse salt spray thoroughly off stainless dissection forceps in fresh tap water before locking drawers every afternoon.
-Warden: [[Q16]] Microscopes sit strictly along the dry central bench—keep salty plankton trays inside drip-lip plastic aprons along perimeter sinks rather than resting wet glass near lenses.
-Warden: [[Q17]] Any group spotting washed-up dead seabirds wearing aluminium ankle bands should photograph ring digits crisply and alert our ornithology logbook rather than handling carcasses barehanded.
-Warden: [[Q18]] Check our drying shed hook tags: green pegs mark dripping wet-suits rinsed after freshwater baths, while orange pegs reserve gear needing urgent seam patching.
-Warden: [[Q19]] Remember coastal mobile towers drop signal inside steep limestone coves—carry one whistle per pair and blow three sharp blasts if anyone twists an ankle.
-Warden: [[Q20]] Meet your lab demonstrators beside the yellow painted depth-gauge pole after breakfast at seven sharp!`,
+Warden: Welcome to Seahouses Station! Before stepping onto tomorrow’s glistening kelp beds, absorb five golden safety rules preventing sprained ankles and stranded boats.
+Warden: [[Q11]] Rule one: rather than staring downward exclusively into pools, never turn your back toward breaking whitewater waves while kneeling beside deep gullies.
+Warden: [[Q12]] Always check chalk tide clocks by the boathouse exit; although beginners imagine one hour suffices, pairs must retreat shoreward precisely ninety minutes before incoming flood slack.
+Warden: [[Q13]] Notice dark rubber seaweed covering lower shelves turns almost frictionless, whereas pale rough barnacle crusts provide dependable boot grip between boulders.
+Warden: [[Q14]] Rather than locking guides inside heavy clipboards, carry dry laminated identification cards clipped onto brass neck lanyards so coastal gusts never scatter sheets.
+Warden: [[Q15]] Inside the wet sorting lab indoors, rinse salt spray thoroughly off stainless dissection forceps in fresh tap water before locking drawers—salt pits steel overnight.
+Warden: [[Q16]] Microscopes sit strictly along the dry central bench—keep salty plankton trays strictly along perimeter sinks rather than resting wet dishes beside delicate lenses.
+Warden: [[Q17]] Any group spotting washed-up dead seabirds wearing aluminium bands must avoid removing rings or burying carcasses; photograph ankle digits cleanly without barehanded contact.
+Warden: [[Q18]] Check our drying shed hook tags carefully: green pegs mark clean rinsed suits, whereas orange pegs reserve torn wetsuits needing urgent seam patching.
+Warden: [[Q19]] Remember coastal mobile towers fail inside steep limestone coves—carry one emergency whistle per pair and blow three sharp blasts after any ankle twist.
+Warden: [[Q20]] Meet demonstrators beside the yellow depth-gauge pole after breakfast at seven sharp—not inside the main boathouse.`,
         questions: [
           {
             id: 'cd_listening_p14_lq11',
@@ -1680,19 +1680,19 @@ Warden: [[Q20]] Meet your lab demonstrators beside the yellow painted depth-gaug
           'Marine zoology students Kieran and Anya review rocky reef transect statistics with supervisor Dr. Muir.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Intertidal Ecology Supervision]
-Dr. Muir: Welcome back, Kieran and Anya. What stood out from mapping limpet abundance across exposed versus sheltered bays?
-Kieran: [[Q21]] Exposed surf headlands carried nearly triple the adult shell density of quiet sheltered inlets, yet exposed limpets grew noticeably shorter conical heights to resist pounding waves.
-Anya: [[Q22]] Also, red ink homing dots showed eighty-five percent of marked limpets grazed outward across algae overnight before returning precisely into custom rock home scars by dawn.
+Dr. Muir: Welcome back, Kieran and Anya. What stood out when you finished mapping limpet abundance across exposed versus sheltered bays?
+Kieran: [[Q21]] Contrary to assumptions that crashing waves crush dense colonies, exposed surf headlands carried triple the adult density of sheltered inlets, yet grew shorter conical heights to resist drag.
+Anya: [[Q22]] Also, although we expected random nocturnal wandering, red homing dots showed eighty-five percent of marked limpets grazed outward before returning into custom rock home scars by dawn.
 Dr. Muir: Classic behavioral plasticity! How did you measure algal film thickness consistently without scraping bare granite unevenly?
-Kieran: [[Q23]] Dr. Muir’s lab lent us a portable chlorophyll fluorometer that reads live surface microalgae bounce optically without disturbing tiny barnacle recruits.
-Dr. Muir: Neat non-destructive choice! Did weekend crab predation skew your marked shell counts along lower tide pools?
-Anya: [[Q24]] Yes—velvet swimming crabs cracked nine smaller juveniles on sheltered ledges overnight, whereas heavy wave splash kept crabs away on exposed outer reefs.
-Dr. Muir: [[Q25]] Good ecological insight. When writing your field methods section, record reef slope angles beside shore elevation rather than quoting horizontal distance from cliffs alone.
+Kieran: [[Q23]] Rather than brushing rock chips into vials, Dr. Muir’s lab lent a portable chlorophyll fluorometer reading live surface microalgae optically without disturbing barnacle recruits.
+Dr. Muir: Neat non-destructive choice! Did gull flocks or rain dilute sheltered juvenile shell survival along lower tide pools?
+Anya: [[Q24]] Actually, neither—velvet swimming crabs hunted sheltered ledges undisturbed without heavy surf, cracking nine smaller juveniles overnight while waves kept crabs off outer reefs.
+Dr. Muir: [[Q25]] Good ecological insight. When writing methods, record reef slope angles beside shore elevation rather than quoting horizontal distance from cliffs alone.
 Kieran: [[Q26]] Understood—we measured inclinations using brass clinometers every five metres so gentler sunlit terraces separate cleanly from steep shaded rock faces.
 Anya: [[Q27]] Regarding tide-pool temperature spikes, midday pools disconnected from sea splash surged past twenty-six Celsius while incoming surf stayed cool at eleven.
-Dr. Muir: [[Q28]] Note any thermal stress deaths in isolated upper pools before jumping to predation conclusions inside Chapter Four.
-Kieran: [[Q29]] For our statistical test selection, non-normal count clusters failed standard parametric variance checks, pushing us toward rank-based Kruskal-Wallis comparisons.
-Dr. Muir: [[Q30]] Sound statistical judgement—trim redundant raw GPS coordinates into an appendix file and submit your clean report draft next Monday morning.`,
+Dr. Muir: [[Q28]] Note thermal stress deaths in isolated upper pools before jumping hastily to predation conclusions inside Chapter Four.
+Kieran: [[Q29]] Because skewed count clusters failed parametric variance checks, we switched from ANOVA to rank-based Kruskal-Wallis comparisons.
+Dr. Muir: [[Q30]] Sound statistical judgement—trim raw GPS logs into an appendix file and submit your clean report draft next Monday morning rather than Friday evening.`,
         questions: [
           {
             id: 'cd_listening_p14_lq21',
@@ -1795,16 +1795,16 @@ Dr. Muir: [[Q30]] Sound statistical judgement—trim redundant raw GPS coordinat
           'An oceanography professor lectures on how multibeam sonar transforms seabed conservation compared to blind physical grab-sampling.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Marine Habitat Mapping Lecture]
-Lecturer: Until recent decades, mapping temperate seafloors resembled surveying a foggy forest blindfolded by dangling a tiny claw down from a helicopter.
-Lecturer: [[Q31]] Traditional oceanographers lowered heavy brass sediment grabs off ship sterns every two kilometres, missing dramatic rocky reefs hiding unnoticed right between sparse sampling coordinates.
-Lecturer: [[Q32]] Multibeam echosounder sonar revolutionized seabed science by sweeping wide fans of high-frequency sound pings simultaneously across swaths hundreds of metres wide.
-Lecturer: [[Q33]] Crucially, engineers inspect two separate returns per ping: acoustic travel delay maps three-dimensional bathymetry depth, while echo intensity—known as backscatter—distinguishes soft ooze mud from jagged bedrock.
-Lecturer: [[Q34]] Hard reflective basalt boulders bounce sharp bright acoustic backscatter back to ship hulls, whereas velvety eelgrass meadows absorb acoustic waves gently.
-Lecturer: [[Q35]] Yet sonar alone remains ambiguous between gravel shingle and oyster beds—forcing teams to deploy tethered drop-frame cameras for rapid visual ground-truthing.
-Lecturer: [[Q36]] Where cold murky river plumes limit camera clarity below fifty centimetres, autonomous underwater vehicles—AUVs—glide centimetres above trenches carrying bright LED strobes.
-Lecturer: [[Q37]] Integrating sonar topography with thermal bottom currents lets marine planners delineate hidden cold-water coral nurseries vulnerable to weighted deep-sea trawl nets.
-Lecturer: [[Q38]] Astonishingly, high-resolution multibeam maps recently uncovered forgotten WWII sunken munitions alongside ancient submerged pine tree stumps drowned since the last ice age.
-Lecturer: [[Q39]] Data volume poses a modern bottleneck: one survey ship captures terabytes weekly, demanding automated machine-learning textures to flag fragile worm-reef ridges cleanly.
+Lecturer: Until recent decades, mapping temperate seafloors resembled surveying a foggy forest blindfolded by dangling a tiny claw down from a drifting helicopter.
+Lecturer: [[Q31]] Traditional oceanographers lowered heavy brass sediment grabs off ship sterns every two kilometres, missing dramatic rocky reefs hiding unnoticed right between sparse sampling points.
+Lecturer: [[Q32]] Rather than relying on divers or coastal satellites, multibeam echosounder sonar revolutionized seabed science by sweeping continuous sound fans across swaths hundreds of metres wide.
+Lecturer: [[Q33]] Crucially, engineers inspect two returns per ping: acoustic travel delay maps bathymetry depth, while echo intensity—known as backscatter—distinguishes soft ooze mud from jagged bedrock.
+Lecturer: [[Q34]] Hard reflective basalt boulders bounce sharp bright backscatter back to ship hulls, whereas velvety eelgrass meadows gently absorb acoustic waves.
+Lecturer: [[Q35]] Yet acoustic signals remain ambiguous between loose gravel and oyster reefs—forcing teams to lower tethered drop-frame cameras for visual ground-truthing.
+Lecturer: [[Q36]] Where murky river plumes limit natural visibility below fifty centimetres, autonomous underwater vehicles—AUVs—glide metres above trenches carrying bright LED strobes.
+Lecturer: [[Q37]] Rather than siting oil rigs or accelerating port dredging, overlaying bottom currents onto bathymetry helps planners delineate fragile cold-water coral nurseries vulnerable to trawl nets.
+Lecturer: [[Q38]] Astonishingly, high-resolution multibeam maps recently uncovered forgotten WWII munitions alongside ancient submerged pine tree stumps drowned since the last ice age.
+Lecturer: [[Q39]] Data volume poses a modern hurdle: one ship captures terabytes weekly, demanding automated machine-learning textures to flag fragile worm-reef ridges accurately.
 Lecturer: [[Q40]] Standardized open-access seabed atlases now help offshore wind engineers route power cables respectfully around pristine kelp spawning corridors before construction starts.`,
         questions: [
           {
@@ -1928,18 +1928,18 @@ Lecturer: [[Q40]] Standardized open-access seabed atlases now help offshore wind
           'A first-year computer engineering student calls the Campus IT Support Desk after switching phones and failing Eduroam Wi-Fi login.',
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Campus IT Support Desk]
-Technician: Campus IT Support Desk, Hannah speaking. How can I help you get back online?
-Student: Hi Hannah, I dropped my phone in a puddle yesterday and bought a temporary replacement, so now both two-factor login and library Wi-Fi keep failing.
-Technician: [[Q1]] Classic lockout situation—no worries, let me verify your record first. Could you spell your surname? Yes, it is Fernandez, spelled F-E-R-N-A-N-D-E-Z.
-Technician: [[Q2]] Thanks. Before issuing a temporary authenticator token, please read out your six-digit student hall room code on your blue accommodation keyfob—mine is M-209.
-Technician: [[Q3]] Perfect, identity verified! First let us fix Wi-Fi: never type your password directly onto Eduroam settings without installing our CampusNet onboarding profile first, because it installs our trusted security certificate.
-Student: [[Q4]] Oh! Last time I tried bypassing that script, my laptop threw an encryption error. Where do I grab the installer safely offline? Connect briefly to the open "Campus-Setup" temporary network—it routes automatically onto setup.uni.edu without needing external internet.
-Student: [[Q5]] Got it—do I type just my username or full institutional email on Eduroam? Always enter your full email ending in @uni.edu rather than your short eight-character login ID.
-Technician: [[Q6]] Now for two-factor access: I have sent a single-use twelve-hour recovery SMS code to your spare backup number; scan the enrollment barcode inside Security Portal before midnight.
-Student: [[Q7]] Also, my lab workstation requires virtual desktop streaming for CAD graphics packages—is campus broadband capped per day? Wired wall jacks inside dorm desks run uncapped gigabit speeds, whereas guest wireless portals throttle video uploads after fifty gigabytes monthly.
-Technician: [[Q8]] Notice also our Walk-In Laptop Clinic in Turing Basement Room 04 repairs cracked hinges or cleans dusty cooling fans free of hardware-labour fees for enrolled students.
-Student: [[Q9]] Helpful! What if I forget my Linux dual-boot password right before Friday’s practical coding exam? Bring photo ID directly to Counter Two before 16:30 weekdays—telephone staff cannot reset encrypted local machine passwords remotely.
-Technician: [[Q10]] Before hanging up, jot down your support ticket reference IT-640 in case two-factor sync needs manual clearing after lunch.`,
+Technician: Campus IT Support Desk, Hannah speaking. How can I help you get back online this morning?
+Student: Hi Hannah, I dropped my phone in a puddle yesterday and bought a temporary handset, so now both two-factor login and library Wi-Fi keep failing.
+Technician: [[Q1]] Classic lockout situation—no worries, let me verify your record first. Sorry, was that Fernandes with an S? Actually it is Fernandez ending Z, spelled F-E-R-N-A-N-D-E-Z.
+Technician: [[Q2]] Thanks. Before issuing a temporary authenticator token, please read out your six-digit student hall room code on your blue accommodation keyfob—wait, not B-209, mine is M-209.
+Technician: [[Q3]] Perfect, identity verified! First let us fix Wi-Fi: never type passwords straight onto Eduroam without running our CampusNet onboarding profile first, because it installs our trusted security certificate.
+Student: [[Q4]] Oh! Last time I skipped that script, my laptop threw an error. How do I download the installer offline? Connect briefly to the open "Campus-Setup" temporary network rather than guest Wi-Fi.
+Student: [[Q5]] Got it—do I type my short eight-character login ID on Eduroam? No, always enter your full institutional email ending in @uni.edu instead of the short ID.
+Technician: [[Q6]] Now for two-factor access: last semester tokens lasted twenty-four hours, whereas I just sent a single-use twelve-hour recovery SMS code to enroll before midnight.
+Student: [[Q7]] Also, my lab workstation streams heavy CAD packages—is broadband capped? Wired dorm desk jacks run uncapped gigabit speeds, whereas guest wireless portals throttle video uploads after fifty gigabytes monthly.
+Technician: [[Q8]] Notice also our Walk-In Laptop Clinic in Turing Basement Room 04 repairs cracked hinges or cleans dusty fans with zero hardware-labour fee—no battery swaps or drive upgrades though.
+Student: [[Q9]] Helpful! What if I forget my Linux dual-boot password right before Friday’s exam? Bring photo ID directly to Counter Two weekdays—telephone staff cannot reset encrypted local passwords remotely.
+Technician: [[Q10]] Before hanging up, jot down your support ticket reference IT-640 rather than your old spring ticket number in case sync needs manual clearing.`,
         questions: [
           {
             id: 'cd_listening_p15_lq1',
@@ -2042,17 +2042,17 @@ Technician: [[Q10]] Before hanging up, jot down your support ticket reference IT
           'A university chief information security officer warns incoming students against phishing campaigns, dorm router interference, and cloud sync gaps.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Digital Induction Briefing]
-CISO: Welcome incoming cohort! While campus IT keeps fiber networks racing at ten gigabits, everyday human habits dictate whether your thesis data stays safe until graduation.
-CISO: [[Q11]] First rule across residential halls: do NOT plug personal domestic Wi-Fi routers into dormitory wall sockets—rogue broadcasts jam official radio channels and trigger automatic port blocks.
+CISO: Welcome incoming cohort! While campus IT keeps fiber networks racing at ten gigabits, everyday human habits dictate whether your thesis stays safe until graduation.
+CISO: [[Q11]] First rule across residential halls: do NOT plug personal domestic Wi-Fi routers into dorm wall sockets—not over breaker trips, rather rogue broadcasts jam radio channels and trigger automatic port blocks.
 CISO: [[Q12]] If you own a smart speaker or games console lacking Eduroam login screens, register its hardware MAC address manually under our CampusDevices portal.
-CISO: [[Q13]] Phishing alerts spiked sharply last October via bogus emails promising instant emergency energy rebates—always verify real senders end strictly in ".ac.uk" without sneaky extra hyphens.
-CISO: [[Q14]] Never save thesis drafts exclusively onto one pocket thumb-drive: campus OneDrive vaults keep thirty days of version snapshots ready after accidental deletions or spills.
-CISO: [[Q15]] Engineering students executing heavy Python simulations overnight should book High-Performance Computing cluster queues rather than running hot laptops smothered beneath wool blankets!
-CISO: [[Q16]] Across shared computer labs, remember workstations wipe temporary desktop folders cleanly every time a user logs off, preserving zero local files between shifts.
-CISO: [[Q17]] When borrowing free iPads from Library Desk Three for graphic design electives, confirm you wipe your private apple account cleanly before dropping tablets into return lockers.
-CISO: [[Q18]] Every Thursday morning between four and five, routine security firewalls reboot briefly for twenty minutes—plan marathon dataset uploads around that quiet maintenance slot.
-CISO: [[Q19]] Password hygiene tip: combine four unrelated memorable everyday words into passphrases instead of clever numeric substitutions, and store them safely inside our complimentary university password manager.
-CISO: [[Q20]] Pick up silicone webcam privacy sliders at the red IT Information table beside the foyer lifts!`,
+CISO: [[Q13]] Phishing alerts spiked sharply last October via bogus emails promising instant emergency energy rebates—always verify real senders end strictly in ".ac.uk" without extra hyphens.
+CISO: [[Q14]] Never save thesis drafts exclusively onto pocket drives: whereas lab PCs wipe shifts daily, campus OneDrive vaults keep thirty days of version snapshots ready after spills.
+CISO: [[Q15]] Engineering students running overnight Python simulations should book High-Performance Computing cluster queues instead of leaving hot laptops smothered beneath wool blankets!
+CISO: [[Q16]] Across shared computer labs, avoid trusting local desktops for seven-day archival—workstations erase temporary folders completely every time a user logs off.
+CISO: [[Q17]] Wait—graphic design tablets moved from Library Desk One last month; now borrow free iPads from Library Desk Three and wipe your private account cleanly before returning.
+CISO: [[Q18]] Rather than Friday midnight updates, every Thursday morning between four and five routine security firewalls reboot briefly for twenty minutes—plan marathon dataset uploads around that slot.
+CISO: [[Q19]] Password hygiene tip: instead of swapping letters for numbers, combine four unrelated memorable everyday words into passphrases stored inside our university password manager.
+CISO: [[Q20]] Pick up silicone webcam privacy sliders at the red IT Information table beside the foyer lifts before lectures start!`,
         questions: [
           {
             id: 'cd_listening_p15_lq11',
@@ -2155,19 +2155,19 @@ CISO: [[Q20]] Pick up silicone webcam privacy sliders at the red IT Information 
           'Network engineering students Jamal and Zoe inspect wireless packet-loss charts with Dr. Novak.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Wireless Networks Tutorial]
-Dr. Novak: Come in Jamal and Zoe. What did your packet-sniffing logs reveal inside our three-hundred-seat Chemistry Auditorium?
-Jamal: [[Q21]] Interestingly, signal strength bars looked completely full across every corner, yet real download throughput collapsed ten minutes after noon because three hundred smartphones simultaneously polled legacy 2.4-gigahertz beacons.
+Dr. Novak: Come in Jamal and Zoe. What did your packet-sniffing logs reveal inside our three-hundred-seat Chemistry Auditorium during midday classes?
+Jamal: [[Q21]] Contrary to full signal bars across every bench, download throughput collapsed ten minutes after noon because three hundred phones simultaneously polled legacy 2.4-gigahertz beacons.
 Zoe: [[Q22]] Also, thick lead-lined acoustic walls beneath vintage wooden benches acted like Faraday shields, bouncing co-channel interference off ceiling domes endlessly.
-Dr. Novak: Classic high-density stadium headache! Did lowering transmitter broadcast power counterintuitively boost classroom speeds?
-Jamal: [[Q23]] Dramatic reversal—halving cell radius pushed client phones onto nearby quiet ceiling access points on five-gigahertz bands, cutting packet retries by seventy percent.
+Dr. Novak: Classic high-density stadium headache! Did lowering transmitter broadcast power counterintuitively boost classroom speeds instead of hurting back rows?
+Jamal: [[Q23]] Dramatic reversal—halving cell radius pushed client phones onto nearby quiet ceiling nodes on five-gigahertz bands, slashing packet retries by seventy percent.
 Dr. Novak: Beautiful radio engineering! How did you isolate genuine lecture video drops from noisy laptop operating-system background updates?
-Zoe: [[Q24]] We filtered anonymized traffic headers by TCP port destination so cloud OS patch torrents stayed separate from live quiz streams.
-Dr. Novak: [[Q25]] Clean methodology! Wait—when plotting latency percentiles in Figure Four, replace mean averages with ninety-fifth percentile tail bars because occasional five-second freezes ruin quizzes far worse than steady averages imply.
+Zoe: [[Q24]] Rather than capturing private browser payloads, we filtered anonymized headers by TCP port destination so cloud OS torrents stayed separate from quiz streams.
+Dr. Novak: [[Q25]] Clean methodology! Wait—when plotting latency in Figure Four, replace mean averages with ninety-fifth percentile tail bars because five-second freezes ruin quizzes worse than averages imply.
 Jamal: [[Q26]] Spot on—half the hall reported smooth polling even while back-row tables endured twenty-second timeouts during timed exam clicks.
-Zoe: [[Q27]] Regarding hardware roaming, older laptops stubbornly clung onto distant corridor access points instead of switching cleanly as students walked downstairs.
+Zoe: [[Q27]] Regarding hardware roaming, older laptops rarely dropped DNS entirely; instead, devices stubbornly clung onto distant corridor access points when students walked downstairs.
 Dr. Novak: [[Q28]] Test enabling fast-transition roaming flags inside the test bench VLAN before proposing campus-wide firmware changes.
 Jamal: For our final engineering showcase slide deck, should we map access point mounting heights above acoustic ceiling tiles too?
-Dr. Novak: [[Q29]] Include one crisp cross-section photo showing steel ductwork blockage clearly.
+Dr. Novak: [[Q29]] Include one crisp cross-section photo showing steel ductwork blockage clearly rather than abstract coverage maps.
 Jamal: [[Q30]] Got it—we will prepare our live packet demo cleanly before Friday’s Industry Panel.`,
         questions: [
           {
@@ -2271,17 +2271,17 @@ Jamal: [[Q30]] Got it—we will prepare our live packet demo cleanly before Frid
           'A telecommunications historian lectures on how unused military radio bands unlocked global unlicensed wireless networking.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: History of Wireless Communications]
-Lecturer: Today, wireless internet feels virtually invisible like breathable air—yet Wi-Fi almost died in regulatory red tape before its very first router shipped.
+Lecturer: Today, wireless internet feels virtually invisible like breathable air—yet Wi-Fi almost died in regulatory red tape before its very first consumer router shipped.
 Lecturer: [[Q31]] Until 1985, virtually every crisp slice of electromagnetic radio spectrum required expensive exclusive government auctions reserved strictly for television networks or taxi dispatches.
-Lecturer: [[Q32]] One tiny band around two point four gigahertz was mocked by broadcasters as useless "garbage spectrum," noisy because everyday microwave ovens leaked heat energy inside those same waves.
-Lecturer: [[Q33]] Visionary regulators at the US Federal Communications Commission opened those messy leftover frequencies unlicensed, gambling that clever engineers might tame background static safely.
+Lecturer: [[Q32]] One tiny band around two point four gigahertz was dismissed by broadcasters as useless "garbage spectrum," noisy because everyday microwave ovens leaked heat energy inside those same waves.
+Lecturer: [[Q33]] Rather than banning unlicensed transmitters altogether, visionary regulators at the FCC opened those noisy bands unlicensed, gambling clever engineers might tame background static safely.
 Lecturer: [[Q34]] Crucially, telecom pioneer Vic Hayes and international committees standardized IEEE 802.11 rules in 1997 using spread-spectrum hopping so neighboring offices wouldn’t jam one another.
-Lecturer: [[Q35]] Early laboratory routers transferred barely two megabits per second—barely fast enough for plain text—yet the 1999 iBook laptop placed hidden loop antennas around its display lid, sparking mass consumer adoption.
+Lecturer: [[Q35]] Early laboratory routers crept along at two megabits per second—yet the 1999 iBook laptop tucked dual loop antennas inside its display bezel, sparking mass consumer adoption.
 Lecturer: [[Q36]] Notice a branding fluke: engineers despised clunky technical digits, hiring consultants who invented the catchy phrase "Wi-Fi" simply to echo nostalgic stereo "Hi-Fi" signage.
 Lecturer: [[Q37]] Soon wireless demand overwhelmed shared streets, prompting regulators to unlock wider five- and six-gigahertz corridors offering dozens of non-overlapping channels.
-Lecturer: [[Q38]] Higher frequencies carry exhilarating data payloads cleanly, yet physics imposes a strict catch: six-gigahertz waves bounce sharply off concrete pillars and wet leafy trees.
-Lecturer: [[Q39]] Contemporary campus architects therefore pair multi-band ceiling antennas with sleek fiber backbones hidden inside corridor ceiling voids rather than expecting solitary lobby beacons to pierce thick walls.
-Lecturer: [[Q40]] Ultimately, Wi-Fi proves that setting aside small commons of open unlicensed spectrum unleashes far wider economic innovation than auctioning every single frequency privately.`,
+Lecturer: [[Q38]] Higher frequencies carry exhilarating data payloads cleanly, yet physics imposes a strict catch: six-gigahertz waves bounce sharply off concrete walls and dense wet foliage.
+Lecturer: [[Q39]] Contemporary campus architects therefore abandon solitary lobby beacons, pairing multi-band ceiling antennas with sleek fiber backbones hidden inside corridor ceiling voids.
+Lecturer: [[Q40]] Ultimately, rather than proving private auctions outperform shared rules, Wi-Fi demonstrates that setting aside small unlicensed commons unleashes far wider societal innovation.`,
         questions: [
           {
             id: 'cd_listening_p15_lq31',

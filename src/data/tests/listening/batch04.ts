@@ -26,17 +26,17 @@ export const LISTENING_BATCH_04: TestItem[] = [
         audioDurationSeconds: 215,
         transcript: `[Audio Track 1 - Section 1: Global Languages Desk]
 Coordinator: Good afternoon, Tandem Language Exchange Desk, Elena speaking. How may I assist?
-Student: Hi Elena, I am studying international law and want to sign up for the student-to-student conversation partner program this semester.
-Coordinator: [[Q1]] Lovely! Let me open a partner profile—what is your surname? It is McIntyre, spelled M-C-I-N-T-Y-R-E.
-Coordinator: [[Q2]] Got it, Mr. McIntyre. Which target language are you practicing, and what is your current proficiency tier? I am learning Mandarin Chinese and reached lower-intermediate level last summer.
-Student: [[Q3]] And I speak fluent English plus native Welsh, if any incoming exchange student wants extra practice. Brilliant—matching pairs pledge one uninterrupted hour weekly, splitting thirty minutes strictly per language without lapsing into hybrid mixtures.
-Coordinator: [[Q4]] Which day and venue suits your weekly meetings? Thursday evenings after five inside the Humanities Atrium Tea Bar work cleanly between seminars.
-Student: [[Q5]] Do you charge an administration fee for matching partners and issuing prompt flashcards? Membership is free for degree students, though optional workbook pocket decks cost five pounds at reception.
-Student: [[Q6]] What happens if my paired exchange partner moves home early in December? Simply log a quick rematch request on our LanguageHub portal and we prioritize reassigning you within forty-eight hours.
-Coordinator: [[Q7]] We also host informal Friday Board-Game Nights in Room 312 where mixed pairs play cooperative word games over free roasted tea.
-Student: [[Q8]] Sounds fun! Can I count completed tandem conversation hours toward the university Global Citizen Certificate? Yes—completing sixteen logged partner hours alongside a short two-page reflection essay qualifies directly for silver badge credit.
-Coordinator: [[Q9]] Notice one matching safeguard: never schedule first meetups in private off-campus flats; always hold opening two weeks inside sunlit campus lounges or cafés.
-Student: [[Q10]] Smart rule. When do initial partner match emails land in student inboxes? Expect your automated introduction card on Monday morning carrying confirmation code LX-512.`,
+Student: Hi Elena, I am studying international law and want to sign up for the student-to-student conversation partner program this semester, although I missed last Tuesday's orientation briefing.
+Coordinator: [[Q1]] Lovely, no problem at all! Let me open a partner profile—what is your surname? Wait, last term our system listed me under MacDonald by mistake, actually it is McIntyre, spelled M-C-I-N-T-Y-R-E.
+Coordinator: [[Q2]] Got it, Mr. McIntyre—glad we caught that spelling snag early! Which target language are you practicing, and what is your current proficiency tier? I started Cantonese in high school, however I switched to Mandarin Chinese and reached lower-intermediate level last summer.
+Student: [[Q3]] And I speak fluent English plus native Welsh, if any incoming exchange student wants extra practice. Brilliant—last year pairs could divide sessions flexibly at twenty-forty, yet this semester matching pairs pledge one uninterrupted hour weekly, splitting thirty minutes strictly per language without lapsing into hybrid mixtures.
+Coordinator: [[Q4]] Which day and venue suits your weekly meetings? Previously most law cohorts booked Basement Seminar One, though noisy renovations shifted sessions—Thursday evenings after five inside the Humanities Atrium Tea Bar work cleanly between seminars.
+Student: [[Q5]] Do you charge an administration fee for matching partners and issuing prompt flashcards? Unlike external commercial tutoring agencies charging thirty pounds, membership is free for degree students, though optional workbook pocket decks cost five pounds at reception.
+Student: [[Q6]] What happens if my paired exchange partner moves home early in December? Simply log a quick rematch request on our LanguageHub portal; although standard summer processing used to take a full week, during term we prioritize reassigning you within forty-eight hours.
+Coordinator: [[Q7]] We also host informal Friday Board-Game Nights—moved recently out of crowded Common Room 204 into Room 312—where mixed pairs play cooperative word games over free roasted tea.
+Student: [[Q8]] Sounds fun! Can I count completed tandem conversation hours toward the university Global Citizen Certificate? Yes—whereas last year's bronze tier demanded just ten casual chats, completing sixteen logged partner hours alongside a short two-page reflection essay qualifies directly for silver badge credit.
+Coordinator: [[Q9]] Notice one matching safeguard: never schedule first meetups in private off-campus flats even if partners live nearby; always hold opening two weeks inside sunlit campus lounges or cafés.
+Student: [[Q10]] Smart rule. When do initial partner match emails land in student inboxes? Rather than waiting until Wednesday afternoon like spring intake, expect your automated introduction card on Monday morning carrying confirmation code LX-512.`,
         questions: [
           {
             id: 'cd_listening_p16_lq1',
@@ -139,17 +139,17 @@ Student: [[Q10]] Smart rule. When do initial partner match emails land in studen
           'A languages center manager gives a practical tour of pronunciation booths, subtitled cinema pods, and bilingual news archives.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Languages Hub Orientation]
-Manager: Welcome everyone to the Global Languages Commons on Floor Two! Here are the tools waiting for your independent study hours.
-Manager: [[Q11]] Walking past reception, notice six soundproof glass booths equipped with dual condenser microphones for recording accent self-checks cleanly.
-Manager: [[Q12]] Inside our International Film Vault, students stream over four thousand foreign documentaries loaded with toggles for dual-language synchronized transcripts.
-Manager: [[Q13]] For spoken fluency drills, ignore robotic flashcards and test our role-play scenario cards—simulating real pharmacy, train-ticket, or landlord phone negotiations.
-Manager: [[Q14]] In the Quiet Newspaper Corner, racks carry fresh morning print editions shipped twice weekly from Madrid, Tokyo, and Cairo alongside graded reader magazines.
-Manager: [[Q15]] Need grammar rescue on tricky subjunctive verbs? Check the teal binder shelves beside Window Three for quick-reference laminated verb cheat sheets.
-Manager: [[Q16]] On Wednesday lunchtimes at twelve thirty, volunteer graduate hosts lead lively "Coffee & Idioms" circles where strictly zero textbooks may open on tables!
-Manager: [[Q17]] Our listening bar hosts wireless bone-headsets pre-tuned to live European and Asian public radio broadcasts for effortless background ear immersion.
-Manager: [[Q18]] Be mindful when printing parallel bilingual essays at Booth Seven: double-sided ink quotas deduct double credits for glossy colour cover pages.
-Manager: [[Q19]] If you discover broken audio headphones at any viewing pod, clip the red repair ribbon stored beneath each desk lamp so technicians swap pairs overnight.
-Manager: [[Q20]] Remember the hub shifts to silent exam listening hours throughout the final three weeks of May, so reserve spoken practice rooms well beforehand.`,
+Manager: Welcome everyone to the Global Languages Commons on Floor Two! Before grabbing headset vouchers, let me clarify several policy updates that catch returning postgraduates off guard during independent study hours.
+Manager: [[Q11]] Walking past reception, ignore the outdated dynamic mics stored in the lobby closet; notice instead six soundproof glass booths equipped with dual condenser microphones for recording accent self-checks cleanly.
+Manager: [[Q12]] Inside our International Film Vault, students stream over four thousand foreign documentaries—not locked into single-track captions like older library discs, instead loaded with toggles for dual-language synchronized transcripts.
+Manager: [[Q13]] For spoken fluency drills, ignore robotic flashcards and test our role-play scenario cards—unlike rigid airport grammar scripts, they simulate real pharmacy, train-ticket, or landlord phone negotiations.
+Manager: [[Q14]] In the Quiet Newspaper Corner, racks no longer receive daily airmail bundles due to budget shifts; instead they carry fresh morning print editions shipped twice weekly from Madrid, Tokyo, and Cairo alongside graded reader magazines.
+Manager: [[Q15]] Need grammar rescue on tricky subjunctive verbs? Skip the red archival volumes by the door and check the teal binder shelves beside Window Three for quick-reference laminated verb cheat sheets.
+Manager: [[Q16]] On Wednesday lunchtimes at twelve thirty—previously held on Tuesdays—volunteer graduate hosts lead lively "Coffee & Idioms" circles where strictly zero textbooks may open on tables!
+Manager: [[Q17]] Our listening bar hosts wireless bone-headsets—not linked to pre-recorded cassette loops as old signs claim, rather pre-tuned to live European and Asian public radio broadcasts for effortless background ear immersion.
+Manager: [[Q18]] Be mindful when printing parallel bilingual essays at Booth Seven: standard black-and-white sheets cost one credit each, whereas double-sided ink quotas deduct double credits for glossy colour cover pages.
+Manager: [[Q19]] If you discover broken audio headphones at any viewing pod, avoid tossing them in reception bins; instead clip the red repair ribbon stored beneath each desk lamp so technicians swap pairs overnight.
+Manager: [[Q20]] Remember the hub shifts to silent exam listening hours—not throughout April as rumored—rather throughout the final three weeks of May, so reserve spoken practice rooms well beforehand.`,
         questions: [
           {
             id: 'cd_listening_p16_lq11',
@@ -252,18 +252,18 @@ Manager: [[Q20]] Remember the hub shifts to silent exam listening hours througho
           'Applied linguistics students Noor and Ethan consult Dr. Kovacs on peer-tutoring error-correction experiments.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Applied Linguistics Supervision]
-Dr. Kovacs: Come in Noor and Ethan. What surprised you most in your classroom trial comparing peer feedback versus instructor recasts?
-Noor: [[Q21]] Contrary to anxiety predictions, adult intermediate learners self-corrected tonal pronunciation mistakes more frequently when paired with fellow advanced students than with native professors.
-Ethan: [[Q22]] Interviews explained why—learners felt less embarrassed slowing peers down to ask for three slow syllable repeats without worrying about exam grades.
-Dr. Kovacs: Powerful affective insight! Did peer tutors miss subtle fossilized consonant swaps that trained teachers caught instantly?
-Noor: [[Q23]] Yes, peers reliably spotted vowel-length errors yet overlooked subtle aspiration distinctions unless given simplified acoustic waveform bars on tablets.
-Dr. Kovacs: [[Q24]] How cleanly did audio-recorded conversation logs transcribe when two partners spoke loudly in an open café? Terrible echo clutter! We moved weeks four through eight into small glass study booths fitted with tabletop boundary microphones.
-Ethan: [[Q25]] When coding conversation turns for hesitations, should brief thinking fillers count as communicative pauses or fluency breakdowns?
-Dr. Kovacs: [[Q26]] Separate natural lexical planning fillers cleanly from mid-phrase word-search stalls in your coding rubric before tallying speech rates.
-Noor: [[Q27]] Another quirk appeared in vocabulary retention: pairs discussing shared hobbies remembered double the colloquial phrases retained by pairs drilling scripted textbook dialogues.
-Dr. Kovacs: [[Q28]] Control carefully for partner personality compatibility—outgoing extroverts naturally steer topic swaps faster regardless of teaching method.
-Ethan: [[Q29]] For our linguistics seminar handout next Tuesday, we will plot syllable-rate progress curves across all twenty-four matched dyads.
-Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and verify ethical archive deletion dates inside your bibliography appendix.`,
+Dr. Kovacs: Come in Noor and Ethan. Before we finalize your methodology chapter, let us dissect what surprised you most in your classroom trial comparing peer feedback versus instructor recasts—especially any confounding acoustic variables.
+Noor: [[Q21]] Contrary to initial anxiety predictions—which assumed novices would freeze under peer scrutiny—adult intermediate learners self-corrected tonal pronunciation mistakes more frequently when paired with fellow advanced students than with native professors.
+Ethan: [[Q22]] Follow-up interviews explained why: learners felt less embarrassed slowing peers down to ask for three slow syllable repeats without worrying about exam grades, whereas professor recasts often felt like subtle evaluative tests.
+Dr. Kovacs: Powerful affective insight, though pedagogical warmth isn't diagnostic accuracy! Did peer tutors miss subtle fossilized consonant swaps that trained teachers caught instantly?
+Noor: [[Q23]] Surprisingly uneven: peers reliably spotted coarse vowel-length errors yet overlooked subtle aspiration distinctions unless given simplified acoustic waveform bars on tablets—numeric frequency tables actually confused them further.
+Dr. Kovacs: [[Q24]] How cleanly did audio-recorded conversation logs transcribe when two partners spoke loudly in an open café? Terrible echo clutter—clip-on lapel mics picked up espresso grinders too badly! So we moved weeks four through eight into small glass study booths fitted with tabletop boundary microphones.
+Ethan: [[Q25]] When coding conversation turns for hesitations, we initially lumped every pause together—yet should brief thinking fillers count as communicative pauses or fluency breakdowns?
+Dr. Kovacs: [[Q26]] Reject coarse aggregate pause counts; separate natural lexical planning fillers cleanly from mid-phrase word-search stalls in your coding rubric before tallying true speech rates.
+Noor: [[Q27]] Another quirk surfaced in vocabulary retention: contrary to textbook drill assumptions, pairs discussing shared hobbies remembered double the colloquial phrases retained by pairs drilling scripted textbook dialogues.
+Dr. Kovacs: [[Q28]] Don't attribute that solely to topic authenticity yet—control carefully for partner personality compatibility, because outgoing extroverts naturally steer topic swaps faster regardless of teaching method.
+Ethan: [[Q29]] For our linguistics seminar handout next Tuesday, although the cohort originally enrolled thirty volunteers, six withdrew mid-term, so we will plot syllable-rate progress curves across all twenty-four matched dyads.
+Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and rather than omitting disposal timelines, verify ethical archive deletion dates inside your bibliography appendix.`,
         questions: [
           {
             id: 'cd_listening_p16_lq21',
@@ -366,17 +366,17 @@ Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and ve
           'A psycholinguistics professor lectures on how alternating two languages reshapes executive attention and phonetic perception.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Bilingual Brain Lecture]
-Lecturer: For decades, mid-twentieth-century educators warned immigrant parents that speaking two languages confused children’s vocabulary growth.
-Lecturer: [[Q31]] Modern neuroimaging overturned that myth thoroughly, proving bilingual speakers activate both lexicons simultaneously inside cortical networks—even when listening strictly inside one language room.
-Lecturer: [[Q32]] Rather than passively shutting one dictionary off, bilingual minds engage prefrontal inhibitory control to suppress rival translations within milliseconds.
-Lecturer: [[Q33]] Consider phonetic tuning in infancy: six-month-old babies distinguish subtle consonant sounds from every world language, gradually pruning unused distinctions around ten months unless ambient speech reinforces them.
-Lecturer: [[Q34]] Crucially, laboratory playback studies demonstrated that infants exposed solely to foreign-language television monitors failed to retain novel contrasts, whereas live interactive human speakers preserved full sensitivity.
-Lecturer: [[Q35]] Social eye-gaze and live turn-taking therefore serve as biological triggers telling the human brain which sound categories deserve permanent neural wiring.
-Lecturer: [[Q36]] Among adult learners, balanced code-switching exercises—alternating topics briskly without mixing clauses mid-word—strengthen attentional flexibility across unrelated non-verbal tasks.
-Lecturer: [[Q37]] Meanwhile, late adult learners struggle less with vocabulary memorization than with entrenched motor-articulatory habits locking tongue muscles onto native vowel postures.
-Lecturer: [[Q38]] Ultrasound tongue-imaging biofeedback trials help learners visually reshape tricky consonant placements far quicker than abstract written dictionary phonetics ever achieved.
-Lecturer: [[Q39]] Equally encouraging, lifelong conversational dual-language use builds cognitive reserve, delaying clinical memory symptoms by four to five years in epidemiological neurology cohorts.
-Lecturer: [[Q40]] Far from overcrowding mental storage, exercising two living communication codes keeps neural highways nimble across an entire lifespan.`,
+Lecturer: For decades, mid-twentieth-century educators warned immigrant parents that speaking two languages confused children’s vocabulary growth—an assumption resting on deeply flawed, culturally biased school aptitude comparisons.
+Lecturer: [[Q31]] Modern neuroimaging overturned that scarcity myth thoroughly: rather than storing words inside isolated, air-tight compartments, bilingual speakers activate both lexicons simultaneously inside cortical networks—even when listening strictly inside one language room.
+Lecturer: [[Q32]] Crucially, this competition isn't resolved by passively shutting one dictionary off; instead bilingual minds engage prefrontal inhibitory control to suppress rival translations within milliseconds—an invisible attentional workout occurring continuously beneath conscious thought.
+Lecturer: [[Q33]] Consider phonetic tuning in infancy: six-month-old babies distinguish subtle consonant sounds from every world language, gradually pruning unused distinctions—not at age two as once assumed, but around ten months unless ambient speech reinforces them.
+Lecturer: [[Q34]] Crucially, laboratory playback studies dismantled the popular assumption that passive audiovisual broadcasts suffice: infants exposed solely to foreign-language television monitors failed to retain novel contrasts, whereas live interactive human speakers preserved full sensitivity.
+Lecturer: [[Q35]] Social eye-gaze and live turn-taking therefore serve as biological gating triggers—far beyond mere acoustic repetition—telling the human brain which sound categories deserve permanent neural wiring.
+Lecturer: [[Q36]] Among adult learners, balanced code-switching exercises—alternating topics briskly without mixing clauses mid-word—don't merely boost vocabulary recall; they strengthen attentional flexibility across unrelated non-verbal tasks.
+Lecturer: [[Q37]] Meanwhile, late adult learners struggle less with abstract vocabulary memorization than with entrenched motor-articulatory habits locking tongue muscles onto native vowel postures over decades of rehearsal.
+Lecturer: [[Q38]] Ultrasound tongue-imaging biofeedback trials—far surpassing static cross-section textbook diagrams—help learners visually reshape tricky consonant placements far quicker than abstract written dictionary phonetics ever achieved.
+Lecturer: [[Q39]] Equally encouraging, lifelong conversational dual-language use builds resilient cognitive reserve, delaying clinical memory symptoms by four to five years in epidemiological neurology cohorts—even when underlying brain pathology remains comparable.
+Lecturer: [[Q40]] Far from overcrowding limited mental storage, exercising two living communication codes keeps neural highways nimble across an entire lifespan, challenging outdated monolingual schooling norms.`,
         questions: [
           {
             id: 'cd_listening_p16_lq31',
@@ -501,17 +501,17 @@ Lecturer: [[Q40]] Far from overcrowding mental storage, exercising two living co
         transcript: `[Audio Track 1 - Section 1: Drama Society Audition Line]
 Producer: Hello, Garrick Student Theatre Company, Claire speaking. How can I help?
 Applicant: Hi Claire, I would love to audition for your winter modern tragedy staging and possibly shadow the backstage lighting crew.
-Producer: [[Q1]] Terrific enthusiasm! Let me open a candidate sheet first—what is your surname? It is Whittaker—sorry, Wait, let me spell it clearly: S-T-A-N-H-O-P-E, Stanhope.
-Producer: [[Q2]] Thank you, Stanhope—glad I checked! Auditions happen inside the Old Assembly Studio on Wednesday evening starting from six thirty.
+Producer: [[Q1]] Terrific enthusiasm! Let me open a candidate sheet first—what is your surname? Earlier forms listed me as Whittaker by mistake—sorry, wait, let me spell it clearly: S-T-A-N-H-O-P-E, Stanhope.
+Producer: [[Q2]] Thank you, Stanhope—glad I checked! Although preliminary sign-ups pointed to the Student Union Hall, pipe leaks moved us—auditions happen inside the Old Assembly Studio on Wednesday evening starting from six thirty.
 Applicant: Do actors memorize a classic Shakespeare speech, or do you supply contemporary scripts?
-Producer: [[Q3]] Bring one prepared two-minute modern monologue of your choice, then panelists hand out short cold-read scenes paired on stage.
-Applicant: [[Q4]] Great. Also, do backstage apprentices need prior theater engineering credentials to run spotlights? Zero formal experience is required—lighting designer Samira runs a full three-hour safety induction next Sunday morning.
-Producer: [[Q5]] Note that society membership carries a modest annual subscription of eighteen pounds covering insurance and script printing across all three term shows.
-Applicant: [[Q6]] Understood. Could you tell me when evening rehearsals typically wrap up once casting finishes next week? Core weekday rehearsals run from seven until nine forty-five so students never miss late campus buses.
-Applicant: [[Q7]] Are there extra weekend sessions during final production week? Yes, technical cue-to-cue dress rehearsals occupy Saturday and Sunday afternoons exclusively before opening curtain.
-Producer: [[Q8]] Also note cast clothing rules for auditions: skip rigid boots or sweeping capes—wear plain flexible dark trainers and comfortable movement trousers so panels assess physical blocking easily.
+Producer: [[Q3]] Forget classical verse altogether; bring one prepared two-minute modern monologue of your choice—even though last spring allowed five minutes—then panelists hand out short cold-read scenes paired on stage.
+Applicant: [[Q4]] Great. Also, do backstage apprentices need prior theater engineering credentials to run spotlights? Zero formal experience is required—though technical workshops used to run Saturdays, lighting designer Samira runs a full three-hour safety induction next Sunday morning.
+Producer: [[Q5]] Note that whereas full postgraduate season passes run thirty pounds, student society membership carries a modest annual subscription of eighteen pounds covering insurance and script printing across all three term shows.
+Applicant: [[Q6]] Understood. Could you tell me when evening rehearsals typically wrap up once casting finishes next week? Core weekday rehearsals—rather than dragging past ten thirty like exam-term musicals—run from seven until nine forty-five so students never miss late campus buses.
+Applicant: [[Q7]] Are there extra weekend sessions during final production week? Regular Saturdays remain free early in term, however technical cue-to-cue dress rehearsals occupy Saturday and Sunday afternoons exclusively before opening curtain.
+Producer: [[Q8]] Also note cast clothing rules for auditions: skip rigid boots, formal suits, or sweeping capes—wear plain flexible dark trainers and comfortable movement trousers so panels assess physical blocking easily.
 Applicant: [[Q9]] Should I bring printed availability calendars highlighting science lab clashes? Definitely—mark immovable evening tutorials clearly onto the blue rehearsal grid card at check-in so directors plan split-scene calls accurately.
-Producer: [[Q10]] Before signing off, note your audition check-in slot number: arrive fifteen minutes early holding candidate tag DR-304.`,
+Producer: [[Q10]] Before signing off, note your audition check-in slot number: ignore the online queue code and arrive fifteen minutes early holding candidate tag DR-304.`,
         questions: [
           {
             id: 'cd_listening_p17_lq1',
@@ -614,17 +614,17 @@ Producer: [[Q10]] Before signing off, note your audition check-in slot number: a
           'A resident theater technician guides incoming stage crew through rigging catwalks, prop storage, and backstage cue rules.',
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Black-Box Stage Tour]
-Technician: Welcome new stage managers, riggers, and wardrobe hands to our Black-Box Theatre Workspace!
-Technician: [[Q11]] Overhead, notice steel catwalk bridges fixed six metres above stage timber—nobody climbs ladder hatches without tying tools cleanly onto wrist safety lanyards first.
-Technician: [[Q12]] Beneath stage wings, luminous white glow-tape outlines steep trapdoor hatches so quick blackout transitions never trip hurried actors carrying chairs.
-Technician: [[Q13]] Behind the velvet cyclorama curtain lies our Props Cage: fragile glass wine bottles used in banquet fights are actually molded cast sugar-resin props safe to smash safely on cue!
-Technician: [[Q14]] In the Paint Workshop across the courtyard, flat canvas stage backdrops receive water-based fire-retardant sprays before leaving trestle tables for stage clamps.
-Technician: [[Q15]] Note the strict dressing-room rule: aerosol hairspray and smoky incense sticks remain banned indoors because ultra-sensitive optical smoke heads link straight to municipal fire engines.
-Technician: [[Q16]] For authentic costume periods, our Wardrobe Attic preserves three hundred vintage wool coats sorted strictly by decade rather than play title so designers pull options rapidly.
-Technician: [[Q17]] On show nights, sound cues run inside the enclosed glass control booth upstairs, while the Deputy Stage Manager calls lighting drops via wired headset intercoms from stage-left prompt corner.
-Technician: [[Q18]] Watch out during midnight scene clear-outs: wheeled wooden flats tip easily in hallway drafts unless two crew members steer opposite edges together.
-Technician: [[Q19]] If any actor sustains a minor scrape or ankle twist mid-performance, cold packs and sterile dressings rest inside the green metal cabinet beside stage door exit.
-Technician: [[Q20]] Grab a laminated black-box floorplan from the orange clip-tray before walking up into the lighting booth!`,
+Technician: Welcome new stage managers, riggers, and wardrobe hands to our Black-Box Theatre Workspace! Even veteran union stagehands overlook subtle black-box hazards here, so listen carefully.
+Technician: [[Q11]] Overhead, notice steel catwalk bridges fixed six metres above stage timber—nobody climbs ladder hatches merely trusting pocket holsters without tying tools cleanly onto wrist safety lanyards first.
+Technician: [[Q12]] Beneath stage wings, forget painted chalk lines that rub off fast; luminous white glow-tape outlines steep trapdoor hatches so quick blackout transitions never trip hurried actors carrying chairs.
+Technician: [[Q13]] Behind the velvet cyclorama curtain lies our Props Cage: fragile glass wine bottles used in banquet fights aren't real crystal or thin acrylic; they are actually molded cast sugar-resin props safe to smash safely on cue!
+Technician: [[Q14]] In the Paint Workshop across the courtyard, flat canvas stage backdrops don't rely solely on matte emulsion paint; they receive water-based fire-retardant sprays before leaving trestle tables for stage clamps.
+Technician: [[Q15]] Note the strict dressing-room rule: unlike old regional playhouses permitting steam kettles, aerosol hairspray and smoky incense sticks remain banned indoors because ultra-sensitive optical smoke heads link straight to municipal fire engines.
+Technician: [[Q16]] For authentic costume periods, our Wardrobe Attic preserves three hundred vintage wool coats—never grouped alphabetically by play title as visitors assume, rather sorted strictly by decade so designers pull options rapidly.
+Technician: [[Q17]] On show nights, sound cues run inside the enclosed glass control booth upstairs, while the Deputy Stage Manager—rather than standing behind backstage wing curtains—calls lighting drops via wired headset intercoms from stage-left prompt corner.
+Technician: [[Q18]] Watch out during midnight scene clear-outs: wheeled wooden flats look deceptive and tip easily in hallway drafts unless two crew members steer opposite edges together.
+Technician: [[Q19]] If any actor sustains a minor scrape or ankle twist mid-performance, skip the locked foyer desk; cold packs and sterile dressings rest inside the green metal cabinet beside stage door exit.
+Technician: [[Q20]] Grab a laminated black-box floorplan—not from the grey binder shelf, rather from the orange clip-tray—before walking up into the lighting booth!`,
         questions: [
           {
             id: 'cd_listening_p17_lq11',
@@ -727,20 +727,20 @@ Technician: [[Q20]] Grab a laminated black-box floorplan from the orange clip-tr
           'Drama students Tessa and Ryan meet theater acoustics lecturer Prof. Adams to refine multi-speaker cue realism.',
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Theater Sound Design Tutorial]
-Prof. Adams: Come in Tessa and Ryan. How did yesterday’s spatial speaker dress-rehearsal sound inside our black-box hall?
-Tessa: [[Q21]] Moving thunder speakers out from front balconies into corners underneath audience risers gave storms eerie physical vibration—listeners actually turned round expecting open doors.
-Ryan: [[Q22]] However, our pre-recorded coastal seagull track sounded flat and tinny whenever played simultaneously alongside live actor speech over dry wooden planks.
-Prof. Adams: Classic studio versus stage dry-room mismatch! Why did the seaside ambient track jar against live speech?
-Tessa: [[Q23]] Outdoor condenser samples contained crisp breeze hiss while actors stood inside an acoustically dead curtained studio, splitting two imaginary worlds cleanly apart!
-Prof. Adams: Spot on! How can Ryan blend external room acoustics with live dialogue without muddying consonant clarity?
-Ryan: [[Q24]] Dr. Adams suggested applying gentle impulse-response room reverb calibrated precisely to our hall dimensions while trimming mid-range mud around four hundred hertz.
-Prof. Adams: [[Q25]] Smart EQ surgical fix! Now let us inspect cue timing: manual button pushes lagged half a second whenever Tessa waited for improvised comedic pauses.
-Tessa: [[Q26]] Exactly—switching to dynamic cross-fade macros lets stage operators trigger gradual twilight crickets on visual actor footsteps rather than rigid countdown clocks.
-Ryan: [[Q27]] One worry remains around audience hearing clarity: two front-row visitors with hearing aids flagged feedback whistle near our hidden under-stage induction coil loop.
-Prof. Adams: [[Q28]] Run an electrical test sweep tomorrow afternoon with our resident campus accessibility technician before opening previews begin Friday.
-Tessa: For our graded production portfolio, should we attach full frequency decibel plots alongside annotated cue prompt scripts?
-Prof. Adams: [[Q29]] Keep graphic waveform sheets concise at two pages maximum!
-Tessa: [[Q30]] Understood—we will center our creative rationale cleanly on why silence heightened Act Three tension.`,
+Prof. Adams: Come in Tessa and Ryan. Before we sign off the technical rider, how did yesterday’s spatial speaker dress-rehearsal sound inside our black-box hall—especially under crowded seating dampening?
+Tessa: [[Q21]] Moving thunder speakers out from front balconies—even though gallery mounts initially looked cleaner—into corners underneath audience risers gave storms eerie physical vibration; listeners actually turned round expecting open doors.
+Ryan: [[Q22]] However, our pre-recorded coastal seagull track sounded flat and tinny whenever played simultaneously alongside live actor speech over dry wooden planks, ruining the harbor monologue's realism.
+Prof. Adams: Classic studio versus stage dry-room mismatch! Did digital compression degrade the file, or why did the seaside ambient track jar against live speech?
+Tessa: [[Q23]] File sampling wasn't the culprit—outdoor condenser samples contained crisp breeze hiss while actors stood inside an acoustically dead curtained studio, splitting two imaginary worlds cleanly apart!
+Prof. Adams: Spot on! How can Ryan blend external room acoustics with live dialogue without muddying consonant clarity or over-wetting sibilance?
+Ryan: [[Q24]] Rather than slashing high treble arbitrarily at three kilohertz, Dr. Adams suggested applying gentle impulse-response room reverb calibrated precisely to our hall dimensions while trimming mid-range mud around four hundred hertz.
+Prof. Adams: [[Q25]] Smart EQ surgical fix! Now let us inspect cue timing: automated timecode wasn't at fault, yet manual button pushes lagged half a second whenever Tessa waited for improvised comedic pauses.
+Tessa: [[Q26]] Exactly—rigid timer scripts broke rhythm, whereas switching to dynamic cross-fade macros lets stage operators trigger gradual twilight crickets on visual actor footsteps rather than rigid countdown clocks.
+Ryan: [[Q27]] One worry remains around audience hearing clarity: despite balanced ceiling levels, two front-row visitors with hearing aids flagged sharp feedback whistle near our hidden under-stage induction coil loop.
+Prof. Adams: [[Q28]] Don't leave it till opening night; run an electrical test sweep tomorrow afternoon—instead of waiting until Thursday dress check—with our resident campus accessibility technician before opening previews begin Friday.
+Tessa: For our graded production portfolio, should we attach full exhaustive frequency decibel plots alongside annotated cue prompt scripts?
+Prof. Adams: [[Q29]] Resist padding pages with raw spectral dumps—keep graphic waveform sheets concise at two pages maximum!
+Tessa: [[Q30]] Understood—rather than boasting over wiring specs, we will center our creative rationale cleanly on why silence heightened Act Three tension.`,
         questions: [
           {
             id: 'cd_listening_p17_lq21',
@@ -849,17 +849,17 @@ Tessa: [[Q30]] Understood—we will center our creative rationale cleanly on why
           'A theater design professor lectures on how illumination breakthroughs reshaped playwriting mood, makeup, and auditorium safety.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Stage Illumination Evolution Lecture]
-Lecturer: Before electricity arrived, stepping into an indoor playhouse meant breathing smoky tallow fumes while straining across dim flickering shadows.
-Lecturer: [[Q31]] Sixteenth-century Italian court theatres suspended beeswax chandeliers directly above both audience stalls and actors—meaning aristocratic spectators sat equally illuminated as performers.
-Lecturer: [[Q32]] Consequently, playwrights wrote direct conversational soliloquies openly addressing seated friends rather than pretending an invisible fourth wall separated stage from crowd.
-Lecturer: [[Q33]] A fiery technological jump arrived in 1816 with piped coal gas lamps, empowering operators backstage to dim whole auditoriums cleanly before curtains rose using brass valve tables.
-Lecturer: [[Q34]] Suddenly darkening audience seats focused every gaze intensely onto illuminated painted scenery, birthing nineteenth-century psychological realism on stage.
-Lecturer: [[Q35]] Yet open gas jets devoured oxygen rapidly and ignited fluttering muslin costumes—destroying nearly two hundred timber playhouses globally across fifty catastrophic years.
-Lecturer: [[Q36]] Meanwhile, focused lime blocks heated inside oxyhydrogen flames—coining the phrase "in the limelight"—cast crisp moonlight beams onto solo stars across smoky wings.
-Lecturer: [[Q37]] Safe incandescent carbon-filament bulbs arrived at London’s Savoy Theatre in 1881, eliminating toxic heat fumes while triggering an overnight revolution in costume cosmetics.
-Lecturer: [[Q38]] Under unforgiving bright electric bulbs, clumsy thick white chalk facepaint looked ghostly artificial, forcing actors to adopt subtle blended greasepaint hues.
-Lecturer: [[Q39]] Today, cool digital LED arrays mix sixteen million amber, teal, and violet colour cues silently from solid-state chips without hauling heavy plastic gelatin gels onto ladders.
-Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-warm palettes digitally when staging classic tragedies—proving ancient firelight aesthetics remain timeless even behind cold circuitry.`,
+Lecturer: Before electricity arrived, stepping into an indoor playhouse meant breathing smoky tallow fumes while straining across dim flickering shadows—an environment that actively dictated how actors spoke and writers structured scenes.
+Lecturer: [[Q31]] Sixteenth-century Italian court theatres didn't hide spectators in darkness; they suspended beeswax chandeliers directly above both audience stalls and actors—meaning aristocratic spectators sat equally illuminated as performers.
+Lecturer: [[Q32]] Consequently, rather than treating stage edges as invisible glass walls, playwrights wrote direct conversational soliloquies openly addressing seated friends instead of pretending an invisible fourth wall separated stage from crowd.
+Lecturer: [[Q33]] A fiery technological jump arrived in 1816—not with oil lanterns, which flickered unevenly—with piped coal gas lamps, empowering operators backstage to dim whole auditoriums cleanly before curtains rose using brass valve tables.
+Lecturer: [[Q34]] Suddenly darkening audience seats didn't merely save fuel; it focused every gaze intensely onto illuminated painted scenery, birthing nineteenth-century psychological realism on stage.
+Lecturer: [[Q35]] Yet open gas jets devoured oxygen rapidly and ignited fluttering muslin costumes—not wool velvet drapes as often supposed—destroying nearly two hundred timber playhouses globally across fifty catastrophic years.
+Lecturer: [[Q36]] Meanwhile, focused lime blocks heated inside oxyhydrogen flames—coining the phrase "in the limelight"—cast crisp moonlight beams onto solo stars across smoky wings despite blistering burner heat.
+Lecturer: [[Q37]] Safe incandescent carbon-filament bulbs arrived—not in Paris opera houses first, rather at London’s Savoy Theatre in 1881—eliminating toxic heat fumes while triggering an overnight revolution in costume cosmetics.
+Lecturer: [[Q38]] Under unforgiving bright electric bulbs, clumsy thick white chalk facepaint suddenly looked ghostly artificial rather than noble, forcing actors to adopt subtle blended greasepaint hues.
+Lecturer: [[Q39]] Today, cool digital LED arrays mix sixteen million amber, teal, and violet colour cues silently from solid-state chips without hauling heavy plastic gelatin gels onto unstable ladders.
+Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-warm palettes digitally when staging classic tragedies—rejecting sterile clinical white—proving ancient firelight aesthetics remain timeless even behind cold circuitry.`,
         questions: [
           {
             id: 'cd_listening_p17_lq31',
@@ -984,17 +984,17 @@ Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-wa
         transcript: `[Audio Track 1 - Section 1: Community Arts Studio Reception]
 Coordinator: Good afternoon, Riverside Pottery & Arts Guild, Sam speaking. How can I assist?
 Caller: Hello Sam, I noticed posters for your autumn beginner ceramic wheel classes and wanted to check space on Tuesday evenings.
-Coordinator: [[Q1]] Glad you rang—we have two electric potter’s wheels still free! May I take your surname for the waiting folder? Yes, it is Morales, spelled M-O-R-A-L-E-S.
-Coordinator: [[Q2]] Thanks, Ms. Morales. The eight-week Tuesday evening term runs from six thirty until nine, priced at 165 pounds total.
+Coordinator: [[Q1]] Glad you rang—we have two electric potter’s wheels still free! Wait—may I take your surname for the waiting folder? Earlier you emailed as Moreno, sorry—actually it is Morales, spelled M-O-R-A-L-E-S.
+Coordinator: [[Q2]] Thanks, Ms. Morales. Although full-day Saturday masterclasses cost two hundred forty pounds, the eight-week Tuesday evening term runs from six thirty until nine, priced at 165 pounds total.
 Caller: Does that tuition include raw stoneware clay blocks and studio kiln firings, or are materials billed by weight?
-Coordinator: [[Q3]] Basic transparent dip-glazes and communal studio tools are included, while bags of buff stoneware clay sell at cost for twelve pounds per ten-kilogram slab.
-Caller: [[Q4]] Very fair. Should complete beginners buy a personal apron and clean sponge before session one? Pack an old cotton apron plus two hand towels—our damp clay washes right out cleanly at forty degrees, though skip hand jewellery or long sleeve cuffs!
-Coordinator: [[Q5]] Remember also: studio policy restricts students to trimming and glazing pieces shaped purely inside workshop hours rather than drying external backyard clay inside our electric kilns.
-Caller: [[Q6]] Makes sense. What happens if work travel forces me to miss one Tuesday evening mid-course? Drop a note in the office ledger forty-eight hours prior and book a complimentary open-bench catch-up hour on Saturday mornings.
-Caller: [[Q7]] Nice flexibility! Where should bikes or compact cars park safely in the evening? Free visitor bicycle hoops sit beneath floodlights behind the Loading Annex, while main courtyard parking requires a blue council scratch-card after six.
-Coordinator: [[Q8]] Also note our kiln room reaches twelve hundred sixty degrees during stoneware vitrification—so fired mugs take up to ten working days before moving onto the green collection shelf.
-Caller: [[Q9]] Should I label bowl bottoms early? Stamp your initials cleanly under wet bases using brass stamps so finished dark celadon pots never mix with classmates’ glazes.
-Coordinator: [[Q10]] To hold Wheel Seat Six right now, complete the online registration cart before Thursday noon quoting Course Code CR-805.`,
+Coordinator: [[Q3]] Basic transparent dip-glazes and communal studio tools are included, while bags of buff stoneware clay—rather than the twenty-pound porcelain packs—sell at cost for twelve pounds per ten-kilogram slab.
+Caller: [[Q4]] Very fair. Should complete beginners buy a personal apron and clean sponge before session one? Ignore rubber lab gear; pack an old cotton apron plus two hand towels—our damp clay washes right out cleanly at forty degrees, though skip hand jewellery or long sleeve cuffs!
+Coordinator: [[Q5]] Remember also: although alumni open-access hires outside clay, beginner workshop policy restricts students to trimming and glazing pieces shaped purely inside workshop hours rather than drying external backyard clay inside our electric kilns.
+Caller: [[Q6]] Makes sense. What happens if work travel forces me to miss one Tuesday evening mid-course? Unfortunately Sunday workshops stay closed, however drop a note in the office ledger forty-eight hours prior and book a complimentary open-bench catch-up hour on Saturday mornings.
+Caller: [[Q7]] Nice flexibility! Where should bikes or compact cars park safely in the evening? Don't chain bikes to the front foyer railings; free visitor bicycle hoops sit beneath floodlights behind the Loading Annex, while main courtyard parking requires a blue council scratch-card after six.
+Coordinator: [[Q8]] Also note our kiln room reaches twelve hundred sixty degrees during stoneware vitrification—so fired mugs take longer than the usual three-day bisque wait, needing up to ten working days before moving onto the green collection shelf.
+Caller: [[Q9]] Should I label bowl bottoms early? Sticker tags burn off in the kiln, so stamp your initials cleanly under wet bases using brass stamps so finished dark celadon pots never mix with classmates’ glazes.
+Coordinator: [[Q10]] To hold Wheel Seat Six right now, ignore the old paper form and complete the online registration cart before Thursday noon quoting Course Code CR-805.`,
         questions: [
           {
             id: 'cd_listening_p18_lq1',
@@ -1098,16 +1098,16 @@ Coordinator: [[Q10]] To hold Wheel Seat Six right now, complete the online regis
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Pottery Studio Tour]
 Potter: Welcome new open-studio members! Before wedging your first ball of clay, let us walk cleanly through studio safety routines protecting everyone’s lungs and drains.
-Potter: [[Q11]] Number one rule across every ceramics hall: NEVER dry-sweep dusty clay trimmings using stiff bristles—always wipe tables with wet sponges so silica dust never becomes airborne.
+Potter: [[Q11]] Number one rule across every ceramics hall: NEVER dry-sweep dusty clay trimmings using stiff bristles or handheld vacuums—always wipe tables with wet sponges so silica dust never becomes airborne.
 Potter: [[Q12]] Walk straight to our twin rinsing sinks and notice deep white settling buckets underneath: heavy clay slip sinks neatly inside plaster traps rather than solidifying like concrete inside city sewage pipes!
-Potter: [[Q13]] Next door stands our Pugmill Clay Recycler, kneading clean dry scraps back into moist throwing cylinders—strictly keep dried glaze flakes or paper towels out of scrap bins!
-Potter: [[Q14]] Inside the Spray Glazing Alcove, flick on noisy industrial wall extractor fans before opening powder oxide tubs containing cobalt blue or copper green stains.
+Potter: [[Q13]] Next door stands our Pugmill Clay Recycler, kneading clean dry scraps back into moist throwing cylinders—unlike garden compost tubs, strictly keep dried glaze flakes or paper towels out of scrap bins!
+Potter: [[Q14]] Inside the Spray Glazing Alcove, don't assume gentle room breezes suffice; flick on noisy industrial wall extractor fans before opening powder oxide tubs containing cobalt blue or copper green stains.
 Potter: [[Q15]] Do not touch glossy finished pottery stacks resting atop electric kiln lids—glaze drips stick dangerously onto brittle brick shelves if pieces lack dry wiped foot-rings.
 Potter: [[Q16]] When wedging tall hollow sculptures over three centimetres thick, puncture discreet air-vent pinholes underneath thick joints so expanding kiln steam cannot burst sculptures apart at six hundred degrees.
-Potter: [[Q17]] On Friday nights, volunteer monitor Nadia hosts silent "Throw-Down" challenges building uniform match-sized espresso cups for charitable neighborhood café auctions.
-Potter: [[Q18]] Check green wooden drying cupboards by the south boiler: drape loose plastic sheet corners neatly over rim edges so fast radiator draughts never warp tall bottle necks sideways.
+Potter: [[Q17]] On Friday nights—rather than throwing heavy dinner plates as in autumn—volunteer monitor Nadia hosts silent "Throw-Down" challenges building uniform match-sized espresso cups for charitable neighborhood café auctions.
+Potter: [[Q18]] Check green wooden drying cupboards by the south boiler: avoid sealing pieces inside tight airtight bags; instead drape loose plastic sheet corners neatly over rim edges so fast radiator draughts never warp tall bottle necks sideways.
 Potter: [[Q19]] Remember our zero food-and-drink policy inside raw glaze mixing tables—store sealed water flasks safely back inside wooden locker cubbies along hallway tiles.
-Potter: [[Q20]] Grab your personal laminated wipe-down checklist clipped onto the bronze ring beside Reception Desk One!`,
+Potter: [[Q20]] Grab your personal laminated wipe-down checklist—not from the plastic wall pocket, rather clipped onto the bronze ring beside Reception Desk One!`,
         questions: [
           {
             id: 'cd_listening_p18_lq11',
@@ -1211,19 +1211,19 @@ Potter: [[Q20]] Grab your personal laminated wipe-down checklist clipped onto th
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Ceramic Material Science Review]
 Dr. Hughes: Come in Priya and Oliver. How did your local river-silt and wood-ash firing tiles survive Friday’s cone-ten reduction firing?
-Priya: [[Q21]] Our river silt collected below the brickworks melted naturally into rich olive-green celadon glossy pools once fired past twelve hundred eighty degrees without buying single mined commercial felspars!
-Oliver: [[Q22]] Oddly, though, washed oak fireplace ashes yielded satin matte cream glazes when blended forty-sixty with flint, whereas unwashed raw ash bubbled into sharp volcanic craters.
-Dr. Hughes: Classic soluble alkali reaction! Why did unwashed wood ash blister smoothly out onto test rims?
-Priya: [[Q23]] Potassium salts left unwashed burned vigorously at nine hundred Celsius, tearing molten glaze skins open before finishing coats ever relaxed flat.
+Priya: [[Q21]] Our river silt collected below the brickworks didn't turn murky brown as we feared; instead it melted naturally into rich olive-green celadon glossy pools once fired past twelve hundred eighty degrees without buying single mined commercial felspars!
+Oliver: [[Q22]] Oddly, though, washed oak fireplace ashes yielded satin matte cream glazes when blended forty-sixty with flint, whereas unwashed raw ash failed cleanly and bubbled into sharp volcanic craters.
+Dr. Hughes: Classic soluble alkali reaction—that distinction matters enormously in craft chemistry! Why did unwashed wood ash blister smoothly out onto test rims?
+Priya: [[Q23]] Potassium salts left unwashed didn't just darken colours; they burned vigorously at nine hundred Celsius, tearing molten glaze skins open before finishing coats ever relaxed flat.
 Dr. Hughes: Great chemical detective work! Did drying coarse quarry clay bars expose tricky shrinkage cracking inside plaster molds?
-Oliver: [[Q24]] Nearly half our initial pure silt bars warped like spoons until Dr. Hughes suggested wedging fifteen percent fired crushed brick grog into wet clay loaves cleanly.
-Dr. Hughes: [[Q25]] Right—remember when photographing glossy tile grids for your exhibition dossier, angle diffuse softbox lamps forty-five degrees sideways or overhead glare blinds glaze texture details completely.
-Priya: [[Q26]] Done—every thirty-tile triaxial blend grid now sits flat against neutral matte charcoal cardboard for uniform lens colour matching.
-Oliver: [[Q27]] Speaking of environmental costs, our gas reduction firing used far more fossil fuel than solar electric oxidation kilns across town.
-Dr. Hughes: [[Q28]] Run comparative colour swatches inside electric oxidation atmosphere using tiny red iron oxide additions before deciding reduction gas offers non-negotiable beauty.
+Oliver: [[Q24]] Nearly half our initial pure silt bars warped like spoons—even slow cloth wrapping couldn't save them—until Dr. Hughes suggested wedging fifteen percent fired crushed brick grog into wet clay loaves cleanly.
+Dr. Hughes: [[Q25]] Right—remember when photographing glossy tile grids for your exhibition dossier, avoid direct flash overhead and angle diffuse softbox lamps forty-five degrees sideways or overhead glare blinds glaze texture details completely.
+Priya: [[Q26]] Done—contrary to standard glossy white gallery mounts, every thirty-tile triaxial blend grid now sits flat against neutral matte charcoal cardboard for uniform lens colour matching.
+Oliver: [[Q27]] Speaking of environmental costs, while critics praise wild firing authenticity, our gas reduction firing used far more fossil fuel than solar electric oxidation kilns across town.
+Dr. Hughes: [[Q28]] Don't concede aesthetic superiority prematurely—run comparative colour swatches inside electric oxidation atmosphere using tiny red iron oxide additions before deciding reduction gas offers non-negotiable beauty.
 Priya: For Tuesday’s Materials Symposium poster, should we ship frail test tiles in foam boxes or stick purely to macro photographs?
-Dr. Hughes: [[Q29]] Pack five signature glaze shards safely inside corrugated honeycomb slots!
-Priya: [[Q30]] Smart idea—touching authentic tactile stoneware surfaces convinces craft curators instantly!`,
+Dr. Hughes: [[Q29]] Foam sheets crush thin edges in transit; pack five signature glaze shards safely inside corrugated honeycomb slots!
+Priya: [[Q30]] Smart idea—photographs flatten surface depth, whereas touching authentic tactile stoneware surfaces convinces craft curators instantly!`,
         questions: [
           {
             id: 'cd_listening_p18_lq21',
@@ -1332,17 +1332,17 @@ Priya: [[Q30]] Smart idea—touching authentic tactile stoneware surfaces convin
           'An art history lecturer traces how early twentieth-century Bauhaus pottery workshops fused medieval craft guilds with industrial mass production.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Modern Design & Ceramic History]
-Lecturer: Walk past sleek stackable espresso dishes in virtually any contemporary café and you are touching design principles hammered out inside a tiny German rural pottery town.
-Lecturer: [[Q31]] When Walter Gropius opened the Bauhaus school in 1919, students rejected dusty nineteenth-century porcelain swans painted with fussy gold scrollwork.
-Lecturer: [[Q32]] Unable to afford industrial gas kilns downtown in Weimar, ceramics master Gerhard Marcks relocated his studio twenty miles east to Dornburg beside cheap wood forests and local clay pits.
-Lecturer: [[Q33]] Inside Dornburg’s dilapidated stables, pioneering potter Marguerite Friedlaender forced apprentices through rigorous dual training—pairing hands-on guild wheel mastery alongside spare geometric proportion theory.
+Lecturer: Walk past sleek stackable espresso dishes in virtually any contemporary café and you are touching design principles hammered out inside a tiny German rural pottery town rather than a metropolitan factory.
+Lecturer: [[Q31]] When Walter Gropius opened the Bauhaus school in 1919, students didn't abandon ceramic tradition altogether; instead they rejected dusty nineteenth-century porcelain swans painted with fussy gold scrollwork.
+Lecturer: [[Q32]] Unable to afford industrial gas kilns downtown in Weimar—despite municipal promises—ceramics master Gerhard Marcks relocated his studio twenty miles east to Dornburg beside cheap wood forests and local clay pits.
+Lecturer: [[Q33]] Inside Dornburg’s dilapidated stables, pioneering potter Marguerite Friedlaender rejected romantic amateur spontaneity and forced apprentices through rigorous dual training—pairing hands-on guild wheel mastery alongside spare geometric proportion theory.
 Lecturer: [[Q34]] Crucially, Bauhaus potters stopped treating spouts, lids, and cup handles as decorative ribbons, engineering cylinders directly out of pure spinning cones and spheres.
-Lecturer: [[Q35]] Theodor Bogler’s famous 1923 modular combination teapot assembled interchangeable slip-cast plaster segments—allowing one clay mold to yield pouring pitchers, cream jugs, or lidded teapots seamlessly.
-Lecturer: [[Q36]] Slip-casting poured liquid clay slurry into porous gypsum molds, which sucked water cleanly from rims within twenty minutes to duplicate razor-thin identical walls endlessly.
-Lecturer: [[Q37]] Commercial porcelain magnates initially scoffed at unadorned white cylinders, assuming housewives demanded floral decals hiding minor firing flaws.
-Lecturer: [[Q38]] Yet clinical hospital canteens and modernist train dining cars snapped up hygienic seamless Bauhaus crockery because sturdy rolled rims resisted mechanical dishwasher chipping.
+Lecturer: [[Q35]] Theodor Bogler’s famous 1923 modular combination teapot—contrary to hand-thrown one-off pieces—assembled interchangeable slip-cast plaster segments, allowing one clay mold to yield pouring pitchers, cream jugs, or lidded teapots seamlessly.
+Lecturer: [[Q36]] Slip-casting poured liquid clay slurry into porous gypsum molds—not non-absorbent steel dies—which sucked water cleanly from rims within twenty minutes to duplicate razor-thin identical walls endlessly.
+Lecturer: [[Q37]] Commercial porcelain magnates initially scoffed at unadorned white cylinders, assuming housewives demanded floral decals hiding minor firing flaws—an aesthetic preference actually rooted in manufacturing concealment.
+Lecturer: [[Q38]] Yet clinical hospital canteens and modernist train dining cars snapped up hygienic seamless Bauhaus crockery—not merely for sleek looks, rather because sturdy rolled rims resisted mechanical dishwasher chipping.
 Lecturer: [[Q39]] Sadly, political persecution dispersed Bauhaus ceramicists across continents in the 1930s, planting studio-pottery workshops from California redwood coasts to Japanese craft villages.
-Lecturer: [[Q40]] Today, minimalist ceramic design endures because stripping away vanity ornament exposes tactile clay honesty paired cleanly with everyday kitchen utility.`,
+Lecturer: [[Q40]] Today, minimalist ceramic design endures not as sterile factory nostalgia, but because stripping away vanity ornament exposes tactile clay honesty paired cleanly with everyday kitchen utility.`,
         questions: [
           {
             id: 'cd_listening_p18_lq31',
@@ -1467,17 +1467,17 @@ Lecturer: [[Q40]] Today, minimalist ceramic design endures because stripping awa
         transcript: `[Audio Track 1 - Section 1: Municipal Recycling Helpline]
 Officer: Good morning, City Waste & Recycling Services, Owen speaking. How may I assist?
 Resident: Hello Owen, we are clearing out our shared terraced house before moving and need to book a bulky electrical collection plus replace a cracked paper bin.
-Officer: [[Q1]] Happy to sort both requests cleanly! Could I confirm your householder surname first? Yes, it is Pritchard, spelled P-R-I-T-C-H-A-R-D.
-Officer: [[Q2]] Thank you, Ms. Pritchard. Let me check collection slots for the Southbank district—bulky collections run every Tuesday morning, and we charge a flat twenty-two-pound callout covering up to four large items.
+Officer: [[Q1]] Happy to sort both requests cleanly! Could I confirm your householder surname first? Let me check—earlier tenant bills showed Richards, actually it is Pritchard, spelled P-R-I-T-C-H-A-R-D.
+Officer: [[Q2]] Thank you, Ms. Pritchard. Let me check collection slots for the Southbank district—bulky collections used to run Fridays for thirty pounds, however Tuesday morning pickups apply now, and we charge a flat twenty-two-pound callout covering up to four large items.
 Resident: Great! We have an old broken fridge-freezer, a damp mattress, and two bent metal shelving racks.
-Officer: [[Q3]] Careful note on refrigeration appliances: never cut copper coolant pipes on old freezers—crews take fridges on a separate hazardous-gas van parked right behind the timber lorry!
-Resident: [[Q4]] Understood—we will leave it completely intact. Should we wheel items out onto the pavement Monday evening after dusk? Place bulky goods neatly beside your front brick porch before seven in the morning on pickup day, leaving pedestrian tactile pavements unobstructed.
+Officer: [[Q3]] Careful note on refrigeration appliances: never cut copper coolant pipes on old freezers to lighten loads—crews take fridges on a separate hazardous-gas van parked right behind the timber lorry!
+Resident: [[Q4]] Understood—we will leave it completely intact. Should we wheel items out onto the pavement Monday evening after dusk? No, curb dumping overnight draws fines; place bulky goods neatly beside your front brick porch before seven in the morning on pickup day, leaving pedestrian tactile pavements unobstructed.
 Resident: [[Q5]] What about half-used jars of household wall emulsion paint sitting under the cellar stairs? Liquid paint cans cannot go in green rubbish bins; drop sealed tins off at our Dockyard Civic Depot on Saturdays, where volunteers remix leftover colours for local youth club walls.
-Officer: [[Q6]] Nice initiative! You mentioned a cracked blue paper-recycling wheelie bin—broken council bins are swapped free of charge within five working days; leave the cracked bin flipped upside down by the gate so delivery teams spot it effortlessly.
+Officer: [[Q6]] Nice initiative! You mentioned a cracked blue paper-recycling wheelie bin—broken council bins are swapped free of charge within five working days; don't tape stickers over lids, simply leave the cracked bin flipped upside down by the gate so delivery teams spot it effortlessly.
 Resident: [[Q7]] Also, how should housemates dispose of dead lithium smoke-alarm batteries safely? Tape brass battery contacts with insulating sellotape and rest them in a clear sandwich bag atop your closed glass-caddy lid—never drop batteries inside crushed compacting trucks!
-Officer: [[Q8]] Do you also offer subsidised backyard wooden composters for autumn garden leaves? Yes, council households purchase three-hundred-litre recycled-plastic wormeries or composters for just sixteen pounds online.
+Officer: [[Q8]] Do you also offer subsidised backyard wooden composters for autumn garden leaves? Retail garden centers charge forty-five pounds, whereas council households purchase three-hundred-litre recycled-plastic wormeries or composters for just sixteen pounds online.
 Resident: [[Q9]] Helpful! One quick check about cardboard moving boxes: should we flatten greasy pizza takeaway boxes alongside clean packing cartons? Greasy food grease spoils paper-pulp batches, so tear clean dry box lids into blue recycling and compost oily stained bases separately.
-Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—our crew driver sends an SMS twenty minutes prior to ringing your doorbell.`,
+Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—disregard automated email codes and wait for our crew driver's SMS twenty minutes prior to ringing your doorbell.`,
         questions: [
           {
             id: 'cd_listening_p19_lq1',
@@ -1581,16 +1581,16 @@ Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—our
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Materials Recovery Plant Tour]
 Director: Welcome guests to the Greenbank Material Recovery Plant! Please clip safety goggles snugly over glasses while walking our elevated glass observation corridor.
-Director: [[Q11]] Down below, forty-ton articulated lorries tip mixed dry household bins onto giant steel hoppers moving twenty tons of cardboard, steel, and polymers every single hour.
+Director: [[Q11]] Down below, forty-ton articulated lorries tip mixed dry household bins onto giant steel hoppers—though older brochures quoted twelve tons, upgraded conveyors now move twenty tons of cardboard, steel, and polymers every single hour.
 Director: [[Q12]] Stage One employs massive spinning spiked star-screens lifting flat sheets of cardboard cleanly upward while dense cans and glass jars tumble swiftly down below.
-Director: [[Q13]] Next, an industrial electromagnet hovering across belt three snatches tin soup cans cleanly away into overhead steel chutes without human hands touching sharp edges.
-Director: [[Q14]] Aluminum drinks cans aren’t magnetic—so our clever eddy-current rotor spins violent magnetic fields backwards, repelling lightweight soda cans cleanly off the belt edge like invisible springs!
+Director: [[Q13]] Next, rather than relying on manual glove sorting, an industrial electromagnet hovering across belt three snatches tin soup cans cleanly away into overhead steel chutes without human hands touching sharp edges.
+Director: [[Q14]] Aluminum drinks cans aren’t magnetic—so conventional magnets miss them completely; instead our clever eddy-current rotor spins violent magnetic fields backwards, repelling lightweight soda cans cleanly off the belt edge like invisible springs!
 Director: [[Q15]] For plastics, near-infrared optical cameras scan clear milk jugs versus dark shampoo trays in milliseconds, firing tiny bursts of compressed air that flip sorted pellets across exact divider flaps.
-Director: [[Q16]] Notice our plant’s biggest daily enemy: tangled garden hoses and plastic carrier sacks wrapping tightly around steel spinning shafts—forcing engineers to halt lines twice daily with pocket knives!
+Director: [[Q16]] Notice our plant’s biggest daily enemy: contrary to common guesses about shattered jars, tangled garden hoses and plastic carrier sacks wrapping tightly around steel spinning shafts force engineers to halt lines twice daily with pocket knives!
 Director: [[Q17]] Look over to Bay Six where thick green emerald crushed glass cullet gleams beside brown beer shards—remelted at bottle foundries to save thirty percent furnace energy compared to raw quartz sand.
-Director: [[Q18]] Every compacted two-ton bale of pure clean office white paper carries a barcoded quality sheet graded by trained inspectors before cargo trains ship directly toward paper mills.
-Director: [[Q19]] Remember: keep black microwave meal trays out of household kerbside bins—carbon soot dye turns dark plastics completely invisible against dark rubber conveyor belts beneath infrared scanners!
-Director: [[Q20]] Before walking downstairs, scan your visitor badge at the glass kiosk to download our free household "Wish-Cycling" audit guide!`,
+Director: [[Q18]] Every compacted two-ton bale of pure clean office white paper carries a barcoded quality sheet graded by trained inspectors—rather than loading coastal barges—before cargo trains ship directly toward paper mills.
+Director: [[Q19]] Remember: keep black microwave meal trays out of household kerbside bins—it isn't chemical contamination, rather carbon soot dye that turns dark plastics completely invisible against dark rubber conveyor belts beneath infrared scanners!
+Director: [[Q20]] Before walking downstairs, skip the paper leaflets and scan your visitor badge at the glass kiosk to download our free household "Wish-Cycling" audit guide!`,
         questions: [
           {
             id: 'cd_listening_p19_lq11',
@@ -1694,19 +1694,19 @@ Director: [[Q20]] Before walking downstairs, scan your visitor badge at the glas
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Household Waste Research Seminar]
 Dr. Fletcher: Come in Mia and Tariq. Did lifting bin lids across sixty student streets expose predictable contamination spikes?
-Mia: [[Q21]] Shockingly high—twenty-eight percent by weight inside blue recycling bins belonged in residual waste, led overwhelmingly by well-meaning "wish-cycling" of disposable takeaway coffee cups!
+Mia: [[Q21]] Shockingly high—twenty-eight percent by weight inside blue recycling bins belonged in residual waste, led overwhelmingly—not by greasy pizza cartons as council clerks expected, rather by well-meaning "wish-cycling" of disposable takeaway coffee cups!
 Tariq: [[Q22]] Most students spotted paper fibers on cup sleeves and guessed cardboard bins fit, overlooking thin polyethylene linings welded inside every paper rim.
 Dr. Fletcher: Classic hidden composite trap! Did door-to-door leaflets cut contamination noticeably on follow-up checks?
 Mia: [[Q23]] Actually, shiny tri-fold postal brochures changed virtually nothing—contamination dropped half only after council crews stuck bright amber "Contaminated: Not Emptied" tags directly onto offending handles!
-Dr. Fletcher: Direct immediate feedback beats passive pamphlets every time! How did landlords’ rapid house-moveouts skew street audits?
-Tariq: [[Q24]] During June moveout fortnight, frantic tenants dumped mixed bedding, unwashed dishes, and torn textbooks straight into open skips, spoiling four entire truckloads of clean cardboard.
-Dr. Fletcher: [[Q25]] When publishing neighborhood scatterplots in Chapter Three, normalize rubbish weights per bedroom count rather than per street address—student five-bedroom houses dwarf single pensioners cleanly.
-Mia: [[Q26]] Done—measuring grams per resident weekly revealed flatshares actually generated less total packaging waste per head than detached family homes!
-Tariq: [[Q27]] Another blind spot surfaced in shared kitchen caddies: roommates peeled biodegradable cornstarch bags gladly until oily soup leaks tore thin bags, pushing cooks straight back to black bin liners.
-Dr. Fletcher: [[Q28]] Suggest pairing vented mesh caddies with newspaper wrap sheets in your municipal pilot memo so liners breathe dry without splitting.
+Dr. Fletcher: Direct immediate behavioral feedback beats passive pamphlets every time! How did landlords’ rapid house-moveouts skew street audits?
+Tariq: [[Q24]] August repairs were fine, however during June moveout fortnight, frantic tenants dumped mixed bedding, unwashed dishes, and torn textbooks straight into open skips, spoiling four entire truckloads of clean cardboard.
+Dr. Fletcher: [[Q25]] When publishing neighborhood scatterplots in Chapter Three, normalize rubbish weights per bedroom count rather than per street address—otherwise student five-bedroom houses dwarf single pensioners misleadingly.
+Mia: [[Q26]] Done—measuring grams per resident weekly revealed a surprising reversal: flatshares actually generated less total packaging waste per head than detached family homes!
+Tariq: [[Q27]] Another blind spot surfaced in shared kitchen caddies: roommates peeled biodegradable cornstarch bags gladly until warm oily soup leaks tore thin bags, pushing cooks straight back to black bin liners.
+Dr. Fletcher: [[Q28]] Don't advocate plastic liners—suggest pairing vented mesh caddies with newspaper wrap sheets in your municipal pilot memo so liners breathe dry without splitting.
 Mia: For Tuesday’s council sustainability showcase, should we photograph messy sorted tarp piles or display clean stacked jar weight bars?
-Dr. Fletcher: [[Q29]] Lead with one stark photograph comparing twelve clean jars against one single unwashed oil jar ruining a ton of paper pulp!
-Tariq: [[Q30]] Visual stories move city councillors fast!`,
+Dr. Fletcher: [[Q29]] Dense bar charts lose busy eyes; lead with one stark photograph comparing twelve clean jars against one single unwashed oil jar ruining a ton of paper pulp!
+Tariq: [[Q30]] Visual stories move city councillors fast—far more persuasively than dry council spreadsheets!`,
         questions: [
           {
             id: 'cd_listening_p19_lq21',
@@ -1809,17 +1809,17 @@ Tariq: [[Q30]] Visual stories move city councillors fast!`,
           'An industrial ecology lecturer examines why mechanical plastic remelting hits thermodynamic quality walls and how circular deposit return laws outperform downcycling.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Circular Economy Lecture]
-Lecturer: Despite three decades of embossed triangle arrows printed underneath snack cartons, barely nine percent of cumulative plastics produced globally have ever been recycled twice.
-Lecturer: [[Q31]] Unlike glass jars or aluminum cans—which remelt cleanly at high furnace heat indefinitely—every trip through an industrial shredder and extruder snaps delicate long polymer chains shorter.
+Lecturer: Despite three decades of embossed triangle arrows printed underneath snack cartons, barely nine percent of cumulative plastics produced globally have ever been recycled twice—exposing a profound materials-science illusion.
+Lecturer: [[Q31]] Unlike glass jars or aluminum cans—which remelt cleanly at high furnace heat indefinitely—every trip through an industrial shredder and extruder snaps delicate long polymer chains shorter, eroding mechanical integrity irreversibly.
 Lecturer: [[Q32]] Consequently, glossy transparent beverage bottles rarely turn back into crystal bottles; instead they get "downcycled" once into coarse black fleece fabric or plastic park benches destined eventually for landfill.
-Lecturer: [[Q33]] Even worse, blending trace residues of scented detergent caps with food-grade milk HDPE lowers tensile toughness, forcing packagers back onto virgin petroleum pellets.
-Lecturer: [[Q34]] Hoping to break quality decay, chemical startups promote pyrolysis—superheating mixed waste plastics past five hundred degrees inside oxygen-free reactors to crack molecules back into synthetic crude oil.
-Lecturer: [[Q35]] Yet independent lifecycle audits caution that pyrolysis consumes steep thermal energy while losing roughly a third of feedstock carbon directly to process fuels or soot char.
+Lecturer: [[Q33]] Even worse, blending trace residues of scented detergent caps with food-grade milk HDPE lowers tensile toughness sharply, forcing packagers back onto virgin petroleum pellets regardless of green pledges.
+Lecturer: [[Q34]] Hoping to break quality decay, chemical startups promote pyrolysis—superheating mixed waste plastics past five hundred degrees inside oxygen-free reactors—rather than open combustion kilns—to crack molecules back into synthetic crude oil.
+Lecturer: [[Q35]] Yet independent lifecycle audits caution that pyrolysis isn't a free thermodynamic loop: it consumes steep thermal energy while losing roughly a third of feedstock carbon directly to process fuels or soot char.
 Lecturer: [[Q36]] Meanwhile, extended producer responsibility legislation shifts real sorting expenses off cash-strapped local councils directly onto beverage and cosmetics giants—charging steep penalties on unrecyclable multi-layer foil pouches.
-Lecturer: [[Q37]] Strikingly, northern European bottle deposit return schemes prove simple refundable twenty-cent deposits unlock return rates soaring past ninety-two percent clean uncontaminated streams.
+Lecturer: [[Q37]] Strikingly, northern European bottle deposit return schemes prove voluntary charity drives aren't enough; simple refundable twenty-cent deposits unlock return rates soaring past ninety-two percent clean uncontaminated streams.
 Lecturer: [[Q38]] Separating PET drinks bottles at supermarket reverse-vending machines before mixed kerbside crushing avoids broken glass chips embedding straight into soft plastic flakes.
 Lecturer: [[Q39]] Ultimately, engineers recognize recycling remains merely the outer safety net: standardized refillable glass crate networks eliminate single-use shredding altogether across regional dairies and breweries.
-Lecturer: [[Q40]] True circular economics thus prioritizes durable mono-material packaging designed cleanly for disassembly rather than complex multi-resin laminates doomed from manufacture.`,
+Lecturer: [[Q40]] True circular economics thus rejects glossy composite marketing and prioritizes durable mono-material packaging designed cleanly for disassembly rather than complex multi-resin laminates doomed from manufacture.`,
         questions: [
           {
             id: 'cd_listening_p19_lq31',
@@ -1944,17 +1944,17 @@ Lecturer: [[Q40]] True circular economics thus prioritizes durable mono-material
         transcript: `[Audio Track 1 - Section 1: Music Conservatory Instrument Vault]
 Curator: Good morning, Conservatory Instrument Vault, Ben speaking. How can I assist you?
 Student: Hi Ben, I passed the Symphony Orchestra audition last night on borrowed gear and need to arrange a semester instrument hire plus keypad practice access.
-Curator: [[Q1]] Congratulations! Let me look up your student audition file—what is your surname? It is Castellan, spelled C-A-S-T-E-L-L-A-N.
-Curator: [[Q2]] Got you, Ms. Castellan. We hold two full-size laminated conservatory cellos ready for rental at forty-eight pounds per academic term, including rosin and padded gig bag.
+Curator: [[Q1]] Congratulations! Let me look up your student audition file—wait, what is your surname? Our clerk typed Costello earlier, sorry—actually it is Castellan, spelled C-A-S-T-E-L-L-A-N.
+Curator: [[Q2]] Got you, Ms. Castellan. Although solo solid-wood instruments hire out at eighty-five pounds, we hold two full-size laminated conservatory cellos ready for rental at forty-eight pounds per academic term, including rosin and padded gig bag.
 Student: Does that forty-eight-pound fee include bow re-hairing if horsehair stretches halfway through autumn concerts?
-Curator: [[Q3]] Routine quarterly luthier bow maintenance is covered, though accidental bridge snaps caused by dropping cases carry a twenty-five-pound workshop excess.
-Student: [[Q4]] Reasonable. Now, how do practice room bookings work on weekdays? Registered orchestra players get eight complimentary sixty-minute solo bookings per week using our online ConservatoryRoom booking calendar—peak slots between four and seven vanish three days early!
-Student: [[Q5]] Which upstairs chambers contain tuned baby grand pianos alongside extra music stands for cello-piano duet rehearsals? Studio Rooms Nine and Eleven carry freshly tuned Steinway grands maintained by Mr. Thorne every alternate Monday.
-Curator: [[Q6]] Wait—where should I store my bulky hard cello flight case during morning chemistry lectures across town so I do not lug it through rain? Rent an assigned vertical instrument locker on the Ground Cloister for ten pounds refundable deposit—yours would be Cabinet C-14.
+Curator: [[Q3]] Routine quarterly luthier bow maintenance is covered free, though accidental bridge snaps caused by dropping cases—unlike normal string wear—carry a twenty-five-pound workshop excess.
+Student: [[Q4]] Reasonable. Now, how do practice room bookings work on weekdays? Whereas non-majors receive four slots weekly, registered orchestra players get eight complimentary sixty-minute solo bookings per week using our online ConservatoryRoom booking calendar—peak slots between four and seven vanish three days early!
+Student: [[Q5]] Which upstairs chambers contain tuned baby grand pianos alongside extra music stands for cello-piano duet rehearsals? Studio Rooms Nine and Eleven carry freshly tuned Steinway grands—no longer serviced by Ms. Miller, instead maintained by Mr. Thorne every alternate Monday.
+Curator: [[Q6]] Wait—where should I store my bulky hard cello flight case during morning chemistry lectures across town so I do not lug it through rain? Basement Bay B-09 is full, so rent an assigned vertical instrument locker on the Ground Cloister for ten pounds refundable deposit—yours would be Cabinet C-14.
 Student: [[Q7]] Lifesaver! Wait—is the basement locker wing humidity-controlled during dry winter radiator weeks? Yes, digital steam humidifiers lock basement lockers at steady forty-eight percent humidity to stop spruce soundboards cracking.
-Student: [[Q8]] Also, if my ensemble performs a Sunday afternoon recital offsite, do I need written curator permission before carrying hired conservatory instruments off campus grounds? Any offsite trip beyond university city boundaries requires submitting an insurance travel slip at Desk One forty-eight hours prior.
-Curator: [[Q9]] Notice one quiet studio courtesy rule: never practice amplified electric bass guitars or brass trombones inside glass-partitioned Vocal Booths Four to Six, because heavy frequencies bleed straight through vocal condenser mics!
-Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test both student cellos for bow weight balance? Pop over tomorrow afternoon at 15:20 carrying ticket ID MI-709.`,
+Student: [[Q8]] Also, if my ensemble performs a Sunday afternoon recital offsite, do I need written curator permission before carrying hired conservatory instruments off campus grounds? Local parish halls inside town require nothing extra, however any offsite trip beyond university city boundaries requires submitting an insurance travel slip at Desk One forty-eight hours prior.
+Curator: [[Q9]] Notice one quiet studio courtesy rule: although solo flutes are fine, never practice amplified electric bass guitars or brass trombones inside glass-partitioned Vocal Booths Four to Six, because heavy frequencies bleed straight through vocal condenser mics!
+Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test both student cellos for bow weight balance? Pop over tomorrow afternoon—skip the early two o'clock rush and arrive at 15:20 carrying ticket ID MI-709.`,
         questions: [
           {
             id: 'cd_listening_p20_lq1',
@@ -2058,16 +2058,16 @@ Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test bot
         audioDurationSeconds: 210,
         transcript: `[Audio Track 2 - Section 2: Recital Hall Briefing]
 Manager: Good morning performers! Congratulations on entering the Conservatory—here is how our new acoustic building preserves pure tone and safeguards historic instruments.
-Manager: [[Q11]] Glance up along the Main Concert Hall walls: motorized walnut banners extend downward for dry solo cello recitals and retract smoothly upward when full brass bands demand booming church warmth.
-Manager: [[Q12]] Walk carefully past the glassed Keyboard Gallery housing our 1785 Flemish harpsichord—only senior harpsichord scholars holding red magnetic keys may lift its painted cedar lid.
-Manager: [[Q13]] Notice every rehearsal corridor floor rests upon floating rubber isolation springs preventing deep pipe-organ rumbles from vibrating upstairs violin studios.
+Manager: [[Q11]] Glance up along the Main Concert Hall walls: unlike permanent oak acoustic panels, motorized walnut banners extend downward for dry solo cello recitals and retract smoothly upward when full brass bands demand booming church warmth.
+Manager: [[Q12]] Walk carefully past the glassed Keyboard Gallery housing our 1785 Flemish harpsichord—don't mistake it for a playable rehearsal piano; only senior harpsichord scholars holding red magnetic keys may lift its painted cedar lid.
+Manager: [[Q13]] Notice every rehearsal corridor floor isn't bolted straight onto concrete slabs; instead each rests upon floating rubber isolation springs preventing deep pipe-organ rumbles from vibrating upstairs violin studios.
 Manager: [[Q14]] Inside Solo Practice Pods, leave personal coat hooks uncluttered—never wedge heavy winter umbrellas beside wall thermostats because damp drips fool acoustic sensors!
-Manager: [[Q15]] Musicians recording audition videos borrow portable stereo field recorders free from Technician Window B, paired with tripod mounts storing uncompressed WAV files straight onto personal SD cards.
-Manager: [[Q16]] For sheet music libraries on Floor Three, return chamber orchestra bowings spotless—use light soft two-B graphite pencil marks rather than permanent ballpoint pen across shared string parts!
-Manager: [[Q17]] On rainy winter nights, keep student rehearsal swipe-access active until eleven thirty; after midnight security patrols disarm practice doors automatically until six sharp.
+Manager: [[Q15]] Musicians recording audition videos shouldn't rely on phone mics; borrow portable stereo field recorders free from Technician Window B, paired with tripod mounts storing uncompressed WAV files straight onto personal SD cards.
+Manager: [[Q16]] For sheet music libraries on Floor Three, return chamber orchestra bowings spotless—use light soft two-B graphite pencil marks rather than erasable gel ink or permanent ballpoint pen across shared string parts!
+Manager: [[Q17]] On rainy winter nights, although library study floors remain open until two, keep student rehearsal swipe-access active until eleven thirty; after midnight security patrols disarm practice doors automatically until six sharp.
 Manager: [[Q18]] Every second Wednesday at one o'clock, our free Lunchtime Showcase lets chamber duos test ungraded program pieces in front of supportive peer listeners inside Chapel Hall.
-Manager: [[Q19]] Beware outside the south courtyard fountain: wet moss forms silently over limestone terrace flags after rainstorms, so carry instrument cases cautiously using shoulder straps rather than sprinting!
-Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass basket beside the water dispenser right after applause.`,
+Manager: [[Q19]] Beware outside the south courtyard fountain: fallen autumn leaves aren't the worst hazard—wet moss forms silently over limestone terrace flags after rainstorms, so carry instrument cases cautiously using shoulder straps rather than sprinting!
+Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass basket beside the water dispenser—rather than from the reception counter—right after applause.`,
         questions: [
           {
             id: 'cd_listening_p20_lq11',
@@ -2171,19 +2171,19 @@ Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass bask
         audioDurationSeconds: 220,
         transcript: `[Audio Track 3 - Section 3: Musical Acoustics Seminar]
 Prof. Richter: Hello Elena and Marcus. Did your impulse-sound balloon pops confirm why brass students complain of ear ringing inside Basement Practice Row C?
-Elena: [[Q21]] Dramatic confirmation! Bare concrete plaster walls reflected trumpet blasts past a hundred and four decibels, bouncing back for nearly one point eight seconds inside tiny six-square-metre cubicles.
-Marcus: [[Q22]] Worse still, parallel facing walls created harsh fluttering metallic echoes—known acoustically as "slapback"—whenever woodwind players practiced quick staccato arpeggios.
+Elena: [[Q21]] Dramatic confirmation! Bare concrete plaster walls reflected trumpet blasts past a hundred and four decibels, bouncing back for nearly one point eight seconds inside tiny six-square-metre cubicles rather than dispersing smoothly.
+Marcus: [[Q22]] Worse still, parallel facing walls didn't just amplify loudness; they created harsh fluttering metallic echoes—known acoustically as "slapback"—whenever woodwind players practiced quick staccato arpeggios.
 Prof. Richter: Painful on delicate cochleas! Did draping ordinary heavy stage curtains eliminate ear strain without ruining natural violin resonance?
-Elena: [[Q23]] Partial success—velvet drapes absorbed shrill upper frequencies nicely yet left booming bass standing waves shaking lower cello notes muddily around eighty hertz.
+Elena: [[Q23]] Partial success—velvet drapes absorbed shrill upper frequencies nicely yet failed to tame booming bass standing waves shaking lower cello notes muddily around eighty hertz.
 Prof. Richter: Textbook low-frequency modal bulge! How did you tame corner bass booms cheaply without swallowing room space?
-Marcus: [[Q24]] Building triangular corner bass traps packed with dense rockwool slabs trimmed eighty-hertz mud down cleanly by nine decibels while leaving spacious wall faces open.
+Marcus: [[Q24]] Thin foam wedges barely touched eighty hertz, whereas building triangular corner bass traps packed with dense rockwool slabs trimmed eighty-hertz mud down cleanly by nine decibels while leaving spacious wall faces open.
 Prof. Richter: [[Q25]] Brilliant DIY physics! Remember when surveying conservatory students afterwards: separate daily total practice hours from instantaneous room brightness ratings in Questionnaire Section Two.
-Elena: [[Q26]] Verified—classical guitarists adored ultra-dead dry chambers for hearing subtle fingernail buzz, whereas opera singers hated singing inside padded boxes feeling starved of natural vocal glow!
+Elena: [[Q26]] Verified—contrary to our assumption that everyone wanted cushioned silence, classical guitarists adored ultra-dead dry chambers for hearing subtle fingernail buzz, whereas opera singers hated singing inside padded boxes feeling starved of natural vocal glow!
 Prof. Richter: Vital artistic trade-off! Did you also measure ambient ventilator fan noise when studio radiators ran in January?
-Marcus: [[Q27]] Yes—overhead air ducts hummed at forty-two decibels constantly!
-Prof. Richter: [[Q28]] Good thing facilities throttled duct dampers smoothly before recital exams!
+Marcus: [[Q27]] Yes—whereas library booths sat near twenty-eight decibels, overhead air ducts hummed at forty-two decibels constantly!
+Prof. Richter: [[Q28]] Good thing facilities didn't swap fans blindly, instead throttling duct dampers smoothly before recital exams!
 Elena: [[Q29]] For Friday’s acoustics department colloquium, should we bring live brass decibel readings or play recorded dry-versus-treated trumpet scales?
-Prof. Richter: [[Q30]] Play back-to-back A-B audio scales directly on studio monitors—judges hear harsh flutter vanish faster in ten seconds than across twenty spreadsheet rows!`,
+Prof. Richter: [[Q30]] Tables bore non-specialists; play back-to-back A-B audio scales directly on studio monitors—judges hear harsh flutter vanish faster in ten seconds than across twenty spreadsheet rows!`,
         questions: [
           {
             id: 'cd_listening_p20_lq21',
@@ -2292,17 +2292,17 @@ Prof. Richter: [[Q30]] Play back-to-back A-B audio scales directly on studio mon
           'A musicology and architectural acoustics professor lectures on why nineteenth-century shoebox concert halls remain acoustic gold standards.',
         audioDurationSeconds: 225,
         transcript: `[Audio Track 4 - Section 4: Concert Hall Acoustics Lecture]
-Lecturer: Engineers armed with sleek supercomputers build billion-dollar arts palaces routinely, yet performers frequently whisper that historic Vienna or Boston venues sound mysteriously richer.
-Lecturer: [[Q31]] Before 1900, physicists barely understood room acoustics; builders simply copied classic rectangular palace ballrooms—dubbed "shoebox halls"—like Vienna’s iconic Musikverein opened in 1870.
-Lecturer: [[Q32]] At Harvard around 1895, young physicist Wallace Sabine revolutionized science while fixing an unbearably echoey Fogg lecture theater using ordinary auditorium seat cushions!
-Lecturer: [[Q33]] Measuring decaying organ-pipe echoes by stopwatch overnight, Sabine unveiled the foundational formula linking room volume directly against surface sound absorption to define reverberation time.
+Lecturer: Engineers armed with sleek supercomputers build billion-dollar arts palaces routinely, yet performers frequently whisper that historic Vienna or Boston venues sound mysteriously richer—prompting deeper investigation into geometry over modern software.
+Lecturer: [[Q31]] Before 1900, physicists barely understood room acoustics; rather than designing radical acoustic domes, builders simply copied classic rectangular palace ballrooms—dubbed "shoebox halls"—like Vienna’s iconic Musikverein opened in 1870.
+Lecturer: [[Q32]] At Harvard around 1895, young physicist Wallace Sabine revolutionized science while fixing an unbearably echoey Fogg lecture theater—not with costly brass baffles, but using ordinary auditorium seat cushions!
+Lecturer: [[Q33]] Measuring decaying organ-pipe echoes by stopwatch overnight—before electronic microphones even existed—Sabine unveiled the foundational formula linking room volume directly against surface sound absorption to define reverberation time.
 Lecturer: [[Q34]] Why do narrow Victorian shoebox halls still enchant violinists? Parallel upright side walls bounce musical notes sideways cleanly straight toward human ears just twenty milliseconds behind stage sound!
-Lecturer: [[Q35]] Those rapid lateral early reflections make listeners feel luxuriously enveloped inside a shimmering acoustic stream—whereas sweeping wide fan-shaped halls shoot sound away weakly toward rear carpets.
-Lecturer: [[Q36]] Notice also the ornate golden statues, plaster columns, and coffered balcony niches lining antique walls: intricate carvings scatter harsh treble waves randomly rather than focusing jagged echoes into single dead seats.
+Lecturer: [[Q35]] Those rapid lateral early reflections make listeners feel luxuriously enveloped inside a shimmering acoustic stream—whereas sweeping wide fan-shaped halls, despite superior sightlines, shoot sound away weakly toward rear carpets.
+Lecturer: [[Q36]] Notice also the ornate golden statues, plaster columns, and coffered balcony niches lining antique walls: far from serving merely aristocratic vanity, intricate carvings scatter harsh treble waves randomly rather than focusing jagged echoes into single dead seats.
 Lecturer: [[Q37]] Meanwhile, hollow oak orchestra platforms mounted over deep cellar air chambers act essentially like giant cello soundboxes—amplifying warm double-bass vibrations upward smoothly beneath players’ boots.
 Lecturer: [[Q38]] Modern seating cushions solve a tricky attendance dilemma: tightly upholstered wool velvet seats absorb precisely as much energy when sitting empty during cold rehearsals as when dressed listeners occupy every chair.
 Lecturer: [[Q39]] Yet soaring urban real estate tempted 1960s developers toward giant three-thousand-seat fan arenas—predictably creating flat clinical auditoriums requiring costly suspended fiberglass clouds to salvage clarity.
-Lecturer: [[Q40]] Today, acclaimed contemporary venues like Hamburg’s Elbphilharmonie blend intimate vineyard terraces with ten thousand custom algorithmic carved gypsum wall dimples—uniting digital math with timeless Viennese acoustic warmth.`,
+Lecturer: [[Q40]] Today, acclaimed contemporary venues like Hamburg’s Elbphilharmonie reject single-era nostalgia and blend intimate vineyard terraces with ten thousand custom algorithmic carved gypsum wall dimples—uniting digital math with timeless Viennese acoustic warmth.`,
         questions: [
           {
             id: 'cd_listening_p20_lq31',

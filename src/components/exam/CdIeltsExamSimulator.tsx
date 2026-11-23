@@ -24,7 +24,6 @@ import {
   Headphones,
   FileEdit,
   Radio,
-  ArrowRight,
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
@@ -51,7 +50,8 @@ import {
   evaluateAnswer 
 } from '../../utils/ieltsScoring';
 import { useListeningAudioPlayer } from '../../hooks/useListeningAudioPlayer';
-import { formatAudioTime } from '../../utils/listeningAudio';
+import { useIeltsListeningFlow } from '../../hooks/useIeltsListeningFlow';
+import { formatAudioTime, getListeningQuestionRange } from '../../utils/listeningAudio';
 import { findPassageIndexForQuestion, getPassageQuestionRange } from '../../utils/readingPassages';
 
 interface CdIeltsExamSimulatorProps {
@@ -167,19 +167,9 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   const completedListeningSectionsRef = useRef<Record<string, boolean>>({});
   const [completedListeningSections, setCompletedListeningSections] = useState<Record<string, boolean>>({});
   const [sectionTransitionNotice, setSectionTransitionNotice] = useState<string | null>(null);
+  const notifyListeningAudioCompletedRef = useRef<(completedIdx: number) => void>(() => {});
 
-  // Clear pending section transition timers if exiting, submitting, or unmounting
-  const sectionTransitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => {
-    return () => {
-      if (sectionTransitionTimerRef.current) {
-        clearTimeout(sectionTransitionTimerRef.current);
-        sectionTransitionTimerRef.current = null;
-      }
-    };
-  }, []);
-
-  // Reliable Listening audio playback with Play/Pause/Resume/Stop, recovery & single-play per section (NO uncontrolled auto-roll)
+  // Reliable Listening audio playback with Play/Pause/Resume/Stop, recovery & single-play per section
   const listeningPlayer = useListeningAudioPlayer({
     sectionKey: listeningSectionKey,
     transcript: playingListeningSection?.transcript || '',
@@ -195,16 +185,8 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
 
       const match = completedKey.match(/_sec_(\d+)$/);
       const finishedIdx = match ? parseInt(match[1], 10) : playingListeningSectionIndex;
-      const nextIdx = finishedIdx + 1;
-
-      if (nextIdx < currentListeningTest.sections.length) {
-        const nextRange = `${nextIdx * 10 + 1}–${nextIdx * 10 + 10}`;
-        setSectionTransitionNotice(
-          `Section ${finishedIdx + 1} completed. Review your answers or select "Play Section ${nextIdx + 1} (Q ${nextRange})" when ready.`
-        );
-      } else {
-        setSectionTransitionNotice('All 4 Listening sections completed. Review your answers before clicking Finish Test.');
-      }
+      setSectionTransitionNotice(null);
+      notifyListeningAudioCompletedRef.current(finishedIdx);
     }
   });
 
@@ -238,6 +220,39 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   // Auto-submit guard & Countdown timer (pauses while pre-test hardware check is active)
   const autoSubmittedOnExpiryRef = useRef(false);
   const handleSubmitTestRef = useRef<() => Promise<void>>(async () => {});
+
+  // Official 4-section IELTS Listening examiner narration, 30s reading prep countdown & final review controller
+  const listeningFlow = useIeltsListeningFlow({
+    testId: currentListeningTest.id,
+    sections: currentListeningTest.sections,
+    isActive: !assignedLoadError && !isTestSubmitted && activeModule === 'listening' && pendingAudioCheckModule === null,
+    isTestSubmitted,
+    onSyncSectionView: (nextSectionIdx) => {
+      setSectionTransitionNotice(null);
+      setPlayingListeningSectionIndex(nextSectionIdx);
+      setActiveListeningSectionIndex(nextSectionIdx);
+      scrollToQuestion(nextSectionIdx * 10 + 1, 'listening');
+    },
+    onStartSectionAudio: () => {
+      listeningPlayer.startPlayback();
+    },
+    onPauseSectionAudio: () => {
+      listeningPlayer.pausePlayback();
+    },
+    onResumeSectionAudio: () => {
+      listeningPlayer.resumePlayback();
+    },
+    onStopSectionAudio: () => {
+      listeningPlayer.stopPlayback();
+    },
+    onFinalReviewExpired: () => {
+      if (!autoSubmittedOnExpiryRef.current) {
+        autoSubmittedOnExpiryRef.current = true;
+        void handleSubmitTestRef.current();
+      }
+    }
+  });
+  notifyListeningAudioCompletedRef.current = listeningFlow.notifySectionAudioCompleted;
 
   useEffect(() => {
     if (assignedLoadError || secondsRemaining <= 0 || isTestSubmitted || pendingAudioCheckModule !== null) return;
@@ -293,6 +308,11 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     if (pendingAudioCheckModule === 'listening') {
       setVerifiedAudioModules(prev => ({ ...prev, listening: true }));
       setActiveModule('listening');
+      setPendingAudioCheckModule(null);
+      if (listeningFlow.stage === 'idle' && !completedListeningSections[`${currentListeningTest.id}_sec_0`]) {
+        listeningFlow.startExamSequence(0, true);
+      }
+      return;
     } else if (pendingAudioCheckModule === 'speaking') {
       setVerifiedAudioModules(prev => ({ ...prev, speaking: true }));
       setActiveModule('speaking');
@@ -1007,14 +1027,20 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   const isAudioLoaded = playingListeningSectionIndex === idx;
                   const secKey = `${currentListeningTest.id}_sec_${idx}`;
                   const isSecDone = Boolean(completedListeningSections[secKey]);
-                  const qRange = `${idx * 10 + 1}–${idx * 10 + 10}`;
+                  const secRange = getListeningQuestionRange(idx);
+                  const qRange = `${secRange.start}–${secRange.end}`;
+                  const isPreparingSection =
+                    isAudioLoaded &&
+                    (listeningFlow.stage === 'intro' ||
+                      listeningFlow.stage === 'reading_prep' ||
+                      listeningFlow.stage === 'starting_recording');
                   return (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => {
                         setActiveListeningSectionIndex(idx);
-                        if (!listeningPlayer.isPlaying) {
+                        if (listeningFlow.stage === 'idle' && !listeningPlayer.isPlaying) {
                           setSectionTransitionNotice(null);
                           setPlayingListeningSectionIndex(idx);
                         }
@@ -1023,7 +1049,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                       className={`p-2 rounded-xl border text-left transition cursor-pointer ${
                         isViewed
                           ? 'bg-sky-50 border-sky-500 ring-1 ring-sky-400'
-                          : isAudioLoaded && listeningPlayer.isPlaying
+                          : isAudioLoaded && (listeningPlayer.isPlaying || isPreparingSection)
                             ? 'bg-amber-50 border-amber-400'
                             : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
                       }`}
@@ -1032,9 +1058,15 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                         <span className="font-bold text-[11px] text-slate-900">Section {idx + 1}</span>
                         {isSecDone ? (
                           <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Done</span>
+                        ) : isAudioLoaded && listeningFlow.stage === 'reading_prep' ? (
+                          <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                            {listeningFlow.prepSecondsRemaining}s Prep
+                          </span>
+                        ) : isAudioLoaded && (listeningFlow.stage === 'intro' || listeningFlow.stage === 'starting_recording') ? (
+                          <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">Examiner</span>
                         ) : isAudioLoaded && listeningPlayer.isPlaying ? (
                           <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500 text-slate-950">Playing</span>
-                        ) : isAudioLoaded && listeningPlayer.status === 'paused' ? (
+                        ) : isAudioLoaded && (listeningPlayer.status === 'paused' || listeningFlow.isSequencePaused) ? (
                           <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">Paused</span>
                         ) : (
                           <span className="text-[9px] font-semibold text-slate-400">Ready</span>
@@ -1052,7 +1084,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-200">
                     Section {playingListeningSectionIndex + 1} of 4 • Questions {playingListeningSectionIndex * 10 + 1}–{playingListeningSectionIndex * 10 + 10}
                   </span>
-                  {listeningPlayer.currentQuestionNumber !== null && (
+                  {listeningPlayer.currentQuestionNumber !== null ? (
                     <button
                       type="button"
                       onClick={() => {
@@ -1068,6 +1100,23 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                         {listeningPlayer.currentSpeaker ? ` (${listeningPlayer.currentSpeaker})` : ''}
                       </span>
                     </button>
+                  ) : listeningFlow.stage !== 'idle' && (
+                    <span className="text-[11px] font-bold bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                      <Volume2 className="w-3 h-3" />
+                      <span>
+                        {listeningFlow.stage === 'intro'
+                          ? `Female Examiner • Section ${playingListeningSectionIndex + 1} Intro`
+                          : listeningFlow.stage === 'reading_prep'
+                            ? `Read Questions ${playingListeningSectionIndex * 10 + 1}–${playingListeningSectionIndex * 10 + 10} (${formatAudioTime(listeningFlow.prepSecondsRemaining)})`
+                            : listeningFlow.stage === 'starting_recording'
+                              ? `Starting Section ${playingListeningSectionIndex + 1} Audio`
+                              : listeningFlow.stage === 'outro_transition'
+                                ? `Section ${playingListeningSectionIndex + 1} Complete • Next Section`
+                                : listeningFlow.stage === 'final_review'
+                                  ? `Final Answer Review (${formatAudioTime(listeningFlow.finalReviewSecondsRemaining)})`
+                                  : `Section ${playingListeningSectionIndex + 1} Active`}
+                      </span>
+                    </span>
                   )}
                 </div>
                 <h1 className="text-lg font-bold text-slate-900 mt-1">
@@ -1078,7 +1127,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                 </p>
               </div>
 
-              {/* Listening Audio Player with Play, Pause, Resume, Stop & Remaining Time */}
+              {/* Listening Audio Player with Official Narrator Intro, 30s Reading Countdown, Recovery & Final Review */}
               <div className="bg-slate-900 text-white p-5 rounded-2xl border border-slate-800 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
@@ -1106,26 +1155,162 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   </div>
                 </div>
 
-                {/* Clear Explicit Audio Controls: Play, Pause, Resume, Stop */}
+                {/* Visible 30-Second Question Reading Countdown & Examiner Announcement Panel */}
+                {(listeningFlow.stage === 'intro' ||
+                  listeningFlow.stage === 'reading_prep' ||
+                  listeningFlow.stage === 'starting_recording' ||
+                  listeningFlow.stage === 'outro_transition') && (
+                  <div className="bg-slate-950/90 border border-sky-500/40 rounded-xl p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                          <Radio className={`w-3.5 h-3.5 ${listeningFlow.narratorSpeaking ? 'animate-pulse text-amber-400' : 'text-sky-400'}`} />
+                          <span>
+                            {listeningFlow.stage === 'reading_prep'
+                              ? `Reading Preparation Time • Section ${playingListeningSectionIndex + 1}`
+                              : listeningFlow.stage === 'outro_transition'
+                                ? `Section ${playingListeningSectionIndex + 1} Complete • Examiner Transition`
+                                : `Female Examiner Announcement • Section ${playingListeningSectionIndex + 1}`}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-200 leading-relaxed">
+                          {listeningFlow.narratorMessage}
+                        </p>
+                      </div>
+
+                      {listeningFlow.stage === 'reading_prep' && (
+                        <div className="text-right shrink-0 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3.5 py-2">
+                          <div className="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">
+                            Read Questions
+                          </div>
+                          <div className="font-mono text-2xl font-black text-amber-400 leading-tight">
+                            {formatAudioTime(listeningFlow.prepSecondsRemaining)}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {listeningFlow.stage === 'reading_prep' && (
+                      <div className="space-y-1">
+                        <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-sky-400 transition-all duration-1000"
+                            style={{ width: `${Math.round(((30 - listeningFlow.prepSecondsRemaining) / 30) * 100)}%` }}
+                          ></div>
+                        </div>
+                        <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                          <span>Questions {playingListeningSectionIndex * 10 + 1}–{playingListeningSectionIndex * 10 + 10}</span>
+                          <span>Audio locked until 00:00</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Section 4 Complete: Final Answer Check Time & Submission Flow */}
+                {listeningFlow.stage === 'final_review' && (
+                  <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="space-y-0.5">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>All 4 Sections Complete • Final Answer Review</span>
+                        </div>
+                        <p className="text-xs text-slate-200 leading-relaxed">
+                          {listeningFlow.narratorMessage || 'Check all 40 answers before submitting your Listening test.'}
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0 bg-emerald-500/15 border border-emerald-400/40 rounded-xl px-3.5 py-2">
+                        <div className="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">
+                          Review Time
+                        </div>
+                        <div className="font-mono text-2xl font-black text-emerald-300 leading-tight">
+                          {formatAudioTime(listeningFlow.finalReviewSecondsRemaining)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-emerald-500/20 text-xs">
+                      <span className="text-slate-300">
+                        Answered: <strong className="text-white">{Object.keys(userAnswers).filter(k => Boolean((userAnswers as any)[k])).length}</strong> / {allListeningQuestions.length} Questions
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => void handleSubmitTestRef.current()}
+                        disabled={isSubmitting || isTestSubmitted}
+                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition shadow disabled:opacity-50"
+                      >
+                        <CheckCircle className="w-3.5 h-3.5" />
+                        <span>{isSubmitting ? 'Submitting...' : 'Finish & Submit Test'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Clear Explicit Audio Controls: Start Official Sequence, Pause, Resume, Stop */}
                 <div className="flex flex-wrap items-center gap-2">
-                  {listeningPlayer.isLockedCompleted ? (
+                  {listeningFlow.stage === 'final_review' ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        listeningFlow.isSequencePaused ? listeningFlow.resumeSequence() : listeningFlow.pauseSequence()
+                      }
+                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      {listeningFlow.isSequencePaused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5" />}
+                      <span>{listeningFlow.isSequencePaused ? 'Resume Review Timer' : 'Pause Review Timer'}</span>
+                    </button>
+                  ) : listeningFlow.stage === 'intro' ||
+                    listeningFlow.stage === 'reading_prep' ||
+                    listeningFlow.stage === 'starting_recording' ||
+                    listeningFlow.stage === 'outro_transition' ? (
+                    <>
+                      {listeningFlow.isSequencePaused ? (
+                        <button
+                          type="button"
+                          onClick={listeningFlow.resumeSequence}
+                          className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition shadow"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                          <span>Resume Preparation</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={listeningFlow.pauseSequence}
+                          className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition shadow"
+                        >
+                          <Pause className="w-3.5 h-3.5" />
+                          <span>Pause</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={listeningFlow.stopSequence}
+                        className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition"
+                      >
+                        <Square className="w-3 h-3 fill-current" />
+                        <span>Stop</span>
+                      </button>
+                    </>
+                  ) : listeningPlayer.isLockedCompleted ? (
                     <span className="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Section {playingListeningSectionIndex + 1} Completed (Single-Play Rule)</span>
                     </span>
                   ) : (
                     <>
-                      {listeningPlayer.status === 'idle' && (
+                      {listeningFlow.stage === 'idle' && listeningPlayer.status === 'idle' && (
                         <button
                           type="button"
                           onClick={() => {
                             setSectionTransitionNotice(null);
-                            listeningPlayer.startPlayback();
+                            listeningFlow.startExamSequence(playingListeningSectionIndex, true);
                           }}
                           className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition shadow"
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>Play Section {playingListeningSectionIndex + 1}</span>
+                          <span>Start Section {playingListeningSectionIndex + 1} (Examiner Intro + 30s Prep)</span>
                         </button>
                       )}
 
@@ -1157,7 +1342,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                       {listeningPlayer.status !== 'idle' && (
                         <button
                           type="button"
-                          onClick={listeningPlayer.stopPlayback}
+                          onClick={listeningFlow.stopSequence}
                           className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition"
                         >
                           <Square className="w-3 h-3 fill-current" />
@@ -1175,28 +1360,12 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   ></div>
                 </div>
 
-                {/* Status / Recovery / Section Complete Next-Step Notice */}
+                {/* Status / Recovery Notice */}
                 {(listeningPlayer.recoveryNotice || sectionTransitionNotice) && (
                   <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2">
                     <span className={listeningPlayer.status === 'error' ? 'text-amber-300 font-semibold' : 'text-sky-300 font-medium'}>
                       {listeningPlayer.recoveryNotice || sectionTransitionNotice}
                     </span>
-                    {listeningPlayer.isLockedCompleted && playingListeningSectionIndex + 1 < currentListeningTest.sections.length && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const nextIdx = playingListeningSectionIndex + 1;
-                          setSectionTransitionNotice(null);
-                          setPlayingListeningSectionIndex(nextIdx);
-                          setActiveListeningSectionIndex(nextIdx);
-                          scrollToQuestion(nextIdx * 10 + 1, 'listening');
-                        }}
-                        className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] flex items-center gap-1 cursor-pointer transition"
-                      >
-                        <span>Load Section {playingListeningSectionIndex + 2} (Q {playingListeningSectionIndex * 10 + 11}–{playingListeningSectionIndex * 10 + 20})</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    )}
                   </div>
                 )}
               </div>
@@ -1210,7 +1379,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   {activeListeningSection.audioScenario}
                 </p>
                 <p className="text-slate-500 text-[11px] border-t border-slate-200 pt-2">
-                  Each section plays once cleanly in sequence. Questions appear in chronological order as the audio plays. You may switch question tabs freely without interrupting audio playback. Full transcripts remain hidden until submission.
+                  Official IELTS sequence: Each section begins with a female examiner introduction and 30 seconds to read the questions before the recording starts, then advances through Sections 1–4 before final answer review. Full transcripts remain hidden until submission.
                 </p>
               </div>
             </div>
