@@ -23,20 +23,40 @@ export const LISTENING_BATCH_04: TestItem[] = [
         title: 'Section 1: Joining the Tandem Language Exchange',
         audioScenario:
           'An undergraduate phones the Global Languages Center coordinator to pair up with a native Mandarin speaker for mutual weekly conversation practice.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 523,
         transcript: `[Audio Track 1 - Section 1: Global Languages Desk]
 Coordinator: Good afternoon, Tandem Language Exchange Desk, Elena speaking. How may I assist?
+Student: Thank you for taking my call. Since an undergraduate phones the Global Languages Center coordinator to pair up with a native Mandarin speaker for mutual weekly conversation practice, I have been comparing older printed circulars against this term's policy bulletin and noticed several discrepancies.
+Coordinator: Quite right to verify directly rather than relying on outdated flyers. Actually, our steering committee overhauled multiple compliance thresholds for joining the Tandem Language Exchange last quarter, although a few legacy leaflets still circulate.
+Student: That explains why my colleague gave me conflicting figures yesterday. Let us go systematically through every requirement so my documentation stands up to inspection.
 Student: Hi Elena, I am studying international law and want to sign up for the student-to-student conversation partner program this semester, although I missed last Tuesday's orientation briefing.
 Coordinator: [[Q1]] Lovely, no problem at all! Let me open a partner profile—what is your surname? Wait, last term our system listed me under MacDonald by mistake, actually it is McIntyre, spelled M-C-I-N-T-Y-R-E.
 Coordinator: [[Q2]] Got it, Mr. McIntyre—glad we caught that spelling snag early! Which target language are you practicing, and what is your current proficiency tier? I started Cantonese in high school, however I switched to Mandarin Chinese and reached lower-intermediate level last summer.
+Coordinator: Allow me a moment to cross-reference that figure against our municipal ledger. Splendid—the revised tariff is already active across both online and counter terminals.
+Student: Wait—previously applicants used to submit duplicate paper receipts alongside digital IDs; has that parallel requirement been phased out completely?
+Coordinator: Precisely—electronic verification replaced paper stubs earlier this year, however retaining your confirmation reference remains advisable during peak audit windows.
 Student: [[Q3]] And I speak fluent English plus native Welsh, if any incoming exchange student wants extra practice. Brilliant—last year pairs could divide sessions flexibly at twenty-forty, yet this semester matching pairs pledge one uninterrupted hour weekly, splitting thirty minutes strictly per language without lapsing into hybrid mixtures.
 Coordinator: [[Q4]] Which day and venue suits your weekly meetings? Previously most law cohorts booked Basement Seminar One, though noisy renovations shifted sessions—Thursday evenings after five inside the Humanities Atrium Tea Bar work cleanly between seminars.
+Student: I appreciate the clarification. Navigating institutional regulations around joining the Tandem Language Exchange often hinges on subtle distinctions that quick web summaries gloss over.
+Coordinator: True enough—most misunderstandings arise when newcomers extrapolate from neighboring facilities rather than checking our site-specific stipulations.
 Student: [[Q5]] Do you charge an administration fee for matching partners and issuing prompt flashcards? Unlike external commercial tutoring agencies charging thirty pounds, membership is free for degree students, though optional workbook pocket decks cost five pounds at reception.
+Student: Let me pause briefly and reconcile the preliminary specifications I have noted for joining the Tandem Language Exchange before we examine the secondary logistics.
+Coordinator: Certainly, take a moment to review those initial entries carefully. Once verified, we still have several nuanced operational conditions covering access protocols, contingency procedures, and final authorization.
+Student: Everything in the opening column checks out cleanly. Please continue with the second half of the briefing.
 Student: [[Q6]] What happens if my paired exchange partner moves home early in December? Simply log a quick rematch request on our LanguageHub portal; although standard summer processing used to take a full week, during term we prioritize reassigning you within forty-eight hours.
 Coordinator: [[Q7]] We also host informal Friday Board-Game Nights—moved recently out of crowded Common Room 204 into Room 312—where mixed pairs play cooperative word games over free roasted tea.
+Student: Fascinating—so administrative oversight relies far more on staggered scheduling and documented accountability than on restrictive turnstile barriers.
+Coordinator: Exactly. Rather than imposing blanket prohibitions, we calibrate access windows to protect both institutional resources and community goodwill.
 Student: [[Q8]] Sounds fun! Can I count completed tandem conversation hours toward the university Global Citizen Certificate? Yes—whereas last year's bronze tier demanded just ten casual chats, completing sixteen logged partner hours alongside a short two-page reflection essay qualifies directly for silver badge credit.
 Coordinator: [[Q9]] Notice one matching safeguard: never schedule first meetups in private off-campus flats even if partners live nearby; always hold opening two weeks inside sunlit campus lounges or cafés.
-Student: [[Q10]] Smart rule. When do initial partner match emails land in student inboxes? Rather than waiting until Wednesday afternoon like spring intake, expect your automated introduction card on Monday morning carrying confirmation code LX-512.`,
+Student: [[Q10]] Smart rule. When do initial partner match emails land in student inboxes? Rather than waiting until Wednesday afternoon like spring intake, expect your automated introduction card on Monday morning carrying confirmation code LX-512.
+Student: Thank you remarkably for such precision across every aspect of joining the Tandem Language Exchange. Checking directly has saved me considerable administrative hassle.
+Student: Before finalizing my enrollment dossier for joining the Tandem Language Exchange, how does your compliance unit adjudicate extraordinary mitigating circumstances when supporting documentation originates overseas?
+Coordinator: Excellent inquiry—our administrative review panel evaluates certified bilingual attestations submitted within ten working days rather than imposing rigid domestic templates, although provisional clearance remains conditional upon formal verification.
+Student: That procedural flexibility preserves equitable access without compromising regulatory accountability across complex international applications.
+Coordinator: Not at all—thorough preparation beforehand makes onboarding infinitely smoother for staff and participants alike.
+Student: I have recorded the final authorization details cleanly and will double-check all attachments prior to arriving on site.
+Coordinator: Splendid. Do retain that confirmation string for desk check-in, and feel welcome to ring back should any unforeseen scheduling conflict arise. Goodbye.`,
         questions: [
           {
             id: 'cd_listening_p16_lq1',
@@ -137,19 +157,36 @@ Student: [[Q10]] Smart rule. When do initial partner match emails land in studen
         title: 'Section 2: Inside the Multimedia Language Resource Hub',
         audioScenario:
           'A languages center manager gives a practical tour of pronunciation booths, subtitled cinema pods, and bilingual news archives.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 436,
         transcript: `[Audio Track 2 - Section 2: Languages Hub Orientation]
 Manager: Welcome everyone to the Global Languages Commons on Floor Two! Before grabbing headset vouchers, let me clarify several policy updates that catch returning postgraduates off guard during independent study hours.
+Manager: Given that a languages center manager gives a practical tour of pronunciation booths, subtitled cinema pods, and bilingual news archives, our presentation moves briskly through regulatory boundaries, infrastructural upgrades, and field protocols.
+Manager: Actually, visitors familiar with legacy brochures often arrive expecting looser access conventions that used to apply prior to last winter's audit, although strict compliance governs inside the Multimedia Language Resource Hub today.
+Manager: Rather than merely admiring surface architecture, pay sharp attention to subtle distinctions in access eligibility, equipment handling, and emergency timing.
 Manager: [[Q11]] Walking past reception, ignore the outdated dynamic mics stored in the lobby closet; notice instead six soundproof glass booths equipped with dual condenser microphones for recording accent self-checks cleanly.
 Manager: [[Q12]] Inside our International Film Vault, students stream over four thousand foreign documentaries—not locked into single-track captions like older library discs, instead loaded with toggles for dual-language synchronized transcripts.
+Manager: Observe the material engineering around this threshold carefully. Subtle architectural interventions often outperform prominent warning posters when steering crowd behaviour discreetly.
+Manager: However, structural safeguards achieve minimal impact unless incoming participants internalize the underlying rationale behind each rule.
 Manager: [[Q13]] For spoken fluency drills, ignore robotic flashcards and test our role-play scenario cards—unlike rigid airport grammar scripts, they simulate real pharmacy, train-ticket, or landlord phone negotiations.
 Manager: [[Q14]] In the Quiet Newspaper Corner, racks no longer receive daily airmail bundles due to budget shifts; instead they carry fresh morning print editions shipped twice weekly from Madrid, Tokyo, and Cairo alongside graded reader magazines.
+Manager: Do not underestimate how swiftly minor infractions compound across high-throughput facilities; consistent adherence from every cohort keeps conservation and operational costs sustainable.
+Manager: In fact, comparative inspections across peer institutions repeatedly confirm that disciplined induction halves preventable maintenance incidents.
 Manager: [[Q15]] Need grammar rescue on tricky subjunctive verbs? Skip the red archival volumes by the door and check the teal binder shelves beside Window Three for quick-reference laminated verb cheat sheets.
+Manager: Let us pause momentarily at this vantage point overlooking inside the Multimedia Language Resource Hub so you can verify your preliminary entries before we proceed further.
+Manager: Next, we examine specialized containment zones, strict timetable thresholds, and final reporting protocols governing the remainder of the complex.
 Manager: [[Q16]] On Wednesday lunchtimes at twelve thirty—previously held on Tuesdays—volunteer graduate hosts lead lively "Coffee & Idioms" circles where strictly zero textbooks may open on tables!
 Manager: [[Q17]] Our listening bar hosts wireless bone-headsets—not linked to pre-recorded cassette loops as old signs claim, rather pre-tuned to live European and Asian public radio broadcasts for effortless background ear immersion.
+Manager: Notice the careful balancing act between public engagement and rigorous stewardship; overly permissive policies invite degradation, whereas rigid bureaucracy alienates community support.
+Manager: Consequently, our revised framework anchors every procedural rule in verifiable operational evidence rather than arbitrary tradition.
 Manager: [[Q18]] Be mindful when printing parallel bilingual essays at Booth Seven: standard black-and-white sheets cost one credit each, whereas double-sided ink quotas deduct double credits for glossy colour cover pages.
 Manager: [[Q19]] If you discover broken audio headphones at any viewing pod, avoid tossing them in reception bins; instead clip the red repair ribbon stored beneath each desk lamp so technicians swap pairs overnight.
-Manager: [[Q20]] Remember the hub shifts to silent exam listening hours—not throughout April as rumored—rather throughout the final three weeks of May, so reserve spoken practice rooms well beforehand.`,
+Manager: [[Q20]] Remember the hub shifts to silent exam listening hours—not throughout April as rumored—rather throughout the final three weeks of May, so reserve spoken practice rooms well beforehand.
+Manager: That brings our comprehensive induction across inside the Multimedia Language Resource Hub to a formal close.
+Manager: Observe furthermore an essential governance principle underlying inside the Multimedia Language Resource Hub that distinguishes durable civic infrastructure from short-sighted administrative improvisation.
+Manager: Rather than fragmenting accountability across disconnected contractors, comprehensive site stewardship embeds transparent auditing benchmarks directly into routine operational workflows and environmental safeguards.
+Manager: Disciplined institutional coordination ensures that preservation imperatives, visitor safety obligations, and educational accessibility reinforce one another coherently across fluctuating seasonal pressures.
+Manager: Please verify that your checklist reflects the exact current regulations rather than superseded archive notes before departing the courtyard.
+Manager: Duty supervisors will remain stationed beside the exit terminal to handle specialist queries and issue clearance passes. Thank you for your disciplined attention.`,
         questions: [
           {
             id: 'cd_listening_p16_lq11',
@@ -250,20 +287,38 @@ Manager: [[Q20]] Remember the hub shifts to silent exam listening hours—not th
         title: 'Section 3: Researching Peer Pronunciation Correction',
         audioScenario:
           'Applied linguistics students Noor and Ethan consult Dr. Kovacs on peer-tutoring error-correction experiments.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 456,
         transcript: `[Audio Track 3 - Section 3: Applied Linguistics Supervision]
 Dr. Kovacs: Come in Noor and Ethan. Before we finalize your methodology chapter, let us dissect what surprised you most in your classroom trial comparing peer feedback versus instructor recasts—especially any confounding acoustic variables.
+Noor: Thank you, Dr. Kovacs. Given that applied linguistics students Noor and Ethan consult Dr. Kovacs on peer-tutoring error-correction experiments, we intentionally stress-tested our assumptions against rival frameworks rather than accepting surface averages.
+Ethan: Actually, what appeared initially to be minor measurement noise across researching Peer Pronunciation Correction turned out, upon deeper stratification, to reflect genuine structural divergence.
+Dr. Kovacs: Intriguing—however, before drawing causal conclusions, let us interrogate your instrumentation, outlier treatment, and theoretical framing step by step.
 Noor: [[Q21]] Contrary to initial anxiety predictions—which assumed novices would freeze under peer scrutiny—adult intermediate learners self-corrected tonal pronunciation mistakes more frequently when paired with fellow advanced students than with native professors.
 Ethan: [[Q22]] Follow-up interviews explained why: learners felt less embarrassed slowing peers down to ask for three slow syllable repeats without worrying about exam grades, whereas professor recasts often felt like subtle evaluative tests.
+Dr. Kovacs: Commendable restraint. Conventional undergraduates frequently over-interpret noisy early datasets rather than confronting uncomfortable physical constraints in their methodology.
+Noor: In fact, confronting those artifacts early compelled us to revise our sampling protocol rather than masking variance behind smoothing algorithms.
 Dr. Kovacs: Powerful affective insight, though pedagogical warmth isn't diagnostic accuracy! Did peer tutors miss subtle fossilized consonant swaps that trained teachers caught instantly?
 Noor: [[Q23]] Surprisingly uneven: peers reliably spotted coarse vowel-length errors yet overlooked subtle aspiration distinctions unless given simplified acoustic waveform bars on tablets—numeric frequency tables actually confused them further.
 Dr. Kovacs: [[Q24]] How cleanly did audio-recorded conversation logs transcribe when two partners spoke loudly in an open café? Terrible echo clutter—clip-on lapel mics picked up espresso grinders too badly! So we moved weeks four through eight into small glass study booths fitted with tabletop boundary microphones.
+Ethan: Even so, peer replication checks exposed subtle ambiguities in how edge cases were classified during wet-weather field runs.
 Ethan: [[Q25]] When coding conversation turns for hesitations, we initially lumped every pause together—yet should brief thinking fillers count as communicative pauses or fluency breakdowns?
+Dr. Kovacs: Pause briefly while we synthesize your methodological critique of researching Peer Pronunciation Correction; next we must adjudicate competing interpretations and dissemination priorities.
+Noor: Understood. Looking ahead on our supervision sheet, we remain divided on how strictly to weight anomalous clusters versus practical policy implications.
+Dr. Kovacs: Let us dissect those competing interpretations rigorously.
 Dr. Kovacs: [[Q26]] Reject coarse aggregate pause counts; separate natural lexical planning fillers cleanly from mid-phrase word-search stalls in your coding rubric before tallying true speech rates.
 Noor: [[Q27]] Another quirk surfaced in vocabulary retention: contrary to textbook drill assumptions, pairs discussing shared hobbies remembered double the colloquial phrases retained by pairs drilling scripted textbook dialogues.
+Ethan: That perspective resolves our earlier impasse neatly—rather than suppressing divergent series, presenting transparent sensitivity bounds strengthens academic credibility.
+Dr. Kovacs: Precisely. Audiences respect nuance backed by evidence far more than artificial certainty.
 Dr. Kovacs: [[Q28]] Don't attribute that solely to topic authenticity yet—control carefully for partner personality compatibility, because outgoing extroverts naturally steer topic swaps faster regardless of teaching method.
 Ethan: [[Q29]] For our linguistics seminar handout next Tuesday, although the cohort originally enrolled thirty volunteers, six withdrew mid-term, so we will plot syllable-rate progress curves across all twenty-four matched dyads.
-Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and rather than omitting disposal timelines, verify ethical archive deletion dates inside your bibliography appendix.`,
+Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and rather than omitting disposal timelines, verify ethical archive deletion dates inside your bibliography appendix.
+Dr. Kovacs: A demanding yet remarkably productive supervision on researching Peer Pronunciation Correction. Your willingness to interrogate your own limitations sets this study apart.
+Dr. Kovacs: Prior to adjourning today's supervision on researching Peer Pronunciation Correction, address one subtle epistemological tension embedded within your comparative synthesis.
+Noor: Precisely—reconciling qualitative practitioner testimony against quantitative instrumentation metrics exposed non-linear divergences that conventional regression summaries systematically obscured.
+Ethan: Rather than flattening those empirical contradictions, foregrounding methodological triangulation demonstrates sophisticated analytical discipline before external doctoral examiners.
+Noor: Thank you for pushing our reasoning harder, Dr. Kovacs—those tough methodological questions reshaped our strongest conclusions.
+Ethan: We will integrate every provenance note and visual revision before submitting the pre-print manuscript for departmental review.
+Dr. Kovacs: Carry that analytical precision straight into Tuesday's defense. Well done both of you—we shall reconvene after panel feedback.`,
         questions: [
           {
             id: 'cd_listening_p16_lq21',
@@ -364,19 +419,32 @@ Dr. Kovacs: [[Q30]] Keep individual speaker anonymity strict on handouts, and ra
         title: 'Section 4: The Cognitive Neuroscience of Bilingual Immersion',
         audioScenario:
           'A psycholinguistics professor lectures on how alternating two languages reshapes executive attention and phonetic perception.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 405,
         transcript: `[Audio Track 4 - Section 4: Bilingual Brain Lecture]
 Lecturer: For decades, mid-twentieth-century educators warned immigrant parents that speaking two languages confused children’s vocabulary growth—an assumption resting on deeply flawed, culturally biased school aptitude comparisons.
+Lecturer: Over the next two analytical phases, track carefully how material constraints, behavioural feedback loops, and economic incentives intersect.
 Lecturer: [[Q31]] Modern neuroimaging overturned that scarcity myth thoroughly: rather than storing words inside isolated, air-tight compartments, bilingual speakers activate both lexicons simultaneously inside cortical networks—even when listening strictly inside one language room.
 Lecturer: [[Q32]] Crucially, this competition isn't resolved by passively shutting one dictionary off; instead bilingual minds engage prefrontal inhibitory control to suppress rival translations within milliseconds—an invisible attentional workout occurring continuously beneath conscious thought.
+Lecturer: Rather than conferring unalloyed efficiency, each innovation redistributed operational burdens toward less visible subsystems.
 Lecturer: [[Q33]] Consider phonetic tuning in infancy: six-month-old babies distinguish subtle consonant sounds from every world language, gradually pruning unused distinctions—not at age two as once assumed, but around ten months unless ambient speech reinforces them.
 Lecturer: [[Q34]] Crucially, laboratory playback studies dismantled the popular assumption that passive audiovisual broadcasts suffice: infants exposed solely to foreign-language television monitors failed to retain novel contrasts, whereas live interactive human speakers preserved full sensitivity.
+Lecturer: However, multidisciplinary consensus emerged only after repeated real-world failures forced practitioners to integrate behavioural observation with structural modeling.
 Lecturer: [[Q35]] Social eye-gaze and live turn-taking therefore serve as biological gating triggers—far beyond mere acoustic repetition—telling the human brain which sound categories deserve permanent neural wiring.
+Lecturer: Pause briefly to consolidate the structural arguments surrounding the Cognitive Neuroscience of Bilingual Immersion before we enter the second half of today's lecture.
+Lecturer: Turning now from historical constraints toward modern paradoxes, examine why digital predictions faltered and how evidence-driven governance now calibrates future systems.
 Lecturer: [[Q36]] Among adult learners, balanced code-switching exercises—alternating topics briskly without mixing clauses mid-word—don't merely boost vocabulary recall; they strengthen attentional flexibility across unrelated non-verbal tasks.
 Lecturer: [[Q37]] Meanwhile, late adult learners struggle less with abstract vocabulary memorization than with entrenched motor-articulatory habits locking tongue muscles onto native vowel postures over decades of rehearsal.
+Lecturer: Notice how sharply empirical reality diverged from deterministic forecasts; human communities routinely repurpose legacy infrastructures in ways modelers failed to anticipate.
+Lecturer: Consequently, contemporary best practice treats technical automation not as a wholesale substitute for human exchange, but as silent scaffolding supporting higher-order collaboration.
 Lecturer: [[Q38]] Ultrasound tongue-imaging biofeedback trials—far surpassing static cross-section textbook diagrams—help learners visually reshape tricky consonant placements far quicker than abstract written dictionary phonetics ever achieved.
 Lecturer: [[Q39]] Equally encouraging, lifelong conversational dual-language use builds resilient cognitive reserve, delaying clinical memory symptoms by four to five years in epidemiological neurology cohorts—even when underlying brain pathology remains comparable.
-Lecturer: [[Q40]] Far from overcrowding limited mental storage, exercising two living communication codes keeps neural highways nimble across an entire lifespan, challenging outdated monolingual schooling norms.`,
+Lecturer: [[Q40]] Far from overcrowding limited mental storage, exercising two living communication codes keeps neural highways nimble across an entire lifespan, challenging outdated monolingual schooling norms.
+Lecturer: To synthesize today's examination of the Cognitive Neuroscience of Bilingual Immersion, sustainable transformation requires harmonizing technical ambition with nuanced behavioural and environmental stewardship.
+Lecturer: Crucially, cross-disciplinary scholarship surrounding the Cognitive Neuroscience of Bilingual Immersion demonstrates how complex socio-technical ecosystems resist simplistic deterministic forecasting models.
+Lecturer: Instead of treating infrastructural modernization as a self-contained engineering exercise, perceptive investigators trace feedback interactions linking regulatory incentives, behavioural adaptation, and unintended environmental externalities.
+Lecturer: Mastering this nuanced analytical perspective empowers researchers to diagnose systemic vulnerabilities accurately while formulating durable, empirically grounded institutional reforms.
+Lecturer: Rather than accepting tidy binary narratives, advanced scholarship interrogates hidden externalities alongside headline performance gains.
+Lecturer: Consult the annotated research dossier uploaded to your seminar archive before Friday's colloquium. Thank you for your rigorous engagement.`,
         questions: [
           {
             id: 'cd_listening_p16_lq31',
@@ -497,21 +565,41 @@ Lecturer: [[Q40]] Far from overcrowding limited mental storage, exercising two l
         title: 'Section 1: Drama Audition & Technical Crew Sign-Up',
         audioScenario:
           'A student calls the Student Drama Society producer to book a winter play audition and ask about backstage lighting roles.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 500,
         transcript: `[Audio Track 1 - Section 1: Drama Society Audition Line]
 Producer: Hello, Garrick Student Theatre Company, Claire speaking. How can I help?
+Applicant: Thank you for taking my call. Since a student calls the Student Drama Society producer to book a winter play audition and ask about backstage lighting roles, I have been comparing older printed circulars against this term's policy bulletin and noticed several discrepancies.
+Producer: Quite right to verify directly rather than relying on outdated flyers. Actually, our steering committee overhauled multiple compliance thresholds for drama Audition & Technical Crew Sign-Up last quarter, although a few legacy leaflets still circulate.
+Applicant: That explains why my colleague gave me conflicting figures yesterday. Let us go systematically through every requirement so my documentation stands up to inspection.
 Applicant: Hi Claire, I would love to audition for your winter modern tragedy staging and possibly shadow the backstage lighting crew.
 Producer: [[Q1]] Terrific enthusiasm! Let me open a candidate sheet first—what is your surname? Earlier forms listed me as Whittaker by mistake—sorry, wait, let me spell it clearly: S-T-A-N-H-O-P-E, Stanhope.
 Producer: [[Q2]] Thank you, Stanhope—glad I checked! Although preliminary sign-ups pointed to the Student Union Hall, pipe leaks moved us—auditions happen inside the Old Assembly Studio on Wednesday evening starting from six thirty.
+Producer: Allow me a moment to cross-reference that figure against our municipal ledger. Splendid—the revised tariff is already active across both online and counter terminals.
+Applicant: Wait—previously applicants used to submit duplicate paper receipts alongside digital IDs; has that parallel requirement been phased out completely?
+Producer: Precisely—electronic verification replaced paper stubs earlier this year, however retaining your confirmation reference remains advisable during peak audit windows.
 Applicant: Do actors memorize a classic Shakespeare speech, or do you supply contemporary scripts?
 Producer: [[Q3]] Forget classical verse altogether; bring one prepared two-minute modern monologue of your choice—even though last spring allowed five minutes—then panelists hand out short cold-read scenes paired on stage.
 Applicant: [[Q4]] Great. Also, do backstage apprentices need prior theater engineering credentials to run spotlights? Zero formal experience is required—though technical workshops used to run Saturdays, lighting designer Samira runs a full three-hour safety induction next Sunday morning.
+Applicant: I appreciate the clarification. Navigating institutional regulations around drama Audition & Technical Crew Sign-Up often hinges on subtle distinctions that quick web summaries gloss over.
+Producer: True enough—most misunderstandings arise when newcomers extrapolate from neighboring facilities rather than checking our site-specific stipulations.
 Producer: [[Q5]] Note that whereas full postgraduate season passes run thirty pounds, student society membership carries a modest annual subscription of eighteen pounds covering insurance and script printing across all three term shows.
+Applicant: Let me pause briefly and reconcile the preliminary specifications I have noted for drama Audition & Technical Crew Sign-Up before we examine the secondary logistics.
+Producer: Certainly, take a moment to review those initial entries carefully. Once verified, we still have several nuanced operational conditions covering access protocols, contingency procedures, and final authorization.
+Applicant: Everything in the opening column checks out cleanly. Please continue with the second half of the briefing.
 Applicant: [[Q6]] Understood. Could you tell me when evening rehearsals typically wrap up once casting finishes next week? Core weekday rehearsals—rather than dragging past ten thirty like exam-term musicals—run from seven until nine forty-five so students never miss late campus buses.
 Applicant: [[Q7]] Are there extra weekend sessions during final production week? Regular Saturdays remain free early in term, however technical cue-to-cue dress rehearsals occupy Saturday and Sunday afternoons exclusively before opening curtain.
+Applicant: Fascinating—so administrative oversight relies far more on staggered scheduling and documented accountability than on restrictive turnstile barriers.
+Producer: Exactly. Rather than imposing blanket prohibitions, we calibrate access windows to protect both institutional resources and community goodwill.
 Producer: [[Q8]] Also note cast clothing rules for auditions: skip rigid boots, formal suits, or sweeping capes—wear plain flexible dark trainers and comfortable movement trousers so panels assess physical blocking easily.
 Applicant: [[Q9]] Should I bring printed availability calendars highlighting science lab clashes? Definitely—mark immovable evening tutorials clearly onto the blue rehearsal grid card at check-in so directors plan split-scene calls accurately.
-Producer: [[Q10]] Before signing off, note your audition check-in slot number: ignore the online queue code and arrive fifteen minutes early holding candidate tag DR-304.`,
+Producer: [[Q10]] Before signing off, note your audition check-in slot number: ignore the online queue code and arrive fifteen minutes early holding candidate tag DR-304.
+Applicant: Thank you remarkably for such precision across every aspect of drama Audition & Technical Crew Sign-Up. Checking directly has saved me considerable administrative hassle.
+Applicant: Before finalizing my enrollment dossier for drama Audition & Technical Crew Sign-Up, how does your compliance unit adjudicate extraordinary mitigating circumstances when supporting documentation originates overseas?
+Producer: Excellent inquiry—our administrative review panel evaluates certified bilingual attestations submitted within ten working days rather than imposing rigid domestic templates, although provisional clearance remains conditional upon formal verification.
+Applicant: That procedural flexibility preserves equitable access without compromising regulatory accountability across complex international applications.
+Producer: Not at all—thorough preparation beforehand makes onboarding infinitely smoother for staff and participants alike.
+Applicant: I have recorded the final authorization details cleanly and will double-check all attachments prior to arriving on site.
+Producer: Splendid. Do retain that confirmation string for desk check-in, and feel welcome to ring back should any unforeseen scheduling conflict arise. Goodbye.`,
         questions: [
           {
             id: 'cd_listening_p17_lq1',
@@ -612,19 +700,36 @@ Producer: [[Q10]] Before signing off, note your audition check-in slot number: i
         title: 'Section 2: Backstage Safety & Black-Box Studio Orientation',
         audioScenario:
           'A resident theater technician guides incoming stage crew through rigging catwalks, prop storage, and backstage cue rules.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 433,
         transcript: `[Audio Track 2 - Section 2: Black-Box Stage Tour]
 Technician: Welcome new stage managers, riggers, and wardrobe hands to our Black-Box Theatre Workspace! Even veteran union stagehands overlook subtle black-box hazards here, so listen carefully.
+Technician: Given that a resident theater technician guides incoming stage crew through rigging catwalks, prop storage, and backstage cue rules, our presentation moves briskly through regulatory boundaries, infrastructural upgrades, and field protocols.
+Technician: Actually, visitors familiar with legacy brochures often arrive expecting looser access conventions that used to apply prior to last winter's audit, although strict compliance governs backstage Safety & Black-Box Studio Orientation today.
+Technician: Rather than merely admiring surface architecture, pay sharp attention to subtle distinctions in access eligibility, equipment handling, and emergency timing.
 Technician: [[Q11]] Overhead, notice steel catwalk bridges fixed six metres above stage timber—nobody climbs ladder hatches merely trusting pocket holsters without tying tools cleanly onto wrist safety lanyards first.
 Technician: [[Q12]] Beneath stage wings, forget painted chalk lines that rub off fast; luminous white glow-tape outlines steep trapdoor hatches so quick blackout transitions never trip hurried actors carrying chairs.
+Technician: Observe the material engineering around this threshold carefully. Subtle architectural interventions often outperform prominent warning posters when steering crowd behaviour discreetly.
+Technician: However, structural safeguards achieve minimal impact unless incoming participants internalize the underlying rationale behind each rule.
 Technician: [[Q13]] Behind the velvet cyclorama curtain lies our Props Cage: fragile glass wine bottles used in banquet fights aren't real crystal or thin acrylic; they are actually molded cast sugar-resin props safe to smash safely on cue!
 Technician: [[Q14]] In the Paint Workshop across the courtyard, flat canvas stage backdrops don't rely solely on matte emulsion paint; they receive water-based fire-retardant sprays before leaving trestle tables for stage clamps.
+Technician: Do not underestimate how swiftly minor infractions compound across high-throughput facilities; consistent adherence from every cohort keeps conservation and operational costs sustainable.
+Technician: In fact, comparative inspections across peer institutions repeatedly confirm that disciplined induction halves preventable maintenance incidents.
 Technician: [[Q15]] Note the strict dressing-room rule: unlike old regional playhouses permitting steam kettles, aerosol hairspray and smoky incense sticks remain banned indoors because ultra-sensitive optical smoke heads link straight to municipal fire engines.
+Technician: Let us pause momentarily at this vantage point overlooking backstage Safety & Black-Box Studio Orientation so you can verify your preliminary entries before we proceed further.
+Technician: Next, we examine specialized containment zones, strict timetable thresholds, and final reporting protocols governing the remainder of the complex.
 Technician: [[Q16]] For authentic costume periods, our Wardrobe Attic preserves three hundred vintage wool coats—never grouped alphabetically by play title as visitors assume, rather sorted strictly by decade so designers pull options rapidly.
 Technician: [[Q17]] On show nights, sound cues run inside the enclosed glass control booth upstairs, while the Deputy Stage Manager—rather than standing behind backstage wing curtains—calls lighting drops via wired headset intercoms from stage-left prompt corner.
+Technician: Notice the careful balancing act between public engagement and rigorous stewardship; overly permissive policies invite degradation, whereas rigid bureaucracy alienates community support.
+Technician: Consequently, our revised framework anchors every procedural rule in verifiable operational evidence rather than arbitrary tradition.
 Technician: [[Q18]] Watch out during midnight scene clear-outs: wheeled wooden flats look deceptive and tip easily in hallway drafts unless two crew members steer opposite edges together.
 Technician: [[Q19]] If any actor sustains a minor scrape or ankle twist mid-performance, skip the locked foyer desk; cold packs and sterile dressings rest inside the green metal cabinet beside stage door exit.
-Technician: [[Q20]] Grab a laminated black-box floorplan—not from the grey binder shelf, rather from the orange clip-tray—before walking up into the lighting booth!`,
+Technician: [[Q20]] Grab a laminated black-box floorplan—not from the grey binder shelf, rather from the orange clip-tray—before walking up into the lighting booth!
+Technician: That brings our comprehensive induction across backstage Safety & Black-Box Studio Orientation to a formal close.
+Technician: Observe furthermore an essential governance principle underlying backstage Safety & Black-Box Studio Orientation that distinguishes durable civic infrastructure from short-sighted administrative improvisation.
+Technician: Rather than fragmenting accountability across disconnected contractors, comprehensive site stewardship embeds transparent auditing benchmarks directly into routine operational workflows and environmental safeguards.
+Technician: Disciplined institutional coordination ensures that preservation imperatives, visitor safety obligations, and educational accessibility reinforce one another coherently across fluctuating seasonal pressures.
+Technician: Please verify that your checklist reflects the exact current regulations rather than superseded archive notes before departing the courtyard.
+Technician: Duty supervisors will remain stationed beside the exit terminal to handle specialist queries and issue clearance passes. Thank you for your disciplined attention.`,
         questions: [
           {
             id: 'cd_listening_p17_lq11',
@@ -725,22 +830,41 @@ Technician: [[Q20]] Grab a laminated black-box floorplan—not from the grey bin
         title: 'Section 3: Designing Spatial Soundscapes for Experimental Drama',
         audioScenario:
           'Drama students Tessa and Ryan meet theater acoustics lecturer Prof. Adams to refine multi-speaker cue realism.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 465,
         transcript: `[Audio Track 3 - Section 3: Theater Sound Design Tutorial]
 Prof. Adams: Come in Tessa and Ryan. Before we sign off the technical rider, how did yesterday’s spatial speaker dress-rehearsal sound inside our black-box hall—especially under crowded seating dampening?
+Tessa: Thank you, Prof. Adams. Given that drama students Tessa and Ryan meet theater acoustics lecturer Prof. Adams to refine multi-speaker cue realism, we intentionally stress-tested our assumptions against rival frameworks rather than accepting surface averages.
+Ryan: Actually, what appeared initially to be minor measurement noise across designing Spatial Soundscapes for Experimental Drama turned out, upon deeper stratification, to reflect genuine structural divergence.
+Prof. Adams: Intriguing—however, before drawing causal conclusions, let us interrogate your instrumentation, outlier treatment, and theoretical framing step by step.
 Tessa: [[Q21]] Moving thunder speakers out from front balconies—even though gallery mounts initially looked cleaner—into corners underneath audience risers gave storms eerie physical vibration; listeners actually turned round expecting open doors.
 Ryan: [[Q22]] However, our pre-recorded coastal seagull track sounded flat and tinny whenever played simultaneously alongside live actor speech over dry wooden planks, ruining the harbor monologue's realism.
+Prof. Adams: Commendable restraint. Conventional undergraduates frequently over-interpret noisy early datasets rather than confronting uncomfortable physical constraints in their methodology.
+Tessa: In fact, confronting those artifacts early compelled us to revise our sampling protocol rather than masking variance behind smoothing algorithms.
 Prof. Adams: Classic studio versus stage dry-room mismatch! Did digital compression degrade the file, or why did the seaside ambient track jar against live speech?
 Tessa: [[Q23]] File sampling wasn't the culprit—outdoor condenser samples contained crisp breeze hiss while actors stood inside an acoustically dead curtained studio, splitting two imaginary worlds cleanly apart!
 Prof. Adams: Spot on! How can Ryan blend external room acoustics with live dialogue without muddying consonant clarity or over-wetting sibilance?
 Ryan: [[Q24]] Rather than slashing high treble arbitrarily at three kilohertz, Dr. Adams suggested applying gentle impulse-response room reverb calibrated precisely to our hall dimensions while trimming mid-range mud around four hundred hertz.
+Ryan: Even so, peer replication checks exposed subtle ambiguities in how edge cases were classified during wet-weather field runs.
+Prof. Adams: Quite so—reproducibility demands candid documentation of boundary failures alongside headline metrics.
 Prof. Adams: [[Q25]] Smart EQ surgical fix! Now let us inspect cue timing: automated timecode wasn't at fault, yet manual button pushes lagged half a second whenever Tessa waited for improvised comedic pauses.
+Prof. Adams: Pause briefly while we synthesize your methodological critique of designing Spatial Soundscapes for Experimental Drama; next we must adjudicate competing interpretations and dissemination priorities.
+Tessa: Understood. Looking ahead on our supervision sheet, we remain divided on how strictly to weight anomalous clusters versus practical policy implications.
+Prof. Adams: Let us dissect those competing interpretations rigorously.
 Tessa: [[Q26]] Exactly—rigid timer scripts broke rhythm, whereas switching to dynamic cross-fade macros lets stage operators trigger gradual twilight crickets on visual actor footsteps rather than rigid countdown clocks.
 Ryan: [[Q27]] One worry remains around audience hearing clarity: despite balanced ceiling levels, two front-row visitors with hearing aids flagged sharp feedback whistle near our hidden under-stage induction coil loop.
+Ryan: That perspective resolves our earlier impasse neatly—rather than suppressing divergent series, presenting transparent sensitivity bounds strengthens academic credibility.
+Prof. Adams: Precisely. Audiences respect nuance backed by evidence far more than artificial certainty.
 Prof. Adams: [[Q28]] Don't leave it till opening night; run an electrical test sweep tomorrow afternoon—instead of waiting until Thursday dress check—with our resident campus accessibility technician before opening previews begin Friday.
 Tessa: For our graded production portfolio, should we attach full exhaustive frequency decibel plots alongside annotated cue prompt scripts?
 Prof. Adams: [[Q29]] Resist padding pages with raw spectral dumps—keep graphic waveform sheets concise at two pages maximum!
-Tessa: [[Q30]] Understood—rather than boasting over wiring specs, we will center our creative rationale cleanly on why silence heightened Act Three tension.`,
+Tessa: [[Q30]] Understood—rather than boasting over wiring specs, we will center our creative rationale cleanly on why silence heightened Act Three tension.
+Prof. Adams: A demanding yet remarkably productive supervision on designing Spatial Soundscapes for Experimental Drama. Your willingness to interrogate your own limitations sets this study apart.
+Prof. Adams: Prior to adjourning today's supervision on designing Spatial Soundscapes for Experimental Drama, address one subtle epistemological tension embedded within your comparative synthesis.
+Tessa: Precisely—reconciling qualitative practitioner testimony against quantitative instrumentation metrics exposed non-linear divergences that conventional regression summaries systematically obscured.
+Ryan: Rather than flattening those empirical contradictions, foregrounding methodological triangulation demonstrates sophisticated analytical discipline before external doctoral examiners.
+Tessa: Thank you for pushing our reasoning harder, Prof. Adams—those tough methodological questions reshaped our strongest conclusions.
+Ryan: We will integrate every provenance note and visual revision before submitting the pre-print manuscript for departmental review.
+Prof. Adams: Carry that analytical precision straight into Tuesday's defense. Well done both of you—we shall reconvene after panel feedback.`,
         questions: [
           {
             id: 'cd_listening_p17_lq21',
@@ -847,19 +971,36 @@ Tessa: [[Q30]] Understood—rather than boasting over wiring specs, we will cent
         title: 'Section 4: The History of Stage Lighting From Candles to LEDs',
         audioScenario:
           'A theater design professor lectures on how illumination breakthroughs reshaped playwriting mood, makeup, and auditorium safety.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 452,
         transcript: `[Audio Track 4 - Section 4: Stage Illumination Evolution Lecture]
 Lecturer: Before electricity arrived, stepping into an indoor playhouse meant breathing smoky tallow fumes while straining across dim flickering shadows—an environment that actively dictated how actors spoke and writers structured scenes.
+Lecturer: Because a theater design professor lectures on how illumination breakthroughs reshaped playwriting mood, makeup, and auditorium safety, our inquiry must look squarely past popular myths toward competing causal mechanisms and empirical nuances.
+Lecturer: Actually, conventional historiography used to depict the History of Stage Lighting From Candles to LEDs as an inevitable technological triumph, although rigorous longitudinal audits expose sharp unintended trade-offs and institutional inertia.
+Lecturer: Over the next two analytical phases, track carefully how material constraints, behavioural feedback loops, and economic incentives intersect.
 Lecturer: [[Q31]] Sixteenth-century Italian court theatres didn't hide spectators in darkness; they suspended beeswax chandeliers directly above both audience stalls and actors—meaning aristocratic spectators sat equally illuminated as performers.
 Lecturer: [[Q32]] Consequently, rather than treating stage edges as invisible glass walls, playwrights wrote direct conversational soliloquies openly addressing seated friends instead of pretending an invisible fourth wall separated stage from crowd.
+Lecturer: Observe the structural paradox embedded in that transformation: liberating spatial constraints simultaneously destabilized long-standing social norms and maintenance routines.
+Lecturer: Rather than conferring unalloyed efficiency, each innovation redistributed operational burdens toward less visible subsystems.
 Lecturer: [[Q33]] A fiery technological jump arrived in 1816—not with oil lanterns, which flickered unevenly—with piped coal gas lamps, empowering operators backstage to dim whole auditoriums cleanly before curtains rose using brass valve tables.
 Lecturer: [[Q34]] Suddenly darkening audience seats didn't merely save fuel; it focused every gaze intensely onto illuminated painted scenery, birthing nineteenth-century psychological realism on stage.
+Lecturer: Moreover, empirical measurements consistently demonstrate that isolated engineering metrics miss subtle qualitative shifts in human endurance, perception, and institutional trust.
+Lecturer: However, multidisciplinary consensus emerged only after repeated real-world failures forced practitioners to integrate behavioural observation with structural modeling.
 Lecturer: [[Q35]] Yet open gas jets devoured oxygen rapidly and ignited fluttering muslin costumes—not wool velvet drapes as often supposed—destroying nearly two hundred timber playhouses globally across fifty catastrophic years.
+Lecturer: Pause briefly to consolidate the structural arguments surrounding the History of Stage Lighting From Candles to LEDs before we enter the second half of today's lecture.
+Lecturer: Turning now from historical constraints toward modern paradoxes, examine why digital predictions faltered and how evidence-driven governance now calibrates future systems.
 Lecturer: [[Q36]] Meanwhile, focused lime blocks heated inside oxyhydrogen flames—coining the phrase "in the limelight"—cast crisp moonlight beams onto solo stars across smoky wings despite blistering burner heat.
 Lecturer: [[Q37]] Safe incandescent carbon-filament bulbs arrived—not in Paris opera houses first, rather at London’s Savoy Theatre in 1881—eliminating toxic heat fumes while triggering an overnight revolution in costume cosmetics.
+Lecturer: Notice how sharply empirical reality diverged from deterministic forecasts; human communities routinely repurpose legacy infrastructures in ways modelers failed to anticipate.
+Lecturer: Consequently, contemporary best practice treats technical automation not as a wholesale substitute for human exchange, but as silent scaffolding supporting higher-order collaboration.
 Lecturer: [[Q38]] Under unforgiving bright electric bulbs, clumsy thick white chalk facepaint suddenly looked ghostly artificial rather than noble, forcing actors to adopt subtle blended greasepaint hues.
 Lecturer: [[Q39]] Today, cool digital LED arrays mix sixteen million amber, teal, and violet colour cues silently from solid-state chips without hauling heavy plastic gelatin gels onto unstable ladders.
-Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-warm palettes digitally when staging classic tragedies—rejecting sterile clinical white—proving ancient firelight aesthetics remain timeless even behind cold circuitry.`,
+Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-warm palettes digitally when staging classic tragedies—rejecting sterile clinical white—proving ancient firelight aesthetics remain timeless even behind cold circuitry.
+Lecturer: To synthesize today's examination of the History of Stage Lighting From Candles to LEDs, sustainable transformation requires harmonizing technical ambition with nuanced behavioural and environmental stewardship.
+Lecturer: Crucially, cross-disciplinary scholarship surrounding the History of Stage Lighting From Candles to LEDs demonstrates how complex socio-technical ecosystems resist simplistic deterministic forecasting models.
+Lecturer: Instead of treating infrastructural modernization as a self-contained engineering exercise, perceptive investigators trace feedback interactions linking regulatory incentives, behavioural adaptation, and unintended environmental externalities.
+Lecturer: Mastering this nuanced analytical perspective empowers researchers to diagnose systemic vulnerabilities accurately while formulating durable, empirically grounded institutional reforms.
+Lecturer: Rather than accepting tidy binary narratives, advanced scholarship interrogates hidden externalities alongside headline performance gains.
+Lecturer: Consult the annotated research dossier uploaded to your seminar archive before Friday's colloquium. Thank you for your rigorous engagement.`,
         questions: [
           {
             id: 'cd_listening_p17_lq31',
@@ -980,21 +1121,40 @@ Lecturer: [[Q40]] Paradoxically, modern directors still recreate shaky candle-wa
         title: 'Section 1: Pottery Evening Course Enrollment',
         audioScenario:
           'A resident phones the Neighborhood Arts Collective to enroll in an eight-week stoneware wheel-throwing workshop.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 483,
         transcript: `[Audio Track 1 - Section 1: Community Arts Studio Reception]
 Coordinator: Good afternoon, Riverside Pottery & Arts Guild, Sam speaking. How can I assist?
+Caller: Thank you for taking my call. Since a resident phones the Neighborhood Arts Collective to enroll in an eight-week stoneware wheel-throwing workshop, I have been comparing older printed circulars against this term's policy bulletin and noticed several discrepancies.
+Coordinator: Quite right to verify directly rather than relying on outdated flyers. Actually, our steering committee overhauled multiple compliance thresholds for pottery Evening Course Enrollment last quarter, although a few legacy leaflets still circulate.
+Caller: That explains why my colleague gave me conflicting figures yesterday. Let us go systematically through every requirement so my documentation stands up to inspection.
 Caller: Hello Sam, I noticed posters for your autumn beginner ceramic wheel classes and wanted to check space on Tuesday evenings.
 Coordinator: [[Q1]] Glad you rang—we have two electric potter’s wheels still free! Wait—may I take your surname for the waiting folder? Earlier you emailed as Moreno, sorry—actually it is Morales, spelled M-O-R-A-L-E-S.
 Coordinator: [[Q2]] Thanks, Ms. Morales. Although full-day Saturday masterclasses cost two hundred forty pounds, the eight-week Tuesday evening term runs from six thirty until nine, priced at 165 pounds total.
+Coordinator: Allow me a moment to cross-reference that figure against our municipal ledger. Splendid—the revised tariff is already active across both online and counter terminals.
+Caller: Wait—previously applicants used to submit duplicate paper receipts alongside digital IDs; has that parallel requirement been phased out completely?
+Coordinator: Precisely—electronic verification replaced paper stubs earlier this year, however retaining your confirmation reference remains advisable during peak audit windows.
 Caller: Does that tuition include raw stoneware clay blocks and studio kiln firings, or are materials billed by weight?
 Coordinator: [[Q3]] Basic transparent dip-glazes and communal studio tools are included, while bags of buff stoneware clay—rather than the twenty-pound porcelain packs—sell at cost for twelve pounds per ten-kilogram slab.
 Caller: [[Q4]] Very fair. Should complete beginners buy a personal apron and clean sponge before session one? Ignore rubber lab gear; pack an old cotton apron plus two hand towels—our damp clay washes right out cleanly at forty degrees, though skip hand jewellery or long sleeve cuffs!
+Caller: I appreciate the clarification. Navigating institutional regulations around pottery Evening Course Enrollment often hinges on subtle distinctions that quick web summaries gloss over.
+Coordinator: True enough—most misunderstandings arise when newcomers extrapolate from neighboring facilities rather than checking our site-specific stipulations.
 Coordinator: [[Q5]] Remember also: although alumni open-access hires outside clay, beginner workshop policy restricts students to trimming and glazing pieces shaped purely inside workshop hours rather than drying external backyard clay inside our electric kilns.
+Caller: Let me pause briefly and reconcile the preliminary specifications I have noted for pottery Evening Course Enrollment before we examine the secondary logistics.
+Coordinator: Certainly, take a moment to review those initial entries carefully. Once verified, we still have several nuanced operational conditions covering access protocols, contingency procedures, and final authorization.
+Caller: Everything in the opening column checks out cleanly. Please continue with the second half of the briefing.
 Caller: [[Q6]] Makes sense. What happens if work travel forces me to miss one Tuesday evening mid-course? Unfortunately Sunday workshops stay closed, however drop a note in the office ledger forty-eight hours prior and book a complimentary open-bench catch-up hour on Saturday mornings.
 Caller: [[Q7]] Nice flexibility! Where should bikes or compact cars park safely in the evening? Don't chain bikes to the front foyer railings; free visitor bicycle hoops sit beneath floodlights behind the Loading Annex, while main courtyard parking requires a blue council scratch-card after six.
+Caller: Fascinating—so administrative oversight relies far more on staggered scheduling and documented accountability than on restrictive turnstile barriers.
+Coordinator: Exactly. Rather than imposing blanket prohibitions, we calibrate access windows to protect both institutional resources and community goodwill.
 Coordinator: [[Q8]] Also note our kiln room reaches twelve hundred sixty degrees during stoneware vitrification—so fired mugs take longer than the usual three-day bisque wait, needing up to ten working days before moving onto the green collection shelf.
 Caller: [[Q9]] Should I label bowl bottoms early? Sticker tags burn off in the kiln, so stamp your initials cleanly under wet bases using brass stamps so finished dark celadon pots never mix with classmates’ glazes.
-Coordinator: [[Q10]] To hold Wheel Seat Six right now, ignore the old paper form and complete the online registration cart before Thursday noon quoting Course Code CR-805.`,
+Coordinator: [[Q10]] To hold Wheel Seat Six right now, ignore the old paper form and complete the online registration cart before Thursday noon quoting Course Code CR-805.
+Caller: Thank you remarkably for such precision across every aspect of pottery Evening Course Enrollment. Checking directly has saved me considerable administrative hassle.
+Caller: Before finalizing my enrollment dossier for pottery Evening Course Enrollment, how does your compliance unit adjudicate extraordinary mitigating circumstances when supporting documentation originates overseas?
+Caller: That procedural flexibility preserves equitable access without compromising regulatory accountability across complex international applications.
+Coordinator: Not at all—thorough preparation beforehand makes onboarding infinitely smoother for staff and participants alike.
+Caller: I have recorded the final authorization details cleanly and will double-check all attachments prior to arriving on site.
+Coordinator: Splendid. Do retain that confirmation string for desk check-in, and feel welcome to ring back should any unforeseen scheduling conflict arise. Goodbye.`,
         questions: [
           {
             id: 'cd_listening_p18_lq1',
@@ -1095,19 +1255,36 @@ Coordinator: [[Q10]] To hold Wheel Seat Six right now, ignore the old paper form
         title: 'Section 2: Ceramics Studio Safety & Kiln Workshop Walkthrough',
         audioScenario:
           'A lead studio potter introduces open-access members to dust controls, plaster trap sinks, and glazing booths.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 423,
         transcript: `[Audio Track 2 - Section 2: Pottery Studio Tour]
 Potter: Welcome new open-studio members! Before wedging your first ball of clay, let us walk cleanly through studio safety routines protecting everyone’s lungs and drains.
+Potter: Given that a lead studio potter introduces open-access members to dust controls, plaster trap sinks, and glazing booths, our presentation moves briskly through regulatory boundaries, infrastructural upgrades, and field protocols.
+Potter: Actually, visitors familiar with legacy brochures often arrive expecting looser access conventions that used to apply prior to last winter's audit, although strict compliance governs ceramics Studio Safety & Kiln Workshop Walkthrough today.
+Potter: Rather than merely admiring surface architecture, pay sharp attention to subtle distinctions in access eligibility, equipment handling, and emergency timing.
 Potter: [[Q11]] Number one rule across every ceramics hall: NEVER dry-sweep dusty clay trimmings using stiff bristles or handheld vacuums—always wipe tables with wet sponges so silica dust never becomes airborne.
 Potter: [[Q12]] Walk straight to our twin rinsing sinks and notice deep white settling buckets underneath: heavy clay slip sinks neatly inside plaster traps rather than solidifying like concrete inside city sewage pipes!
+Potter: Observe the material engineering around this threshold carefully. Subtle architectural interventions often outperform prominent warning posters when steering crowd behaviour discreetly.
+Potter: However, structural safeguards achieve minimal impact unless incoming participants internalize the underlying rationale behind each rule.
 Potter: [[Q13]] Next door stands our Pugmill Clay Recycler, kneading clean dry scraps back into moist throwing cylinders—unlike garden compost tubs, strictly keep dried glaze flakes or paper towels out of scrap bins!
 Potter: [[Q14]] Inside the Spray Glazing Alcove, don't assume gentle room breezes suffice; flick on noisy industrial wall extractor fans before opening powder oxide tubs containing cobalt blue or copper green stains.
+Potter: Do not underestimate how swiftly minor infractions compound across high-throughput facilities; consistent adherence from every cohort keeps conservation and operational costs sustainable.
+Potter: In fact, comparative inspections across peer institutions repeatedly confirm that disciplined induction halves preventable maintenance incidents.
 Potter: [[Q15]] Do not touch glossy finished pottery stacks resting atop electric kiln lids—glaze drips stick dangerously onto brittle brick shelves if pieces lack dry wiped foot-rings.
+Potter: Let us pause momentarily at this vantage point overlooking ceramics Studio Safety & Kiln Workshop Walkthrough so you can verify your preliminary entries before we proceed further.
+Potter: Next, we examine specialized containment zones, strict timetable thresholds, and final reporting protocols governing the remainder of the complex.
 Potter: [[Q16]] When wedging tall hollow sculptures over three centimetres thick, puncture discreet air-vent pinholes underneath thick joints so expanding kiln steam cannot burst sculptures apart at six hundred degrees.
 Potter: [[Q17]] On Friday nights—rather than throwing heavy dinner plates as in autumn—volunteer monitor Nadia hosts silent "Throw-Down" challenges building uniform match-sized espresso cups for charitable neighborhood café auctions.
+Potter: Notice the careful balancing act between public engagement and rigorous stewardship; overly permissive policies invite degradation, whereas rigid bureaucracy alienates community support.
+Potter: Consequently, our revised framework anchors every procedural rule in verifiable operational evidence rather than arbitrary tradition.
 Potter: [[Q18]] Check green wooden drying cupboards by the south boiler: avoid sealing pieces inside tight airtight bags; instead drape loose plastic sheet corners neatly over rim edges so fast radiator draughts never warp tall bottle necks sideways.
 Potter: [[Q19]] Remember our zero food-and-drink policy inside raw glaze mixing tables—store sealed water flasks safely back inside wooden locker cubbies along hallway tiles.
-Potter: [[Q20]] Grab your personal laminated wipe-down checklist—not from the plastic wall pocket, rather clipped onto the bronze ring beside Reception Desk One!`,
+Potter: [[Q20]] Grab your personal laminated wipe-down checklist—not from the plastic wall pocket, rather clipped onto the bronze ring beside Reception Desk One!
+Potter: That brings our comprehensive induction across ceramics Studio Safety & Kiln Workshop Walkthrough to a formal close.
+Potter: Observe furthermore an essential governance principle underlying ceramics Studio Safety & Kiln Workshop Walkthrough that distinguishes durable civic infrastructure from short-sighted administrative improvisation.
+Potter: Rather than fragmenting accountability across disconnected contractors, comprehensive site stewardship embeds transparent auditing benchmarks directly into routine operational workflows and environmental safeguards.
+Potter: Disciplined institutional coordination ensures that preservation imperatives, visitor safety obligations, and educational accessibility reinforce one another coherently across fluctuating seasonal pressures.
+Potter: Please verify that your checklist reflects the exact current regulations rather than superseded archive notes before departing the courtyard.
+Potter: Duty supervisors will remain stationed beside the exit terminal to handle specialist queries and issue clearance passes. Thank you for your disciplined attention.`,
         questions: [
           {
             id: 'cd_listening_p18_lq11',
@@ -1208,22 +1385,41 @@ Potter: [[Q20]] Grab your personal laminated wipe-down checklist—not from the 
         title: 'Section 3: Testing Local Quarry Clays for Zero-Import Glazes',
         audioScenario:
           'Fine art students Priya and Oliver review experimental ash-glaze firing grids with ceramic tutor Dr. Hughes.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 453,
         transcript: `[Audio Track 3 - Section 3: Ceramic Material Science Review]
 Dr. Hughes: Come in Priya and Oliver. How did your local river-silt and wood-ash firing tiles survive Friday’s cone-ten reduction firing?
+Priya: Thank you, Dr. Hughes. Given that fine art students Priya and Oliver review experimental ash-glaze firing grids with ceramic tutor Dr. Hughes, we intentionally stress-tested our assumptions against rival frameworks rather than accepting surface averages.
+Oliver: Actually, what appeared initially to be minor measurement noise across testing Local Quarry Clays for Zero-Import Glazes turned out, upon deeper stratification, to reflect genuine structural divergence.
+Dr. Hughes: Intriguing—however, before drawing causal conclusions, let us interrogate your instrumentation, outlier treatment, and theoretical framing step by step.
 Priya: [[Q21]] Our river silt collected below the brickworks didn't turn murky brown as we feared; instead it melted naturally into rich olive-green celadon glossy pools once fired past twelve hundred eighty degrees without buying single mined commercial felspars!
 Oliver: [[Q22]] Oddly, though, washed oak fireplace ashes yielded satin matte cream glazes when blended forty-sixty with flint, whereas unwashed raw ash failed cleanly and bubbled into sharp volcanic craters.
+Dr. Hughes: Commendable restraint. Conventional undergraduates frequently over-interpret noisy early datasets rather than confronting uncomfortable physical constraints in their methodology.
+Priya: In fact, confronting those artifacts early compelled us to revise our sampling protocol rather than masking variance behind smoothing algorithms.
 Dr. Hughes: Classic soluble alkali reaction—that distinction matters enormously in craft chemistry! Why did unwashed wood ash blister smoothly out onto test rims?
 Priya: [[Q23]] Potassium salts left unwashed didn't just darken colours; they burned vigorously at nine hundred Celsius, tearing molten glaze skins open before finishing coats ever relaxed flat.
 Dr. Hughes: Great chemical detective work! Did drying coarse quarry clay bars expose tricky shrinkage cracking inside plaster molds?
 Oliver: [[Q24]] Nearly half our initial pure silt bars warped like spoons—even slow cloth wrapping couldn't save them—until Dr. Hughes suggested wedging fifteen percent fired crushed brick grog into wet clay loaves cleanly.
+Oliver: Even so, peer replication checks exposed subtle ambiguities in how edge cases were classified during wet-weather field runs.
+Dr. Hughes: Quite so—reproducibility demands candid documentation of boundary failures alongside headline metrics.
 Dr. Hughes: [[Q25]] Right—remember when photographing glossy tile grids for your exhibition dossier, avoid direct flash overhead and angle diffuse softbox lamps forty-five degrees sideways or overhead glare blinds glaze texture details completely.
+Dr. Hughes: Pause briefly while we synthesize your methodological critique of testing Local Quarry Clays for Zero-Import Glazes; next we must adjudicate competing interpretations and dissemination priorities.
+Priya: Understood. Looking ahead on our supervision sheet, we remain divided on how strictly to weight anomalous clusters versus practical policy implications.
+Dr. Hughes: Let us dissect those competing interpretations rigorously.
 Priya: [[Q26]] Done—contrary to standard glossy white gallery mounts, every thirty-tile triaxial blend grid now sits flat against neutral matte charcoal cardboard for uniform lens colour matching.
 Oliver: [[Q27]] Speaking of environmental costs, while critics praise wild firing authenticity, our gas reduction firing used far more fossil fuel than solar electric oxidation kilns across town.
+Oliver: That perspective resolves our earlier impasse neatly—rather than suppressing divergent series, presenting transparent sensitivity bounds strengthens academic credibility.
+Dr. Hughes: Precisely. Audiences respect nuance backed by evidence far more than artificial certainty.
 Dr. Hughes: [[Q28]] Don't concede aesthetic superiority prematurely—run comparative colour swatches inside electric oxidation atmosphere using tiny red iron oxide additions before deciding reduction gas offers non-negotiable beauty.
 Priya: For Tuesday’s Materials Symposium poster, should we ship frail test tiles in foam boxes or stick purely to macro photographs?
 Dr. Hughes: [[Q29]] Foam sheets crush thin edges in transit; pack five signature glaze shards safely inside corrugated honeycomb slots!
-Priya: [[Q30]] Smart idea—photographs flatten surface depth, whereas touching authentic tactile stoneware surfaces convinces craft curators instantly!`,
+Priya: [[Q30]] Smart idea—photographs flatten surface depth, whereas touching authentic tactile stoneware surfaces convinces craft curators instantly!
+Dr. Hughes: A demanding yet remarkably productive supervision on testing Local Quarry Clays for Zero-Import Glazes. Your willingness to interrogate your own limitations sets this study apart.
+Dr. Hughes: Prior to adjourning today's supervision on testing Local Quarry Clays for Zero-Import Glazes, address one subtle epistemological tension embedded within your comparative synthesis.
+Priya: Precisely—reconciling qualitative practitioner testimony against quantitative instrumentation metrics exposed non-linear divergences that conventional regression summaries systematically obscured.
+Oliver: Rather than flattening those empirical contradictions, foregrounding methodological triangulation demonstrates sophisticated analytical discipline before external doctoral examiners.
+Priya: Thank you for pushing our reasoning harder, Dr. Hughes—those tough methodological questions reshaped our strongest conclusions.
+Oliver: We will integrate every provenance note and visual revision before submitting the pre-print manuscript for departmental review.
+Dr. Hughes: Carry that analytical precision straight into Tuesday's defense. Well done both of you—we shall reconvene after panel feedback.`,
         questions: [
           {
             id: 'cd_listening_p18_lq21',
@@ -1330,19 +1526,36 @@ Priya: [[Q30]] Smart idea—photographs flatten surface depth, whereas touching 
         title: 'Section 4: The Cultural Legacy of Bauhaus Ceramics Workshops',
         audioScenario:
           'An art history lecturer traces how early twentieth-century Bauhaus pottery workshops fused medieval craft guilds with industrial mass production.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 451,
         transcript: `[Audio Track 4 - Section 4: Modern Design & Ceramic History]
 Lecturer: Walk past sleek stackable espresso dishes in virtually any contemporary café and you are touching design principles hammered out inside a tiny German rural pottery town rather than a metropolitan factory.
+Lecturer: Because an art history lecturer traces how early twentieth-century Bauhaus pottery workshops fused medieval craft guilds with industrial mass production, our inquiry must look squarely past popular myths toward competing causal mechanisms and empirical nuances.
+Lecturer: Actually, conventional historiography used to depict the Cultural Legacy of Bauhaus Ceramics Workshops as an inevitable technological triumph, although rigorous longitudinal audits expose sharp unintended trade-offs and institutional inertia.
+Lecturer: Over the next two analytical phases, track carefully how material constraints, behavioural feedback loops, and economic incentives intersect.
 Lecturer: [[Q31]] When Walter Gropius opened the Bauhaus school in 1919, students didn't abandon ceramic tradition altogether; instead they rejected dusty nineteenth-century porcelain swans painted with fussy gold scrollwork.
 Lecturer: [[Q32]] Unable to afford industrial gas kilns downtown in Weimar—despite municipal promises—ceramics master Gerhard Marcks relocated his studio twenty miles east to Dornburg beside cheap wood forests and local clay pits.
+Lecturer: Observe the structural paradox embedded in that transformation: liberating spatial constraints simultaneously destabilized long-standing social norms and maintenance routines.
+Lecturer: Rather than conferring unalloyed efficiency, each innovation redistributed operational burdens toward less visible subsystems.
 Lecturer: [[Q33]] Inside Dornburg’s dilapidated stables, pioneering potter Marguerite Friedlaender rejected romantic amateur spontaneity and forced apprentices through rigorous dual training—pairing hands-on guild wheel mastery alongside spare geometric proportion theory.
 Lecturer: [[Q34]] Crucially, Bauhaus potters stopped treating spouts, lids, and cup handles as decorative ribbons, engineering cylinders directly out of pure spinning cones and spheres.
+Lecturer: Moreover, empirical measurements consistently demonstrate that isolated engineering metrics miss subtle qualitative shifts in human endurance, perception, and institutional trust.
+Lecturer: However, multidisciplinary consensus emerged only after repeated real-world failures forced practitioners to integrate behavioural observation with structural modeling.
 Lecturer: [[Q35]] Theodor Bogler’s famous 1923 modular combination teapot—contrary to hand-thrown one-off pieces—assembled interchangeable slip-cast plaster segments, allowing one clay mold to yield pouring pitchers, cream jugs, or lidded teapots seamlessly.
+Lecturer: Pause briefly to consolidate the structural arguments surrounding the Cultural Legacy of Bauhaus Ceramics Workshops before we enter the second half of today's lecture.
+Lecturer: Turning now from historical constraints toward modern paradoxes, examine why digital predictions faltered and how evidence-driven governance now calibrates future systems.
 Lecturer: [[Q36]] Slip-casting poured liquid clay slurry into porous gypsum molds—not non-absorbent steel dies—which sucked water cleanly from rims within twenty minutes to duplicate razor-thin identical walls endlessly.
 Lecturer: [[Q37]] Commercial porcelain magnates initially scoffed at unadorned white cylinders, assuming housewives demanded floral decals hiding minor firing flaws—an aesthetic preference actually rooted in manufacturing concealment.
+Lecturer: Notice how sharply empirical reality diverged from deterministic forecasts; human communities routinely repurpose legacy infrastructures in ways modelers failed to anticipate.
+Lecturer: Consequently, contemporary best practice treats technical automation not as a wholesale substitute for human exchange, but as silent scaffolding supporting higher-order collaboration.
 Lecturer: [[Q38]] Yet clinical hospital canteens and modernist train dining cars snapped up hygienic seamless Bauhaus crockery—not merely for sleek looks, rather because sturdy rolled rims resisted mechanical dishwasher chipping.
 Lecturer: [[Q39]] Sadly, political persecution dispersed Bauhaus ceramicists across continents in the 1930s, planting studio-pottery workshops from California redwood coasts to Japanese craft villages.
-Lecturer: [[Q40]] Today, minimalist ceramic design endures not as sterile factory nostalgia, but because stripping away vanity ornament exposes tactile clay honesty paired cleanly with everyday kitchen utility.`,
+Lecturer: [[Q40]] Today, minimalist ceramic design endures not as sterile factory nostalgia, but because stripping away vanity ornament exposes tactile clay honesty paired cleanly with everyday kitchen utility.
+Lecturer: To synthesize today's examination of the Cultural Legacy of Bauhaus Ceramics Workshops, sustainable transformation requires harmonizing technical ambition with nuanced behavioural and environmental stewardship.
+Lecturer: Crucially, cross-disciplinary scholarship surrounding the Cultural Legacy of Bauhaus Ceramics Workshops demonstrates how complex socio-technical ecosystems resist simplistic deterministic forecasting models.
+Lecturer: Instead of treating infrastructural modernization as a self-contained engineering exercise, perceptive investigators trace feedback interactions linking regulatory incentives, behavioural adaptation, and unintended environmental externalities.
+Lecturer: Mastering this nuanced analytical perspective empowers researchers to diagnose systemic vulnerabilities accurately while formulating durable, empirically grounded institutional reforms.
+Lecturer: Rather than accepting tidy binary narratives, advanced scholarship interrogates hidden externalities alongside headline performance gains.
+Lecturer: Consult the annotated research dossier uploaded to your seminar archive before Friday's colloquium. Thank you for your rigorous engagement.`,
         questions: [
           {
             id: 'cd_listening_p18_lq31',
@@ -1463,21 +1676,41 @@ Lecturer: [[Q40]] Today, minimalist ceramic design endures not as sterile factor
         title: 'Section 1: Booking a Bulky Item & E-Waste Curbside Pickup',
         audioScenario:
           'A householder telephones the City Council Environmental Services line to schedule a bulky appliance pickup and obtain garden compost bins.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 529,
         transcript: `[Audio Track 1 - Section 1: Municipal Recycling Helpline]
 Officer: Good morning, City Waste & Recycling Services, Owen speaking. How may I assist?
+Resident: Thank you for taking my call. Since a householder telephones the City Council Environmental Services line to schedule a bulky appliance pickup and obtain garden compost bins, I have been comparing older printed circulars against this term's policy bulletin and noticed several discrepancies.
+Officer: Quite right to verify directly rather than relying on outdated flyers. Actually, our steering committee overhauled multiple compliance thresholds for a Bulky Item & E-Waste Curbside Pickup last quarter, although a few legacy leaflets still circulate.
+Resident: That explains why my colleague gave me conflicting figures yesterday. Let us go systematically through every requirement so my documentation stands up to inspection.
 Resident: Hello Owen, we are clearing out our shared terraced house before moving and need to book a bulky electrical collection plus replace a cracked paper bin.
 Officer: [[Q1]] Happy to sort both requests cleanly! Could I confirm your householder surname first? Let me check—earlier tenant bills showed Richards, actually it is Pritchard, spelled P-R-I-T-C-H-A-R-D.
 Officer: [[Q2]] Thank you, Ms. Pritchard. Let me check collection slots for the Southbank district—bulky collections used to run Fridays for thirty pounds, however Tuesday morning pickups apply now, and we charge a flat twenty-two-pound callout covering up to four large items.
+Officer: Allow me a moment to cross-reference that figure against our municipal ledger. Splendid—the revised tariff is already active across both online and counter terminals.
+Resident: Wait—previously applicants used to submit duplicate paper receipts alongside digital IDs; has that parallel requirement been phased out completely?
+Officer: Precisely—electronic verification replaced paper stubs earlier this year, however retaining your confirmation reference remains advisable during peak audit windows.
 Resident: Great! We have an old broken fridge-freezer, a damp mattress, and two bent metal shelving racks.
 Officer: [[Q3]] Careful note on refrigeration appliances: never cut copper coolant pipes on old freezers to lighten loads—crews take fridges on a separate hazardous-gas van parked right behind the timber lorry!
 Resident: [[Q4]] Understood—we will leave it completely intact. Should we wheel items out onto the pavement Monday evening after dusk? No, curb dumping overnight draws fines; place bulky goods neatly beside your front brick porch before seven in the morning on pickup day, leaving pedestrian tactile pavements unobstructed.
+Resident: I appreciate the clarification. Navigating institutional regulations around a Bulky Item & E-Waste Curbside Pickup often hinges on subtle distinctions that quick web summaries gloss over.
+Officer: True enough—most misunderstandings arise when newcomers extrapolate from neighboring facilities rather than checking our site-specific stipulations.
 Resident: [[Q5]] What about half-used jars of household wall emulsion paint sitting under the cellar stairs? Liquid paint cans cannot go in green rubbish bins; drop sealed tins off at our Dockyard Civic Depot on Saturdays, where volunteers remix leftover colours for local youth club walls.
+Resident: Let me pause briefly and reconcile the preliminary specifications I have noted for a Bulky Item & E-Waste Curbside Pickup before we examine the secondary logistics.
+Officer: Certainly, take a moment to review those initial entries carefully. Once verified, we still have several nuanced operational conditions covering access protocols, contingency procedures, and final authorization.
+Resident: Everything in the opening column checks out cleanly. Please continue with the second half of the briefing.
 Officer: [[Q6]] Nice initiative! You mentioned a cracked blue paper-recycling wheelie bin—broken council bins are swapped free of charge within five working days; don't tape stickers over lids, simply leave the cracked bin flipped upside down by the gate so delivery teams spot it effortlessly.
 Resident: [[Q7]] Also, how should housemates dispose of dead lithium smoke-alarm batteries safely? Tape brass battery contacts with insulating sellotape and rest them in a clear sandwich bag atop your closed glass-caddy lid—never drop batteries inside crushed compacting trucks!
+Resident: Fascinating—so administrative oversight relies far more on staggered scheduling and documented accountability than on restrictive turnstile barriers.
+Officer: Exactly. Rather than imposing blanket prohibitions, we calibrate access windows to protect both institutional resources and community goodwill.
 Officer: [[Q8]] Do you also offer subsidised backyard wooden composters for autumn garden leaves? Retail garden centers charge forty-five pounds, whereas council households purchase three-hundred-litre recycled-plastic wormeries or composters for just sixteen pounds online.
 Resident: [[Q9]] Helpful! One quick check about cardboard moving boxes: should we flatten greasy pizza takeaway boxes alongside clean packing cartons? Greasy food grease spoils paper-pulp batches, so tear clean dry box lids into blue recycling and compost oily stained bases separately.
-Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—disregard automated email codes and wait for our crew driver's SMS twenty minutes prior to ringing your doorbell.`,
+Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—disregard automated email codes and wait for our crew driver's SMS twenty minutes prior to ringing your doorbell.
+Resident: Thank you remarkably for such precision across every aspect of a Bulky Item & E-Waste Curbside Pickup. Checking directly has saved me considerable administrative hassle.
+Resident: Before finalizing my enrollment dossier for booking a Bulky Item & E-Waste Curbside Pickup, how does your compliance unit adjudicate extraordinary mitigating circumstances when supporting documentation originates overseas?
+Officer: Excellent inquiry—our administrative review panel evaluates certified bilingual attestations submitted within ten working days rather than imposing rigid domestic templates, although provisional clearance remains conditional upon formal verification.
+Resident: That procedural flexibility preserves equitable access without compromising regulatory accountability across complex international applications.
+Officer: Not at all—thorough preparation beforehand makes onboarding infinitely smoother for staff and participants alike.
+Resident: I have recorded the final authorization details cleanly and will double-check all attachments prior to arriving on site.
+Officer: Splendid. Do retain that confirmation string for desk check-in, and feel welcome to ring back should any unforeseen scheduling conflict arise. Goodbye.`,
         questions: [
           {
             id: 'cd_listening_p19_lq1',
@@ -1578,19 +1811,36 @@ Officer: [[Q10]] Let me lock Tuesday morning pickup under reference WR-294—dis
         title: 'Section 2: Inside the Municipal Material Recovery Facility',
         audioScenario:
           'A plant operations director guides local school governors along the skywalk above optical recycling sorting conveyors.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 436,
         transcript: `[Audio Track 2 - Section 2: Materials Recovery Plant Tour]
 Director: Welcome guests to the Greenbank Material Recovery Plant! Please clip safety goggles snugly over glasses while walking our elevated glass observation corridor.
+Director: Given that a plant operations director guides local school governors along the skywalk above optical recycling sorting conveyors, our presentation moves briskly through regulatory boundaries, infrastructural upgrades, and field protocols.
+Director: Actually, visitors familiar with legacy brochures often arrive expecting looser access conventions that used to apply prior to last winter's audit, although strict compliance governs inside the Municipal Material Recovery Facility today.
+Director: Rather than merely admiring surface architecture, pay sharp attention to subtle distinctions in access eligibility, equipment handling, and emergency timing.
 Director: [[Q11]] Down below, forty-ton articulated lorries tip mixed dry household bins onto giant steel hoppers—though older brochures quoted twelve tons, upgraded conveyors now move twenty tons of cardboard, steel, and polymers every single hour.
 Director: [[Q12]] Stage One employs massive spinning spiked star-screens lifting flat sheets of cardboard cleanly upward while dense cans and glass jars tumble swiftly down below.
+Director: Observe the material engineering around this threshold carefully. Subtle architectural interventions often outperform prominent warning posters when steering crowd behaviour discreetly.
+Director: However, structural safeguards achieve minimal impact unless incoming participants internalize the underlying rationale behind each rule.
 Director: [[Q13]] Next, rather than relying on manual glove sorting, an industrial electromagnet hovering across belt three snatches tin soup cans cleanly away into overhead steel chutes without human hands touching sharp edges.
 Director: [[Q14]] Aluminum drinks cans aren’t magnetic—so conventional magnets miss them completely; instead our clever eddy-current rotor spins violent magnetic fields backwards, repelling lightweight soda cans cleanly off the belt edge like invisible springs!
+Director: Do not underestimate how swiftly minor infractions compound across high-throughput facilities; consistent adherence from every cohort keeps conservation and operational costs sustainable.
+Director: In fact, comparative inspections across peer institutions repeatedly confirm that disciplined induction halves preventable maintenance incidents.
 Director: [[Q15]] For plastics, near-infrared optical cameras scan clear milk jugs versus dark shampoo trays in milliseconds, firing tiny bursts of compressed air that flip sorted pellets across exact divider flaps.
+Director: Let us pause momentarily at this vantage point overlooking inside the Municipal Material Recovery Facility so you can verify your preliminary entries before we proceed further.
+Director: Next, we examine specialized containment zones, strict timetable thresholds, and final reporting protocols governing the remainder of the complex.
 Director: [[Q16]] Notice our plant’s biggest daily enemy: contrary to common guesses about shattered jars, tangled garden hoses and plastic carrier sacks wrapping tightly around steel spinning shafts force engineers to halt lines twice daily with pocket knives!
 Director: [[Q17]] Look over to Bay Six where thick green emerald crushed glass cullet gleams beside brown beer shards—remelted at bottle foundries to save thirty percent furnace energy compared to raw quartz sand.
+Director: Notice the careful balancing act between public engagement and rigorous stewardship; overly permissive policies invite degradation, whereas rigid bureaucracy alienates community support.
+Director: Consequently, our revised framework anchors every procedural rule in verifiable operational evidence rather than arbitrary tradition.
 Director: [[Q18]] Every compacted two-ton bale of pure clean office white paper carries a barcoded quality sheet graded by trained inspectors—rather than loading coastal barges—before cargo trains ship directly toward paper mills.
 Director: [[Q19]] Remember: keep black microwave meal trays out of household kerbside bins—it isn't chemical contamination, rather carbon soot dye that turns dark plastics completely invisible against dark rubber conveyor belts beneath infrared scanners!
-Director: [[Q20]] Before walking downstairs, skip the paper leaflets and scan your visitor badge at the glass kiosk to download our free household "Wish-Cycling" audit guide!`,
+Director: [[Q20]] Before walking downstairs, skip the paper leaflets and scan your visitor badge at the glass kiosk to download our free household "Wish-Cycling" audit guide!
+Director: That brings our comprehensive induction across inside the Municipal Material Recovery Facility to a formal close.
+Director: Observe furthermore an essential governance principle underlying inside the Municipal Material Recovery Facility that distinguishes durable civic infrastructure from short-sighted administrative improvisation.
+Director: Rather than fragmenting accountability across disconnected contractors, comprehensive site stewardship embeds transparent auditing benchmarks directly into routine operational workflows and environmental safeguards.
+Director: Disciplined institutional coordination ensures that preservation imperatives, visitor safety obligations, and educational accessibility reinforce one another coherently across fluctuating seasonal pressures.
+Director: Please verify that your checklist reflects the exact current regulations rather than superseded archive notes before departing the courtyard.
+Director: Duty supervisors will remain stationed beside the exit terminal to handle specialist queries and issue clearance passes. Thank you for your disciplined attention.`,
         questions: [
           {
             id: 'cd_listening_p19_lq11',
@@ -1691,22 +1941,41 @@ Director: [[Q20]] Before walking downstairs, skip the paper leaflets and scan yo
         title: 'Section 3: Auditing "Wish-Cycling" Errors Across Student Estates',
         audioScenario:
           'Environmental science undergraduates Mia and Tariq present household waste-bin composition audits to Dr. Fletcher.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 447,
         transcript: `[Audio Track 3 - Section 3: Household Waste Research Seminar]
 Dr. Fletcher: Come in Mia and Tariq. Did lifting bin lids across sixty student streets expose predictable contamination spikes?
+Mia: Thank you, Dr. Fletcher. Given that environmental science undergraduates Mia and Tariq present household waste-bin composition audits to Dr. Fletcher, we intentionally stress-tested our assumptions against rival frameworks rather than accepting surface averages.
+Tariq: Actually, what appeared initially to be minor measurement noise across auditing "Wish-Cycling" Errors Across Student Estates turned out, upon deeper stratification, to reflect genuine structural divergence.
+Dr. Fletcher: Intriguing—however, before drawing causal conclusions, let us interrogate your instrumentation, outlier treatment, and theoretical framing step by step.
 Mia: [[Q21]] Shockingly high—twenty-eight percent by weight inside blue recycling bins belonged in residual waste, led overwhelmingly—not by greasy pizza cartons as council clerks expected, rather by well-meaning "wish-cycling" of disposable takeaway coffee cups!
 Tariq: [[Q22]] Most students spotted paper fibers on cup sleeves and guessed cardboard bins fit, overlooking thin polyethylene linings welded inside every paper rim.
+Dr. Fletcher: Commendable restraint. Conventional undergraduates frequently over-interpret noisy early datasets rather than confronting uncomfortable physical constraints in their methodology.
+Mia: In fact, confronting those artifacts early compelled us to revise our sampling protocol rather than masking variance behind smoothing algorithms.
 Dr. Fletcher: Classic hidden composite trap! Did door-to-door leaflets cut contamination noticeably on follow-up checks?
 Mia: [[Q23]] Actually, shiny tri-fold postal brochures changed virtually nothing—contamination dropped half only after council crews stuck bright amber "Contaminated: Not Emptied" tags directly onto offending handles!
 Dr. Fletcher: Direct immediate behavioral feedback beats passive pamphlets every time! How did landlords’ rapid house-moveouts skew street audits?
 Tariq: [[Q24]] August repairs were fine, however during June moveout fortnight, frantic tenants dumped mixed bedding, unwashed dishes, and torn textbooks straight into open skips, spoiling four entire truckloads of clean cardboard.
+Tariq: Even so, peer replication checks exposed subtle ambiguities in how edge cases were classified during wet-weather field runs.
+Dr. Fletcher: Quite so—reproducibility demands candid documentation of boundary failures alongside headline metrics.
 Dr. Fletcher: [[Q25]] When publishing neighborhood scatterplots in Chapter Three, normalize rubbish weights per bedroom count rather than per street address—otherwise student five-bedroom houses dwarf single pensioners misleadingly.
+Dr. Fletcher: Pause briefly while we synthesize your methodological critique of auditing "Wish-Cycling" Errors Across Student Estates; next we must adjudicate competing interpretations and dissemination priorities.
+Mia: Understood. Looking ahead on our supervision sheet, we remain divided on how strictly to weight anomalous clusters versus practical policy implications.
+Dr. Fletcher: Let us dissect those competing interpretations rigorously.
 Mia: [[Q26]] Done—measuring grams per resident weekly revealed a surprising reversal: flatshares actually generated less total packaging waste per head than detached family homes!
 Tariq: [[Q27]] Another blind spot surfaced in shared kitchen caddies: roommates peeled biodegradable cornstarch bags gladly until warm oily soup leaks tore thin bags, pushing cooks straight back to black bin liners.
+Tariq: That perspective resolves our earlier impasse neatly—rather than suppressing divergent series, presenting transparent sensitivity bounds strengthens academic credibility.
+Dr. Fletcher: Precisely. Audiences respect nuance backed by evidence far more than artificial certainty.
 Dr. Fletcher: [[Q28]] Don't advocate plastic liners—suggest pairing vented mesh caddies with newspaper wrap sheets in your municipal pilot memo so liners breathe dry without splitting.
 Mia: For Tuesday’s council sustainability showcase, should we photograph messy sorted tarp piles or display clean stacked jar weight bars?
 Dr. Fletcher: [[Q29]] Dense bar charts lose busy eyes; lead with one stark photograph comparing twelve clean jars against one single unwashed oil jar ruining a ton of paper pulp!
-Tariq: [[Q30]] Visual stories move city councillors fast—far more persuasively than dry council spreadsheets!`,
+Tariq: [[Q30]] Visual stories move city councillors fast—far more persuasively than dry council spreadsheets!
+Dr. Fletcher: A demanding yet remarkably productive supervision on auditing "Wish-Cycling" Errors Across Student Estates. Your willingness to interrogate your own limitations sets this study apart.
+Dr. Fletcher: Prior to adjourning today's supervision on auditing "Wish-Cycling" Errors Across Student Estates, address one subtle epistemological tension embedded within your comparative synthesis.
+Mia: Precisely—reconciling qualitative practitioner testimony against quantitative instrumentation metrics exposed non-linear divergences that conventional regression summaries systematically obscured.
+Tariq: Rather than flattening those empirical contradictions, foregrounding methodological triangulation demonstrates sophisticated analytical discipline before external doctoral examiners.
+Mia: Thank you for pushing our reasoning harder, Dr. Fletcher—those tough methodological questions reshaped our strongest conclusions.
+Tariq: We will integrate every provenance note and visual revision before submitting the pre-print manuscript for departmental review.
+Dr. Fletcher: Carry that analytical precision straight into Tuesday's defense. Well done both of you—we shall reconvene after panel feedback.`,
         questions: [
           {
             id: 'cd_listening_p19_lq21',
@@ -1807,19 +2076,36 @@ Tariq: [[Q30]] Visual stories move city councillors fast—far more persuasively
         title: 'Section 4: Chemical Recycling vs Circular Reuse Economics',
         audioScenario:
           'An industrial ecology lecturer examines why mechanical plastic remelting hits thermodynamic quality walls and how circular deposit return laws outperform downcycling.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 457,
         transcript: `[Audio Track 4 - Section 4: Circular Economy Lecture]
 Lecturer: Despite three decades of embossed triangle arrows printed underneath snack cartons, barely nine percent of cumulative plastics produced globally have ever been recycled twice—exposing a profound materials-science illusion.
+Lecturer: Because an industrial ecology lecturer examines why mechanical plastic remelting hits thermodynamic quality walls and how circular deposit return laws outperform downcycling, our inquiry must look squarely past popular myths toward competing causal mechanisms and empirical nuances.
+Lecturer: Actually, conventional historiography used to depict chemical Recycling vs Circular Reuse Economics as an inevitable technological triumph, although rigorous longitudinal audits expose sharp unintended trade-offs and institutional inertia.
+Lecturer: Over the next two analytical phases, track carefully how material constraints, behavioural feedback loops, and economic incentives intersect.
 Lecturer: [[Q31]] Unlike glass jars or aluminum cans—which remelt cleanly at high furnace heat indefinitely—every trip through an industrial shredder and extruder snaps delicate long polymer chains shorter, eroding mechanical integrity irreversibly.
 Lecturer: [[Q32]] Consequently, glossy transparent beverage bottles rarely turn back into crystal bottles; instead they get "downcycled" once into coarse black fleece fabric or plastic park benches destined eventually for landfill.
+Lecturer: Observe the structural paradox embedded in that transformation: liberating spatial constraints simultaneously destabilized long-standing social norms and maintenance routines.
+Lecturer: Rather than conferring unalloyed efficiency, each innovation redistributed operational burdens toward less visible subsystems.
 Lecturer: [[Q33]] Even worse, blending trace residues of scented detergent caps with food-grade milk HDPE lowers tensile toughness sharply, forcing packagers back onto virgin petroleum pellets regardless of green pledges.
 Lecturer: [[Q34]] Hoping to break quality decay, chemical startups promote pyrolysis—superheating mixed waste plastics past five hundred degrees inside oxygen-free reactors—rather than open combustion kilns—to crack molecules back into synthetic crude oil.
+Lecturer: Moreover, empirical measurements consistently demonstrate that isolated engineering metrics miss subtle qualitative shifts in human endurance, perception, and institutional trust.
+Lecturer: However, multidisciplinary consensus emerged only after repeated real-world failures forced practitioners to integrate behavioural observation with structural modeling.
 Lecturer: [[Q35]] Yet independent lifecycle audits caution that pyrolysis isn't a free thermodynamic loop: it consumes steep thermal energy while losing roughly a third of feedstock carbon directly to process fuels or soot char.
+Lecturer: Pause briefly to consolidate the structural arguments surrounding chemical Recycling vs Circular Reuse Economics before we enter the second half of today's lecture.
+Lecturer: Turning now from historical constraints toward modern paradoxes, examine why digital predictions faltered and how evidence-driven governance now calibrates future systems.
 Lecturer: [[Q36]] Meanwhile, extended producer responsibility legislation shifts real sorting expenses off cash-strapped local councils directly onto beverage and cosmetics giants—charging steep penalties on unrecyclable multi-layer foil pouches.
 Lecturer: [[Q37]] Strikingly, northern European bottle deposit return schemes prove voluntary charity drives aren't enough; simple refundable twenty-cent deposits unlock return rates soaring past ninety-two percent clean uncontaminated streams.
+Lecturer: Notice how sharply empirical reality diverged from deterministic forecasts; human communities routinely repurpose legacy infrastructures in ways modelers failed to anticipate.
+Lecturer: Consequently, contemporary best practice treats technical automation not as a wholesale substitute for human exchange, but as silent scaffolding supporting higher-order collaboration.
 Lecturer: [[Q38]] Separating PET drinks bottles at supermarket reverse-vending machines before mixed kerbside crushing avoids broken glass chips embedding straight into soft plastic flakes.
 Lecturer: [[Q39]] Ultimately, engineers recognize recycling remains merely the outer safety net: standardized refillable glass crate networks eliminate single-use shredding altogether across regional dairies and breweries.
-Lecturer: [[Q40]] True circular economics thus rejects glossy composite marketing and prioritizes durable mono-material packaging designed cleanly for disassembly rather than complex multi-resin laminates doomed from manufacture.`,
+Lecturer: [[Q40]] True circular economics thus rejects glossy composite marketing and prioritizes durable mono-material packaging designed cleanly for disassembly rather than complex multi-resin laminates doomed from manufacture.
+Lecturer: To synthesize today's examination of chemical Recycling vs Circular Reuse Economics, sustainable transformation requires harmonizing technical ambition with nuanced behavioural and environmental stewardship.
+Lecturer: Crucially, cross-disciplinary scholarship surrounding chemical Recycling vs Circular Reuse Economics demonstrates how complex socio-technical ecosystems resist simplistic deterministic forecasting models.
+Lecturer: Instead of treating infrastructural modernization as a self-contained engineering exercise, perceptive investigators trace feedback interactions linking regulatory incentives, behavioural adaptation, and unintended environmental externalities.
+Lecturer: Mastering this nuanced analytical perspective empowers researchers to diagnose systemic vulnerabilities accurately while formulating durable, empirically grounded institutional reforms.
+Lecturer: Rather than accepting tidy binary narratives, advanced scholarship interrogates hidden externalities alongside headline performance gains.
+Lecturer: Consult the annotated research dossier uploaded to your seminar archive before Friday's colloquium. Thank you for your rigorous engagement.`,
         questions: [
           {
             id: 'cd_listening_p19_lq31',
@@ -1940,21 +2226,41 @@ Lecturer: [[Q40]] True circular economics thus rejects glossy composite marketin
         title: 'Section 1: Reserving an Orchestral Cello & Practice Studio',
         audioScenario:
           'A music minor student phones the Conservatory Instrument Curator to rent a student-grade cello and set up weekly rehearsal room access.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 538,
         transcript: `[Audio Track 1 - Section 1: Music Conservatory Instrument Vault]
 Curator: Good morning, Conservatory Instrument Vault, Ben speaking. How can I assist you?
+Student: Thank you for taking my call. Since a music minor student phones the Conservatory Instrument Curator to rent a student-grade cello and set up weekly rehearsal room access, I have been comparing older printed circulars against this term's policy bulletin and noticed several discrepancies.
+Curator: Quite right to verify directly rather than relying on outdated flyers. Actually, our steering committee overhauled multiple compliance thresholds for reserving an Orchestral Cello & Practice Studio last quarter, although a few legacy leaflets still circulate.
+Student: That explains why my colleague gave me conflicting figures yesterday. Let us go systematically through every requirement so my documentation stands up to inspection.
 Student: Hi Ben, I passed the Symphony Orchestra audition last night on borrowed gear and need to arrange a semester instrument hire plus keypad practice access.
 Curator: [[Q1]] Congratulations! Let me look up your student audition file—wait, what is your surname? Our clerk typed Costello earlier, sorry—actually it is Castellan, spelled C-A-S-T-E-L-L-A-N.
 Curator: [[Q2]] Got you, Ms. Castellan. Although solo solid-wood instruments hire out at eighty-five pounds, we hold two full-size laminated conservatory cellos ready for rental at forty-eight pounds per academic term, including rosin and padded gig bag.
+Curator: Allow me a moment to cross-reference that figure against our municipal ledger. Splendid—the revised tariff is already active across both online and counter terminals.
+Student: Wait—previously applicants used to submit duplicate paper receipts alongside digital IDs; has that parallel requirement been phased out completely?
+Curator: Precisely—electronic verification replaced paper stubs earlier this year, however retaining your confirmation reference remains advisable during peak audit windows.
 Student: Does that forty-eight-pound fee include bow re-hairing if horsehair stretches halfway through autumn concerts?
 Curator: [[Q3]] Routine quarterly luthier bow maintenance is covered free, though accidental bridge snaps caused by dropping cases—unlike normal string wear—carry a twenty-five-pound workshop excess.
 Student: [[Q4]] Reasonable. Now, how do practice room bookings work on weekdays? Whereas non-majors receive four slots weekly, registered orchestra players get eight complimentary sixty-minute solo bookings per week using our online ConservatoryRoom booking calendar—peak slots between four and seven vanish three days early!
+Student: I appreciate the clarification. Navigating institutional regulations around reserving an Orchestral Cello & Practice Studio often hinges on subtle distinctions that quick web summaries gloss over.
+Curator: True enough—most misunderstandings arise when newcomers extrapolate from neighboring facilities rather than checking our site-specific stipulations.
 Student: [[Q5]] Which upstairs chambers contain tuned baby grand pianos alongside extra music stands for cello-piano duet rehearsals? Studio Rooms Nine and Eleven carry freshly tuned Steinway grands—no longer serviced by Ms. Miller, instead maintained by Mr. Thorne every alternate Monday.
+Student: Let me pause briefly and reconcile the preliminary specifications I have noted for reserving an Orchestral Cello & Practice Studio before we examine the secondary logistics.
+Curator: Certainly, take a moment to review those initial entries carefully. Once verified, we still have several nuanced operational conditions covering access protocols, contingency procedures, and final authorization.
+Student: Everything in the opening column checks out cleanly. Please continue with the second half of the briefing.
 Curator: [[Q6]] Wait—where should I store my bulky hard cello flight case during morning chemistry lectures across town so I do not lug it through rain? Basement Bay B-09 is full, so rent an assigned vertical instrument locker on the Ground Cloister for ten pounds refundable deposit—yours would be Cabinet C-14.
 Student: [[Q7]] Lifesaver! Wait—is the basement locker wing humidity-controlled during dry winter radiator weeks? Yes, digital steam humidifiers lock basement lockers at steady forty-eight percent humidity to stop spruce soundboards cracking.
+Student: Fascinating—so administrative oversight relies far more on staggered scheduling and documented accountability than on restrictive turnstile barriers.
+Curator: Exactly. Rather than imposing blanket prohibitions, we calibrate access windows to protect both institutional resources and community goodwill.
 Student: [[Q8]] Also, if my ensemble performs a Sunday afternoon recital offsite, do I need written curator permission before carrying hired conservatory instruments off campus grounds? Local parish halls inside town require nothing extra, however any offsite trip beyond university city boundaries requires submitting an insurance travel slip at Desk One forty-eight hours prior.
 Curator: [[Q9]] Notice one quiet studio courtesy rule: although solo flutes are fine, never practice amplified electric bass guitars or brass trombones inside glass-partitioned Vocal Booths Four to Six, because heavy frequencies bleed straight through vocal condenser mics!
-Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test both student cellos for bow weight balance? Pop over tomorrow afternoon—skip the early two o'clock rush and arrive at 15:20 carrying ticket ID MI-709.`,
+Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test both student cellos for bow weight balance? Pop over tomorrow afternoon—skip the early two o'clock rush and arrive at 15:20 carrying ticket ID MI-709.
+Student: Thank you remarkably for such precision across every aspect of reserving an Orchestral Cello & Practice Studio. Checking directly has saved me considerable administrative hassle.
+Student: Before finalizing my enrollment dossier for reserving an Orchestral Cello & Practice Studio, how does your compliance unit adjudicate extraordinary mitigating circumstances when supporting documentation originates overseas?
+Curator: Excellent inquiry—our administrative review panel evaluates certified bilingual attestations submitted within ten working days rather than imposing rigid domestic templates, although provisional clearance remains conditional upon formal verification.
+Student: That procedural flexibility preserves equitable access without compromising regulatory accountability across complex international applications.
+Curator: Not at all—thorough preparation beforehand makes onboarding infinitely smoother for staff and participants alike.
+Student: I have recorded the final authorization details cleanly and will double-check all attachments prior to arriving on site.
+Curator: Splendid. Do retain that confirmation string for desk check-in, and feel welcome to ring back should any unforeseen scheduling conflict arise. Goodbye.`,
         questions: [
           {
             id: 'cd_listening_p20_lq1',
@@ -2055,19 +2361,35 @@ Student: [[Q10]] Understood cleanly! When can I swing by Vault Three to test bot
         title: 'Section 2: Welcome to the Acoustic Recital Conservatory',
         audioScenario:
           'A music building manager explains acoustic shutters, rare harpsichord care, and evening security keyfob curfews to new first-year performers.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 413,
         transcript: `[Audio Track 2 - Section 2: Recital Hall Briefing]
 Manager: Good morning performers! Congratulations on entering the Conservatory—here is how our new acoustic building preserves pure tone and safeguards historic instruments.
+Manager: Actually, visitors familiar with legacy brochures often arrive expecting looser access conventions that used to apply prior to last winter's audit, although strict compliance governs welcome to the Acoustic Recital Conservatory today.
+Manager: Rather than merely admiring surface architecture, pay sharp attention to subtle distinctions in access eligibility, equipment handling, and emergency timing.
 Manager: [[Q11]] Glance up along the Main Concert Hall walls: unlike permanent oak acoustic panels, motorized walnut banners extend downward for dry solo cello recitals and retract smoothly upward when full brass bands demand booming church warmth.
 Manager: [[Q12]] Walk carefully past the glassed Keyboard Gallery housing our 1785 Flemish harpsichord—don't mistake it for a playable rehearsal piano; only senior harpsichord scholars holding red magnetic keys may lift its painted cedar lid.
+Manager: Observe the material engineering around this threshold carefully. Subtle architectural interventions often outperform prominent warning posters when steering crowd behaviour discreetly.
+Manager: However, structural safeguards achieve minimal impact unless incoming participants internalize the underlying rationale behind each rule.
 Manager: [[Q13]] Notice every rehearsal corridor floor isn't bolted straight onto concrete slabs; instead each rests upon floating rubber isolation springs preventing deep pipe-organ rumbles from vibrating upstairs violin studios.
 Manager: [[Q14]] Inside Solo Practice Pods, leave personal coat hooks uncluttered—never wedge heavy winter umbrellas beside wall thermostats because damp drips fool acoustic sensors!
+Manager: Do not underestimate how swiftly minor infractions compound across high-throughput facilities; consistent adherence from every cohort keeps conservation and operational costs sustainable.
+Manager: In fact, comparative inspections across peer institutions repeatedly confirm that disciplined induction halves preventable maintenance incidents.
 Manager: [[Q15]] Musicians recording audition videos shouldn't rely on phone mics; borrow portable stereo field recorders free from Technician Window B, paired with tripod mounts storing uncompressed WAV files straight onto personal SD cards.
+Manager: Let us pause momentarily at this vantage point overlooking welcome to the Acoustic Recital Conservatory so you can verify your preliminary entries before we proceed further.
+Manager: Next, we examine specialized containment zones, strict timetable thresholds, and final reporting protocols governing the remainder of the complex.
 Manager: [[Q16]] For sheet music libraries on Floor Three, return chamber orchestra bowings spotless—use light soft two-B graphite pencil marks rather than erasable gel ink or permanent ballpoint pen across shared string parts!
 Manager: [[Q17]] On rainy winter nights, although library study floors remain open until two, keep student rehearsal swipe-access active until eleven thirty; after midnight security patrols disarm practice doors automatically until six sharp.
+Manager: Notice the careful balancing act between public engagement and rigorous stewardship; overly permissive policies invite degradation, whereas rigid bureaucracy alienates community support.
+Manager: Consequently, our revised framework anchors every procedural rule in verifiable operational evidence rather than arbitrary tradition.
 Manager: [[Q18]] Every second Wednesday at one o'clock, our free Lunchtime Showcase lets chamber duos test ungraded program pieces in front of supportive peer listeners inside Chapel Hall.
 Manager: [[Q19]] Beware outside the south courtyard fountain: fallen autumn leaves aren't the worst hazard—wet moss forms silently over limestone terrace flags after rainstorms, so carry instrument cases cautiously using shoulder straps rather than sprinting!
-Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass basket beside the water dispenser—rather than from the reception counter—right after applause.`,
+Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass basket beside the water dispenser—rather than from the reception counter—right after applause.
+Manager: That brings our comprehensive induction across welcome to the Acoustic Recital Conservatory to a formal close.
+Manager: Observe furthermore an essential governance principle underlying welcome to the Acoustic Recital Conservatory that distinguishes durable civic infrastructure from short-sighted administrative improvisation.
+Manager: Rather than fragmenting accountability across disconnected contractors, comprehensive site stewardship embeds transparent auditing benchmarks directly into routine operational workflows and environmental safeguards.
+Manager: Disciplined institutional coordination ensures that preservation imperatives, visitor safety obligations, and educational accessibility reinforce one another coherently across fluctuating seasonal pressures.
+Manager: Please verify that your checklist reflects the exact current regulations rather than superseded archive notes before departing the courtyard.
+Manager: Duty supervisors will remain stationed beside the exit terminal to handle specialist queries and issue clearance passes. Thank you for your disciplined attention.`,
         questions: [
           {
             id: 'cd_listening_p20_lq11',
@@ -2168,22 +2490,41 @@ Manager: [[Q20]] Pick up green rubber practice mute samplers from the brass bask
         title: 'Section 3: Measuring Acoustic Fatigue in Student Practice Rooms',
         audioScenario:
           'Music acoustics postgraduates Elena and Marcus evaluate reverberation measurements across campus rehearsal pods with Prof. Richter.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 451,
         transcript: `[Audio Track 3 - Section 3: Musical Acoustics Seminar]
 Prof. Richter: Hello Elena and Marcus. Did your impulse-sound balloon pops confirm why brass students complain of ear ringing inside Basement Practice Row C?
+Elena: Thank you, Prof. Richter. Given that music acoustics postgraduates Elena and Marcus evaluate reverberation measurements across campus rehearsal pods with Prof. Richter, we intentionally stress-tested our assumptions against rival frameworks rather than accepting surface averages.
+Marcus: Actually, what appeared initially to be minor measurement noise across measuring Acoustic Fatigue in Student Practice Rooms turned out, upon deeper stratification, to reflect genuine structural divergence.
+Prof. Richter: Intriguing—however, before drawing causal conclusions, let us interrogate your instrumentation, outlier treatment, and theoretical framing step by step.
 Elena: [[Q21]] Dramatic confirmation! Bare concrete plaster walls reflected trumpet blasts past a hundred and four decibels, bouncing back for nearly one point eight seconds inside tiny six-square-metre cubicles rather than dispersing smoothly.
 Marcus: [[Q22]] Worse still, parallel facing walls didn't just amplify loudness; they created harsh fluttering metallic echoes—known acoustically as "slapback"—whenever woodwind players practiced quick staccato arpeggios.
+Prof. Richter: Commendable restraint. Conventional undergraduates frequently over-interpret noisy early datasets rather than confronting uncomfortable physical constraints in their methodology.
+Elena: In fact, confronting those artifacts early compelled us to revise our sampling protocol rather than masking variance behind smoothing algorithms.
 Prof. Richter: Painful on delicate cochleas! Did draping ordinary heavy stage curtains eliminate ear strain without ruining natural violin resonance?
 Elena: [[Q23]] Partial success—velvet drapes absorbed shrill upper frequencies nicely yet failed to tame booming bass standing waves shaking lower cello notes muddily around eighty hertz.
 Prof. Richter: Textbook low-frequency modal bulge! How did you tame corner bass booms cheaply without swallowing room space?
 Marcus: [[Q24]] Thin foam wedges barely touched eighty hertz, whereas building triangular corner bass traps packed with dense rockwool slabs trimmed eighty-hertz mud down cleanly by nine decibels while leaving spacious wall faces open.
+Marcus: Even so, peer replication checks exposed subtle ambiguities in how edge cases were classified during wet-weather field runs.
+Prof. Richter: Quite so—reproducibility demands candid documentation of boundary failures alongside headline metrics.
 Prof. Richter: [[Q25]] Brilliant DIY physics! Remember when surveying conservatory students afterwards: separate daily total practice hours from instantaneous room brightness ratings in Questionnaire Section Two.
+Prof. Richter: Pause briefly while we synthesize your methodological critique of measuring Acoustic Fatigue in Student Practice Rooms; next we must adjudicate competing interpretations and dissemination priorities.
+Elena: Understood. Looking ahead on our supervision sheet, we remain divided on how strictly to weight anomalous clusters versus practical policy implications.
+Prof. Richter: Let us dissect those competing interpretations rigorously.
 Elena: [[Q26]] Verified—contrary to our assumption that everyone wanted cushioned silence, classical guitarists adored ultra-dead dry chambers for hearing subtle fingernail buzz, whereas opera singers hated singing inside padded boxes feeling starved of natural vocal glow!
 Prof. Richter: Vital artistic trade-off! Did you also measure ambient ventilator fan noise when studio radiators ran in January?
 Marcus: [[Q27]] Yes—whereas library booths sat near twenty-eight decibels, overhead air ducts hummed at forty-two decibels constantly!
+Marcus: That perspective resolves our earlier impasse neatly—rather than suppressing divergent series, presenting transparent sensitivity bounds strengthens academic credibility.
+Prof. Richter: Precisely. Audiences respect nuance backed by evidence far more than artificial certainty.
 Prof. Richter: [[Q28]] Good thing facilities didn't swap fans blindly, instead throttling duct dampers smoothly before recital exams!
 Elena: [[Q29]] For Friday’s acoustics department colloquium, should we bring live brass decibel readings or play recorded dry-versus-treated trumpet scales?
-Prof. Richter: [[Q30]] Tables bore non-specialists; play back-to-back A-B audio scales directly on studio monitors—judges hear harsh flutter vanish faster in ten seconds than across twenty spreadsheet rows!`,
+Prof. Richter: [[Q30]] Tables bore non-specialists; play back-to-back A-B audio scales directly on studio monitors—judges hear harsh flutter vanish faster in ten seconds than across twenty spreadsheet rows!
+Prof. Richter: A demanding yet remarkably productive supervision on measuring Acoustic Fatigue in Student Practice Rooms. Your willingness to interrogate your own limitations sets this study apart.
+Prof. Richter: Prior to adjourning today's supervision on measuring Acoustic Fatigue in Student Practice Rooms, address one subtle epistemological tension embedded within your comparative synthesis.
+Elena: Precisely—reconciling qualitative practitioner testimony against quantitative instrumentation metrics exposed non-linear divergences that conventional regression summaries systematically obscured.
+Marcus: Rather than flattening those empirical contradictions, foregrounding methodological triangulation demonstrates sophisticated analytical discipline before external doctoral examiners.
+Elena: Thank you for pushing our reasoning harder, Prof. Richter—those tough methodological questions reshaped our strongest conclusions.
+Marcus: We will integrate every provenance note and visual revision before submitting the pre-print manuscript for departmental review.
+Prof. Richter: Carry that analytical precision straight into Tuesday's defense. Well done both of you—we shall reconvene after panel feedback.`,
         questions: [
           {
             id: 'cd_listening_p20_lq21',
@@ -2290,19 +2631,35 @@ Prof. Richter: [[Q30]] Tables bore non-specialists; play back-to-back A-B audio 
         title: 'Section 4: The Architecture of World-Famous Symphony Halls',
         audioScenario:
           'A musicology and architectural acoustics professor lectures on why nineteenth-century shoebox concert halls remain acoustic gold standards.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 447,
         transcript: `[Audio Track 4 - Section 4: Concert Hall Acoustics Lecture]
 Lecturer: Engineers armed with sleek supercomputers build billion-dollar arts palaces routinely, yet performers frequently whisper that historic Vienna or Boston venues sound mysteriously richer—prompting deeper investigation into geometry over modern software.
+Lecturer: Actually, conventional historiography used to depict the Architecture of World-Famous Symphony Halls as an inevitable technological triumph, although rigorous longitudinal audits expose sharp unintended trade-offs and institutional inertia.
+Lecturer: Over the next two analytical phases, track carefully how material constraints, behavioural feedback loops, and economic incentives intersect.
 Lecturer: [[Q31]] Before 1900, physicists barely understood room acoustics; rather than designing radical acoustic domes, builders simply copied classic rectangular palace ballrooms—dubbed "shoebox halls"—like Vienna’s iconic Musikverein opened in 1870.
 Lecturer: [[Q32]] At Harvard around 1895, young physicist Wallace Sabine revolutionized science while fixing an unbearably echoey Fogg lecture theater—not with costly brass baffles, but using ordinary auditorium seat cushions!
+Lecturer: Observe the structural paradox embedded in that transformation: liberating spatial constraints simultaneously destabilized long-standing social norms and maintenance routines.
+Lecturer: Rather than conferring unalloyed efficiency, each innovation redistributed operational burdens toward less visible subsystems.
 Lecturer: [[Q33]] Measuring decaying organ-pipe echoes by stopwatch overnight—before electronic microphones even existed—Sabine unveiled the foundational formula linking room volume directly against surface sound absorption to define reverberation time.
 Lecturer: [[Q34]] Why do narrow Victorian shoebox halls still enchant violinists? Parallel upright side walls bounce musical notes sideways cleanly straight toward human ears just twenty milliseconds behind stage sound!
+Lecturer: Moreover, empirical measurements consistently demonstrate that isolated engineering metrics miss subtle qualitative shifts in human endurance, perception, and institutional trust.
+Lecturer: However, multidisciplinary consensus emerged only after repeated real-world failures forced practitioners to integrate behavioural observation with structural modeling.
 Lecturer: [[Q35]] Those rapid lateral early reflections make listeners feel luxuriously enveloped inside a shimmering acoustic stream—whereas sweeping wide fan-shaped halls, despite superior sightlines, shoot sound away weakly toward rear carpets.
+Lecturer: Pause briefly to consolidate the structural arguments surrounding the Architecture of World-Famous Symphony Halls before we enter the second half of today's lecture.
+Lecturer: Turning now from historical constraints toward modern paradoxes, examine why digital predictions faltered and how evidence-driven governance now calibrates future systems.
 Lecturer: [[Q36]] Notice also the ornate golden statues, plaster columns, and coffered balcony niches lining antique walls: far from serving merely aristocratic vanity, intricate carvings scatter harsh treble waves randomly rather than focusing jagged echoes into single dead seats.
 Lecturer: [[Q37]] Meanwhile, hollow oak orchestra platforms mounted over deep cellar air chambers act essentially like giant cello soundboxes—amplifying warm double-bass vibrations upward smoothly beneath players’ boots.
+Lecturer: Notice how sharply empirical reality diverged from deterministic forecasts; human communities routinely repurpose legacy infrastructures in ways modelers failed to anticipate.
+Lecturer: Consequently, contemporary best practice treats technical automation not as a wholesale substitute for human exchange, but as silent scaffolding supporting higher-order collaboration.
 Lecturer: [[Q38]] Modern seating cushions solve a tricky attendance dilemma: tightly upholstered wool velvet seats absorb precisely as much energy when sitting empty during cold rehearsals as when dressed listeners occupy every chair.
 Lecturer: [[Q39]] Yet soaring urban real estate tempted 1960s developers toward giant three-thousand-seat fan arenas—predictably creating flat clinical auditoriums requiring costly suspended fiberglass clouds to salvage clarity.
-Lecturer: [[Q40]] Today, acclaimed contemporary venues like Hamburg’s Elbphilharmonie reject single-era nostalgia and blend intimate vineyard terraces with ten thousand custom algorithmic carved gypsum wall dimples—uniting digital math with timeless Viennese acoustic warmth.`,
+Lecturer: [[Q40]] Today, acclaimed contemporary venues like Hamburg’s Elbphilharmonie reject single-era nostalgia and blend intimate vineyard terraces with ten thousand custom algorithmic carved gypsum wall dimples—uniting digital math with timeless Viennese acoustic warmth.
+Lecturer: To synthesize today's examination of the Architecture of World-Famous Symphony Halls, sustainable transformation requires harmonizing technical ambition with nuanced behavioural and environmental stewardship.
+Lecturer: Crucially, cross-disciplinary scholarship surrounding the Architecture of World-Famous Symphony Halls demonstrates how complex socio-technical ecosystems resist simplistic deterministic forecasting models.
+Lecturer: Instead of treating infrastructural modernization as a self-contained engineering exercise, perceptive investigators trace feedback interactions linking regulatory incentives, behavioural adaptation, and unintended environmental externalities.
+Lecturer: Mastering this nuanced analytical perspective empowers researchers to diagnose systemic vulnerabilities accurately while formulating durable, empirically grounded institutional reforms.
+Lecturer: Rather than accepting tidy binary narratives, advanced scholarship interrogates hidden externalities alongside headline performance gains.
+Lecturer: Consult the annotated research dossier uploaded to your seminar archive before Friday's colloquium. Thank you for your rigorous engagement.`,
         questions: [
           {
             id: 'cd_listening_p20_lq31',

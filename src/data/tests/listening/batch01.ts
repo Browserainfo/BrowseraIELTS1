@@ -23,23 +23,39 @@ export const LISTENING_BATCH_01: TestItem[] = [
         title: 'Section 1: Main Library Membership Registration',
         audioScenario:
           'A postgraduate student speaks with a senior library assistant to activate a borrowing pass, archive permit, and evening study locker.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 363,
         transcript: `[Audio Track 1 - Section 1: Library Membership Desk]
 Librarian: Good morning, Radcliffe Library Member Services. How can I help you today?
+Student: Thank you very much. I read the brief notice board post about main Library Membership Registration earlier this morning, and I wanted to make sure I followed every step properly before the busy week begins.
+Librarian: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Student: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Student: Hello, I started my postgraduate course this week and need to set up full borrowing access and a study locker.
 Librarian: [[Q1]] Happy to help. Let me pull up your student record first—could you spell your surname for me? It is Aldridge, spelled A-L-D-R-I-D-G-E.
 Librarian: [[Q2]] Got it, thank you. And which street address should we link for postal recall notices? Currently it lists 19 Willowbank Crescent, postcode Oxford.
+Librarian: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Student: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Librarian: [[Q3]] Noted. Now, your standard library membership is covered by tuition, though the optional rare-manuscript reading room pass carries an annual deposit of 28 pounds.
 Student: That sounds reasonable. Can I also book one of the overnight laptop lockers on the ground floor?
 Librarian: [[Q4]] Yes, locker renewals run every semester, and your assigned cabinet number for the autumn term is K-17 near the north staircase.
+Student: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Librarian: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Student: Thank you. Do I need an academic supervisor signature to borrow audiovisual microphones from the media desk?
 Librarian: [[Q5]] No signature is required for standard kits, but you must attend a mandatory ten-minute equipment induction every Tuesday afternoon.
+Student: That all makes sense so far. Let me read back my notes on main Library Membership Registration for a moment to make sure I have not missed a single word or number.
+Librarian: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Student: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Student: [[Q6]] Understood. When is the latest hour I can return short-loan textbooks without paying a fine? Any item returned before 09:45 the following morning avoids overdue charges.
 Student: And how many standard monographs can postgraduate readers keep checked out simultaneously?
 Librarian: [[Q7]] Undergraduates are capped at twelve, whereas postgraduate cardholders may hold up to twenty-four volumes at any one time.
+Student: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Librarian: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Student: [[Q8]] Brilliant. What if a chapter I need is held at a partner college? Our inter-library scanning team delivers digital chapters directly by email within forty-eight hours.
 Librarian: [[Q9]] Also remember the main reading hall goes completely quiet after six o'clock, though group collaboration booths on level three stay bookable until midnight.
-Student: [[Q10]] One last check: how should I activate my physical smartcard once the desk prints it? Just tap it once against the silver self-check kiosk beside the exit turnstile.`,
+Student: [[Q10]] One last check: how should I activate my physical smartcard once the desk prints it? Just tap it once against the silver self-check kiosk beside the exit turnstile.
+Student: Lovely, I have written every single point into my notebook, and the arrangements for main Library Membership Registration look completely clear now.
+Librarian: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Student: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Librarian: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p1_lq1',
@@ -146,19 +162,33 @@ Student: [[Q10]] One last check: how should I activate my physical smartcard onc
         title: 'Section 2: Orientation Tour of the Renovated North Library Wing',
         audioScenario:
           'A head facilities officer briefs new students during a guided walk through the recently refurbished campus study complex.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 304,
         transcript: `[Audio Track 2 - Section 2: North Wing Orientation]
 Officer: Welcome everyone to the reopened North Study Wing, which completed its eighteen-month seismic and acoustic overhaul last month.
+Officer: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Officer: Over the past few years, local teams have worked closely with visitors and residents to make the Renovated North Library Wing clean, welcoming, and simple to follow for newcomers of all ages.
+Officer: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Officer: [[Q11]] As you enter the atrium, notice the timber baffles along the ceiling designed specifically to absorb footstep echoes from the upper walkways.
 Officer: [[Q12]] To your immediate left sits our high-speed print hub, where double-sided colour jobs require a preloaded balance of at least three pounds.
+Officer: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Officer: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Officer: [[Q13]] Walking down the central corridor brings you to the assistive technology suite, fitted with height-adjustable desks and braille tactile displays for registered users.
 Officer: [[Q14]] On the mezzanine floor above us, food and uncovered coffee cups remain prohibited, though sealed stainless flasks containing plain water are permitted.
+Officer: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Officer: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Officer: [[Q15]] Readers working with historical Ordnance Survey plates should head into the glass-walled map annex, where cotton gloves are provided free at the counter.
+Officer: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around the Renovated North Library Wing.
+Officer: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Officer: [[Q16]] For data science students, the visualisation lab hosts dual-monitor workstations preinstalled with ArcGIS and RStudio software packages.
 Officer: [[Q17]] Outside the east patio doors you will find covered bicycle shelters protected by keypad gates, which remain monitored by CCTV throughout the night.
+Officer: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Officer: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Officer: [[Q18]] Every Thursday at eleven, fire wardens test the courtyard alarms for thirty seconds, so you do not need to evacuate unless a continuous siren persists.
 Officer: [[Q19]] If you wish to leave heavy reference books overnight in a reserved carrel, ask the floor monitor for a green ribbon slip valid for forty-eight hours.
-Officer: [[Q20]] Finally, please drop feedback cards into the brass suggestion box beside the water fountain before heading back toward the main quadrangle.`,
+Officer: [[Q20]] Finally, please drop feedback cards into the brass suggestion box beside the water fountain before heading back toward the main quadrangle.
+Officer: That brings us neatly toward the end of our walk through the Renovated North Library Wing today.
+Officer: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Officer: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_p1_lq11',
@@ -265,23 +295,39 @@ Officer: [[Q20]] Finally, please drop feedback cards into the brass suggestion b
         title: 'Section 3: Reviewing Campus Archive Digitization Methodology',
         audioScenario:
           'Two humanities students, Priya and Owen, meet Dr. Chambers to evaluate cataloguing methods for their university library archive project.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 333,
         transcript: `[Audio Track 3 - Section 3: Archive Project Seminar]
 Dr. Chambers: Come in, Priya and Owen. Let us review your progress indexing the 1920s campus architectural blueprints.
+Priya: Thanks for seeing us today. We spent several mornings working together on campus Archive Digitization Methodology, and overall the early data feels much clearer than it did last Monday.
+Owen: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Chambers: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Priya: [[Q21]] We began photographing the rolled linen sheets yesterday, and our biggest headache so far has been curled parchment edges distorting the scale grid.
 Owen: [[Q22]] Instead of pressing heavy books on top, which risks cracking dried ink, we requested acrylic weighting bars from the conservation studio.
+Dr. Chambers: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Owen: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Chambers: Wise decision. Have you standardized your file-naming taxonomy before uploading batches to the repository?
 Priya: [[Q23]] Yes, every master TIFF file carries the building code, survey year, and sheet sequence number separated by underscores.
 Dr. Chambers: What about optical character recognition on handwritten margin annotations?
 Owen: [[Q24]] Automated OCR misread nearly forty percent of cursive notes, so we decided to perform manual transcription alongside peer cross-checking.
+Priya: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Chambers: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Dr. Chambers: [[Q25]] Sensible. When you reach the 1934 heating-plant expansion drawings, pay close attention to pencil revisions added by the borough surveyor.
+Dr. Chambers: Let us pause for a second right here to summarize your progress on campus Archive Digitization Methodology before we move on to the second stage of your review.
+Owen: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Chambers: Perfect, let us dive straight into those planning questions.
 Priya: We already spotted two conflicting boiler diagrams—should we flag both versions in the public metadata catalog or pick the later one?
 Dr. Chambers: [[Q26]] Always preserve both variants cleanly and explain the discrepancy in the editorial provenance note.
 Owen: Regarding storage redundancy, is one cloud mirror enough alongside the local RAID server in the library basement?
 Dr. Chambers: [[Q27]] University policy mandates three geographically separate copies, meaning you must also write an annual LTO magnetic tape archive.
+Priya: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Chambers: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Priya: [[Q28]] Understood. For our undergraduate poster presentation next Friday, Dr. Chambers thinks we should focus on user search latency rather than camera calibration stats.
 Dr. Chambers: [[Q29]] Exactly—your audience cares about how quickly future researchers retrieve plans by keyword rather than lens aperture tables.
-Owen: [[Q30]] Lastly, before submitting the final portfolio, we should ask the campus copyright librarian to sign off on the public thumbnail license.`,
+Owen: [[Q30]] Lastly, before submitting the final portfolio, we should ask the campus copyright librarian to sign off on the public thumbnail license.
+Dr. Chambers: Well done both of you—your work on campus Archive Digitization Methodology is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Priya: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Owen: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Chambers: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_p1_lq21',
@@ -388,19 +434,33 @@ Owen: [[Q30]] Lastly, before submitting the final portfolio, we should ask the c
         title: 'Section 4: The Evolution of Open-Plan Academic Libraries',
         audioScenario:
           'A university architecture lecturer delivers a formal talk explaining how library design evolved from closed-stack vaults to civic learning commons.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 306,
         transcript: `[Audio Track 4 - Section 4: Lecture on Academic Library Architecture]
 Lecturer: Good afternoon. Today we examine how university library architecture has reinvented itself over the past two centuries.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped open-Plan Academic Libraries across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] Until the mid-nineteenth century, major collegiate collections kept volumes chained or locked behind wire grilles, requiring a clerk to fetch each title.
 Lecturer: [[Q32]] That closed model cracked when steel-frame engineering allowed architects to insert self-supporting multi-tier bookstacks deep inside narrow urban footprints.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Another turning point came with electric tungsten lamps, which eliminated the dependence on towering skylights and allowed evening opening during winter semesters.
 Lecturer: [[Q34]] Following the Second World War, soaring undergraduate enrolments forced planners toward modular concrete grids capable of holding heavier bookshelves anywhere on a floorplate.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Yet modular openness brought an unforeseen side effect: wide concrete halls amplified chair scrapes and ventilation hum into fatiguing background glare.
+Lecturer: Let us pause briefly at this halfway mark in our talk on open-Plan Academic Libraries so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] By the 1990s, many planners predicted that desktop internet terminals would render printed reading rooms obsolete within a single generation.
 Lecturer: [[Q37]] Paradoxically, gate counts surged once campuses rebranded silent halls as collaborative learning commons equipped with movable whiteboards and charging rails.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Crucially, behavioural surveys proved students still craved quiet visual companionship—studying alone yet feeling subtly motivated by visible peers nearby.
 Lecturer: [[Q39]] Contemporary renovations therefore zone spaces strictly along an acoustic gradient, placing social cafés near lobbies and sealed contemplative chambers at upper corners.
-Lecturer: [[Q40]] Looking ahead, automated robotic retrieval vaults beneath campuses free prime daylight rooms entirely for human seminar exchange rather than static paper storage.`,
+Lecturer: [[Q40]] Looking ahead, automated robotic retrieval vaults beneath campuses free prime daylight rooms entirely for human seminar exchange rather than static paper storage.
+Lecturer: To bring our lecture on open-Plan Academic Libraries to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p1_lq31',
@@ -521,23 +581,39 @@ Lecturer: [[Q40]] Looking ahead, automated robotic retrieval vaults beneath camp
         title: 'Section 1: Off-Campus Flat Tenancy Inquiry',
         audioScenario:
           'A new master’s student phones a university-accredited letting agency to confirm rent terms, inventory checks, and deposit rules for a shared flat.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 361,
         transcript: `[Audio Track 1 - Section 1: Accommodation Letting Office]
 Agent: Good afternoon, Harborview Student Lettings, Louise speaking. How can I help?
+Tenant: Cheers for taking my call right away. I have a few practical questions about off-Campus Flat Tenancy Inquiry and wanted to confirm the main dates, fees, and local rules with you.
+Agent: Of course, take your time. We like to walk newcomers through each small detail calmly so nothing feels rushed once the term gets going. Have you used our centre services before, or is this your very first visit with us?
+Tenant: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Tenant: Hi Louise, I am flying in next Monday and would like to finalize the tenancy agreement for the two-bedroom flat in Elmwood Court.
 Agent: [[Q1]] Lovely property. Let me pull up your file—could you confirm your first and middle initials plus surname? Yes, it is Jonas M. Lindholm, spelled L-I-N-D-H-O-L-M.
 Agent: [[Q2]] Thank you, Mr. Lindholm. Your lease runs for forty-four weeks starting on the second of September.
+Agent: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Tenant: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Tenant: Could you remind me how much the monthly rent works out to per person once broadband is included?
 Agent: [[Q3]] Fibre internet and cold water are covered, leaving your individual monthly share at 640 pounds.
 Tenant: And how much is the refundable security deposit, and where is it held?
 Agent: [[Q4]] The deposit equals five weeks of rent, protected inside an independent government custodial scheme rather than our company bank account.
+Tenant: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Agent: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Tenant: Great. Is electricity included on the same standing charge?
 Agent: [[Q5]] No, gas and electricity are billed quarterly through an energy supplier, so you must take meter readings on move-in day.
+Tenant: That all makes sense so far. Let me read back my notes on off-Campus Flat Tenancy Inquiry for a moment to make sure I have not missed a single word or number.
+Agent: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Tenant: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Tenant: [[Q6]] Okay. Who should I notify if the kitchen washing machine leaks or a radiator stays cold? All urgent plumbing faults go straight to our round-the-clock maintenance line, extension 308.
 Agent: [[Q7]] When you collect the keys from our High Street branch, remember to bring your passport and a printed copy of your university visa letter.
+Tenant: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Agent: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Tenant: [[Q8]] Will we receive a checklist for pre-existing marks on the carpets or walls? Yes, our clerk emails an illustrated digital inventory within twenty-four hours—you have seven days to add timestamped photos.
 Agent: [[Q9]] One rule worth noting: bicycle frames cannot be chained inside the shared stairwell for fire-escape reasons, so please use the brick shed behind the garden gate.
-Tenant: [[Q10]] Thanks! Before I sign online, what notice period applies if my flatmate leaves at Christmas? Neither tenant can end the fixed joint contract early unless you find an agency-approved replacement student.`,
+Tenant: [[Q10]] Thanks! Before I sign online, what notice period applies if my flatmate leaves at Christmas? Neither tenant can end the fixed joint contract early unless you find an agency-approved replacement student.
+Tenant: Lovely, I have written every single point into my notebook, and the arrangements for off-Campus Flat Tenancy Inquiry look completely clear now.
+Agent: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Tenant: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Agent: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p2_lq1',
@@ -644,19 +720,33 @@ Tenant: [[Q10]] Thanks! Before I sign online, what notice period applies if my f
         title: 'Section 2: Welcome Briefing for Maple Hall Residents',
         audioScenario:
           'A residential hall warden introduces fire safety rules, laundry access, and communal dining policies to arriving first-year students.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 307,
         transcript: `[Audio Track 2 - Section 2: Maple Hall Induction]
 Warden: Welcome to Maple Hall! Over the next few minutes I will cover practical routines that keep three hundred residents comfortable all year.
+Warden: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Warden: Over the past few years, local teams have worked closely with visitors and residents to make welcome Briefing for Maple Hall Residents clean, welcoming, and simple to follow for newcomers of all ages.
+Warden: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Warden: [[Q11]] First, parcel deliveries are signed for at the porter lodge, where an automated text message alerts you as soon as a package enters a locker.
 Warden: [[Q12]] In shared kitchens, please label chilled containers with your room number, because unlabelled dairy or leftovers are cleared out every Sunday evening.
+Warden: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Warden: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Warden: [[Q13]] For safety reasons, private electric heaters and deep-fat fryers are banned from bedrooms because they frequently overload older circuit breakers.
 Warden: [[Q14]] Should you accidentally lock yourself out after midnight, campus security patrols can issue a temporary spare fob after checking student ID—no fine applies on your first lock-out.
+Warden: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Warden: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Warden: [[Q15]] Washing machines in the basement cellar operate solely via our smartphone app rather than loose coins, costing three pounds twenty per wash cycle.
+Warden: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around welcome Briefing for Maple Hall Residents.
+Warden: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Warden: [[Q16]] Overnight visitors may stay up to two nights per fortnight provided you register their name online before five o'clock on the arrival afternoon.
 Warden: [[Q17]] Quiet study hours begin promptly at ten thirty on weeknights, meaning bass speakers and corridor calls must pause across all residential staircases.
+Warden: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Warden: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Warden: [[Q18]] Maintenance requests for flickering bulbs or stiff window latches are logged through the resident portal and usually cleared within forty-eight hours.
 Warden: [[Q19]] If a fire alarm sounds, leave bags behind, close bedroom doors cleanly, and assemble beside the oak statue on the south lawn.
-Warden: [[Q20]] Finally, anyone wishing to join the autumn hall social committee should meet our senior mentor in the games lounge directly after dinner.`,
+Warden: [[Q20]] Finally, anyone wishing to join the autumn hall social committee should meet our senior mentor in the games lounge directly after dinner.
+Warden: That brings us neatly toward the end of our walk through welcome Briefing for Maple Hall Residents today.
+Warden: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Warden: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_p2_lq11',
@@ -757,23 +847,39 @@ Warden: [[Q20]] Finally, anyone wishing to join the autumn hall social committee
         title: 'Section 3: Researching Student Rental Housing Affordability',
         audioScenario:
           'Sociology undergraduates Hannah and Dev consult their faculty advisor on a field study comparing student rents and commuting times.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 328,
         transcript: `[Audio Track 3 - Section 3: Housing Survey Supervision]
 Advisor: Hello Hannah and Dev. How did your pilot survey on private student rents go?
+Hannah: Thanks for seeing us today. We spent several mornings working together on researching Student Rental Housing Affordability, and overall the early data feels much clearer than it did last Monday.
+Dev: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Advisor: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Hannah: [[Q21]] We got eighty completed questionnaires from second-year renters, and the steepest expense jump was not base rent but unexpected winter utility surcharges.
 Dev: [[Q22]] Also, nearly two-thirds of respondents admitted signing leases without reading the guarantor liability clause carefully.
+Advisor: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Dev: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Advisor: Interesting finding. Did you separate purpose-built studio blocks from converted Victorian terrace houses in your regression model?
 Hannah: [[Q23]] Yes, studio blocks averaged shorter walks to campus, yet tenants reported noticeably higher social isolation scores than flatsharers.
 Advisor: How are you verifying commuting times instead of trusting rough guesses from interviewees?
 Dev: [[Q24]] We mapped every postcode using daytime bus timetables combined with verified cycling-lane distances from city planning datasets.
+Hannah: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Advisor: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Advisor: Good rigor. Are there any bias gaps in your sample so far?
 Hannah: [[Q25]] Unfortunately, international postgraduate renters were heavily underrepresented because our flyers went up mainly outside undergraduate dining halls.
+Advisor: Let us pause for a second right here to summarize your progress on researching Student Rental Housing Affordability before we move on to the second stage of your review.
+Dev: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Advisor: Perfect, let us dive straight into those planning questions.
 Advisor: [[Q26]] To balance the cohort before week eight, try distributing bilingual links through the International Student Society newsletter.
 Dev: Next we plan to interview local estate agents—should we send written ethics consent forms before booking audio calls?
 Advisor: [[Q27]] Definitely, and clarify upfront that agency names will be replaced with anonymous alphanumeric labels in your dissertation appendix.
+Hannah: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Advisor: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Hannah: [[Q28]] When comparing dampness complaints across wards, Dev noticed older basement apartments showed twice the mould incidence of top-floor flats.
 Advisor: [[Q29]] Check whether missing extractor fans or single-glazed sash windows explain that gap before concluding it is purely building age.
-Dev: [[Q30]] Right—we will add heating ventilation scores as a control variable in next Monday’s statistical run.`,
+Dev: [[Q30]] Right—we will add heating ventilation scores as a control variable in next Monday’s statistical run.
+Advisor: Well done both of you—your work on researching Student Rental Housing Affordability is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Hannah: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Dev: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Advisor: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_p2_lq21',
@@ -880,19 +986,33 @@ Dev: [[Q30]] Right—we will add heating ventilation scores as a control variabl
         title: 'Section 4: Urban Micro-Apartments and Co-Living Architecture',
         audioScenario:
           'An urban planning professor lectures on demographic pressures driving compact co-living residences across high-density global cities.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 309,
         transcript: `[Audio Track 4 - Section 4: Co-Living Housing Lecture]
 Professor: Over the past decade, housing affordability crises in major university cities have sparked a surge in compact co-living developments.
+Professor: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped urban Micro-Apartments and Co-Living Architecture across changing generations.
+Professor: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Professor: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Professor: [[Q31]] Unlike cramped nineteenth-century boarding houses, contemporary co-living blocks trade smaller private floorplates for generous shared kitchens and laundry lounges.
 Professor: [[Q32]] One catalytic driver has been the sharp rise in single-person urban households, which now comprise over forty percent of residences in northern European capitals.
+Professor: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Professor: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Professor: [[Q33]] Municipal planners initially resisted micro-units below twenty-two square metres, fearing developers might pack tenants into windowless shoeboxes.
 Professor: [[Q34]] To gain zoning approval, architectural teams proved that high ceilings and recessed storage alcoves dramatically improve perceived daylight depth.
+Professor: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Professor: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Professor: [[Q35]] In Tokyo and Seoul, sliding timber partitions allow one twelve-square-metre room to convert rapidly from a study studio into a dining nook.
+Professor: Let us pause briefly at this halfway mark in our talk on urban Micro-Apartments and Co-Living Architecture so you can glance over your notes from the historical section.
+Professor: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Professor: [[Q36]] Acoustically, however, lightweight prefabricated partition walls often fail to block low-frequency impact noise from neighbouring kitchens.
 Professor: [[Q37]] Field evaluations across London schemes revealed that residents socialize far more when mailrooms and coffee bars intersect along ground-floor thoroughfares.
+Professor: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Professor: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Professor: [[Q38]] Conversely, oversized rooftop lounges placed high above residential floors frequently stood empty because tenants preferred effortless casual encounters on their daily routes.
 Professor: [[Q39]] Critics warn that short flexible leases with bundled housekeeping risk pricing out lower-income service workers while attracting primarily transient mobile professionals.
-Professor: [[Q40]] Future municipal codes will therefore likely pair minimum natural ventilation standards with mandatory quotas for long-term affordable family units.`,
+Professor: [[Q40]] Future municipal codes will therefore likely pair minimum natural ventilation standards with mandatory quotas for long-term affordable family units.
+Professor: To bring our lecture on urban Micro-Apartments and Co-Living Architecture to a close today, remember how closely physical design and human behaviour remain linked.
+Professor: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Professor: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p2_lq31',
@@ -1013,21 +1133,37 @@ Professor: [[Q40]] Future municipal codes will therefore likely pair minimum nat
         title: 'Section 1: Registering at the Campus Medical Practice',
         audioScenario:
           'A student calls the campus health clinic receptionist to register as a new patient and schedule an immunization review.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 356,
         transcript: `[Audio Track 1 - Section 1: Campus Clinic Reception]
 Receptionist: Good morning, Bridgeford University Health Center, Samira speaking. How may I assist you?
+Caller: Thanks for fitting me in today. A friend told me your desk handles all the paperwork for registering at the Campus Medical Practice, so I brought my notebook to write everything down cleanly.
+Receptionist: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Caller: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Caller: Hello, I moved into student halls last Friday and need to register with a doctor plus arrange a vaccination check for my nursing placement.
 Receptionist: [[Q1]] Certainly. Could I take your full name and date of birth first? My name is Clara Donovan, born on the nineteenth of April.
 Receptionist: [[Q2]] Thank you, Ms. Donovan. Let me verify your current emergency contact phone number—do you have a UK mobile active yet? Yes, it is 07700 900412.
+Receptionist: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Caller: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Caller: Great. Which clinic doctor handles occupational placement clearances for health-science students?
 Receptionist: [[Q3]] Dr. Malik runs our student placement clinic every Wednesday morning between eight thirty and twelve noon.
 Caller: [[Q4]] Perfect. Should I bring my childhood immunization records from home, or just verbal dates? You must bring certified translated certificates along with official photo identification.
+Caller: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Receptionist: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Caller: [[Q5]] What is the fee for an overseas meningitis booster if my prior certificate is incomplete? Registered full-time students pay a subsidized clinic charge of 35 pounds.
+Caller: That all makes sense so far. Let me read back my notes on registering at the Campus Medical Practice for a moment to make sure I have not missed a single word or number.
+Receptionist: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Caller: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Receptionist: [[Q6]] Let us book your intake appointment—we have an opening next Thursday at 10:15 in Consultation Room Four on the ground corridor.
 Caller: [[Q7]] Is there any fasting blood screen required that morning? No fasting is needed, though you should complete the digital allergy questionnaire before Tuesday midnight.
+Caller: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Receptionist: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Caller: [[Q8]] Also, I carry a regular asthma inhaler—can your pharmacy issue repeat prescriptions automatically? Yes, once Dr. Malik reviews your baseline dosage, refills sync directly with the Boots chemist on campus square.
 Caller: [[Q9]] Good to know. What happens if I develop an acute fever on a Sunday when the university clinic doors are closed? Call the national non-emergency medical helpline on 111 for same-day local out-of-hours triage.
-Receptionist: [[Q10]] One final detail: allow ten extra minutes before your first appointment to register your weight and blood pressure at our automated lobby kiosk.`,
+Receptionist: [[Q10]] One final detail: allow ten extra minutes before your first appointment to register your weight and blood pressure at our automated lobby kiosk.
+Caller: Lovely, I have written every single point into my notebook, and the arrangements for registering at the Campus Medical Practice look completely clear now.
+Receptionist: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Caller: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Receptionist: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p3_lq1',
@@ -1134,19 +1270,33 @@ Receptionist: [[Q10]] One final detail: allow ten extra minutes before your firs
         title: 'Section 2: Campus Wellbeing & Seasonal Flu Campaign',
         audioScenario:
           'A university public health nurse explains the autumn preventive health services, mental wellness workshops, and mobile clinic schedule.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 302,
         transcript: `[Audio Track 2 - Section 2: Student Health Outreach]
 Nurse: Hello everyone, and welcome to this term’s Campus Wellbeing briefing from the Bridgeford Medical Team.
+Nurse: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Nurse: Over the past few years, local teams have worked closely with visitors and residents to make campus Wellbeing & Seasonal Flu Campaign clean, welcoming, and simple to follow for newcomers of all ages.
+Nurse: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Nurse: [[Q11]] Starting next Monday, our pop-up vaccination marquee will operate outside the Student Union pavilion rather than inside the cramped medical annex.
 Nurse: [[Q12]] Walk-in seasonal flu shots are free to every enrolled student carrying an undergraduate or postgraduate badge.
+Nurse: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Nurse: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Nurse: [[Q13]] Beyond vaccinations, our sleep hygiene workshops address irregular study schedules caused by late-night screen exposure and excessive caffeine intake.
 Nurse: [[Q14]] Students experiencing test anxiety can book confidential forty-minute mindfulness coaching sessions without needing a prior GP referral letter.
+Nurse: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Nurse: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Nurse: [[Q15]] Every Tuesday afternoon at two, our registered dietician runs budget cooking demonstrations focusing on iron-rich plant meals inside the central refectory.
+Nurse: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around campus Wellbeing & Seasonal Flu Campaign.
+Nurse: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Nurse: [[Q16]] Notice also that our dental hygiene checkup van visits North Campus on alternate Thursdays—prebooking opens forty-eight hours in advance on the portal.
 Nurse: [[Q17]] If you wear contact lenses, please pick up free sterile saline travel kits from the reception desk before leaving on winter field trips.
+Nurse: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Nurse: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Nurse: [[Q18]] For wheelchair users and students recovering from sports sprains, accessible electric shuttle buggies run between residential halls and clinic doors every twenty minutes.
 Nurse: [[Q19]] Remember that doctor sick notes for missed coursework require an assessment on the same day symptoms begin rather than retrospective requests weeks later.
-Nurse: [[Q20]] Before you leave today, feel free to grab a pocket card listing our anonymous twenty-four-hour crisis helpline and peer support hours.`,
+Nurse: [[Q20]] Before you leave today, feel free to grab a pocket card listing our anonymous twenty-four-hour crisis helpline and peer support hours.
+Nurse: That brings us neatly toward the end of our walk through campus Wellbeing & Seasonal Flu Campaign today.
+Nurse: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Nurse: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_p3_lq11',
@@ -1247,21 +1397,34 @@ Nurse: [[Q20]] Before you leave today, feel free to grab a pocket card listing o
         title: 'Section 3: Designing a Telehealth Triage Trial',
         audioScenario:
           'Public health postgraduates Liam and Mei discuss data collection and patient triage accuracy with Dr. Brooks.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 273,
         transcript: `[Audio Track 3 - Section 3: Telehealth Research Seminar]
 Dr. Brooks: Welcome back, Liam and Mei. Let us look closely at your pilot audit of student video consultations.
+Mei: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Brooks: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Liam: [[Q21]] Over six weeks, video appointments resolved seventy-two percent of routine dermatology and cold queries without requiring an in-person visit.
 Mei: [[Q22]] However, diagnostic clarity dropped sharply whenever callers logged in from dim dorm rooms using low-resolution webcams.
+Dr. Brooks: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Mei: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Brooks: Fascinating limitation. Did patient satisfaction differ significantly between undergraduate and doctoral users?
 Liam: [[Q23]] Actually, waiting-time reduction pleased both groups equally, though first-year students valued late-afternoon slots far more than morning calls.
 Dr. Brooks: How are you verifying whether online advice led to unintended repeat clinic visits within seven days?
 Mei: [[Q24]] We linked anonymized appointment IDs to emergency drop-in logs so we can track rebound consultations accurately.
+Liam: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Brooks: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Dr. Brooks: [[Q25]] Remember that ethical approval strictly forbids storing recorded consultation video clips beyond twenty-four hours after diagnostic coding.
+Mei: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Brooks: Perfect, let us dive straight into those planning questions.
 Liam: [[Q26]] Understood—our script automatically purges video streams overnight, leaving only text triage summaries on encrypted servers.
 Mei: [[Q27]] Another surprise was language friction: non-native speakers found describing subtle pain symptoms far harder without physical clinician gestures.
+Liam: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Brooks: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Dr. Brooks: [[Q28]] Have you tested adding visual symptom slider cards on screen before the call connects? Not yet, though Mei proposed piloting illustrated pain scales next month.
 Liam: [[Q29]] Regarding broadband stability, five rural off-campus students switched to standard voice audio midway through their skin checkups.
-Dr. Brooks: [[Q30]] Document those bandwidth fallbacks carefully in your limitations table, then submit your interim statistical abstract before next Friday’s symposium deadline.`,
+Dr. Brooks: [[Q30]] Document those bandwidth fallbacks carefully in your limitations table, then submit your interim statistical abstract before next Friday’s symposium deadline.
+Liam: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Mei: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Brooks: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_p3_lq21',
@@ -1362,19 +1525,33 @@ Dr. Brooks: [[Q30]] Document those bandwidth fallbacks carefully in your limitat
         title: 'Section 4: Preventive Screening & University Epidemiology',
         audioScenario:
           'A medical historian and epidemiologist explains how student health clinics pioneered early mass preventive screening across twentieth-century campuses.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 312,
         transcript: `[Audio Track 4 - Section 4: Campus Public Health History]
 Lecturer: Universities have long served as unique laboratories for preventive medicine, uniting dense young populations under coordinated clinical oversight.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped preventive Screening & University Epidemiology across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] Before 1910, campus infirmaries existed mostly as isolation cottages designed to nurse acute measles or scarlet fever outbreaks rather than prevent illness.
 Lecturer: [[Q32]] A decisive shift occurred when American land-grant colleges introduced compulsory freshman posture and lung examinations during registration week.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] By the 1930s, portable miniature chest X-ray vans parked outside dining commons helped physicians detect early tuberculosis before students entered crowded dormitories.
 Lecturer: [[Q34]] Crucially, clinic directors began archiving anonymous anthropometric ledgers—recording height, lung capacity, and resting pulse across tens of thousands of entrants.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Decades later, cardiac epidemiologists realized those forgotten paper cohorts offered gold-standard longitudinal baselines tracking lifelong cardiovascular risk.
+Lecturer: Let us pause briefly at this halfway mark in our talk on preventive Screening & University Epidemiology so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Mental health entered formal campus medicine far more gradually, emerging in the 1950s primarily to diagnose acute exam exhaustion rather than chronic anxiety.
 Lecturer: [[Q37]] Meanwhile, student clinics played an unsung role in vaccine field trials, verifying antibody duration through voluntary autumn blood donations.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Modern digital health portals extend this tradition, though researchers must carefully guard against sampling bias since anxious students utilize booking apps more frequently.
 Lecturer: [[Q39]] Equally pressing is interoperability: student health databases rarely synchronize smoothly with regional hospital emergency records after graduation.
-Lecturer: [[Q40]] Today, preventative university centers focus heavily on lifestyle resilience, linking ergonomic study posture assessments with early metabolic screening.`,
+Lecturer: [[Q40]] Today, preventative university centers focus heavily on lifestyle resilience, linking ergonomic study posture assessments with early metabolic screening.
+Lecturer: To bring our lecture on preventive Screening & University Epidemiology to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p3_lq31',
@@ -1495,21 +1672,36 @@ Lecturer: [[Q40]] Today, preventative university centers focus heavily on lifest
         title: 'Section 1: Opening a Student Bank Account',
         audioScenario:
           'An incoming international student visits the university branch of Mercia Bank to open a current account and request an introductory letter.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 331,
         transcript: `[Audio Track 1 - Section 1: Campus Bank Branch]
 Advisor: Good morning, Mercia Bank University Branch, David speaking. Sit down please.
+Student: Thank you very much. I read the brief notice board post about opening a Student Bank Account earlier this morning, and I wanted to make sure I followed every step properly before the busy week begins.
+Student: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Student: Thank you. I arrived from Jakarta two days ago and would like to open a student current account before tuition installments come due.
 Advisor: [[Q1]] Glad to assist. Let me verify your full surname from your passport—is it Santoso, spelled S-A-N-T-O-S-O? Yes, that is right.
 Advisor: [[Q2]] Great. Beside your passport, we need an official university enrollment verification letter showing your residential term address.
+Advisor: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Student: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Student: I downloaded the PDF certificate from my student portal this morning—will a digital copy work?
 Advisor: [[Q3]] Our compliance desk requires a stamped paper printout signed by the Registry Desk in Senate House.
 Student: [[Q4]] Understood, I will collect the stamped sheet this afternoon. Are there monthly maintenance fees on the International Student account? Zero monthly fees, though international wire transfers carry a flat inbound handling fee of six pounds.
+Student: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Advisor: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Advisor: [[Q5]] Once approved, your contactless debit card arrives by recorded courier within four working days, while your security PIN follows in a separate envelope.
+Student: That all makes sense so far. Let me read back my notes on opening a Student Bank Account for a moment to make sure I have not missed a single word or number.
+Advisor: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Student: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Student: [[Q6]] Can I activate mobile banking alerts immediately to monitor exchange rates and card spending? Yes, download our blue Mercia Mobile app and switch on instant transaction notifications.
 Student: [[Q7]] What daily cash withdrawal cap applies to newly opened student accounts? Automated cash machines dispense up to three hundred pounds per day.
+Student: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Advisor: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Advisor: [[Q8]] Also, we do not offer interest-free overdraft facilities on entry-level international accounts during your first academic term.
 Student: [[Q9]] Fair enough. If my overseas card gets swallowed or lost over the weekend, is there a direct helpline? Call our twenty-four-hour fraud desk, whose number is printed on the back of your welcome folder.
-Advisor: [[Q10]] Let us book your document verification slot for tomorrow afternoon at 14:30 right here at Counter Three.`,
+Advisor: [[Q10]] Let us book your document verification slot for tomorrow afternoon at 14:30 right here at Counter Three.
+Student: Lovely, I have written every single point into my notebook, and the arrangements for opening a Student Bank Account look completely clear now.
+Advisor: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Student: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Advisor: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p4_lq1',
@@ -1616,19 +1808,32 @@ Advisor: [[Q10]] Let us book your document verification slot for tomorrow aftern
         title: 'Section 2: International Welcome Week Briefing',
         audioScenario:
           'An international student coordinator outlines arrival paperwork, police/immigration checks, mobile SIM activation, and weekend city tours.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 292,
         transcript: `[Audio Track 2 - Section 2: International Welcome Auditorium]
 Coordinator: A very warm welcome to all 650 new arrivals joining us from sixty-two countries this September!
+Coordinator: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Coordinator: Over the past few years, local teams have worked closely with visitors and residents to make international Welcome Week Briefing clean, welcoming, and simple to follow for newcomers of all ages.
+Coordinator: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Coordinator: [[Q11]] Before attending academic department welcomes, please scan your biometric residence permit at the Sports Hall check-in desks before Friday at four.
 Coordinator: [[Q12]] If you brought cash to settle initial accommodation deposits, do not carry large sums across town—our campus cashiers accept debit transfers in Hall Two.
+Coordinator: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Coordinator: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Coordinator: [[Q13]] Next door in Booth Five, volunteers are handing out free pre-activated SIM cards loaded with ten gigabytes of starter data for your first month.
 Coordinator: [[Q14]] Several students asked about part-time work restrictions: full-time degree visas normally allow up to twenty hours weekly during taught semester weeks.
+Coordinator: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Coordinator: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Coordinator: [[Q15]] To open utility or mobile contracts smoothly, remember to obtain a stamped proof-of-address certificate from our online student document hub.
+Coordinator: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around international Welcome Week Briefing.
+Coordinator: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Coordinator: [[Q16]] For weekend settling-in support, our Saturday supermarket shuttle coach departs from the Fountain Square bus bay every forty-five minutes.
 Coordinator: [[Q17]] On Sunday morning, student ambassadors will lead walking heritage tours ending with a complimentary afternoon tea inside the Conservatory Garden.
+Coordinator: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Coordinator: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Coordinator: [[Q18]] Be alert against telephone scams: legitimate customs or tax officials will never demand instant wire payments or cryptocurrency vouchers over the phone.
 Coordinator: [[Q19]] Need winter coats or kitchen kettles cheaply? Visit Tuesday’s sustainable reuse market, where graduating alumni donated gently used appliances at low prices.
-Coordinator: [[Q20]] Finally, download the official SafeCampus map app so emergency blue-light patrol phones and night bus stops show directly on your screen.`,
+Coordinator: [[Q20]] Finally, download the official SafeCampus map app so emergency blue-light patrol phones and night bus stops show directly on your screen.
+Coordinator: That brings us neatly toward the end of our walk through international Welcome Week Briefing today.
+Coordinator: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_p4_lq11',
@@ -1735,21 +1940,37 @@ Coordinator: [[Q20]] Finally, download the official SafeCampus map app so emerge
         title: 'Section 3: Analyzing Cross-Border Remittance Fees',
         audioScenario:
           'Finance students Nadia and Ben consult Dr. Verma about their research paper comparing international student tuition remittance fees.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 319,
         transcript: `[Audio Track 3 - Section 3: Finance Research Tutorial]
 Dr. Verma: Good morning Nadia and Ben. Walk me through your findings on cross-border tuition payment costs.
+Nadia: Thanks for seeing us today. We spent several mornings working together on analyzing Cross-Border Remittance Fees, and overall the early data feels much clearer than it did last Monday.
+Ben: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Verma: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Nadia: [[Q21]] Our sample of ninety international undergraduates showed that hidden exchange-rate markups cost students nearly three times more than advertised transfer fees.
 Ben: [[Q22]] Traditional correspondent bank wires averaged four percent total cost, whereas specialized fintech platforms kept spreads closer to zero point six percent.
+Dr. Verma: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Ben: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Verma: Surprising difference. Why did nearly half your respondents still rely on high-street bank wires despite higher costs?
 Nadia: [[Q23]] Trust and unfamiliarity played a role, yet the main barrier was university finance portals rejecting third-party payer names on digital receipts.
 Dr. Verma: Good catch! Did delivery delays differ notably across world regions?
 Ben: [[Q24]] Wires routed from South America cleared in up to six business days because intermediate clearing banks held funds for manual compliance audits.
+Nadia: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Verma: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Dr. Verma: [[Q25]] When presenting fee savings in Chapter Four, normalize every remittance against exact mid-market interbank rates timestamped at dispatch.
+Dr. Verma: Let us pause for a second right here to summarize your progress on analyzing Cross-Border Remittance Fees before we move on to the second stage of your review.
+Ben: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Verma: Perfect, let us dive straight into those planning questions.
 Nadia: [[Q26]] We pulled historical hourly rate tables from the central bank repository so our calculations avoid cherry-picking favorable currency dips.
 Ben: [[Q27]] Next week we want to interview university bursary managers about accepting multi-currency virtual card settlements directly.
+Nadia: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Verma: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Dr. Verma: [[Q28]] Ask specifically whether automated reconciliation software can match cryptic twelve-digit payment references without manual ledger sorting.
 Nadia: [[Q29]] Also, Dr. Verma suggested trimming our literature review section on cryptocurrency stablecoins because no surveyed UK university accepted them for tuition.
-Dr. Verma: [[Q30]] Keep one brief explanatory paragraph on stablecoin settlement limits, then devote the spare word count to bank fee transparency regulations.`,
+Dr. Verma: [[Q30]] Keep one brief explanatory paragraph on stablecoin settlement limits, then devote the spare word count to bank fee transparency regulations.
+Dr. Verma: Well done both of you—your work on analyzing Cross-Border Remittance Fees is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Nadia: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Ben: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Verma: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_p4_lq21',
@@ -1856,19 +2077,33 @@ Dr. Verma: [[Q30]] Keep one brief explanatory paragraph on stablecoin settlement
         title: 'Section 4: The History of Student Scholarships and Trust Banking',
         audioScenario:
           'An economics professor lectures on how medieval student chests and modern scholarship endowments evolved to finance cross-border education.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 318,
         transcript: `[Audio Track 4 - Section 4: Economic History of Higher Education]
 Lecturer: International scholarly mobility is far older than modern jet aviation, and financing travelers safely across kingdoms demanded early banking ingenuity.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped the History of Student Scholarships and Trust Banking across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] In medieval Paris and Oxford, travelling scholars confronted robbery along highways, prompting guilds to accept sealed letters of credit issued by hometown merchants.
 Lecturer: [[Q32]] Locally, needy scholars relied on campus loan chests—ironbound strongboxes where books or silver goblets were pledged as temporary collateral without interest.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Because church usury bans barred direct interest profits, trustees recovered administrative costs solely through overdue penalties on unclaimed pledges.
 Lecturer: [[Q34]] During the Renaissance, mercantile cities launched formal civic stipends, obliging recipients to return home and teach grammar or law for five years.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] A monumental leap arrived in the twentieth century when national agencies created portable travel grants backed by bilateral diplomatic treaties.
+Lecturer: Let us pause briefly at this halfway mark in our talk on the History of Student Scholarships and Trust Banking so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Yet cross-border currency controls of the 1960s meant foreign scholars often struggled to convert stipends until central banks issued specialized educational allowances.
 Lecturer: [[Q37]] Modern digital payment clearing networks eliminate physical travelers cheques, yet sudden currency devaluations still erode fixed foreign scholarships overnight.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] To shelter students from exchange-rate shocks, progressive foundation boards now denominate living allowances in local host-city price indexes rather than home currency.
 Lecturer: [[Q39]] Simultaneously, automated anti-money-laundering algorithms sometimes flag legitimate family tuition remittances simply because seasonal tuition spikes mirror irregular commercial flows.
-Lecturer: [[Q40]] Ultimately, seamless international campus integration depends just as heavily on transparent financial plumbing as on visa reciprocity and academic credit recognition.`,
+Lecturer: [[Q40]] Ultimately, seamless international campus integration depends just as heavily on transparent financial plumbing as on visa reciprocity and academic credit recognition.
+Lecturer: To bring our lecture on the History of Student Scholarships and Trust Banking to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p4_lq31',
@@ -1989,22 +2224,38 @@ Lecturer: [[Q40]] Ultimately, seamless international campus integration depends 
         title: 'Section 1: Commuter Smartcard & Railcard Application',
         audioScenario:
           'A student living off campus calls the regional transit helpline to compare season bus passes and student rail discounts.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 355,
         transcript: `[Audio Track 1 - Section 1: Metro Transit Customer Line]
 Agent: Good morning, Severn Valley Transit Enquiries, Marcus speaking. How can I help?
+Passenger: Cheers for taking my call right away. I have a few practical questions about commuter Smartcard & Railcard Application and wanted to confirm the main dates, fees, and local rules with you.
+Agent: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Passenger: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Passenger: Hi Marcus, I just moved out to Clifton Ridge and want to set up a discounted bus and rail travel pass for my college commute.
 Agent: [[Q1]] Gladly. First, which residential fare zone covers Clifton Ridge? Let me check—yes, it sits just inside Fare Zone Three.
 Passenger: Okay. Could I buy the combined Student Hopper smartcard online or at the station kiosk?
 Agent: [[Q2]] Your first plastic card must be issued in person at Central Bus Terminal Booth B so our staff can verify your student identity card.
+Agent: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Passenger: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Passenger: [[Q3]] What is the current semester pass price covering all buses and trams across Zones One through Three? The sixteen-week term pass costs 195 pounds.
 Passenger: And does that card include regional commuter rail journeys to the science park station?
 Agent: [[Q4]] No, trains are ticketed separately, though purchasing an annual Student Railcard reduces peak and off-peak train fares by thirty percent.
+Passenger: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Agent: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Passenger: [[Q5]] Got it. Is there an administrative fee for uploading a photograph onto the Railcard portal? A one-time digital Railcard costs 24 pounds for twelve months.
+Passenger: That all makes sense so far. Let me read back my notes on commuter Smartcard & Railcard Application for a moment to make sure I have not missed a single word or number.
+Agent: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Passenger: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Passenger: [[Q6]] Wait—does the thirty-percent discount apply on early-morning weekday commuter services before nine o'clock? Yes, provided the minimum single fare exceeds twelve pounds.
 Passenger: [[Q7]] Where do I register my smartcard serial number in case I drop it on a train? Register inside our MetroGo app so we can freeze a lost balance immediately and issue a replacement.
+Passenger: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Agent: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Agent: [[Q8]] When tapping in at suburban railway platforms without ticket barriers, always tap the yellow reader post before boarding or inspectors issue an automatic penalty fare.
 Passenger: [[Q9]] One more question: how late does the night express bus N4 run back toward Clifton Ridge on Fridays? Friday and Saturday departures run hourly until 02:30 from Platform Nine.
-Agent: [[Q10]] Lastly, remember that term passes stay inactive during the four-week Christmas recess unless you top up pay-as-you-go credit separately.`,
+Agent: [[Q10]] Lastly, remember that term passes stay inactive during the four-week Christmas recess unless you top up pay-as-you-go credit separately.
+Passenger: Lovely, I have written every single point into my notebook, and the arrangements for commuter Smartcard & Railcard Application look completely clear now.
+Agent: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Passenger: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Agent: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p5_lq1',
@@ -2111,19 +2362,32 @@ Agent: [[Q10]] Lastly, remember that term passes stay inactive during the four-w
         title: 'Section 2: Upgrades to the Regional Electric Rail Corridor',
         audioScenario:
           'A regional transport spokesperson briefs community passengers on new electric train timetables, bike carriage rules, and station accessibility upgrades.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 292,
         transcript: `[Audio Track 2 - Section 2: Rail Corridor Public Briefing]
 Spokesperson: Thank you for attending today’s preview of next month’s electric commuter service along the Severn Valley rail branch.
+Spokesperson: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Spokesperson: Over the past few years, local teams have worked closely with visitors and residents to make upgrades to the Regional Electric Rail Corridor clean, welcoming, and simple to follow for newcomers of all ages.
+Spokesperson: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Spokesperson: [[Q11]] Replacing diesel units with quiet battery-hybrid trains cuts journey times between Riverside Junction and the university terminus by eleven minutes.
 Spokesperson: [[Q12]] Accessibility has guided every station rebuild: tactile brass paving strips and step-free platform ramps now run continuously from car parks to carriage doors.
+Spokesperson: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Spokesperson: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Spokesperson: [[Q13]] Passengers bringing full-sized bicycles aboard weekday morning trains must book a free hook inside Coach Three via our website before travel.
 Spokesperson: [[Q14]] Folding commuter scooters and compact Brompton bicycles remain welcome at all hours without reservations provided they fold beneath luggage racks.
+Spokesperson: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Spokesperson: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Spokesperson: [[Q15]] Inside stations, old paper departure posters are making way for solar-powered e-ink display boards showing live carriage crowding estimates.
+Spokesperson: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around upgrades to the Regional Electric Rail Corridor.
+Spokesperson: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Spokesperson: [[Q16]] Commuters transferring straight from regional rail onto campus electric buses benefit from through-ticketing, shaving fifteen percent off split single fares.
 Spokesperson: [[Q17]] Beware during the opening fortnight of works: Sunday engineering maintenance means rail-replacement coaches will cover stops west of Meadowbrook until November ninth.
+Spokesperson: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Spokesperson: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Spokesperson: [[Q18]] Cyclists riding to rural stations will find forty new heated drying lockers installed beside each covered bike compound.
 Spokesperson: [[Q19]] If severe winter storms cancel any scheduled peak service for over thirty minutes, smartcard holders automatically receive delay-repay credit straight to their wallet within two days.
-Spokesperson: [[Q20]] Maps showing exact station bus-bay transfers are available on the green leaflet table beside the auditorium exit.`,
+Spokesperson: [[Q20]] Maps showing exact station bus-bay transfers are available on the green leaflet table beside the auditorium exit.
+Spokesperson: That brings us neatly toward the end of our walk through upgrades to the Regional Electric Rail Corridor today.
+Spokesperson: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.`,
         questions: [
           {
             id: 'cd_listening_p5_lq11',
@@ -2224,20 +2488,36 @@ Spokesperson: [[Q20]] Maps showing exact station bus-bay transfers are available
         title: 'Section 3: Evaluating Rural Bus Subsidy Policy',
         audioScenario:
           'Geography students Tarek and Chloe meet Dr. Evans to analyze passenger elasticity following a regional youth bus fare cap.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 309,
         transcript: `[Audio Track 3 - Section 3: Transport Economics Supervision]
 Dr. Evans: Hello Tarek and Chloe. Have your municipal fare-cap statistics yielded clear behavioral patterns yet?
+Tarek: Thanks for seeing us today. We spent several mornings working together on evaluating Rural Bus Subsidy Policy, and overall the early data feels much clearer than it did last Monday.
+Chloe: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Evans: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Tarek: [[Q21]] Yes—cutting single village bus fares to two pounds lifted off-peak youth ridership by thirty-eight percent over six months.
 Chloe: [[Q22]] Yet commuter morning peak usage scarcely shifted, showing that infrequent timetables matter far more than ticket cost for nine-to-five workers.
+Dr. Evans: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Chloe: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Evans: Crucial distinction between price elasticity and service frequency! Which rural demographic expanded fastest?
 Tarek: [[Q23]] Part-time hospital cleaners and college apprentices living outside the ring road gained the most weekly savings.
 Dr. Evans: [[Q24]] How did you control for rising petrol prices that occurred simultaneously during spring? We added regional diesel pump indices as a multivariate control variable in our regression.
+Tarek: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Evans: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Chloe: [[Q25]] One surprise from our roadside interviews was driver frustration: paper voucher scanning slowed boarding dwell times by twenty seconds per stop.
+Dr. Evans: Let us pause for a second right here to summarize your progress on evaluating Rural Bus Subsidy Policy before we move on to the second stage of your review.
+Chloe: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Evans: Perfect, let us dive straight into those planning questions.
 Dr. Evans: [[Q26]] Did bus operators adjust timetable slack to compensate? Only two rural routes padded running times—most fell steadily behind schedule during market days.
 Tarek: [[Q27]] Looking at subsidy sustainability, county council audits warn that emergency central grants expire next April unless local parking levies fill the gap.
+Tarek: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Evans: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Chloe: [[Q28]] Should we include a fiscal projection chart comparing congestion-charge revenue against raised parking fees in Section Five?
 Dr. Evans: [[Q29]] Yes, keep the comparison tightly focused on medium market towns like Stroud rather than borrowing London congestion statistics that distort local scale.
-Tarek: [[Q30]] Got it—we will pull final county treasury tables tomorrow morning and circulate our revised draft on Wednesday.`,
+Tarek: [[Q30]] Got it—we will pull final county treasury tables tomorrow morning and circulate our revised draft on Wednesday.
+Dr. Evans: Well done both of you—your work on evaluating Rural Bus Subsidy Policy is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Tarek: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Chloe: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Evans: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_p5_lq21',
@@ -2344,19 +2624,33 @@ Tarek: [[Q30]] Got it—we will pull final county treasury tables tomorrow morni
         title: 'Section 4: Integrated Fare Systems & Mobility-as-a-Service',
         audioScenario:
           'An urban transport researcher lectures on the technical and political barriers to unified transit smartcards across metropolitan networks.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 309,
         transcript: `[Audio Track 4 - Section 4: Urban Transit Integration Lecture]
 Lecturer: Every bustling metropolis dreams of effortless seamless travel—tapping one payment token seamlessly from tram to ferry to suburban rail.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped integrated Fare Systems & Mobility-as-a-Service across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] For nearly a century, fragmented municipal franchises forced commuters to queue separately for cardboard tram booklets, railway season passes, and bus tokens.
 Lecturer: [[Q32]] Hamburg broke that deadlock in 1965 by pioneering the world’s first integrated metropolitan transport union, pooling ticket revenue across rival operators.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] The technical backbone shifted dramatically in 1997 when Hong Kong rolled out Octopus, replacing brittle magnetic paper stripes with contactless radio-frequency chips.
 Lecturer: [[Q34]] Contactless cards accelerated station turnstile throughput past forty passengers per minute, relieving bottlenecks at rush-hour escalators.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Today, open-loop banking protocols let riders tap everyday bank cards directly, sparing city transit authorities millions in proprietary plastic printing costs.
+Lecturer: Let us pause briefly at this halfway mark in our talk on integrated Fare Systems & Mobility-as-a-Service so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Beyond infrastructure, fare capping guarantees fairness: casual travelers automatically stop paying once their daily trips match a full day-pass rate.
 Lecturer: [[Q37]] Yet true cross-modal Mobility-as-a-Service—bundling e-scooters, municipal bike hire, and trains into one monthly subscription—has stumbled surprisingly often in practice.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Private micromobility startups frequently guard live scooter availability data fiercely, fearing shared platforms will strip away brand loyalty.
 Lecturer: [[Q39]] Equally troubling is equity: moving wholly cashless locks out unbanked residents, senior citizens without smartphones, and occasional rural visitors.
-Lecturer: [[Q40]] Successful metropolitan transit agencies therefore pair smartphone wallets with affordable anonymous preloaded plastic cards stocked at neighborhood corner shops.`,
+Lecturer: [[Q40]] Successful metropolitan transit agencies therefore pair smartphone wallets with affordable anonymous preloaded plastic cards stocked at neighborhood corner shops.
+Lecturer: To bring our lecture on integrated Fare Systems & Mobility-as-a-Service to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_p5_lq31',

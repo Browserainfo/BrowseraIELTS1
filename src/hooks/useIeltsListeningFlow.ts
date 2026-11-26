@@ -7,7 +7,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ListeningSection } from '../types';
 import {
   LISTENING_FINAL_REVIEW_SECONDS,
+  LISTENING_SECTION_CHECK_SECONDS,
   LISTENING_SECTION_PREP_SECONDS,
+  NARRATOR_SPEECH_RATE,
   ListeningExamStage,
   buildSectionIntroNarration,
   buildSectionOutroNarration,
@@ -35,6 +37,7 @@ export interface IeltsListeningFlowState {
   flowSectionIndex: number;
   isSequencePaused: boolean;
   prepSecondsRemaining: number;
+  checkSecondsRemaining: number;
   finalReviewSecondsRemaining: number;
   narratorMessage: string | null;
   narratorSpeaking: boolean;
@@ -62,6 +65,7 @@ export function useIeltsListeningFlow({
   const [flowSectionIndex, setFlowSectionIndex] = useState<number>(0);
   const [isSequencePaused, setIsSequencePaused] = useState<boolean>(false);
   const [prepSecondsRemaining, setPrepSecondsRemaining] = useState<number>(LISTENING_SECTION_PREP_SECONDS);
+  const [checkSecondsRemaining, setCheckSecondsRemaining] = useState<number>(LISTENING_SECTION_CHECK_SECONDS);
   const [finalReviewSecondsRemaining, setFinalReviewSecondsRemaining] = useState<number>(LISTENING_FINAL_REVIEW_SECONDS);
   const [narratorMessage, setNarratorMessage] = useState<string | null>(null);
   const [narratorSpeaking, setNarratorSpeaking] = useState<boolean>(false);
@@ -70,6 +74,7 @@ export function useIeltsListeningFlow({
   const flowSectionIndexRef = useRef<number>(0);
   const isSequencePausedRef = useRef<boolean>(false);
   const prepSecondsRemainingRef = useRef<number>(LISTENING_SECTION_PREP_SECONDS);
+  const checkSecondsRemainingRef = useRef<number>(LISTENING_SECTION_CHECK_SECONDS);
   const isActiveRef = useRef<boolean>(isActive);
   isActiveRef.current = isActive;
 
@@ -99,6 +104,7 @@ export function useIeltsListeningFlow({
   const pendingLinesRef = useRef<string[]>([]);
   const pendingDoneCallbackRef = useRef<(() => void) | null>(null);
   const prepExpiredHandledTokenRef = useRef<number>(-1);
+  const checkExpiredHandledTokenRef = useRef<number>(-1);
   const finalReviewSubmittedRef = useRef<boolean>(false);
 
   const updateStage = useCallback((next: ListeningExamStage) => {
@@ -115,6 +121,12 @@ export function useIeltsListeningFlow({
     const safe = Math.max(0, Math.floor(nextSec));
     prepSecondsRemainingRef.current = safe;
     setPrepSecondsRemaining(safe);
+  }, []);
+
+  const updateCheckSeconds = useCallback((nextSec: number) => {
+    const safe = Math.max(0, Math.floor(nextSec));
+    checkSecondsRemainingRef.current = safe;
+    setCheckSecondsRemaining(safe);
   }, []);
 
   const clearNarratorTimers = useCallback(() => {
@@ -235,7 +247,7 @@ export function useIeltsListeningFlow({
         } else {
           utterance.lang = 'en-GB';
         }
-        utterance.rate = 0.94;
+        utterance.rate = NARRATOR_SPEECH_RATE;
         utterance.pitch = isConfirmedFemale ? 1.04 : 1.12;
         utterance.volume = 1.0;
 
@@ -255,7 +267,7 @@ export function useIeltsListeningFlow({
           nextStepTimerRef.current = setTimeout(() => {
             if (token !== sequenceTokenRef.current || isSequencePausedRef.current) return;
             speakAt(idx + 1, 0);
-          }, 160);
+          }, 220);
         };
 
         utterance.onend = finishLine;
@@ -404,6 +416,23 @@ export function useIeltsListeningFlow({
     [beginSectionAudio, speakNarratorLines, updateStage]
   );
 
+  const enterCheckingAnswers = useCallback(
+    (completedSectionIndex: number, token: number) => {
+      if (token !== sequenceTokenRef.current || isSequencePausedRef.current) return;
+      const finishedSecNum = completedSectionIndex + 1;
+      const { start, end } = getListeningQuestionRange(completedSectionIndex);
+      const nextSecNum = finishedSecNum + 1;
+      checkExpiredHandledTokenRef.current = -1;
+      updateCheckSeconds(LISTENING_SECTION_CHECK_SECONDS);
+      updateStage('checking_answers');
+      setNarratorSpeaking(false);
+      setNarratorMessage(
+        `Checking time: Review your answers for Section ${finishedSecNum} (Questions ${start}–${end}). Section ${nextSecNum} begins automatically at 00:00.`
+      );
+    },
+    [updateCheckSeconds, updateStage]
+  );
+
   const notifySectionAudioCompleted = useCallback(
     (completedSectionIndex: number) => {
       const totalSections = Math.max(1, sectionsRef.current.length || 4);
@@ -420,18 +449,12 @@ export function useIeltsListeningFlow({
         const nextRange = getListeningQuestionRange(nextIdx);
         updateStage('outro_transition');
         setNarratorMessage(
-          `Section ${finishedSecNum} complete (Questions ${start}–${end}). Transitioning to Section ${nextIdx + 1} (Questions ${nextRange.start}–${nextRange.end})...`
+          `Section ${finishedSecNum} complete (Questions ${start}–${end}). Answer checking pause before Section ${nextIdx + 1} (Questions ${nextRange.start}–${nextRange.end})...`
         );
 
         const outroLines = buildSectionOutroNarration(finishedSecNum, totalSections);
         speakNarratorLines(outroLines, token, () => {
-          if (token !== sequenceTokenRef.current || isSequencePausedRef.current) return;
-          updateFlowSectionIndex(nextIdx);
-          onSyncSectionViewRef.current(nextIdx);
-          sectionSwitchDelayTimerRef.current = setTimeout(() => {
-            if (token !== sequenceTokenRef.current || isSequencePausedRef.current) return;
-            startSectionIntro(nextIdx, true);
-          }, 120);
+          enterCheckingAnswers(completedSectionIndex, token);
         });
       } else {
         finalReviewSubmittedRef.current = false;
@@ -447,7 +470,7 @@ export function useIeltsListeningFlow({
         });
       }
     },
-    [clearNarratorTimers, speakNarratorLines, startSectionIntro, updateFlowSectionIndex, updateStage]
+    [clearNarratorTimers, enterCheckingAnswers, speakNarratorLines, updateStage]
   );
 
   const pauseSequence = useCallback(() => {
@@ -481,7 +504,11 @@ export function useIeltsListeningFlow({
       return;
     }
 
-    if (currentStage === 'reading_prep' || currentStage === 'final_review') {
+    if (
+      currentStage === 'reading_prep' ||
+      currentStage === 'checking_answers' ||
+      currentStage === 'final_review'
+    ) {
       return;
     }
 
@@ -498,18 +525,16 @@ export function useIeltsListeningFlow({
     } else if (currentStage === 'outro_transition') {
       const nextIdx = flowSectionIndexRef.current + 1;
       if (nextIdx < sectionsRef.current.length) {
-        updateFlowSectionIndex(nextIdx);
-        onSyncSectionViewRef.current(nextIdx);
-        startSectionIntro(nextIdx, true);
+        enterCheckingAnswers(flowSectionIndexRef.current, token);
       } else {
         updateStage('final_review');
       }
     }
   }, [
+    enterCheckingAnswers,
     enterStartingRecordingCue,
     speakNarratorLines,
     startSectionIntro,
-    updateFlowSectionIndex,
     updateStage
   ]);
 
@@ -523,10 +548,11 @@ export function useIeltsListeningFlow({
     setIsSequencePaused(false);
     setNarratorMessage(null);
     updatePrepSeconds(LISTENING_SECTION_PREP_SECONDS);
+    updateCheckSeconds(LISTENING_SECTION_CHECK_SECONDS);
     setFinalReviewSecondsRemaining(LISTENING_FINAL_REVIEW_SECONDS);
     updateStage('idle');
     onStopSectionAudioRef.current();
-  }, [cancelNarratorSpeech, clearNarratorTimers, updatePrepSeconds, updateStage]);
+  }, [cancelNarratorSpeech, clearNarratorTimers, updateCheckSeconds, updatePrepSeconds, updateStage]);
 
   // 30-second Question Reading Countdown ticker (strictly holds recording until 00:00)
   useEffect(() => {
@@ -541,6 +567,7 @@ export function useIeltsListeningFlow({
     }
 
     const timer = setInterval(() => {
+      if (isSequencePausedRef.current) return;
       setPrepSecondsRemaining(prev => {
         const next = Math.max(0, prev - 1);
         prepSecondsRemainingRef.current = next;
@@ -550,6 +577,36 @@ export function useIeltsListeningFlow({
 
     return () => clearInterval(timer);
   }, [enterStartingRecordingCue, isActive, isSequencePaused, isTestSubmitted, prepSecondsRemaining, stage]);
+
+  // 30-second Post-Section Answer Checking Countdown ticker (Sections 1–3)
+  useEffect(() => {
+    if (!isActive || isTestSubmitted || isSequencePaused || stage !== 'checking_answers') return;
+
+    if (checkSecondsRemaining <= 0) {
+      if (checkExpiredHandledTokenRef.current !== sequenceTokenRef.current) {
+        checkExpiredHandledTokenRef.current = sequenceTokenRef.current;
+        const totalSections = Math.max(1, sectionsRef.current.length || 4);
+        const nextIdx = flowSectionIndexRef.current + 1;
+        if (nextIdx < totalSections) {
+          updateFlowSectionIndex(nextIdx);
+          onSyncSectionViewRef.current(nextIdx);
+          startSectionIntro(nextIdx, true);
+        }
+      }
+      return;
+    }
+
+    const timer = setInterval(() => {
+      if (isSequencePausedRef.current) return;
+      setCheckSecondsRemaining(prev => {
+        const next = Math.max(0, prev - 1);
+        checkSecondsRemainingRef.current = next;
+        return next;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [checkSecondsRemaining, isActive, isSequencePaused, isTestSubmitted, stage, startSectionIntro, updateFlowSectionIndex]);
 
   // Final 2-minute Review Countdown after Section 4 completes
   useEffect(() => {
@@ -564,6 +621,7 @@ export function useIeltsListeningFlow({
     }
 
     const timer = setInterval(() => {
+      if (isSequencePausedRef.current) return;
       setFinalReviewSecondsRemaining(prev => Math.max(0, prev - 1));
     }, 1000);
 
@@ -583,9 +641,10 @@ export function useIeltsListeningFlow({
     finalReviewSubmittedRef.current = false;
     updateFlowSectionIndex(0);
     updatePrepSeconds(LISTENING_SECTION_PREP_SECONDS);
+    updateCheckSeconds(LISTENING_SECTION_CHECK_SECONDS);
     setFinalReviewSecondsRemaining(LISTENING_FINAL_REVIEW_SECONDS);
     updateStage('idle');
-  }, [cancelNarratorSpeech, clearNarratorTimers, testId, updateFlowSectionIndex, updatePrepSeconds, updateStage]);
+  }, [cancelNarratorSpeech, clearNarratorTimers, testId, updateCheckSeconds, updateFlowSectionIndex, updatePrepSeconds, updateStage]);
 
   // Stop narrator & timers if module transitions from active -> inactive or exam is submitted
   const wasActiveRef = useRef<boolean>(false);
@@ -613,6 +672,7 @@ export function useIeltsListeningFlow({
     flowSectionIndex,
     isSequencePaused,
     prepSecondsRemaining,
+    checkSecondsRemaining,
     finalReviewSecondsRemaining,
     narratorMessage,
     narratorSpeaking,

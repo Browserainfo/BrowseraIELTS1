@@ -6,12 +6,14 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   AudioPlaybackStatus,
+  LISTENING_SPEECH_RATE,
   ListeningChunk,
   buildListeningChunks,
   buildOrderedEnglishVoicePool,
   calculateChunkProgressPercent,
   estimateSpeechDurationSeconds,
   getChunkStallTimeoutMs,
+  getInterChunkPauseMs,
   isRealAudioUrl,
   pickPreferredVoices
 } from '../utils/listeningAudio';
@@ -56,7 +58,7 @@ interface SectionPlaybackSnapshot {
   completed: boolean;
 }
 
-const SPEECH_RATE = 0.96;
+const SPEECH_RATE = LISTENING_SPEECH_RATE;
 
 export function useListeningAudioPlayer({
   sectionKey,
@@ -396,11 +398,12 @@ export function useListeningAudioPlayer({
         currentChunkIndexRef.current = nextIdx;
         saveSnapshot(sectionKeyRef.current, false);
         transitionPendingRef.current = true;
+        const interChunkPauseMs = getInterChunkPauseMs(chunks[chunkIdx], chunksRef.current[nextIdx]);
         nextChunkTimerRef.current = setTimeout(() => {
           if (token !== utteranceTokenRef.current || !shouldBePlayingRef.current) return;
           // Sequential transition: NEVER call synth.cancel() here to avoid Chromium queue collisions
           speakChunk(nextIdx, false);
-        }, 85);
+        }, interChunkPauseMs);
       };
 
       utterance.onerror = () => {

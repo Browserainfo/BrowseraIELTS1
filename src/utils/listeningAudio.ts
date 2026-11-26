@@ -197,16 +197,44 @@ export function getTotalChunkWeight(chunks: ListeningChunk[]): number {
   return last.cumulativeStartWeight + last.weight;
 }
 
+export const LISTENING_SPEECH_RATE = 0.89;
+export const NARRATOR_SPEECH_RATE = 0.91;
+
+/**
+ * Returns realistic conversational pause duration (ms) between consecutive speech chunks:
+ * - Speaker change: ~580ms natural conversational turn pause
+ * - New question cue (same speaker): ~460ms orienting beat
+ * - Same speaker sentence continuation: ~260ms natural breath pause
+ */
+export function getInterChunkPauseMs(currentChunk?: ListeningChunk, nextChunk?: ListeningChunk): number {
+  if (!currentChunk || !nextChunk) return 260;
+  if (currentChunk.speaker !== nextChunk.speaker) return 580;
+  if (
+    nextChunk.questionNumber !== undefined &&
+    nextChunk.questionNumber !== currentChunk.questionNumber
+  ) {
+    return 460;
+  }
+  return 260;
+}
+
 /**
  * Estimates realistic playback duration in seconds for chunked speech synthesis
- * so elapsedSeconds, totalDurationSeconds, and progressPercent stay synchronized.
+ * including natural inter-turn pauses so elapsedSeconds, totalDurationSeconds,
+ * and progressPercent stay synchronized.
  */
-export function estimateSpeechDurationSeconds(chunks: ListeningChunk[], rate: number = 0.96): number {
+export function estimateSpeechDurationSeconds(
+  chunks: ListeningChunk[],
+  rate: number = LISTENING_SPEECH_RATE
+): number {
   if (!Array.isArray(chunks) || chunks.length === 0) return 0;
   const safeRate = Math.max(0.5, Math.min(2.0, rate));
-  const totalSec = chunks.reduce((acc, chunk) => {
+  const totalSec = chunks.reduce((acc, chunk, idx) => {
     const spokenSec = (Math.max(8, chunk.text.length) * 0.072) / safeRate;
-    const pauseGapSec = 0.14;
+    const pauseGapSec =
+      idx < chunks.length - 1
+        ? getInterChunkPauseMs(chunk, chunks[idx + 1]) / 1000
+        : 0.2;
     return acc + spokenSec + pauseGapSec;
   }, 0);
   return Math.max(10, Math.round(totalSec));
@@ -299,9 +327,11 @@ export type ListeningExamStage =
   | 'starting_recording'
   | 'playing_section'
   | 'outro_transition'
+  | 'checking_answers'
   | 'final_review';
 
 export const LISTENING_SECTION_PREP_SECONDS = 30;
+export const LISTENING_SECTION_CHECK_SECONDS = 30;
 export const LISTENING_FINAL_REVIEW_SECONDS = 120;
 
 const KNOWN_FEMALE_VOICE_KEYWORDS = [
@@ -432,7 +462,15 @@ export function buildSectionIntroNarration(
 
   const rawLines: string[] = [];
   if (safeSection === 1) {
-    rawLines.push('Welcome to the IELTS Listening test. Section 1.');
+    rawLines.push('Welcome to the IELTS Listening test.');
+    rawLines.push(
+      'You will hear a number of different recordings, and you will have to answer questions on what you hear.'
+    );
+    rawLines.push(
+      'There will be time for you to read the instructions and questions, and you will have a chance to check your work.'
+    );
+    rawLines.push('All the recordings will be played once only. The test is in four sections.');
+    rawLines.push('Now turn to Section 1.');
   } else {
     rawLines.push(`IELTS Listening test. Section ${safeSection}.`);
   }
@@ -464,7 +502,8 @@ export function buildSectionStartRecordingCue(sectionNumber: number): string[] {
 
 /**
  * Generates authentic IELTS female narrator completion announcement at the end of a section
- * (introducing the next section for Sections 1–3, or final review time after Section 4).
+ * (announcing half-minute answer checking for Sections 1–3 before introducing the next section,
+ * or final 2-minute review time after Section 4).
  */
 export function buildSectionOutroNarration(sectionNumber: number, totalSections: number = 4): string[] {
   const safeSection = Math.max(1, Math.min(totalSections, Math.floor(sectionNumber)));
@@ -474,8 +513,8 @@ export function buildSectionOutroNarration(sectionNumber: number, totalSections:
     const nextRange = getListeningQuestionRange(safeSection);
     return [
       `That is the end of Section ${safeSection}.`,
-      `Check your answers for Questions ${start} to ${end}.`,
-      `Now turn to Section ${safeSection + 1}, Questions ${nextRange.start} to ${nextRange.end}.`
+      `You now have half a minute to check your answers for Questions ${start} to ${end}.`,
+      `After checking your work, we will move to Section ${safeSection + 1}, Questions ${nextRange.start} to ${nextRange.end}.`
     ].flatMap(line => splitTextSafely(line, 155));
   }
 
@@ -483,6 +522,39 @@ export function buildSectionOutroNarration(sectionNumber: number, totalSections:
     `That is the end of Section ${safeSection}, and the end of the Listening test.`,
     'You now have two minutes to check all your answers before submitting your test.'
   ].flatMap(line => splitTextSafely(line, 155));
+}
+
+/**
+ * Estimates total duration in seconds for a full 4-section IELTS Listening examination
+ * including section recordings, female examiner announcements, reading preparation,
+ * post-section answer checking pauses, and final 2-minute answer review.
+ */
+export function estimateTotalListeningExamSeconds(
+  sections: Array<{ transcript: string; audioScenario?: string }>
+): number {
+  const totalSections = Math.max(1, sections.length);
+  let totalSec = 0;
+
+  for (let i = 0; i < totalSections; i++) {
+    const sec = sections[i];
+    const chunks = buildListeningChunks(sec.transcript, sec.audioScenario);
+    totalSec += estimateSpeechDurationSeconds(chunks, LISTENING_SPEECH_RATE);
+
+    const introLines = buildSectionIntroNarration(i + 1, totalSections, sec.audioScenario);
+    const cueLines = buildSectionStartRecordingCue(i + 1);
+    const outroLines = buildSectionOutroNarration(i + 1, totalSections);
+    for (const line of [...introLines, ...cueLines, ...outroLines]) {
+      totalSec += (Math.max(8, line.length) * 0.072) / NARRATOR_SPEECH_RATE + 0.3;
+    }
+
+    totalSec += LISTENING_SECTION_PREP_SECONDS;
+    if (i < totalSections - 1) {
+      totalSec += LISTENING_SECTION_CHECK_SECONDS;
+    }
+  }
+
+  totalSec += LISTENING_FINAL_REVIEW_SECONDS;
+  return totalSections === 4 ? Math.max(30 * 60, Math.round(totalSec)) : Math.round(totalSec);
 }
 
 /**

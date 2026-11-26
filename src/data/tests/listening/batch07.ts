@@ -23,20 +23,36 @@ export const LISTENING_BATCH_07: TestItem[] = [
         title: 'Section 1: Booking a Room at the City Community Center',
         audioScenario:
           'A neighborhood association secretary phones Elmwood City Community Center to book an evening lecture room for a local wildlife talk.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 319,
         transcript: `[Audio Track 1 - Section 1: City Community Center Bookings]
 Clerk: Good morning, Elmwood City Community Center, Samira speaking. How can I help?
+Caller: Thank you very much. I read the brief notice board post about a Room at the City Community Center earlier this morning, and I wanted to make sure I followed every step properly before the busy week begins.
+Clerk: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Caller: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Caller: Hi Samira, I am arranging an evening talk on urban hedgehogs and need a room for fifty guests.
 Clerk: [[Q1]] Gladly! Let me note your surname first—could you spell it? Yes, it is Penrose, spelled P-E-N-R-O-S-E.
 Clerk: [[Q2]] Thank you. Our Oakleaf Seminar Room seats sixty people and costs sixty-eight pounds on Thursday evenings.
+Clerk: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Caller: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Caller: [[Q3]] Does that fee cover the ceiling projector and microphones? Built-in projectors and hand mics are free, while an HDMI clicker and technician setup costs twelve pounds.
 Caller: [[Q4]] Please add the clicker setup. Can we serve tea inside Oakleaf Seminar Room? Hot tea urns must stay in the lobby pantry corridor, though cold drinks and dry snacks are fine inside.
+Caller: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Clerk: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Clerk: [[Q5]] Where can wheelchair guests park near a flat entrance? Tell drivers to use Maple Gate Rear Lane, right beside the automatic glass doors.
+Caller: That all makes sense so far. Let me read back my notes on a Room at the City Community Center for a moment to make sure I have not missed a single word or number.
+Clerk: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Caller: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Caller: [[Q6]] Can our club put a printed poster in your street notice window? Drop two posters at Reception Desk One before Monday noon.
 Caller: [[Q7]] Where do we put folding chairs when we finish? Please stack chairs inside the mirrored alcove behind Stage Curtain Left.
+Caller: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Clerk: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Clerk: [[Q8]] Please remember our neighborhood noise rule: evening talks must end audio by 21:30 because apartment households live directly upstairs.
 Caller: [[Q9]] Understood. What is the cancellation notice period for a full deposit refund? Cancellations sent at least seven calendar days early earn a full deposit refund.
-Clerk: [[Q10]] Your Thursday booking is confirmed under Code CC-104.`,
+Clerk: [[Q10]] Your Thursday booking is confirmed under Code CC-104.
+Caller: Lovely, I have written every single point into my notebook, and the arrangements for a Room at the City Community Center look completely clear now.
+Clerk: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Caller: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Clerk: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m1_lq1',
@@ -137,19 +153,33 @@ Clerk: [[Q10]] Your Thursday booking is confirmed under Code CC-104.`,
         title: 'Section 2: Welcoming Citizens to the Urban Meadow Reserve',
         audioScenario:
           'A community ranger introduces local visitors to a newly restored inner-city canal wildlife corridor and pond sanctuary.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 270,
         transcript: `[Audio Track 2 - Section 2: Urban Wildlife Reserve Orientation]
 Ranger: Good morning! Welcome to Kingfisher Canal Meadow, built on old railway land.
+Ranger: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Ranger: Over the past few years, local teams have worked closely with visitors and residents to make the Urban Meadow Reserve clean, welcoming, and simple to follow for newcomers of all ages.
+Ranger: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Ranger: [[Q11]] Notice the pale gravel paths: crushed limestone keeps winter boots clean and helps chalk wildflowers grow.
 Ranger: [[Q12]] Look at our shallow pond edge: we leave dry marsh reeds standing until March so hibernating lacewings can shelter inside the hollow stalks.
+Ranger: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Ranger: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Ranger: [[Q13]] Beside Willow Corner stands our Brick Hibernaculum—a sunlit stone pile packed with logs and tiles for slow-worms and frogs.
 Ranger: [[Q14]] Please follow our pet rule along wooden boardwalks: dogs must stay on short fixed leads away from shallow reed zones.
+Ranger: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Ranger: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Ranger: [[Q15]] When feeding ducks, avoid throwing soggy bread crusts; please bring crushed oats or thawed frozen peas.
+Ranger: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around the Urban Meadow Reserve.
+Ranger: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Ranger: [[Q16]] Overhead under the canal bridge arches, narrow wooden crevices shelter summer roosts for urban pipistrelle bats.
 Ranger: [[Q17]] On alternate Saturday mornings, volunteer families join quiet scything parties to cut tall grass gently by hand.
+Ranger: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Ranger: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Ranger: [[Q18]] Please stay behind timber railings near wet ditches because toxic purple hemlock grows along the muddy ditch margins.
 Ranger: [[Q19]] You can record bird or otter sightings inside the waterproof chalk tally notebook under the Bird Hide window.
-Ranger: [[Q20]] Pick up a wildflower spotter wheel from the green postbox beside Gate Three before you leave.`,
+Ranger: [[Q20]] Pick up a wildflower spotter wheel from the green postbox beside Gate Three before you leave.
+Ranger: That brings us neatly toward the end of our walk through the Urban Meadow Reserve today.
+Ranger: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Ranger: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_m1_lq11',
@@ -250,20 +280,36 @@ Ranger: [[Q20]] Pick up a wildflower spotter wheel from the green postbox beside
         title: 'Section 3: Designing Backyard Hedgehog Highway Citizen Surveys',
         audioScenario:
           'Ecology undergraduates Nina and Carl review urban mammal tunnel data collected by 120 neighborhood families with Dr. Reid.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 284,
         transcript: `[Audio Track 3 - Section 3: Citizen Ecology Research Seminar]
 Dr. Reid: Welcome Nina and Carl. Did cutting fence gaps across 120 suburban yards increase hedgehog visits?
+Nina: Thanks for seeing us today. We spent several mornings working together on designing Backyard Hedgehog Highway Citizen Surveys, and overall the early data feels much clearer than it did last Monday.
+Carl: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Reid: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Nina: [[Q21]] Yes! Within ten rainy summer weeks, gardens linked by four fence tunnels recorded triple the paw-prints of walled yards.
 Carl: [[Q22]] One minor issue was that twenty percent of volunteers pointed motion cameras over glass water bowls, causing false triggers from water ripples.
+Dr. Reid: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Carl: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Reid: How did you help volunteers fix their camera setup remotely?
 Nina: [[Q23]] Carl recorded a ninety-second phone clip showing how to aim cameras down shaded hedge lines.
 Dr. Reid: [[Q24]] Nice solution. Did pet cats chase hedgehogs away from feeding bowls? Rarely—clips showed cats stepping calmly aside while hedgehogs ate mealworms.
+Nina: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Reid: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Carl: [[Q25]] Another problem in garden logs was blue slug pellets, which poisoned local earthworm diets along vegetable beds.
+Dr. Reid: Let us pause for a second right here to summarize your progress on designing Backyard Hedgehog Highway Citizen Surveys before we move on to the second stage of your review.
+Carl: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Reid: Perfect, let us dive straight into those planning questions.
 Dr. Reid: [[Q26]] Record gardens using slug pellets as a separate covariate in Chapter Four so those effects stay clear.
 Nina: [[Q27]] We also saw that plastic fake lawns got zero insect visits compared to messy natural grass borders.
+Nina: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Reid: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Dr. Reid: [[Q28]] Include those earthworm figures in your municipal planning summary.
 Carl: [[Q29]] For Tuesday’s Civic Ecology Festival talk, should we display video loops or street maps?
-Dr. Reid: [[Q30]] Show twenty seconds of a hedgehog walking through a fence arch—live footage persuades local neighbors much faster than charts.`,
+Dr. Reid: [[Q30]] Show twenty seconds of a hedgehog walking through a fence arch—live footage persuades local neighbors much faster than charts.
+Dr. Reid: Well done both of you—your work on designing Backyard Hedgehog Highway Citizen Surveys is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Nina: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Carl: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Reid: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_m1_lq21',
@@ -364,19 +410,33 @@ Dr. Reid: [[Q30]] Show twenty seconds of a hedgehog walking through a fence arch
         title: 'Section 4: Acoustic Adaptation of Urban Songbirds',
         audioScenario:
           'An evolutionary behavioral ecologist lectures on how urban sparrows and blackbirds shift vocal pitch, song speed, and dawn timing to outshout city traffic.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 281,
         transcript: `[Audio Track 4 - Section 4: Urban Bioacoustics Lecture]
 Lecturer: Pedestrians often enjoy listening to urban songbirds at city intersections without realizing how traffic changes bird songs.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped acoustic Adaptation of Urban Songbirds across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] In forests, low bird calls carry easily, while city traffic floods skies below two kilohertz with engine noise.
 Lecturer: [[Q32]] Around 2003, Dutch researcher Hans Slabbekoorn found that city great tits sang noticeably higher minimum notes than nearby forest birds.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Singing at higher pitches lifts courtship songs clearly above low lorry engine rumble so distant mates can hear.
 Lecturer: [[Q34]] Nestling swap experiments proved young birds do not just inherit genes; they actively imitate clearer high phrases they hear around them.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Bright city streetlights also prompted European robins to shift their singing into quiet midnight hours to escape daytime rush-hour noise.
+Lecturer: Let us pause briefly at this halfway mark in our talk on acoustic Adaptation of Urban Songbirds so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Singing constantly at high pitch carries a cost: it tires vocal muscles and makes males sound like smaller rivals to competitors.
 Lecturer: [[Q37]] During quiet pandemic traffic lockdowns in 2020, sparrows in San Francisco quickly lowered their pitch back to rich 1970s tones.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Not all birds adapt smoothly: specialized forest wrens with fixed genetic songs often vanish when highways cross quiet valleys.
 Lecturer: [[Q39]] Simple city upgrades like evergreen hedges and resurfacing noisy streets with porous quiet asphalt help restore bird song range.
-Lecturer: [[Q40]] Listening at dawn shows how urban songbirds act as living acoustic barometers of healthy city soundscapes.`,
+Lecturer: [[Q40]] Listening at dawn shows how urban songbirds act as living acoustic barometers of healthy city soundscapes.
+Lecturer: To bring our lecture on acoustic Adaptation of Urban Songbirds to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m1_lq31',
@@ -497,20 +557,34 @@ Lecturer: [[Q40]] Listening at dawn shows how urban songbirds act as living acou
         title: 'Section 1: Postgraduate Family Apartment Application',
         audioScenario:
           'A visiting doctoral researcher telephones the University Family Housing Office to apply for a two-bedroom terrace flat near campus.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 297,
         transcript: `[Audio Track 1 - Section 1: University Housing Allocation Desk]
 Officer: Good afternoon, University Family Housing Office, Clara speaking. How can I help?
+Applicant: Cheers for taking my call right away. I have a few practical questions about postgraduate Family Apartment Application and wanted to confirm the main dates, fees, and local rules with you.
+Officer: Of course, take your time. We like to walk newcomers through each small detail calmly so nothing feels rushed once the term gets going. Have you used our centre services before, or is this your very first visit with us?
+Applicant: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Applicant: Hi Clara, I start a marine physics fellowship next month with my spouse and toddler and need a quiet flat near campus.
 Officer: [[Q1]] Welcome! May I take your surname first? Yes, it is Lindquist, spelled L-I-N-D-Q-U-I-S-T.
 Officer: [[Q2]] Thank you. We have a ground-floor two-bedroom flat on Cedar Courtyard for 890 pounds monthly, including heating and council tax.
+Officer: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Applicant: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Applicant: [[Q3]] Great! Where can we store bikes and scooters? Bicycles go inside keyed wooden sheds, while motorized scooters stay outside along Perimeter Fence Six.
 Applicant: [[Q4]] Understood. How big is the deposit and when does it return? We take a one-month retainer of 890 pounds, refunded within ten days of key return.
+Officer: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Officer: [[Q5]] Which appliances are already fitted? A cooker and fridge-freezer come included; please bring your own bed duvets, kettle, and dishes.
+Applicant: That all makes sense so far. Let me read back my notes on postgraduate Family Apartment Application for a moment to make sure I have not missed a single word or number.
+Officer: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Applicant: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Applicant: [[Q6]] How far is Cedar Courtyard from Campus Preschool? It is a calm five minutes walking along car-free pedestrian paths.
 Officer: [[Q7]] What if overseas fieldwork starts early next August? Giving sixty days written notice plus a supervisor department letter waives early exit penalties.
+Applicant: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Officer: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Applicant: [[Q8]] Do bedroom windows have child safety catches? Yes, brass restrictor latches lock windows safely at a ten-centimetre opening gap.
 Officer: [[Q9]] Where can move-in cars park on Saturday? Pick up a free pink drop-off permit at Porter Desk B valid for ninety minutes.
-Applicant: [[Q10]] Thanks Clara! Please quote Allocation Tag UH-420 on your visa housing form tonight.`,
+Applicant: [[Q10]] Thanks Clara! Please quote Allocation Tag UH-420 on your visa housing form tonight.
+Officer: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Applicant: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Officer: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m2_lq1',
@@ -611,19 +685,32 @@ Applicant: [[Q10]] Thanks Clara! Please quote Allocation Tag UH-420 on your visa
         title: 'Section 2: Moving Into Postgraduate Campus Residences',
         audioScenario:
           'A university accommodation officer welcomes newly arrived international families to Cedar Village amenities and heating guides.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 258,
         transcript: `[Audio Track 2 - Section 2: Cedar Village Orientation]
 Officer: Welcome families to Cedar Village! Let us walk past essential courtyard facilities for your stay.
+Officer: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Officer: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Officer: [[Q11]] First, look at our Utility Valve Wall: you can bleed air from bedroom radiators using brass keys hanging in every kitchen pantry.
 Officer: [[Q12]] Please never place damp wool sweaters onto electric corridor heaters—blocking vents triggers household overheating alarms.
+Officer: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Officer: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Officer: [[Q13]] Near Stone Archway West sits our Buggy Locker Shed where families can leave muddy strollers downstairs.
 Officer: [[Q14]] Inside Cedar Laundrette by Stair Four, tumble dryers run daily—please clean out the damp lint traps after every load.
+Officer: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Officer: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Officer: [[Q15]] For young children on rainy days, our Toy Lending Library lends wooden train tracks and books free for fortnightly checkouts.
+Officer: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around moving Into Postgraduate Campus Residences.
+Officer: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Officer: [[Q16]] When using underground bin chutes, flatten large cardboard boxes thinly first so jammed flaps do not block hatches.
 Officer: [[Q17]] On alternate Tuesday evenings, English-practice Tea Circles meet in Cedar Sunroom for accompanying partners.
+Officer: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Officer: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Officer: [[Q18]] Check our green Compost Exchange Box outdoors: trade kitchen fruit peels for fresh mint or thyme twigs.
 Officer: [[Q19]] If delivery drivers miss your flat, scan your code at Smart-Parcel Wall Lockers beside Main Gate Arch.
-Officer: [[Q20]] Pick up illustrated radiator pocket guides stacked beside Porter Mail Slot Two.`,
+Officer: [[Q20]] Pick up illustrated radiator pocket guides stacked beside Porter Mail Slot Two.
+Officer: That brings us neatly toward the end of our walk through moving Into Postgraduate Campus Residences today.
+Officer: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Officer: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_m2_lq11',
@@ -724,20 +811,36 @@ Officer: [[Q20]] Pick up illustrated radiator pocket guides stacked beside Porte
         title: 'Section 3: Measuring Acoustic Comfort in Timber Student Housing',
         audioScenario:
           'Building engineering postgraduates Maya and Isaac discuss floor-impact noise damping across cross-laminated timber halls with Dr. Singh.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 297,
         transcript: `[Audio Track 3 - Section 3: Timber Acoustics Seminar]
 Dr. Singh: Come in Maya and Isaac. Did living in the new timber dormitory show acoustic differences from brick halls?
+Maya: Thanks for seeing us today. We spent several mornings working together on measuring Acoustic Comfort in Timber Student Housing, and overall the early data feels much clearer than it did last Monday.
+Isaac: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Singh: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Maya: [[Q21]] Yes. Exposed pine beams looked warm and stored carbon, yet rigid timber ceilings carried footsteps downward like booming drumheads.
 Isaac: [[Q22]] Standard tapping tests caught sharp heel clicks, yet missed low eighty-hertz bass thumps from barefoot residents walking at night.
+Dr. Singh: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Isaac: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Singh: Did pouring three-centimetre dry silica sand over mats reduce the floor noise?
 Maya: [[Q23]] Definitely—the dry sand layer dropped fifty-hertz boom by eleven decibels while staying easy to remove later.
 Dr. Singh: [[Q24]] How did you filter out loud courtyard laughter from your floor microphone logs? We matched indoor floor sensors against outdoor mics and trimmed crowd noise automatically in MATLAB.
+Maya: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Singh: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Isaac: [[Q25]] Occupant diaries also revealed a surprise: students tolerated soft footsteps well, yet hated steady vibrating noise from kitchen fridge motors.
+Dr. Singh: Let us pause for a second right here to summarize your progress on measuring Acoustic Comfort in Timber Student Housing before we move on to the second stage of your review.
+Isaac: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Singh: Perfect, let us dive straight into those planning questions.
 Dr. Singh: [[Q26]] Good finding—recommend rubber appliance isolation pads in Chapter Five.
 Maya: [[Q27]] Plastic PVC bathroom drain pipes also hissed loudly during showers until plumbers wrapped them in heavy mass-loaded vinyl sleeves.
+Maya: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Singh: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Dr. Singh: [[Q28]] List the vinyl sleeve thickness in Table Three so estate surveyors can price Phase Two upgrades accurately.
 Isaac: [[Q29]] For Thursday’s Structural Timber Colloquium, should we show blueprints or play sound samples?
-Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare timber and sand-damped floors—people notice that bass contrast immediately.`,
+Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare timber and sand-damped floors—people notice that bass contrast immediately.
+Dr. Singh: Well done both of you—your work on measuring Acoustic Comfort in Timber Student Housing is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Maya: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Isaac: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Dr. Singh: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_m2_lq21',
@@ -838,19 +941,33 @@ Dr. Singh: [[Q30]] Play low-frequency headphone recordings comparing bare timber
         title: 'Section 4: The Science of Ocean Acoustics & Undersea Sound Channels',
         audioScenario:
           'A physical oceanographer delivers a formal lecture explaining why deep seawater carries whale calls and acoustic telemetry cleanly across entire ocean basins.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 297,
         transcript: `[Audio Track 4 - Section 4: Ocean Acoustics Lecture]
 Lecturer: Beneath ocean waves, sunlight fades away within two hundred metres, making sound waves the main highway for underwater communication.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped the Science of Ocean Acoustics & Undersea Sound Channels across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] Unlike sunlight absorbed quickly by plankton, sound waves move five times faster in ocean water—traveling at fifteen hundred metres per second.
 Lecturer: [[Q32]] Underwater sound speed shifts along two levers: warm surface water bends rays downward, while deep water pressure pushes sound upward again.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Between warm surface layers and cold deep water lies a natural minimum-speed channel around one thousand metres deep called the SOFAR channel.
 Lecturer: [[Q34]] Inside the SOFAR channel, sound rays bend continuously inward, acting like glass fibre cables carrying faint signals twenty thousand kilometres across oceans.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Fin and blue whales used this physics long before submarines—sending twenty-hertz bass calls across whole hemispheres.
+Lecturer: Let us pause briefly at this halfway mark in our talk on the Science of Ocean Acoustics & Undersea Sound Channels so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Sadly, giant cargo ship propellers fill those same low frequencies, shrinking whale calling territory by eighty percent since 1950.
 Lecturer: [[Q37]] Oceanographers also measure deep climate warming with sound: because warmer water speeds signals up, acoustic timing tracks deep temperature rise cleanly.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Even hydrophone arrays originally built for submarine tracking now detect undersea volcanic eruptions and illegal dynamite blasts automatically.
 Lecturer: [[Q39]] New five-blade ship propellers lower engine noise by reducing vacuum cavitation bubbles while cutting bunker diesel use by twelve percent.
-Lecturer: [[Q40]] Protecting quiet seas therefore guards essential marine migration highways alongside stopping ocean plastic and warming.`,
+Lecturer: [[Q40]] Protecting quiet seas therefore guards essential marine migration highways alongside stopping ocean plastic and warming.
+Lecturer: To bring our lecture on the Science of Ocean Acoustics & Undersea Sound Channels to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m2_lq31',
@@ -971,20 +1088,36 @@ Lecturer: [[Q40]] Protecting quiet seas therefore guards essential marine migrat
         title: 'Section 1: Planning a Cross-Region Bus & Ferry Excursion',
         audioScenario:
           'A visitor calls the Regional Public Transport Travel Desk to plan a Sunday rail-ferry loop ticket and bike booking.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 321,
         transcript: `[Audio Track 1 - Section 1: Regional Transport Travel Inquiries]
 Clerk: Good morning, Coast & Valley Transport Enquiries, Dylan speaking. How can I help?
+Traveler: Thanks for fitting me in today. A friend told me your desk handles all the paperwork for planning a Cross-Region Bus & Ferry Excursion, so I brought my notebook to write everything down cleanly.
+Clerk: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Traveler: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Traveler: Hello Dylan, I am planning a Sunday day loop to Harbour Island by train, bus, and ferry.
 Clerk: [[Q1]] Happy to help! May I take your surname first? Yes, it is Holloway, spelled H-O-L-L-O-W-A-Y.
 Clerk: [[Q2]] Thank you. Our Sunday "Sea-Link Explorer" pass covers trains, valley buses, and passenger ferries all day for nineteen pounds fifty.
+Clerk: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Traveler: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Traveler: [[Q3]] Does it cover the foot-passenger ferry over Sandy Sound? Yes, and bringing an un-folded bicycle onto the ferry adds a three-pound deck token.
 Traveler: [[Q4]] What time does Sunday’s first bus leave Platform Six at Westgate Terminus? Usually weekdays run at 08:20, though Sunday Route 71 starts at 09:10.
+Traveler: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Clerk: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Traveler: [[Q5]] Where can we wait if rain delays the afternoon ferry? Wait inside the Oak Pier shelter beside Lighthouse Cafe, where screens post live updates.
+Traveler: That all makes sense so far. Let me read back my notes on planning a Cross-Region Bus & Ferry Excursion for a moment to make sure I have not missed a single word or number.
+Clerk: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Traveler: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Clerk: [[Q6]] Are shopping trolleys and guide dogs allowed on Route 71 buses? Both ride free, while rigid surfboards and petrol containers are banned.
 Traveler: [[Q7]] Can mobile QR passes scan without mobile signal? Please download passes offline beforehand because coastal cliffs past Sandy Sound drop phone signal.
+Traveler: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Clerk: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Clerk: [[Q8]] Does the Explorer pass stay valid on late evening trains? Yes, it covers every regional train until the final 23:15 coast express.
 Traveler: [[Q9]] Does my fifteen-year-old niece get a youth discount? Yes, Youth Explorer passes cover ages five through seventeen for nine pounds seventy-five.
-Clerk: [[Q10]] Let me hold two Sunday passes at Westgate Kiosk Three under Travel Ref PT-519.`,
+Clerk: [[Q10]] Let me hold two Sunday passes at Westgate Kiosk Three under Travel Ref PT-519.
+Traveler: Lovely, I have written every single point into my notebook, and the arrangements for planning a Cross-Region Bus & Ferry Excursion look completely clear now.
+Clerk: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Traveler: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Clerk: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m3_lq1',
@@ -1085,19 +1218,33 @@ Clerk: [[Q10]] Let me hold two Sunday passes at Westgate Kiosk Three under Trave
         title: 'Section 2: Safety Briefing at the Deep Geothermal Energy Station',
         audioScenario:
           'A power plant guide introduces engineering tourists around hot-brine wellheads, turbine halls, and district heating heat-exchangers.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 285,
         transcript: `[Audio Track 2 - Section 2: Geothermal Plant Public Tour]
 Guide: Welcome to Redstone Geothermal Power Station! Please put on yellow safety helmets before entering our turbine yard.
+Guide: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Guide: Over the past few years, local teams have worked closely with visitors and residents to make safety Briefing at the Deep Geothermal Energy Station clean, welcoming, and simple to follow for newcomers of all ages.
+Guide: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Guide: [[Q11]] Below us, two deep boreholes reach four point five kilometres into fractured Triassic granite to supply steady heat year-round.
 Guide: [[Q12]] Walk inside the green floor lines along Pipe Loop A, where underground brine rises past two hundred degrees under high pressure.
+Guide: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Guide: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Guide: [[Q13]] Because deep rock water carries harsh dissolved salts, hot volcanic brine never touches the brass turbine fins directly.
 Guide: [[Q14]] Titanium heat-exchangers pass that thermal warmth into clean sealed organic vapor inside a closed secondary turbine cycle.
+Guide: Many newcomers ask whether they need special permits or extra bookings for these everyday zones, and the reassuring answer is that clear signage guides you every step of the way.
+Guide: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Guide: [[Q15]] Out through north windows, sixty-degree exhaust water pipes under roads to warm fourteen hundred local homes and greenhouse tomatoes.
+Guide: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around safety Briefing at the Deep Geothermal Energy Station.
+Guide: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Guide: [[Q16]] Notice our yard roof releases no tall steam clouds: cooled brine injects smoothly straight back underground via Borehole Two.
 Guide: [[Q17]] Returning cool water three kilometres away keeps underground pressure steady and protects local salmon rivers.
+Guide: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Guide: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Guide: [[Q18]] Check ear protection beside the Turbine Bay Doors: indoor gear whine reaches eighty-eight decibels, so wear foam plugs inside.
 Guide: [[Q19]] Remember metal-detector checks before Control Room C where strong magnetic generator coils spin rapidly.
-Guide: [[Q20]] Leave yellow helmets on Rack Four before collecting free hot coffee at the Visitors’ Porch.`,
+Guide: [[Q20]] Leave yellow helmets on Rack Four before collecting free hot coffee at the Visitors’ Porch.
+Guide: That brings us neatly toward the end of our walk through safety Briefing at the Deep Geothermal Energy Station today.
+Guide: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.
+Guide: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_m3_lq11',
@@ -1198,21 +1345,36 @@ Guide: [[Q20]] Leave yellow helmets on Rack Four before collecting free hot coff
         title: 'Section 3: Auditing Rural Heat-Network Adoption Among Homeowners',
         audioScenario:
           'Energy policy students Ava and Leo review survey reactions toward geothermal district heating pipes with supervisor Prof. Nair.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 294,
         transcript: `[Audio Track 3 - Section 3: District Heating Adoption Seminar]
 Prof. Nair: Come in Ava and Leo. Why did only forty percent of village cottages connect to municipal geothermal heating during Phase One?
+Ava: Thanks for seeing us today. We spent several mornings working together on auditing Rural Heat-Network Adoption Among Homeowners, and overall the early data feels much clearer than it did last Monday.
+Leo: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Prof. Nair: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Ava: [[Q21]] Upfront disruption! Even with boiler grants covering half the cost, older homeowners hated digging up tidy front rosebeds for pipe trenches.
 Leo: [[Q22]] Also, misleading press stories made residents worry that mild district heat would give them chilly baths compared to gas boilers.
+Prof. Nair: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Leo: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Prof. Nair: How did neighboring demonstration homes change skeptical local opinions?
 Ava: [[Q23]] Opening three warm retrofitted cottage kitchens on December Open-House Saturdays tripled household sign-ups right away.
 Prof. Nair: [[Q24]] Did compact wall heat-exchangers fit under stairs without crowding halls? Yes—small boxes replaced bulky attic hot-water tanks cleanly.
+Ava: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Prof. Nair: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Leo: [[Q25]] One fair pricing complaint came up everywhere: fixed annual standing-charge fees stayed high even when families turned heat down in spring.
+Prof. Nair: Let us pause for a second right here to summarize your progress on auditing Rural Heat-Network Adoption Among Homeowners before we move on to the second stage of your review.
+Leo: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Prof. Nair: Perfect, let us dive straight into those planning questions.
 Prof. Nair: [[Q26]] Recommend revising standing fees in Policy Section Four so tariffs match actual metered energy use.
 Ava: [[Q27]] Another snag showed up in old uninsulated rooms: running mild fifty-five-degree water meant undersized single-panel radiators could not warm drafty bedrooms.
+Ava: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
 Prof. Nair: [[Q28]] Note the need for free home radiator audits before connecting pre-1920 solid brick cottages.
 Leo: For Friday’s symposium poster, should we chart savings or street survey quotes?
 Prof. Nair: [[Q29]] Chart the lifetime twenty-year bill drop clearly on the main graph.
-Leo: [[Q30]] Great—plus one small box explaining dustless street micro-trenching that leaves front gardens untouched.`,
+Leo: [[Q30]] Great—plus one small box explaining dustless street micro-trenching that leaves front gardens untouched.
+Prof. Nair: Well done both of you—your work on auditing Rural Heat-Network Adoption Among Homeowners is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Ava: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Leo: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Prof. Nair: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_m3_lq21',
@@ -1313,19 +1475,33 @@ Leo: [[Q30]] Great—plus one small box explaining dustless street micro-trenchi
         title: 'Section 4: Closed-Loop Geothermal Engineering Beyond Volcanic Belts',
         audioScenario:
           'A geophysics professor lectures on how Enhanced Geothermal Systems unlock earth heat beneath ordinary continental cities far outside Iceland.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 302,
         transcript: `[Audio Track 4 - Section 4: Geophysics & Deep Geothermal Engineering]
 Lecturer: Many people associate geothermal energy solely with volcanic geysers or bubbling springs where molten rock rises near the ground.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped closed-Loop Geothermal Engineering Beyond Volcanic Belts across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] Yet even under flat cities like Paris or Melbourne, deep rock temperatures still climb steadily by twenty-five to thirty degrees per downward kilometre.
 Lecturer: [[Q32]] Why didn’t old industrial cities tap that heat everywhere? Ordinary deep continental granite stays solid and dry, lacking porous underground aquifers to carry heat upward.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Consider Paris first: since 1969, city engineers have pumped seventy-degree Dogger limestone water from eighteen hundred metres deep to warm half a million homes.
 Lecturer: [[Q34]] To bring steady geothermal power to dry rock cities elsewhere, engineers use Enhanced Geothermal Systems—pumping cold water down to reopen tiny cracks in hot rock.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] An early Swiss EGS project in Basel during 2006 caused minor magnitude three-point-four earthquakes, prompting local shutdowns.
+Lecturer: Let us pause briefly at this halfway mark in our talk on closed-Loop Geothermal Engineering Beyond Volcanic Belts so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Modern geophysical monitoring prevents quakes by tracking micro-cracks live and cutting pumping pressure milliseconds before tremors grow.
 Lecturer: [[Q37]] Newer closed-loop systems sink U-shaped steel pipes deep into hot stone, collecting pure heat like a buried radiator without splitting rock faults.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Oil and gas drillers contribute ready steerable diamond drill bits, speeding up deep geothermal drilling smoothly.
 Lecturer: [[Q39]] Unlike solar or wind power on calm frozen nights, deep earth heat supplies reliable baseload megawatts twenty-four hours daily.
-Lecturer: [[Q40]] Tapping deep planetary warmth lets crowded cities generate compact clean power beneath small urban sites rather than covering wide farmlands.`,
+Lecturer: [[Q40]] Tapping deep planetary warmth lets crowded cities generate compact clean power beneath small urban sites rather than covering wide farmlands.
+Lecturer: To bring our lecture on closed-Loop Geothermal Engineering Beyond Volcanic Belts to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m3_lq31',
@@ -1446,20 +1622,36 @@ Lecturer: [[Q40]] Tapping deep planetary warmth lets crowded cities generate com
         title: 'Section 1: Signing Up as a Steam Heritage Railway Volunteer',
         audioScenario:
           'A retired mechanic calls the Severndale Preservation Railway volunteer secretary to join weekend carriage restoration and platform stewarding.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 312,
         transcript: `[Audio Track 1 - Section 1: Heritage Railway Volunteer Desk]
 Secretary: Good morning, Severndale Steam Trust, Fiona speaking. How can I help?
+Applicant: Thank you very much. I read the brief notice board post about a Steam Heritage Railway Volunteer earlier this morning, and I wanted to make sure I followed every step properly before the busy week begins.
+Secretary: Of course, take your time. We like to walk newcomers through each small detail calmly so nothing feels rushed once the term gets going. Have you used our centre services before, or is this your very first visit with us?
+Applicant: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Applicant: Hello Fiona, I am a retired diesel machinist and would like to volunteer on weekends.
 Secretary: [[Q1]] Lovely! May I start with your surname? Yes, it is Calderwood, spelled C-A-L-D-E-R-W-O-O-D.
 Secretary: [[Q2]] Thank you. New volunteers pick between Platform Hospitality or our Carriage & Wagon Paint Barn beside Bridgenorth Depot.
+Secretary: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Applicant: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Applicant: [[Q3]] Put me in the Carriage Paint Barn! Saturday parties run from nine in the morning until half past four with free tea breaks.
 Applicant: [[Q4]] Is there an annual trust subscription fee for insurance? Working members pay twenty-six pounds yearly, covering newsletters and accident coverage.
+Applicant: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Secretary: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Secretary: [[Q5]] What protective clothing should I bring Saturday? Please bring steel-toed work boots and navy cotton overalls; we supply goggles and gloves.
+Applicant: That all makes sense so far. Let me read back my notes on a Steam Heritage Railway Volunteer for a moment to make sure I have not missed a single word or number.
+Secretary: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Applicant: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Applicant: [[Q6]] Do shed volunteers need medical exams? Only footplate crew and signalbox operators need triennial colour-vision eyesight checks.
 Secretary: [[Q7]] Where should volunteers park during busy steam galas? Use Crew Gravel Yard C right behind the water tower.
+Applicant: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Secretary: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Applicant: [[Q8]] Do volunteers earn free guest tickets? Logging twelve annual shifts earns four free return guest family tickets every summer.
 Secretary: [[Q9]] Please follow one key safety rule in the yard: cross live rails only via the white wooden bridge spanning Track Two.
-Applicant: [[Q10]] Understood! Please confirm my induction under Trust Card HR-602.`,
+Applicant: [[Q10]] Understood! Please confirm my induction under Trust Card HR-602.
+Applicant: Lovely, I have written every single point into my notebook, and the arrangements for a Steam Heritage Railway Volunteer look completely clear now.
+Secretary: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Applicant: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Secretary: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m4_lq1',
@@ -1560,19 +1752,31 @@ Applicant: [[Q10]] Understood! Please confirm my induction under Trust Card HR-6
         title: 'Section 2: Guided Walkthrough of the Railway Signalbox & Engine Shed',
         audioScenario:
           'A senior chief mechanical officer explains antique brass block-telegraph signalling, boiler coal care, and heritage safety to new trainees.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 255,
         transcript: `[Audio Track 2 - Section 2: Steam Engine Shed Briefing]
 Officer: Welcome new trainees to Bridgenorth Engine Shed! Please keep your yellow vests zipped while walking near Pit Two.
+Officer: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
+Officer: Over the past few years, local teams have worked closely with visitors and residents to make guided Walkthrough of the Railway Signalbox & Engine Shed clean, welcoming, and simple to follow for newcomers of all ages.
+Officer: Feel free to stay close to the front so you can hear clearly, and please hold onto your map leaflet as we move from station to station.
 Officer: [[Q11]] Look into Inspection Pit One: fitters top up brass oilers every hour using heavy mineral steam oil so metal rods stay cool.
 Officer: [[Q12]] Above us sits our 1904 Signalbox—remember railway Golden Rule One: only one moving train occupies any track block between stations.
+Officer: Look around you here for a second—notice how clearly the directional boards are painted so first-time guests never feel lost between halls.
+Officer: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Officer: [[Q13]] Signallers pass heavy metal token staffs hand-to-hand inside leather hoop pouches straight onto passing train drivers.
 Officer: [[Q14]] Notice the cast-iron counterweights on semaphore poles: if wire cables snap in frost, weights automatically return arms to horizontal STOP.
+Officer: If any member of your group needs a quick seat or directions, just catch the eye of a uniformed steward wearing a bright lanyard.
 Officer: [[Q15]] Behind the oil shop sits our Coal Stage storing clean smokeless coal lumps—never use powdery slack, which chokes fireboxes with ash.
+Officer: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around guided Walkthrough of the Railway Signalbox & Engine Shed.
+Officer: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Officer: [[Q16]] Upstairs in the Upholstery Shop, seamstresses hand-tuft durable wool moquette seat fabric copied from 1952 patterns.
 Officer: [[Q17]] Stand clear of locomotive cylinder exhaust cocks—drivers blow out hot steam bursts sideways at boot height.
+Officer: Keep those practical timing habits in mind whenever you return later in the season, especially during sunny weekends when larger crowds gather near the main paths.
+Officer: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Officer: [[Q18]] Green platform water cranes treat mains water with softeners to prevent white calcium scale inside narrow copper boiler tubes.
 Officer: [[Q19]] Keep restoration brushes clean by storing wooden bristles inside airtight linseed-oil jars overnight.
-Officer: [[Q20]] Collect yard whistles from Foreman Ben beside Steel Gate Five before walking to tea.`,
+Officer: [[Q20]] Collect yard whistles from Foreman Ben beside Steel Gate Five before walking to tea.
+Officer: That brings us neatly toward the end of our walk through guided Walkthrough of the Railway Signalbox & Engine Shed today.
+Officer: Thank you all for listening attentively and keeping our shared footpaths clear throughout the morning briefing.`,
         questions: [
           {
             id: 'cd_listening_m4_lq11',
@@ -1673,20 +1877,35 @@ Officer: [[Q20]] Collect yard whistles from Foreman Ben beside Steel Gate Five b
         title: 'Section 3: Analyzing Heritage Rail Tourist Spending Spillover',
         audioScenario:
           'Economics students Zara and Theo evaluate local village shop spending driven by preserved steam branch trains with Dr. Grant.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 284,
         transcript: `[Audio Track 3 - Section 3: Rural Tourism Economics Tutorial]
 Dr. Grant: Come in Zara and Theo. Did your summer surveys prove steam train visitors spend money in local valley shops?
+Zara: Thanks for seeing us today. We spent several mornings working together on analyzing Heritage Rail Tourist Spending Spillover, and overall the early data feels much clearer than it did last Monday.
+Theo: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Dr. Grant: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Zara: [[Q21]] Huge split! Independent riders at Bridgenorth lingered three hours visiting town bakeries and shops, whereas package coach-tour groups boarded buses straight away.
 Theo: [[Q22]] Tiny countryside stops saw little spending until the trust printed walking loop maps linking platforms to woodland tea barns.
+Dr. Grant: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Theo: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Dr. Grant: Nice geographic link. Did festive winter Santa trains generate major yearly funds?
 Zara: [[Q23]] Yes—four December weeks brought thirty-eight percent of annual cash reserves, paying for winter boiler repairs cleanly.
 Dr. Grant: [[Q24]] How did you avoid double-counting repeat fans attending monthly galas? We filtered tallies using household postcode and visit-frequency weights.
+Zara: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Dr. Grant: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Theo: [[Q25]] Directors worried about succession too: average volunteer welder age reached sixty-seven while younger trainees chose digital IT jobs.
+Dr. Grant: Let us pause for a second right here to summarize your progress on analyzing Heritage Rail Tourist Spending Spillover before we move on to the second stage of your review.
+Theo: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Dr. Grant: Perfect, let us dive straight into those planning questions.
 Dr. Grant: [[Q26]] Recommend paid accredited welding apprenticeships clearly in Chapter Six.
 Zara: [[Q27]] Fuel bills also jumped sharply: domestic mine closures forced lines to import pricey Polish steam coal by truck.
+Zara: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Dr. Grant: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Dr. Grant: [[Q28]] Add trials comparing compressed biomass briquettes beside coal costs in Table Four.
 Theo: [[Q29]] For Friday’s Rural Council Tourism Committee talk, should we display track maps or shop tills?
-Dr. Grant: [[Q30]] Show Main Street bakery till jumps on steam weekends—councilors back station footpath grants fast when shopkeepers prosper.`,
+Dr. Grant: [[Q30]] Show Main Street bakery till jumps on steam weekends—councilors back station footpath grants fast when shopkeepers prosper.
+Dr. Grant: Well done both of you—your work on analyzing Heritage Rail Tourist Spending Spillover is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Zara: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Dr. Grant: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_m4_lq21',
@@ -1787,19 +2006,33 @@ Dr. Grant: [[Q30]] Show Main Street bakery till jumps on steam weekends—counci
         title: 'Section 4: Science Logistics on Early Heroic Antarctic Expeditions',
         audioScenario:
           'A polar history lecturer examines how Scott and Shackleton balanced harrowing geographical races alongside pioneering Antarctic meteorology and glacier science.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 296,
         transcript: `[Audio Track 4 - Section 4: Antarctic Polar Expedition Lecture]
 Lecturer: Popular books paint Edwardian Antarctic explorers simply as adventurers racing for the South Pole, yet their teams also ran important scientific laboratories.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped science Logistics on Early Heroic Antarctic Expeditions across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] When Robert Falcon Scott’s ship Discovery wintered in McMurdo Sound during 1902, officers set up barographs, tide gauges, and magnetic meters on shore.
 Lecturer: [[Q32]] Meteorologist George Simpson kept clockwork wind gauges turning smoothly at minus forty-five Celsius by bathing gears inside non-freezing kerosene oil.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] In 1911, three scientists walked sixty miles in pitch-dark winter cold purely to collect three unhatched Emperor penguin eggs from Cape Crozier.
 Lecturer: [[Q34]] Why take that risk? Biologists mistakenly thought unhatched penguin embryos might reveal evolutionary links between reptiles and birds.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] In 1912, Scott’s starving sledge party still hauled sixteen kilograms of heavy coal plant fossils all the way to their last camp.
+Lecturer: Let us pause briefly at this halfway mark in our talk on science Logistics on Early Heroic Antarctic Expeditions so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Those ancient leaf fossils later proved frozen Antarctica once hosted mild forests linked across the supercontinent Gondwana.
 Lecturer: [[Q37]] Nutrition gaps hurt crews too: boiled tinned meats lacked vitamin C, triggering scurvy whenever fresh seal steaks ran out inland.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Heavy wool coats froze solid in blizzards, while Roald Amundsen succeeded using loose caribou reindeer parkas that vented body sweat.
 Lecturer: [[Q39]] Thermometers and logbooks saved inside Cape Evans huts still help modern scientists trace sea-ice melting records back past 1901.
-Lecturer: [[Q40]] Heroic-era polar expeditions therefore combine tough survival lessons with priceless century-old planetary baseline science.`,
+Lecturer: [[Q40]] Heroic-era polar expeditions therefore combine tough survival lessons with priceless century-old planetary baseline science.
+Lecturer: To bring our lecture on science Logistics on Early Heroic Antarctic Expeditions to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m4_lq31',
@@ -1920,20 +2153,36 @@ Lecturer: [[Q40]] Heroic-era polar expeditions therefore combine tough survival 
         title: 'Section 1: Enrolling at the University Academic Language Clinic',
         audioScenario:
           'A master’s engineering student calls the Campus Academic Language Clinic secretary to register for thesis proofreading workshops and speaking drop-ins.',
-        audioDurationSeconds: 215,
+        audioDurationSeconds: 323,
         transcript: `[Audio Track 1 - Section 1: Campus Language Clinic Desk]
 Advisor: Good morning, Academic Language Support Clinic, Hannah speaking. How can I help?
+Student: Cheers for taking my call right away. I have a few practical questions about enrolling at the University Academic Language Clinic and wanted to confirm the main dates, fees, and local rules with you.
+Advisor: Happy to go slowly through the whole list with you. Many people ask the exact same questions at the start of the month, so feel free to pause me whenever you need a clearer note.
+Student: This is my first time sorting this out here, so having a clear checklist will really help me stay organised over the next few weeks.
 Student: Hi Hannah, I started my engineering dissertation and want to join speaking workshops and thesis clinics.
 Advisor: [[Q1]] Happy to help! Could you spell your surname first? Yes, it is Takahashi, spelled T-A-K-A-H-A-S-H-I.
 Advisor: [[Q2]] Thank you. Full-time postgraduates qualify free for up to six thirty-minute diagnostic consultations every semester.
+Advisor: Just let me double-check that entry on the desk screen. Yes, that sits nicely in the right box. It always pays to confirm spelling and numbers aloud so our records stay neat.
+Student: Good idea—I have seen small typos cause needless delays when letters go out in the post.
 Student: [[Q3]] What about weekly group writing workshops? Our Wednesday evening Academic Writing Salon meets in Arts Wing Seminar 204 from five thirty.
 Student: [[Q4]] Should I bring paper pages or email drafts? Please email up to six hundred sample words twenty-four hours prior so tutors review habits beforehand.
+Student: That sounds very straightforward. People often worry that forms like this take ages, but talking it through step by step makes it feel much easier.
+Advisor: That is certainly what we aim for. Our team updates the local welcome guide every few months so every caller hears the most helpful tips.
 Advisor: [[Q5]] Do clinics help with fast informal campus English? Yes, our Friday Lunchtime Regional Accents & Idiom Studio explains local phrases over tea.
+Student: That all makes sense so far. Let me read back my notes on enrolling at the University Academic Language Clinic for a moment to make sure I have not missed a single word or number.
+Advisor: Go right ahead. Checking those early lines now saves a lot of back-and-forth later on. Once you feel ready, we can look at the rest of the practical arrangements and local rules.
+Student: Great, I have those first points clearly marked down on my sheet. What else should I know before we wrap up the form today?
 Student: [[Q6]] What happens if someone misses a booked appointment? Two consecutive uncancelled no-shows pause self-booking privileges for fourteen days.
 Advisor: [[Q7]] Can clinic tutors sign English proficiency waivers for PhD scholarships? No, clinics provide developmental help strictly, not certified waivers or visa certificates.
+Student: Good to know. Keeping everything tidy and clear for everyone else using the building makes sense to me.
+Advisor: It really helps the whole community run smoothly day to day. We appreciate callers who take a minute to ask ahead like you have done today.
 Student: [[Q8]] How can I borrow bilingual technical dictionaries? Check out engineering glossaries beside Blue Lockers Three using standard student library cards.
 Advisor: [[Q9]] Looking for a peer grammar partner? Pin yellow contact cards onto the Exchange Match Board beside Vending Corner South.
-Student: [[Q10]] Thanks! Confirm my Wednesday slot under Clinic Booking ID LC-715.`,
+Student: [[Q10]] Thanks! Confirm my Wednesday slot under Clinic Booking ID LC-715.
+Student: Lovely, I have written every single point into my notebook, and the arrangements for enrolling at the University Academic Language Clinic look completely clear now.
+Advisor: Wonderful. Keep your confirmation note handy just in case a member of staff asks to check it at the front entrance later this week.
+Student: I certainly will keep it in my bag. Thank you again for being so patient and helpful on the phone today.
+Advisor: You are very welcome. Enjoy the rest of your day, and feel free to call back anytime if anything else comes up. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m5_lq1',
@@ -2034,19 +2283,28 @@ Student: [[Q10]] Thanks! Confirm my Wednesday slot under Clinic Booking ID LC-71
         title: 'Section 2: Guided Walkthrough of the Speech Fluency & Phonetics Lab',
         audioScenario:
           'A senior speech coach introduces newcomers to sound-booth equipment, breathing posture stations, and oral presentation rehearsal rooms.',
-        audioDurationSeconds: 210,
+        audioDurationSeconds: 227,
         transcript: `[Audio Track 2 - Section 2: Speech Studio Orientation]
 Coach: Welcome to the Campus Speech Conservatory! Explore five specialist stations open weekdays to build clear confident speaking.
+Coach: Before we walk across the main area, let me share a few friendly words about what you will see along the route and how our daily staff look after the site.
 Coach: [[Q11]] First, Sound Mirrors A through C curve gently so speakers hear true voice tone without distorted internal jaw bone vibrations.
 Coach: [[Q12]] Inside Pitch Curve Station Two, laptops trace vocal melodies in blue so learners practice calm downward intonation and drop nervous upward inflections.
+Coach: Our weekend volunteers spent hours polishing these signposts last month, and feedback from visiting families has been warmly positive.
 Coach: [[Q13]] Notice green yoga mats beside Cabinet D: coaches run morning diaphragmatic breathing drills to relax shoulders before presentations.
 Coach: [[Q14]] On Tuesday afternoons at three sharp, drama seniors lead tongue-twister vowel groups sorting pairs like "ship" and "sheep" smoothly.
 Coach: [[Q15]] Behind glass sits Theater Eight with real podium lights, clickers, and timed amber warning clocks flashing gently at minute nine.
+Coach: Let us pause right here on the paved terrace for a quick breather so you can check your notes from the first part of our walk around guided Walkthrough of the Speech Fluency & Phonetics Lab.
+Coach: In a moment, we will step forward into the second half of the grounds, where I will point out our specialist rooms, safety habits, and take-home guides.
 Coach: [[Q16]] For studio hygiene with shared headsets, please put fresh single-use blue ear covers over cushions before placing phones in trays.
 Coach: [[Q17]] Never bring chewing gum or rattling hard mints into recording booths—clicking noises roar through studio microphones.
+Coach: Taking care of shared spaces like this keeps everything pleasant for the next group arriving right behind us.
 Coach: [[Q18]] Check our monthly "Three-Minute Thesis Challenge" board by Coffee Alcove Four: winners earn fifty-pound book tokens.
 Coach: [[Q19]] If a microphone meter freezes muted mid-session, simply toggle the small brushed aluminium mute switch underneath the monitor.
-Coach: [[Q20]] Pick up pocket phonemic vowel magnets beside Wooden Coat Shelf One before you leave.`,
+Coach: [[Q20]] Pick up pocket phonemic vowel magnets beside Wooden Coat Shelf One before you leave.
+Coach: That brings us neatly toward the end of our walk through guided Walkthrough of the Speech Fluency & Phonetics Lab today.
+Coach: Practicing in short quiet five-minute sessions at home builds steady habits much faster than rushing everything on the evening before a big talk or public event.
+Coach: Feel free to jot quick reminder notes in the blank margin of your guide leaflet so every helpful detail stays fresh all week long.
+Coach: I will remain beside the main notice board for another fifteen minutes if anyone wants personal tips, bus times, or extra printed maps before heading home. Enjoy the rest of your visit!`,
         questions: [
           {
             id: 'cd_listening_m5_lq11',
@@ -2147,20 +2405,36 @@ Coach: [[Q20]] Pick up pocket phonemic vowel magnets beside Wooden Coat Shelf On
         title: 'Section 3: Analyzing Non-Native Lecture Listening Strategies',
         audioScenario:
           'Education postgraduates Nadia and Ben discuss university lecture note-taking habits across international cohorts with Prof. Lin.',
-        audioDurationSeconds: 220,
+        audioDurationSeconds: 300,
         transcript: `[Audio Track 3 - Section 3: Academic Listening Supervision]
 Prof. Lin: Good afternoon Nadia and Ben. What did eye-tracking sixty master’s students watching fast economics lectures reveal?
+Nadia: Thanks for seeing us today. We spent several mornings working together on analyzing Non-Native Lecture Listening Strategies, and overall the early data feels much clearer than it did last Monday.
+Ben: Yes, sorting through our shared spreadsheet together helped us spot clear patterns right away, and we brought a fresh printout to walk through with you.
+Prof. Lin: Good to hear. Let us go step by step through what worked smoothly, what slowed you down, and how to shape your final talk.
 Nadia: [[Q21]] Clear contrast! Weak listeners stared rigidly at PowerPoint slides trying to copy verbatim prose, missing spontaneous verbal examples off-slide.
 Ben: [[Q22]] Top listeners drew rapid skeleton arrows capturing causal links and marked confused timestamps with bold purple question marks for replay later.
+Prof. Lin: That sounds like a very sensible practical choice early in a student project. Checking tools safely before gathering main data saves plenty of frustration.
+Ben: Definitely—testing the setup on a small sample first gave us much steadier confidence before the full run.
 Prof. Lin: Did live automated captions help or hurt non-native listeners?
 Nadia: [[Q23]] Mixed results! Captions helped spell hard terms like "monopsony," yet half the group stopped watching speaker gestures and missed ironic warnings.
 Prof. Lin: [[Q24]] How did students use recorded video replays? Almost seventy percent replayed tough clips slowly, until learning two-minute keyword search bookmarks saved hours.
+Nadia: Working side by side also taught us to keep clear dated notes inside our shared folder so neither of us overwrote the other's measurements.
+Prof. Lin: Good team habits like that show up clearly in final project marks, especially when external examiners inspect your logbooks.
 Ben: [[Q25]] One lecturer habit hurt comprehension too: dropping clear verbal signpost phrases like "however, three flaws follow" made shifts easy to miss.
+Prof. Lin: Let us pause for a second right here to summarize your progress on analyzing Non-Native Lecture Listening Strategies before we move on to the second stage of your review.
+Ben: Sure—so far we have settled our early setup choices and measurement checks, and now we want your advice on verification, storage, and our class slides.
+Prof. Lin: Perfect, let us dive straight into those planning questions.
 Prof. Lin: [[Q26]] Recommend explicit signpost workshops inside faculty induction manuals in Chapter Five.
 Nadia: [[Q27]] International peers also struggled in seminar Q&A because polite students waited for quiet gaps while domestic peers jumped in quickly.
+Nadia: That makes complete sense for a student presentation—keeping slides focused on clear takeaways helps classmates stay engaged from the back row.
+Prof. Lin: Exactly right. Clarity always beats crowding twenty dense tables onto a single screen.
 Prof. Lin: [[Q28]] Suggest passing visible chair speaking-queue hand-tokens during messy mixed-nationality seminars.
 Ben: [[Q29]] For Tuesday’s Language Education Symposium, should we show heatmaps or real student notebook spreads?
-Prof. Lin: [[Q30]] Display skeleton versus verbatim student notebook spreads side by side—educators spot copying overload in two glances.`,
+Prof. Lin: [[Q30]] Display skeleton versus verbatim student notebook spreads side by side—educators spot copying overload in two glances.
+Prof. Lin: Well done both of you—your work on analyzing Non-Native Lecture Listening Strategies is moving forward nicely and feels well balanced between hands-on testing and tidy documentation.
+Nadia: Thank you! Having clear feedback today takes away a lot of guesswork before next week's deadline.
+Ben: I will update our shared checklist tonight and send you a clean draft summary on Friday morning.
+Prof. Lin: Sounds like a solid plan. See you both at next week's seminar!`,
         questions: [
           {
             id: 'cd_listening_m5_lq21',
@@ -2267,19 +2541,33 @@ Prof. Lin: [[Q30]] Display skeleton versus verbatim student notebook spreads sid
         title: 'Section 4: Ancient Agricultural Terracing & Sustainable Water Systems',
         audioScenario:
           'An environmental archaeologist lectures at an Ancient Agriculture Seminar explaining pre-industrial desert flood-farming and mountain terrace engineering.',
-        audioDurationSeconds: 225,
+        audioDurationSeconds: 299,
         transcript: `[Audio Track 4 - Section 4: Ancient Agriculture Engineering Seminar]
 Lecturer: Modern farms sometimes assume ancient peasant farming was simple guesswork, yet archaeology reveals smart water systems across dry ancient lands.
+Lecturer: Over the next several minutes, we will trace how practical ideas, everyday materials, and human habits shaped ancient Agricultural Terracing & Sustainable Water Systems across changing generations.
+Lecturer: You do not need specialist background training to follow along today—we will move cleanly from early historical examples to modern real-world practice.
+Lecturer: Keep your handout notes beside you and listen closely for clear causes, concrete turning points, and practical lessons we can apply today.
 Lecturer: [[Q31]] Along steep Peruvian Andes granite slopes, pre-Inca builders sculpted stone step terraces called andenes to trap snowmelt gently and hold topsoil.
 Lecturer: [[Q32]] Excavations in Moray’s sunken circular terraces reveal clever stone-and-silt layering that keeps bottom bowls up to fifteen degrees warmer than upper rims.
+Lecturer: Think for a moment about how dramatically daily routines changed once planners solved that early structural hurdle. Simple engineering breakthroughs often reshape whole towns quietly.
+Lecturer: People living through those shifts rarely noticed a sudden revolution; change arrived step by step through practical improvements.
 Lecturer: [[Q33]] Across hot Iranian deserts lacking surface rivers, Persian qanat engineers dug sloped tunnels thirty miles into foothills flowing smoothly by gravity alone.
 Lecturer: [[Q34]] Keeping qanat channels buried deep underground stopped hot sun from evaporating snowmelt and kept drinking springs clean.
+Lecturer: Whenever engineers solve one bottleneck, a brand-new practical challenge almost always appears right behind it, pushing designers back to the drawing board.
+Lecturer: Observing that cycle of invention and problem-solving helps explain why modern spaces look and sound the way they do.
 Lecturer: [[Q35]] Around shallow Lake Texcoco in ancient Mexico, Aztec growers wove floating garden beds called chinampas staked beside quick-rooting willow trees.
+Lecturer: Let us pause briefly at this halfway mark in our talk on ancient Agricultural Terracing & Sustainable Water Systems so you can glance over your notes from the historical section.
+Lecturer: In the second part of today's lecture, we turn toward modern shifts, human behaviour, and how future designs balance technology with real community needs.
 Lecturer: [[Q36]] Scooping decayed duckweed canal mud upward onto narrow beds yielded seven rich vegetable harvests yearly without exhausting soil.
 Lecturer: [[Q37]] Similarly, dry Nabataean builders at Petra carved rock cisterns and desert gravel channels feeding sudden winter rain straight onto fig orchards.
+Lecturer: Stories like this remind us that technology alone rarely decides how people actually use a building or public system.
+Lecturer: Everyday comfort, quiet company, and thoughtful layout continue to guide smart modern planning.
 Lecturer: [[Q38]] Sadly, twentieth-century tractors flattened many old Mediterranean stone terraces to widen straight lanes, causing winter mudslides and dry wells.
 Lecturer: [[Q39]] Today, Andean farmers rebuild abandoned terrace canals alongside climate agronomists to endure dry El Niño droughts reliably.
-Lecturer: [[Q40]] Ancient farming marvels prove lasting agriculture works smoothly alongside natural slope, stone, gravity, and seasonal rain.`,
+Lecturer: [[Q40]] Ancient farming marvels prove lasting agriculture works smoothly alongside natural slope, stone, gravity, and seasonal rain.
+Lecturer: To bring our lecture on ancient Agricultural Terracing & Sustainable Water Systems to a close today, remember how closely physical design and human behaviour remain linked.
+Lecturer: Looking closely at everyday environments reveals centuries of quiet problem-solving hidden in plain sight.
+Lecturer: Thank you all for your warm attention this afternoon, and please check the reading list on the course portal before next week's seminar. Goodbye!`,
         questions: [
           {
             id: 'cd_listening_m5_lq31',

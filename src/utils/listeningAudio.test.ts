@@ -5,7 +5,10 @@
 
 import {
   LISTENING_FINAL_REVIEW_SECONDS,
+  LISTENING_SECTION_CHECK_SECONDS,
   LISTENING_SECTION_PREP_SECONDS,
+  LISTENING_SPEECH_RATE,
+  NARRATOR_SPEECH_RATE,
   buildListeningChunks,
   buildOrderedEnglishVoicePool,
   buildSectionIntroNarration,
@@ -13,8 +16,10 @@ import {
   buildSectionStartRecordingCue,
   calculateChunkProgressPercent,
   estimateSpeechDurationSeconds,
+  estimateTotalListeningExamSeconds,
   formatAudioTime,
   getChunkStallTimeoutMs,
+  getInterChunkPauseMs,
   getListeningQuestionRange,
   isRealAudioUrl,
   pickFemaleNarratorVoice,
@@ -109,8 +114,8 @@ for (const test of LISTENING_TESTS) {
   for (const sec of sections) {
     totalSectionsChecked++;
     const secChunks = buildListeningChunks(sec.transcript, sec.audioScenario);
-    const estSec = estimateSpeechDurationSeconds(secChunks, 0.96);
-    if (secChunks.length === 0 || sec.questions.length !== 10 || estSec < 30 || estSec > 300) {
+    const estSec = estimateSpeechDurationSeconds(secChunks, LISTENING_SPEECH_RATE);
+    if (secChunks.length === 0 || sec.questions.length !== 10 || estSec < 180 || estSec > 600) {
       allSectionsValid = false;
       console.error(`Invalid section structure (${secChunks.length} chunks, ${sec.questions.length} qs, ${estSec}s) in ${test.id} sec ${sec.sectionNumber}`);
     }
@@ -248,9 +253,21 @@ assert(ar3.start === 27 && ar3.end === 40, 'Academic Passage 3 range is Q27–40
 assert(findPassageIndexForQuestion(acPassages, 13) === 0 && findPassageIndexForQuestion(acPassages, 14) === 1, 'Academic Q13/Q14 map to Passages 1 and 2');
 assert(findPassageIndexForQuestion(acPassages, 26) === 1 && findPassageIndexForQuestion(acPassages, 27) === 2, 'Academic Q26/Q27 map to Passages 2 and 3');
 
-console.log('\n--- SUITE 6: OFFICIAL 4-SECTION NARRATOR, 30s PREP GUARD & FEMALE VOICE SELECTION ---');
+console.log('\n--- SUITE 6: OFFICIAL 4-SECTION NARRATOR, 30s PREP/CHECK GUARDS, PAUSES & ~30-MIN EXAM DURATION ---');
 assert(LISTENING_SECTION_PREP_SECONDS === 30, 'Section reading preparation countdown defaults to exactly 30 seconds');
+assert(LISTENING_SECTION_CHECK_SECONDS === 30, 'Inter-section answer checking countdown defaults to exactly 30 seconds');
 assert(LISTENING_FINAL_REVIEW_SECONDS === 120, 'Final Listening review countdown after Section 4 defaults to 120 seconds');
+assert(
+  LISTENING_SPEECH_RATE >= 0.85 && LISTENING_SPEECH_RATE <= 0.92 && NARRATOR_SPEECH_RATE >= 0.88 && NARRATOR_SPEECH_RATE <= 0.94,
+  `Realistic IELTS Listening speech rates configured (recording=${LISTENING_SPEECH_RATE}, narrator=${NARRATOR_SPEECH_RATE})`
+);
+
+const turnPauseSpeakerChange = getInterChunkPauseMs(chunks[0], chunks[1]);
+const turnPauseSameSpeaker = getInterChunkPauseMs(chunks[0], { ...chunks[1], speaker: chunks[0].speaker });
+assert(
+  turnPauseSpeakerChange > turnPauseSameSpeaker && turnPauseSpeakerChange >= 500,
+  `Speaker-turn pause (${turnPauseSpeakerChange}ms) exceeds intra-speaker sentence pause (${turnPauseSameSpeaker}ms)`
+);
 
 const mixedOsVoices = [
   { name: 'Microsoft George - English (United Kingdom)', lang: 'en-GB', localService: true },
@@ -280,6 +297,8 @@ assert(!shouldStartListeningRecording('reading_prep', 30), 'Blocks section recor
 assert(!shouldStartListeningRecording('reading_prep', 1), 'Blocks section recording while 1s remains in reading countdown');
 assert(!shouldStartListeningRecording('reading_prep', 0), 'Blocks section recording until stage explicitly enters playing_section');
 assert(!shouldStartListeningRecording('starting_recording', 0), 'Waits for starting_recording cue before playing audio');
+assert(!shouldStartListeningRecording('outro_transition', 0), 'Blocks section recording during outro narration');
+assert(!shouldStartListeningRecording('checking_answers', 0), 'Blocks next section recording during 30s answer-checking countdown');
 assert(!shouldStartListeningRecording('playing_section', 5), 'Never starts recording if prepSecondsRemaining > 0');
 assert(shouldStartListeningRecording('playing_section', 0), 'Allows section recording ONLY after 30s countdown hits 0 and stage is playing_section');
 
@@ -299,6 +318,13 @@ for (let secIdx = 0; secIdx < 4; secIdx++) {
       joinedIntro.includes('30 seconds'),
     `Section ${secNum} female narrator introduces Section ${secNum}, Q${start}–${end}, and 30-second reading window`
   );
+  if (secNum === 1) {
+    assert(
+      joinedIntro.includes('All the recordings will be played once only') &&
+        joinedIntro.includes('The test is in four sections'),
+      'Section 1 opening female narrator includes complete official IELTS Listening test overview'
+    );
+  }
 
   const cueLines = buildSectionStartRecordingCue(secNum);
   assert(
@@ -313,8 +339,9 @@ for (let secIdx = 0; secIdx < 4; secIdx++) {
     const nextRange = getListeningQuestionRange(secIdx + 1);
     assert(
       joinedOutro.includes(`end of Section ${secNum}`) &&
+        joinedOutro.includes('half a minute to check your answers') &&
         joinedOutro.includes(`Section ${secNum + 1}, Questions ${nextRange.start} to ${nextRange.end}`),
-      `Section ${secNum} outro announces completion and introduces Section ${secNum + 1} (Q${nextRange.start}–${nextRange.end})`
+      `Section ${secNum} outro announces completion, half-minute answer check, and Section ${secNum + 1} (Q${nextRange.start}–${nextRange.end})`
     );
   } else {
     assert(
@@ -325,6 +352,18 @@ for (let secIdx = 0; secIdx < 4; secIdx++) {
     );
   }
 }
+
+let minExamTotalSec = Infinity;
+let maxExamTotalSec = 0;
+for (const test of LISTENING_TESTS) {
+  const totalSec = estimateTotalListeningExamSeconds(test.listeningData!.sections);
+  if (totalSec < minExamTotalSec) minExamTotalSec = totalSec;
+  if (totalSec > maxExamTotalSec) maxExamTotalSec = totalSec;
+}
+assert(
+  minExamTotalSec >= 1800 && maxExamTotalSec <= 2700,
+  `All 50 Listening tests run official ~30+ minute exam length (${Math.round(minExamTotalSec / 60)}–${Math.round(maxExamTotalSec / 60)} min)`
+);
 
 console.log(`\nListening & GT Passage Tests Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
