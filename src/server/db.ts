@@ -83,6 +83,12 @@ export interface SubmissionRecord {
   overallBand?: number;
   questionAnalysis?: any[];
   writtenText?: string;
+  task1Text?: string;
+  task2Text?: string;
+  task1Prompt?: string;
+  task2Prompt?: string;
+  task1Band?: number;
+  task2Band?: number;
   speechTranscript?: string;
   feedbackNotes?: string;
   aiReport?: any;

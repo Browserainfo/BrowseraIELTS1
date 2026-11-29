@@ -20,7 +20,7 @@ import {
 import { TestSubmission } from '../../types';
 import { getIeltsBandDescriptor } from '../../utils/ieltsScoring';
 
-import { performLinguisticWritingEvaluation } from '../../server/linguisticEvaluator';
+import { performLinguisticWritingEvaluation, combineWritingEvaluations } from '../../server/linguisticEvaluator';
 
 interface MistakeAnalysisModalProps {
   submission: TestSubmission | null;
@@ -42,21 +42,60 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
     : submission.totalQuestions || 0;
 
   // Writing module evaluation & word count audit
-  const isWriting = submission.module === 'writing' || Boolean(submission.writtenText);
-  const isTask1 = submission.testTitle?.toLowerCase().includes('task 1');
-  const minRequiredWords = submission.aiReport?.minRequiredWords ?? (isTask1 ? 150 : 250);
+  const countWords = (text?: string) =>
+    text ? text.trim().split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)).length : 0;
 
-  const writingWords = submission.writtenText 
-    ? submission.writtenText.trim().split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w))
-    : [];
-  const writingWordCount = submission.aiReport?.wordCount ?? writingWords.length;
-  const isUnderLength = isWriting && writingWordCount < minRequiredWords;
-  const shortfallWords = isWriting ? Math.max(0, minRequiredWords - writingWordCount) : 0;
+  const isWriting = submission.module === 'writing' || Boolean(submission.writtenText) || submission.task1Text !== undefined || submission.task2Text !== undefined;
+  const writingCourseType: 'ielts_academic' | 'ielts_general' =
+    submission.courseType === 'ielts_general' ? 'ielts_general' : 'ielts_academic';
+  const hasSeparateTaskFields =
+    isWriting && (submission.task1Text !== undefined || submission.task2Text !== undefined || Boolean(submission.aiReport?.task1Report && submission.aiReport?.task2Report));
 
-  // Derive effective AI report, evaluating dynamically if legacy submission had missing or fixed 5.5 scores
-  const effectiveAiReport = (isWriting && submission.writtenText && (!submission.aiReport || submission.aiReport.wordCount === undefined))
-    ? performLinguisticWritingEvaluation(submission.testTitle, submission.writtenText, isTask1 ? 1 : 2)
-    : submission.aiReport;
+  const isTask1 = !hasSeparateTaskFields && submission.testTitle?.toLowerCase().includes('task 1');
+  const minRequiredWords = submission.aiReport?.minRequiredWords ?? (hasSeparateTaskFields ? 400 : (isTask1 ? 150 : 250));
+
+  const task1WordCount = countWords(submission.task1Text);
+  const task2WordCount = countWords(submission.task2Text);
+  const writingWordCount = hasSeparateTaskFields
+    ? (task1WordCount + task2WordCount)
+    : (submission.aiReport?.wordCount ?? countWords(submission.writtenText));
+
+  // Derive effective AI report, evaluating dynamically if legacy submission or missing dual-task breakdown
+  const effectiveAiReport = (() => {
+    if (!isWriting) return submission.aiReport;
+    if (hasSeparateTaskFields) {
+      if (submission.aiReport?.task1Report && submission.aiReport?.task2Report) {
+        return submission.aiReport;
+      }
+      const r1 = performLinguisticWritingEvaluation(
+        submission.task1Prompt || `${submission.testTitle} Task 1`,
+        submission.task1Text || '',
+        1,
+        writingCourseType
+      );
+      const r2 = performLinguisticWritingEvaluation(
+        submission.task2Prompt || `${submission.testTitle} Task 2`,
+        submission.task2Text || '',
+        2,
+        writingCourseType
+      );
+      return combineWritingEvaluations(r1, r2, writingCourseType);
+    }
+    if (submission.writtenText && (!submission.aiReport || submission.aiReport.wordCount === undefined)) {
+      return performLinguisticWritingEvaluation(submission.testTitle, submission.writtenText, isTask1 ? 1 : 2, writingCourseType);
+    }
+    return submission.aiReport;
+  })();
+
+  const isUnderLength = hasSeparateTaskFields
+    ? (task1WordCount < 150 || task2WordCount < 250)
+    : (isWriting && writingWordCount < minRequiredWords);
+  const shortfallWords = hasSeparateTaskFields
+    ? Math.max(0, 150 - task1WordCount) + Math.max(0, 250 - task2WordCount)
+    : (isWriting ? Math.max(0, minRequiredWords - writingWordCount) : 0);
+
+  const task1BandValue = submission.task1Band ?? effectiveAiReport?.task1Band ?? effectiveAiReport?.task1Report?.overallBand;
+  const task2BandValue = submission.task2Band ?? effectiveAiReport?.task2Band ?? effectiveAiReport?.task2Report?.overallBand;
 
   const displayBand = submission.teacherAdjustedBand ?? 
     (effectiveAiReport?.overallBand ?? submission.overallBand ?? submission.rawBandScore ?? 0.0);
@@ -105,6 +144,11 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
               <div className="text-[10px] text-emerald-400 font-medium mt-1">
                 {descriptor.label} ({descriptor.cefr})
               </div>
+              {hasSeparateTaskFields && task1BandValue !== undefined && task2BandValue !== undefined && (
+                <div className="text-[10px] text-amber-300 font-mono mt-1">
+                  T1: {task1BandValue} • T2: {task2BandValue} (2× weight)
+                </div>
+              )}
             </div>
 
             {totalQuestions > 0 ? (
@@ -119,11 +163,18 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
               </div>
             ) : (
               <div className="sm:border-r sm:border-slate-800 pr-4">
-                <div className="text-[11px] text-slate-400 font-semibold uppercase">Word Count / Duration</div>
-                <div className="text-2xl font-bold text-white mt-1">
-                  {submission.writtenText ? `${writingWordCount} Words` : `${Math.round(submission.timeSpentSeconds / 60)} Mins`}
+                <div className="text-[11px] text-slate-400 font-semibold uppercase">
+                  {hasSeparateTaskFields ? 'Combined Word Count' : 'Word Count / Duration'}
                 </div>
-                {isWriting ? (
+                <div className="text-2xl font-bold text-white mt-1">
+                  {isWriting ? `${writingWordCount} Words` : `${Math.round(submission.timeSpentSeconds / 60)} Mins`}
+                </div>
+                {hasSeparateTaskFields ? (
+                  <div className={`text-[10px] font-semibold mt-1 flex items-center gap-1 ${isUnderLength ? 'text-rose-400' : 'text-emerald-400'}`}>
+                    {isUnderLength ? <AlertTriangle className="w-3 h-3 shrink-0" /> : <CheckCircle2 className="w-3 h-3 shrink-0" />}
+                    <span>T1: {task1WordCount}/150+ • T2: {task2WordCount}/250+</span>
+                  </div>
+                ) : isWriting ? (
                   isUnderLength ? (
                     <div className="text-[10px] text-rose-400 font-semibold mt-1 flex items-center gap-1">
                       <AlertTriangle className="w-3 h-3 text-rose-400 shrink-0" />
@@ -182,8 +233,16 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
               <span>Official IELTS Under-Length Warning ({shortfallWords} Words Short)</span>
             </div>
             <p className="text-xs text-rose-950 leading-relaxed font-medium">
-              Academic Writing Task {isTask1 ? '1' : '2'} requires a minimum of <strong className="text-rose-900 font-bold">{minRequiredWords} words</strong>. 
-              This submission contains only <strong className="text-rose-900 font-bold">{writingWordCount} words</strong>. In accordance with official IELTS band descriptors, under-length essays cannot sufficiently develop arguments or demonstrate the required grammatical and lexical complexity, resulting in strict Task Response band caps.
+              {hasSeparateTaskFields ? (
+                <>
+                  Official IELTS Writing requires at least <strong className="font-bold">150 words</strong> for Task 1 (submitted: <strong className="font-bold">{task1WordCount}</strong>) and <strong className="font-bold">250 words</strong> for Task 2 (submitted: <strong className="font-bold">{task2WordCount}</strong>). Under-length tasks receive strict Task Achievement / Task Response band caps.
+                </>
+              ) : (
+                <>
+                  Academic Writing Task {isTask1 ? '1' : '2'} requires a minimum of <strong className="text-rose-900 font-bold">{minRequiredWords} words</strong>. 
+                  This submission contains only <strong className="text-rose-900 font-bold">{writingWordCount} words</strong>. In accordance with official IELTS band descriptors, under-length essays cannot sufficiently develop arguments or demonstrate the required grammatical and lexical complexity, resulting in strict Task Response band caps.
+                </>
+              )}
             </p>
           </div>
         )}
@@ -201,8 +260,108 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
           </div>
         )}
 
-        {/* AI Rubric Criteria Breakdown (For Writing / Speaking) */}
-        {effectiveAiReport && (
+        {/* AI Rubric Criteria Breakdown (Dual-Task Writing OR Single-Task Writing / Speaking) */}
+        {hasSeparateTaskFields && effectiveAiReport?.task1Report && effectiveAiReport?.task2Report ? (
+          <div className="space-y-4">
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+              <div className="font-bold flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-amber-600" />
+                <span>Combined Writing Weighting Breakdown ({effectiveAiReport.modelUsed || 'Official IELTS Rubric'})</span>
+              </div>
+              <div className="font-mono font-bold text-amber-900">
+                {effectiveAiReport.weightingNote ||
+                  `Task 1 (${effectiveAiReport.task1Report.overallBand}) + 2 × Task 2 (${effectiveAiReport.task2Report.overallBand}) ÷ 3 = Band ${effectiveAiReport.overallBand}`}
+              </div>
+            </div>
+
+            {[
+              {
+                taskNum: 1 as const,
+                label: submission.courseType === 'ielts_general' ? 'Task 1: Letter Writing (1/3 Weight • Min 150 Words)' : 'Task 1: Visual Report (1/3 Weight • Min 150 Words)',
+                words: task1WordCount,
+                minW: 150,
+                report: effectiveAiReport.task1Report,
+                text: submission.task1Text,
+              },
+              {
+                taskNum: 2 as const,
+                label: 'Task 2: Discursive Essay (2/3 Weight • Min 250 Words)',
+                words: task2WordCount,
+                minW: 250,
+                report: effectiveAiReport.task2Report,
+                text: submission.task2Text,
+              }
+            ].map((taskPanel) => (
+              <div key={taskPanel.taskNum} className="border border-slate-200 rounded-2xl p-4 bg-slate-50/40 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900">{taskPanel.label}</h3>
+                    <div className="text-[11px] text-slate-500">
+                      Word Count: <span className={`font-bold ${taskPanel.words >= taskPanel.minW ? 'text-emerald-700' : 'text-rose-600'}`}>{taskPanel.words} / {taskPanel.minW}+ words</span>
+                    </div>
+                  </div>
+                  <span className="text-sm font-extrabold text-amber-700 bg-amber-100 px-3 py-1 rounded-xl border border-amber-200">
+                    Task {taskPanel.taskNum} Band {taskPanel.report.overallBand}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {taskPanel.report.criteriaScores.map((criterion, idx) => (
+                    <div key={idx} className="bg-white border border-slate-200 rounded-xl p-3 space-y-1">
+                      <div className="flex justify-between items-center">
+                        <span className="text-xs font-bold text-slate-900">{criterion.name}</span>
+                        <span className="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                          Band {criterion.score}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 leading-relaxed">{criterion.description}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="bg-emerald-50/50 border border-emerald-200 rounded-xl p-3 space-y-1.5">
+                    <span className="text-xs font-bold text-emerald-900 flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Task {taskPanel.taskNum} Strengths
+                    </span>
+                    <ul className="space-y-1 text-[11px] text-emerald-950">
+                      {taskPanel.report.strengths.map((str, i) => (
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="text-emerald-600">•</span>
+                          <span>{str}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-amber-50/50 border border-amber-200 rounded-xl p-3 space-y-1.5">
+                    <span className="text-xs font-bold text-amber-900 flex items-center gap-1">
+                      <TrendingUp className="w-3.5 h-3.5 text-amber-600" /> Task {taskPanel.taskNum} Improvements
+                    </span>
+                    <ul className="space-y-1 text-[11px] text-amber-950">
+                      {taskPanel.report.areasToImprove.map((area, i) => (
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="text-amber-600">•</span>
+                          <span>{area}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {taskPanel.text !== undefined && (
+                  <div className="space-y-1">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                      Submitted Task {taskPanel.taskNum} Response
+                    </div>
+                    <div className="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-800 leading-relaxed font-serif whitespace-pre-line max-h-48 overflow-y-auto">
+                      {taskPanel.text.trim() || '(No response entered for this task)'}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : effectiveAiReport && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -272,8 +431,8 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
           </div>
         )}
 
-        {/* Written Essay Display if available */}
-        {submission.writtenText && (
+        {/* Written Essay Display if legacy single-task submission */}
+        {!hasSeparateTaskFields && submission.writtenText && (
           <div className="space-y-1.5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Submitted Essay Text</h3>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-800 leading-relaxed font-serif whitespace-pre-line max-h-56 overflow-y-auto">

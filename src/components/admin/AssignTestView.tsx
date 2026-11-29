@@ -626,7 +626,7 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
                     value={t.id}
                     disabled={!allowDuplicate && (isAssigned || isCompleted)}
                   >
-                    [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.totalQuestions} questions)
+                    [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.module.toLowerCase() === 'writing' ? 'Task 1 & 2' : `${t.totalQuestions} questions`})
                   </option>
                 );
               })}

@@ -39,7 +39,7 @@ import {
 } from '../../types';
 import { DataService } from '../../services/dataService';
 import { apiService } from '../../services/apiService';
-import { evaluateWritingSubmission, evaluateSpeakingSubmission } from '../../services/aiEvaluationService';
+import { evaluateCombinedWritingSubmission, evaluateSpeakingSubmission } from '../../services/aiEvaluationService';
 import { speechService } from '../../services/speechService';
 import { PreTestAudioCheckModal } from '../common/PreTestAudioCheckModal';
 import { findTestById } from '../../data/tests';
@@ -51,8 +51,10 @@ import {
 } from '../../utils/ieltsScoring';
 import { useListeningAudioPlayer } from '../../hooks/useListeningAudioPlayer';
 import { useIeltsListeningFlow } from '../../hooks/useIeltsListeningFlow';
+import { useIeltsWritingFlow } from '../../hooks/useIeltsWritingFlow';
 import { formatAudioTime, getListeningQuestionRange, estimateTotalListeningExamSeconds, LISTENING_SECTION_PREP_SECONDS, LISTENING_SECTION_CHECK_SECONDS } from '../../utils/listeningAudio';
 import { findPassageIndexForQuestion, getPassageQuestionRange } from '../../utils/readingPassages';
+import { WRITING_TOTAL_SECONDS } from '../../utils/writingSession';
 
 interface CdIeltsExamSimulatorProps {
   currentUser: User;
@@ -81,7 +83,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     specificTest && (
       (initialResolvedModule === 'reading' && (specificTest.readingData || specificTest.readingTest)) ||
       (initialResolvedModule === 'listening' && (specificTest.listeningData || specificTest.listeningTest)) ||
-      (initialResolvedModule === 'writing' && (specificTest.writingData || specificTest.writingTask)) ||
+      (initialResolvedModule === 'writing' && (Boolean(specificTest.writingTasks?.length) || specificTest.writingData || specificTest.writingTask)) ||
       (initialResolvedModule === 'speaking' && (specificTest.speakingData || specificTest.speakingTest))
     )
   );
@@ -115,10 +117,39 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   const listeningTests = DataService.getListeningTests();
   const currentListeningTest: ListeningTest = (specificTest && (specificTest.listeningData || specificTest.listeningTest)) || listeningTests[0];
 
-  const writingTasks = DataService.getWritingTasks();
-  const gtWritingTasks = DataService.getGtWritingTasks();
-  const defaultWritingTask = isGeneralTraining ? (gtWritingTasks[0] || writingTasks[1]) : writingTasks[1]; // Task 1 Letter for GT or Task 2 Essay for Academic
-  const currentWritingTask: WritingTask = (specificTest && (specificTest.writingData || specificTest.writingTask)) || defaultWritingTask;
+  const academicWritingTests = DataService.getWritingTests();
+  const gtWritingTests = DataService.getGtWritingTests();
+  const defaultWritingTest = isGeneralTraining
+    ? (gtWritingTests[0] || academicWritingTests[0])
+    : academicWritingTests[0];
+  const currentWritingTestItem =
+    (specificTest && specificTest.module?.toLowerCase() === 'writing' ? specificTest : undefined) ||
+    defaultWritingTest;
+  const fallbackTask1: WritingTask = {
+    id: `${currentWritingTestItem?.id || 'writing_default'}_t1`,
+    taskNumber: 1,
+    title: isGeneralTraining ? 'General Training Task 1 Letter' : 'Academic Writing Task 1 Report',
+    courseType: isGeneralTraining ? 'ielts_general' : 'ielts_academic',
+    prompt: currentWritingTestItem?.writingData?.prompt || '',
+    minWords: 150,
+    suggestedMinutes: 20,
+  };
+  const fallbackTask2: WritingTask = {
+    id: `${currentWritingTestItem?.id || 'writing_default'}_t2`,
+    taskNumber: 2,
+    title: isGeneralTraining ? 'General Training Task 2 Essay' : 'Academic Writing Task 2 Essay',
+    courseType: isGeneralTraining ? 'ielts_general' : 'ielts_academic',
+    prompt: currentWritingTestItem?.writingData?.prompt || '',
+    minWords: 250,
+    suggestedMinutes: 40,
+  };
+  const resolvedWritingTasks: [WritingTask, WritingTask] = currentWritingTestItem?.writingTasks
+    ? currentWritingTestItem.writingTasks
+    : currentWritingTestItem?.writingData?.taskNumber === 1
+      ? [currentWritingTestItem.writingData, fallbackTask2]
+      : [fallbackTask1, currentWritingTestItem?.writingData || currentWritingTestItem?.writingTask || fallbackTask2];
+  const writingTask1 = resolvedWritingTasks[0];
+  const writingTask2 = resolvedWritingTasks[1];
 
   const speakingTest: SpeakingTest = (specificTest && (specificTest.speakingData || specificTest.speakingTest)) || DataService.getSpeakingTest();
 
@@ -126,14 +157,15 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   const [userAnswers, setUserAnswers] = useState<Record<number, string>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<Record<number, boolean>>({});
   const [activeQuestionNumber, setActiveQuestionNumber] = useState(1);
-  const [writingEssay, setWritingEssay] = useState('');
+  const [task1Essay, setTask1Essay] = useState('');
+  const [task2Essay, setTask2Essay] = useState('');
   
   // Official IELTS Timers (60m for Reading/Writing, dynamic ~30m+ for full 4-section Listening, 15m for Speaking)
   const initialDuration = initialResolvedModule === 'listening'
     ? estimateTotalListeningExamSeconds(currentListeningTest.sections)
     : initialResolvedModule === 'speaking'
       ? 15 * 60
-      : 60 * 60;
+      : WRITING_TOTAL_SECONDS;
   const [secondsRemaining, setSecondsRemaining] = useState(initialDuration);
   const [isTestSubmitted, setIsTestSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -270,13 +302,26 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     listeningFlow.stage !== 'idle' &&
     listeningFlow.stage !== 'final_review';
 
+  const writingFlow = useIeltsWritingFlow({
+    sessionKey: currentWritingTestItem?.id || 'default_writing',
+    isActive: !assignedLoadError && !isTestSubmitted && activeModule === 'writing',
+    isTestSubmitted,
+    onOverallTimeExpired: () => {
+      if (!autoSubmittedOnExpiryRef.current) {
+        autoSubmittedOnExpiryRef.current = true;
+        void handleSubmitTestRef.current();
+      }
+    },
+  });
+
   useEffect(() => {
     if (
       assignedLoadError ||
       secondsRemaining <= 0 ||
       isTestSubmitted ||
       pendingAudioCheckModule !== null ||
-      isListeningPausedOrRecovering
+      isListeningPausedOrRecovering ||
+      activeModule === 'writing'
     ) {
       return;
     }
@@ -290,7 +335,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [assignedLoadError, secondsRemaining, isTestSubmitted, pendingAudioCheckModule, isListeningPausedOrRecovering, isListeningActivelyRunning]);
+  }, [assignedLoadError, secondsRemaining, isTestSubmitted, pendingAudioCheckModule, isListeningPausedOrRecovering, isListeningActivelyRunning, activeModule]);
 
   useEffect(() => {
     if (
@@ -300,12 +345,13 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       !isSubmitting &&
       pendingAudioCheckModule === null &&
       !isListeningActivelyRunning &&
+      activeModule !== 'writing' &&
       !autoSubmittedOnExpiryRef.current
     ) {
       autoSubmittedOnExpiryRef.current = true;
       void handleSubmitTestRef.current();
     }
-  }, [secondsRemaining, assignedLoadError, isTestSubmitted, isSubmitting, pendingAudioCheckModule, isListeningActivelyRunning]);
+  }, [secondsRemaining, assignedLoadError, isTestSubmitted, isSubmitting, pendingAudioCheckModule, isListeningActivelyRunning, activeModule]);
 
   // Synchronize active passage/section when activeQuestionNumber changes (supports GT 1-14/15-27/28-40 & Academic 1-13/14-26/27-40)
   useEffect(() => {
@@ -437,8 +483,9 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     setSubmitError(null);
 
     const submissionId = `sub_${Date.now()}`;
-    const totalAllowedTime = initialDuration;
-    const timeSpent = Math.max(1, totalAllowedTime - secondsRemaining);
+    const totalAllowedTime = activeModule === 'writing' ? WRITING_TOTAL_SECONDS : initialDuration;
+    const remainingForElapsed = activeModule === 'writing' ? writingFlow.overallSecondsRemaining : secondsRemaining;
+    const timeSpent = Math.max(1, totalAllowedTime - remainingForElapsed);
     const resolvedTestId = testId || specificTest?.id;
 
     let newSubmission: TestSubmission;
@@ -528,25 +575,46 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
         teacherReviewed: false
       };
     } else if (activeModule === 'writing') {
-      const aiReport = await evaluateWritingSubmission(
-        currentWritingTask.prompt,
-        writingEssay || '',
-        currentWritingTask.taskNumber || 2
+      const writingCourseType: 'ielts_academic' | 'ielts_general' =
+        isGeneralTraining || writingTask1.courseType === 'ielts_general'
+          ? 'ielts_general'
+          : 'ielts_academic';
+
+      const aiReport = await evaluateCombinedWritingSubmission(
+        writingTask1.prompt,
+        task1Essay || '',
+        writingTask2.prompt,
+        task2Essay || '',
+        writingCourseType
       );
+
+      const archiveCombinedText = [
+        `=== TASK 1 (${writingTask1.title}) ===`,
+        task1Essay.trim() || '(No response entered)',
+        '',
+        `=== TASK 2 (${writingTask2.title}) ===`,
+        task2Essay.trim() || '(No response entered)'
+      ].join('\n');
 
       newSubmission = {
         id: submissionId,
-        testId: resolvedTestId || currentWritingTask.id,
+        testId: resolvedTestId || currentWritingTestItem?.id || writingTask1.id,
         assignmentId,
         studentId: currentUser.id,
         studentName: currentUser.name,
         candidateNumber: currentUser.candidateNumber || (currentUser as any).studentId || 'CD-2026-9042',
-        testTitle: currentWritingTask.title,
-        courseType: currentWritingTask.courseType,
+        testTitle: currentWritingTestItem?.title || writingTask1.title,
+        courseType: writingCourseType,
         module: 'writing',
         submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
         timeSpentSeconds: timeSpent,
-        writtenText: writingEssay,
+        writtenText: archiveCombinedText,
+        task1Text: task1Essay,
+        task2Text: task2Essay,
+        task1Prompt: writingTask1.prompt,
+        task2Prompt: writingTask2.prompt,
+        task1Band: aiReport.task1Band,
+        task2Band: aiReport.task2Band,
         rawBandScore: aiReport.overallBand,
         overallBand: aiReport.overallBand,
         aiReport: aiReport,
@@ -628,7 +696,13 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     return classes;
   };
 
-  const wordsInEssay = writingEssay.trim().split(/\s+/).filter(Boolean).length;
+  const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+  const wordsInTask1 = countWords(task1Essay);
+  const wordsInTask2 = countWords(task2Essay);
+  const activeWritingTask = writingFlow.activeTask === 1 ? writingTask1 : writingTask2;
+  const activeWritingEssay = writingFlow.activeTask === 1 ? task1Essay : task2Essay;
+  const wordsInActiveTask = writingFlow.activeTask === 1 ? wordsInTask1 : wordsInTask2;
+  const displaySecondsRemaining = activeModule === 'writing' ? writingFlow.overallSecondsRemaining : secondsRemaining;
   
   // Total 40 questions list for objective modules
   const allListeningQuestions = currentListeningTest.sections.flatMap(s => s.questions);
@@ -752,10 +826,10 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
 
           {/* Countdown Clock */}
           <div className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 font-mono font-bold text-xs ${
-            secondsRemaining < 300 ? 'bg-red-600 text-white animate-pulse' : 'bg-slate-800 text-amber-400 border border-slate-700'
+            displaySecondsRemaining < 300 ? 'bg-red-600 text-white animate-pulse' : 'bg-slate-800 text-amber-400 border border-slate-700'
           }`}>
             <Clock className="w-3.5 h-3.5" />
-            <span>{formatTimer(secondsRemaining)} remaining</span>
+            <span>{formatTimer(displaySecondsRemaining)} remaining</span>
           </div>
 
           {/* Finish Test Button */}
@@ -1563,69 +1637,254 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
           </>
         )}
 
-        {/* ================= WRITING MODULE ================= */}
+        {/* ================= WRITING MODULE (OFFICIAL 60-MIN COMBINED TASK 1 & TASK 2) ================= */}
         {activeModule === 'writing' && (
           <>
             <div className="w-full lg:w-1/2 h-full min-h-0 p-6 overflow-y-auto border-r border-slate-300 bg-white space-y-4 pb-16">
-              <div className="border-b border-slate-200 pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
-                  {isGeneralTraining ? 'GENERAL TRAINING WRITING • TASK 1 & 2' : 'ACADEMIC WRITING • TASK 1 & 2'}
-                </span>
-                <h1 className="text-xl font-bold text-slate-900 mt-1">
-                  {currentWritingTask.title}
-                </h1>
-                <div className="flex gap-4 text-xs text-slate-500 mt-2">
-                  <span>Suggested Time: {currentWritingTask.suggestedMinutes || 40} minutes</span>
-                  <span>•</span>
-                  <span className="font-bold text-slate-800">Minimum {currentWritingTask.minWords || 250} Words</span>
+              {/* Task 1 / Task 2 Combined Exam Navigation Tabs */}
+              <div className="grid grid-cols-2 gap-2 border-b border-slate-200 pb-3 sticky top-0 bg-white z-10">
+                <button
+                  type="button"
+                  onClick={() => writingFlow.selectTask(1)}
+                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    writingFlow.activeTask === 1
+                      ? 'bg-amber-50 border-amber-500 ring-1 ring-amber-400 shadow-xs'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-xs text-slate-900">
+                      Task 1 ({isGeneralTraining ? 'Letter' : 'Visual Report'})
+                    </span>
+                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                      writingFlow.task1Completed
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : writingFlow.activeTask === 1
+                          ? 'bg-amber-500 text-slate-950'
+                          : 'bg-slate-200 text-slate-700'
+                    }`}>
+                      {writingFlow.task1Completed ? 'Reviewable' : formatTimer(writingFlow.task1SecondsRemaining)}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 mt-0.5 flex items-center justify-between">
+                    <span>20 mins • Min 150 words</span>
+                    <span className={`font-mono font-bold ${wordsInTask1 >= 150 ? 'text-emerald-700' : 'text-slate-500'}`}>
+                      {wordsInTask1}w
+                    </span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => writingFlow.selectTask(2)}
+                  className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    writingFlow.activeTask === 2
+                      ? 'bg-amber-50 border-amber-500 ring-1 ring-amber-400 shadow-xs'
+                      : 'bg-slate-50 hover:bg-slate-100 border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-xs text-slate-900">
+                      Task 2 (Essay • 2× Weight)
+                    </span>
+                    <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                      writingFlow.task2Started
+                        ? 'bg-amber-500 text-slate-950'
+                        : 'bg-slate-200 text-slate-600'
+                    }`}>
+                      {writingFlow.task2Started ? formatTimer(writingFlow.task2SecondsRemaining) : '40:00 Queued'}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 mt-0.5 flex items-center justify-between">
+                    <span>40 mins • Min 250 words</span>
+                    <span className={`font-mono font-bold ${wordsInTask2 >= 250 ? 'text-emerald-700' : 'text-slate-500'}`}>
+                      {wordsInTask2}w
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Dedicated Active Task Timer & Continuous 60-Min Session Status */}
+              <div className="bg-slate-900 text-white rounded-xl p-3.5 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                  <div>
+                    <div className="font-bold text-white">
+                      {writingFlow.activeTask === 1
+                        ? (writingFlow.task1Completed ? 'Task 1 Review Mode' : 'Task 1 Countdown (20 Mins)')
+                        : 'Task 2 Countdown (40 Mins)'}
+                    </div>
+                    <div className="text-[10px] text-slate-400">
+                      Overall 60-Min Exam Session: <span className="font-mono text-amber-300 font-bold">{formatTimer(writingFlow.overallSecondsRemaining)}</span> remaining
+                    </div>
+                  </div>
+                </div>
+                <div className="font-mono text-lg font-black text-amber-400 bg-slate-950 px-3 py-1 rounded-lg border border-slate-700">
+                  {writingFlow.activeTask === 1
+                    ? formatTimer(writingFlow.task1SecondsRemaining)
+                    : formatTimer(writingFlow.task2SecondsRemaining)}
                 </div>
               </div>
 
+              {writingFlow.transitionNotice && (
+                <div className="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-900 flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                    <span>{writingFlow.transitionNotice}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={writingFlow.dismissNotice}
+                    className="text-sky-600 hover:text-sky-900 font-bold text-[11px] shrink-0"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
+
+              <div className="border-b border-slate-200 pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-rose-600">
+                  {isGeneralTraining
+                    ? `GENERAL TRAINING WRITING • TASK ${writingFlow.activeTask} OF 2`
+                    : `ACADEMIC WRITING • TASK ${writingFlow.activeTask} OF 2`}
+                </span>
+                <h1 className="text-xl font-bold text-slate-900 mt-1">
+                  {activeWritingTask.title}
+                </h1>
+                <div className="flex flex-wrap gap-3 text-xs text-slate-500 mt-2">
+                  <span>Suggested Time: {activeWritingTask.suggestedMinutes || (writingFlow.activeTask === 1 ? 20 : 40)} minutes</span>
+                  <span>•</span>
+                  <span className="font-bold text-slate-800">Minimum {activeWritingTask.minWords || (writingFlow.activeTask === 1 ? 150 : 250)} Words</span>
+                  {writingFlow.activeTask === 1 && isGeneralTraining && activeWritingTask.letterTone && (
+                    <>
+                      <span>•</span>
+                      <span className="font-bold text-emerald-700 capitalize">
+                        Tone: {activeWritingTask.letterTone.replace('_', '-')} Letter
+                      </span>
+                    </>
+                  )}
+                  {writingFlow.activeTask === 1 && !isGeneralTraining && activeWritingTask.chartType && (
+                    <>
+                      <span>•</span>
+                      <span className="font-bold text-sky-700 capitalize">
+                        Format: {activeWritingTask.chartType.replace(/_/g, ' ')}
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {writingFlow.activeTask === 1 && !isGeneralTraining && activeWritingTask.chartDataSummary && (
+                <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-950 space-y-1">
+                  <div className="font-bold uppercase tracking-wider text-[10px] text-sky-800">
+                    Visual Data Summary ({(activeWritingTask.chartType || 'chart').replace(/_/g, ' ')})
+                  </div>
+                  <p className="text-xs leading-relaxed whitespace-pre-line font-medium">
+                    {activeWritingTask.chartDataSummary}
+                  </p>
+                </div>
+              )}
+
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xs text-slate-800 space-y-3 leading-relaxed">
-                <span className="font-bold text-slate-900 uppercase text-[10px] tracking-wider">Essay Topic & Instructions</span>
+                <span className="font-bold text-slate-900 uppercase text-[10px] tracking-wider">
+                  {writingFlow.activeTask === 1
+                    ? (isGeneralTraining ? 'Task 1 Letter Prompt & Bullet Points' : 'Task 1 Report Instructions & Data')
+                    : 'Task 2 Essay Topic & Instructions'}
+                </span>
                 <p className="font-serif text-sm font-medium text-slate-900 whitespace-pre-line leading-relaxed">
-                  {currentWritingTask.prompt}
+                  {activeWritingTask.prompt}
                 </p>
               </div>
 
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900 space-y-1">
-                <div className="font-bold">Official IELTS Assessment Criteria:</div>
-                <div className="text-[11px] text-amber-800">
-                  • Task Response (TR) • Coherence and Cohesion (CC) • Lexical Resource (LR) • Grammatical Range & Accuracy (GRA)
+                <div className="font-bold">Official IELTS Writing Assessment & Band Weighting:</div>
+                <div className="text-[11px] text-amber-800 space-y-0.5">
+                  <div>
+                    • {writingFlow.activeTask === 1 ? 'Task Achievement (TA)' : 'Task Response (TR)'} • Coherence &amp; Cohesion (CC) • Lexical Resource (LR) • Grammatical Range &amp; Accuracy (GRA)
+                  </div>
+                  <div>
+                    • Overall Writing Band combines both tasks with official weighting: Task 2 contributes twice as much as Task 1.
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="w-full lg:w-1/2 h-full min-h-0 p-6 flex flex-col bg-slate-50 pb-16">
-              <div className="flex items-center justify-between pb-2 text-xs">
-                <span className="font-bold text-slate-700">Type Your Essay Below</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 text-xs">
+                <span className="font-bold text-slate-700">
+                  {writingFlow.activeTask === 1
+                    ? (isGeneralTraining ? 'Write Your Task 1 Letter Below' : 'Write Your Task 1 Visual Report Below')
+                    : 'Write Your Task 2 Essay Below'}
+                </span>
                 <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-slate-500">
+                    T1: {wordsInTask1}w • T2: {wordsInTask2}w
+                  </span>
                   <span className={`font-mono font-bold px-2 py-0.5 rounded text-xs ${
-                    wordsInEssay >= (currentWritingTask.minWords || 250) ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                    wordsInActiveTask >= (activeWritingTask.minWords || (writingFlow.activeTask === 1 ? 150 : 250))
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-800'
                   }`}>
-                    {wordsInEssay} / {currentWritingTask.minWords || 250} Words
+                    {wordsInActiveTask} / {activeWritingTask.minWords || (writingFlow.activeTask === 1 ? 150 : 250)} Words
                   </span>
                 </div>
               </div>
 
               <textarea
                 rows={18}
-                value={writingEssay}
-                onChange={(e) => setWritingEssay(e.target.value)}
-                placeholder="Start typing your response here... (Ensure clear paragraph breaks)"
+                value={activeWritingEssay}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (writingFlow.activeTask === 1) {
+                    setTask1Essay(val);
+                  } else {
+                    setTask2Essay(val);
+                  }
+                }}
+                placeholder={
+                  writingFlow.activeTask === 1
+                    ? (isGeneralTraining
+                        ? 'Begin your formal, semi-formal, or informal letter here (at least 150 words)...'
+                        : 'Write your Task 1 visual data overview and key comparisons here (at least 150 words)...')
+                    : 'Write your Task 2 essay with clear introduction, body paragraphs, and conclusion here (at least 250 words)...'
+                }
                 className="flex-1 min-h-0 w-full p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs leading-relaxed font-serif bg-white text-slate-900 resize-none shadow-inner"
               />
 
-              <div className="pt-3 flex items-center justify-between text-xs text-slate-500">
-                <span>Standard tab indentation and evaluation against certified band descriptors.</span>
-                <button
-                  type="button"
-                  onClick={handleSubmitTest}
-                  disabled={isSubmitting}
-                  className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer disabled:opacity-50"
-                >
-                  {isSubmitting ? 'Evaluating...' : 'Submit Essay for Official Evaluation'}
-                </button>
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                {writingFlow.activeTask === 1 ? (
+                  <>
+                    <span>Task 2 opens automatically after 20:00, or click to continue now.</span>
+                    <button
+                      type="button"
+                      onClick={writingFlow.completeTask1}
+                      className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+                    >
+                      <span>Complete Task 1 &amp; Continue to Task 2</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => writingFlow.selectTask(1)}
+                      className="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer flex items-center gap-1"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <span>Review Task 1 ({wordsInTask1}w)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSubmitTest}
+                      disabled={isSubmitting}
+                      className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition cursor-pointer disabled:opacity-50 shadow-sm flex items-center gap-1.5"
+                    >
+                      <CheckCircle className="w-3.5 h-3.5" />
+                      <span>{isSubmitting ? 'Evaluating Both Tasks...' : 'Submit Complete Writing Test (Task 1 & 2)'}</span>
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </>

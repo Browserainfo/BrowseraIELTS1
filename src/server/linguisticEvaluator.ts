@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { calculateOverallBandFromCriteria } from '../utils/ieltsScoring.js';
+import { calculateOverallBandFromCriteria, calculateWeightedWritingBand } from '../utils/ieltsScoring.js';
 
 export interface EvaluatedCriteria {
   name: string;
@@ -26,6 +26,11 @@ export interface LinguisticReport {
   detailedFeedback: string;
   grammarFixes: { original: string; suggestion: string; rule: string }[];
   vocabularyUpgrades: { word: string; betterAlternative: string; context: string }[];
+  task1Band?: number;
+  task2Band?: number;
+  task1Report?: LinguisticReport;
+  task2Report?: LinguisticReport;
+  weightingNote?: string;
 }
 
 /**
@@ -295,16 +300,21 @@ const COHESIVE_MARKERS = [
 export function performLinguisticWritingEvaluation(
   prompt: string,
   text: string,
-  taskNumber: 1 | 2 = 2
+  taskNumber: 1 | 2 = 2,
+  courseType: 'ielts_academic' | 'ielts_general' = 'ielts_academic'
 ): LinguisticReport {
   const cleanText = (text || '').trim();
-  // Filter for authentic words containing alphanumeric characters
   const rawWords = cleanText ? cleanText.split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)) : [];
   const wordCount = rawWords.length;
   const minRequired = taskNumber === 1 ? 150 : 250;
   const isUnderLength = wordCount < minRequired;
   const shortfallWords = Math.max(0, minRequired - wordCount);
   const lengthRatio = wordCount / minRequired;
+  const moduleLabel = courseType === 'ielts_general' ? 'General Training' : 'Academic';
+  const taskLabel =
+    taskNumber === 1
+      ? (courseType === 'ielts_general' ? 'Task 1 (Letter)' : 'Task 1 (Visual/Data Report)')
+      : 'Task 2 (Essay)';
 
   // Base case 1: Zero words submitted
   if (wordCount === 0) {
@@ -324,15 +334,15 @@ export function performLinguisticWritingEvaluation(
         { name: 'Grammatical Range and Accuracy', score: 0.0, description: 'No sentence structures produced.' }
       ],
       strengths: [],
-      areasToImprove: [`Candidate must produce an essay of at least ${minRequired} words to be evaluated.`],
-      detailedFeedback: `Zero words submitted. IELTS Academic Writing Task ${taskNumber} requires a minimum of ${minRequired} words. Band 0.0 awarded.`,
+      areasToImprove: [`Candidate must produce a ${taskLabel} response of at least ${minRequired} words to be evaluated.`],
+      detailedFeedback: `Zero words submitted. IELTS ${moduleLabel} Writing ${taskLabel} requires a minimum of ${minRequired} words. Band 0.0 awarded.`,
       grammarFixes: [],
       vocabularyUpgrades: []
     };
   }
 
-  // Base case 2: Less than 30 words (extreme fragment)
-  if (wordCount < 30) {
+  // Base case 2: Less than 25 words (extreme fragment)
+  if (wordCount < 25) {
     return {
       isLiveAIEvaluation: false,
       modelUsed: 'Browsera Writing Examiner (Official IELTS Rubric)',
@@ -353,8 +363,8 @@ export function performLinguisticWritingEvaluation(
         { name: 'Grammatical Range and Accuracy', score: 1.5, description: 'Incomplete phrases; lacks grammatical sentence control.' }
       ],
       strengths: ['Attempted initial response.'],
-      areasToImprove: [`Must write at least ${minRequired} words to avoid catastrophic Task Response penalties.`],
-      detailedFeedback: `Severe under-length response: Only ${wordCount} words provided (${minRequired} required). In accordance with official IELTS band descriptors, fragmentary responses cannot exceed Band 1.5 - 2.0.`,
+      areasToImprove: [`Must write at least ${minRequired} words for ${taskLabel} to avoid severe Task ${taskNumber === 1 ? 'Achievement' : 'Response'} band caps.`],
+      detailedFeedback: `Severe under-length response for ${taskLabel}: Only ${wordCount} words provided (${minRequired} required). In accordance with official IELTS band descriptors, fragmentary responses cannot exceed Band 1.5 - 2.0.`,
       grammarFixes: [],
       vocabularyUpgrades: []
     };
@@ -378,7 +388,7 @@ export function performLinguisticWritingEvaluation(
     return sWords > 30 && andCount >= 3;
   });
 
-  // 3. Syntax breakdown patterns (e.g., "are become", "should attention", "salary has low")
+  // 3. Syntax breakdown patterns
   const syntaxBreakdowns: { original: string; suggestion: string; rule: string }[] = [];
   if (/\b(?:are|is)\s+become\b/i.test(cleanText)) {
     syntaxBreakdowns.push({
@@ -426,52 +436,73 @@ export function performLinguisticWritingEvaluation(
   const spellingErrorCount = detectedSpellingErrors.length;
   const spellingErrorRate = wordCount > 0 ? spellingErrorCount / wordCount : 0;
 
-  // 5. Cohesive markers
+  // 5. Cohesive markers & task-specific structural signals
   const foundCohesive = COHESIVE_MARKERS.filter(marker => lowerText.includes(marker));
   const cohesiveCount = foundCohesive.length;
-
-  // 6. Academic vocabulary
   const foundAcademic = ACADEMIC_KEYWORDS.filter(kw => lowerText.includes(kw));
   const academicCount = foundAcademic.length;
 
-  // --- OFFICIAL IELTS CRITERIA CALCULATION ---
+  // Task 1 format checks (Academic overview/data vs GT Letter greeting/closing)
+  const hasGtGreeting = /^\s*dear\s+/i.test(cleanText);
+  const hasGtClosing = /\b(yours sincerely|yours faithfully|best regards|warm regards|kind regards|sincerely|regards)\b/i.test(cleanText);
+  const hasAcademicOverviewSignal = /\b(overall|in general|broadly|notably|trend|compared|whereas|percent|%|proportion|respectively|surpass|decline|surge)\b/i.test(cleanText);
 
-  // 1. Task Response (TR) / Task Achievement
-  // Under-length penalty is strictly applied to TR in accordance with IELTS public band descriptors.
+  // --- OFFICIAL IELTS CRITERIA CALCULATION (PROPORTIONAL TO TASK 1=150 OR TASK 2=250) ---
+
+  // 1. Task Achievement (Task 1) / Task Response (Task 2)
   let trScore = 5.0;
   let trDescription = '';
 
-  if (wordCount < 70) { // e.g. 61 words
+  if (lengthRatio < 0.30) {
     trScore = 3.0;
-    trDescription = `Severe under-length penalty: Wrote only ${wordCount} words (${shortfallWords} short of ${minRequired}-word requirement). Candidate fails to develop ideas or position; minimal relevant content.`;
-  } else if (wordCount < 100) { // e.g. 86 words
+    trDescription = `Severe under-length penalty: Wrote only ${wordCount} words (${shortfallWords} short of ${minRequired}-word requirement). Candidate fails to develop key points; minimal relevant content.`;
+  } else if (lengthRatio < 0.50) {
     trScore = 3.5;
-    trDescription = `Severe under-length penalty: Wrote ${wordCount} words (${shortfallWords} short of ${minRequired}-word requirement). Presents few ideas; argument is undeveloped and position is incomplete.`;
-  } else if (wordCount < 150) { // e.g. 100 - 149 words
+    trDescription = `Severe under-length penalty: Wrote ${wordCount} words (${shortfallWords} short of ${minRequired}-word requirement). Presents few ideas; response is undeveloped and incomplete.`;
+  } else if (lengthRatio < 0.72) {
     trScore = 4.5;
-    trDescription = `Substantial under-length penalty: Wrote ${wordCount} words (${shortfallWords} words short). Ideas are limited in scope and insufficiently substantiated.`;
-  } else if (wordCount < 200) { // e.g. 150 - 199 words
+    trDescription = `Substantial under-length penalty: Wrote ${wordCount} words (${shortfallWords} words short of ${minRequired}). Ideas are limited in scope and insufficiently substantiated.`;
+  } else if (lengthRatio < 0.94) {
     trScore = 5.0;
-    trDescription = `Under-length: Wrote ${wordCount} words (${shortfallWords} words short). Addresses prompt only partially with limited development of main points.`;
-  } else if (wordCount < 250) { // e.g. 200 - 249 words (Task 2)
-    if (wordCount >= 240) {
-      trScore = 6.5; // Borderline shortfall (e.g. 249 words)
-      trDescription = `Near threshold: Wrote ${wordCount} words (${shortfallWords} word shortfall). Addresses all key requirements with clear position.`;
-    } else {
-      trScore = 5.5;
-      trDescription = `Under-length shortfall: Wrote ${wordCount} words (${shortfallWords} words short of ${minRequired}). Some parts are under-elaborated.`;
-    }
+    trDescription = `Under-length: Wrote ${wordCount} words (${shortfallWords} words short of ${minRequired}). Addresses ${taskLabel} only partially with limited elaboration.`;
+  } else if (lengthRatio < 1.0) {
+    trScore = 6.0;
+    trDescription = `Near threshold: Wrote ${wordCount} words (${shortfallWords} word shortfall vs ${minRequired} required). Addresses key requirements with minor shortfall.`;
   } else {
-    // 250+ words (Threshold fully met)
-    if (paragraphCount >= 4 && academicCount >= 4 && sentences.length >= 10) {
-      trScore = wordCount >= 280 ? 8.0 : 7.5;
-      trDescription = `Meets official threshold (${wordCount} words). Fully develops both sides with clear thesis, well-substantiated examples, and consistent position throughout.`;
-    } else if (paragraphCount >= 3) {
-      trScore = 6.5;
-      trDescription = `Meets official threshold (${wordCount} words). Addresses prompt requirements with relevant main ideas, though some could be more fully extended.`;
+    // Threshold fully met (150+ for Task 1, 250+ for Task 2)
+    if (taskNumber === 1 && courseType === 'ielts_general') {
+      if (paragraphCount >= 4 && hasGtGreeting && hasGtClosing) {
+        trScore = wordCount >= 175 ? 8.0 : 7.5;
+        trDescription = `Meets official Task 1 threshold (${wordCount}/${minRequired}+ words). Clear letter purpose, appropriate register/tone, and organized bullet-point coverage with proper salutation and sign-off.`;
+      } else if (paragraphCount >= 3 && (hasGtGreeting || hasGtClosing)) {
+        trScore = 6.5;
+        trDescription = `Meets official Task 1 threshold (${wordCount}/${minRequired}+ words). Covers core letter prompts clearly; refine salutation/closing register consistency.`;
+      } else {
+        trScore = 6.0;
+        trDescription = `Meets word requirement (${wordCount}/${minRequired}+ words), though letter opening/closing conventions or bullet separation need clearer formatting.`;
+      }
+    } else if (taskNumber === 1 && courseType === 'ielts_academic') {
+      if (paragraphCount >= 3 && hasAcademicOverviewSignal && sentences.length >= 6) {
+        trScore = wordCount >= 175 ? 8.0 : 7.5;
+        trDescription = `Meets official Task 1 threshold (${wordCount}/${minRequired}+ words). Presents a clear overview and accurate comparative data/stage reporting.`;
+      } else if (paragraphCount >= 2 && hasAcademicOverviewSignal) {
+        trScore = 6.5;
+        trDescription = `Meets official Task 1 threshold (${wordCount}/${minRequired}+ words). Identifies main features and comparisons; extend specific figures or stage transitions.`;
+      } else {
+        trScore = 6.0;
+        trDescription = `Meets word requirement (${wordCount}/${minRequired}+ words), but requires a clearer standalone overview statement highlighting key trends.`;
+      }
     } else {
-      trScore = 6.0;
-      trDescription = `Meets official threshold (${wordCount} words). Presents clear position, but paragraph structure requires more dedicated elaboration.`;
+      if (paragraphCount >= 4 && (academicCount >= 3 || cohesiveCount >= 4) && sentences.length >= 9) {
+        trScore = wordCount >= 280 ? 8.0 : 7.5;
+        trDescription = `Meets official Task 2 threshold (${wordCount}/${minRequired}+ words). Fully develops position with clear thesis, substantiated body arguments, and balanced conclusion.`;
+      } else if (paragraphCount >= 3) {
+        trScore = 6.5;
+        trDescription = `Meets official Task 2 threshold (${wordCount}/${minRequired}+ words). Addresses prompt requirements with relevant main ideas, though examples could be extended further.`;
+      } else {
+        trScore = 6.0;
+        trDescription = `Meets word requirement (${wordCount}/${minRequired}+ words). Presents a clear position, but paragraph structure requires clearer separation into distinct body sections.`;
+      }
     }
   }
 
@@ -479,57 +510,59 @@ export function performLinguisticWritingEvaluation(
   let ccScore = 5.0;
   let ccDescription = '';
 
-  if (wordCount < 70) {
+  if (lengthRatio < 0.30) {
     ccScore = 3.0;
     ccDescription = `Lacks standard paragraph development (${paragraphCount} paragraph detected). Cohesion within and between ideas is largely absent.`;
-  } else if (wordCount < 110) {
+  } else if (lengthRatio < 0.55) {
     ccScore = 3.5;
-    ccDescription = `Very basic organizational structure. Heavy reliance on run-on clauses with fragmented progression.`;
-  } else if (wordCount < 160) {
+    ccDescription = `Very basic organizational structure. Heavy reliance on fragmented sentences without logical linking.`;
+  } else if (lengthRatio < 0.80) {
     ccScore = paragraphCount >= 3 ? 4.5 : 4.0;
-    ccDescription = `Some organizational attempt with ${paragraphCount} paragraphs, but progression is repetitive or disjointed.`;
-  } else if (wordCount < 220) {
+    ccDescription = `Some organizational attempt with ${paragraphCount} paragraphs, but progression is repetitive or under-developed.`;
+  } else if (lengthRatio < 0.96) {
     ccScore = paragraphCount >= 3 ? 5.5 : 5.0;
-    ccDescription = `Information presented with general organization; uses ${cohesiveCount} basic cohesive markers, though transitions are occasionally mechanical.`;
+    ccDescription = `Information presented with general organization; uses ${cohesiveCount} cohesive markers, though transitions are occasionally mechanical.`;
   } else {
-    if (paragraphCount >= 4 && cohesiveCount >= 4) {
-      ccScore = 7.5;
-      ccDescription = `Logically sequenced with ${paragraphCount} structured paragraphs (introduction, balanced body arguments, conclusion) and fluent cohesive devices.`;
-    } else if (paragraphCount >= 3) {
+    const targetParagraphs = taskNumber === 1 ? 3 : 4;
+    if (paragraphCount >= targetParagraphs && (cohesiveCount >= 2 || hasAcademicOverviewSignal || hasGtClosing)) {
+      ccScore = paragraphCount >= targetParagraphs + 1 || cohesiveCount >= 4 ? 7.5 : 7.0;
+      ccDescription = `Logically sequenced across ${paragraphCount} structured paragraphs with natural progression and effective linking devices.`;
+    } else if (paragraphCount >= 2) {
       ccScore = 6.5;
-      ccDescription = `Clear overall progression across ${paragraphCount} paragraphs with effective linking transitions.`;
+      ccDescription = `Clear overall progression across ${paragraphCount} paragraphs with functional transitions.`;
     } else {
       ccScore = 5.5;
-      ccDescription = `Adequate coherence, but requires cleaner separation between distinct arguments into 4 formal paragraphs.`;
+      ccDescription = `Adequate flow, but requires clearer paragraph breaks between opening, body details, and closing.`;
     }
   }
 
   // 3. Lexical Resource (LR)
   let lrScore = 5.0;
   let lrDescription = '';
+  const uniqueRatio = wordCount > 0 ? uniqueWordCount / wordCount : 0;
 
   if (spellingErrorCount >= 10 || spellingErrorRate > 0.10) {
     lrScore = 3.0;
     lrDescription = `Severe spelling and word choice errors (${spellingErrorCount} errors detected: ${detectedSpellingErrors.slice(0, 5).map(e => `"${e.word}"`).join(', ')}). Errors severely impede communication.`;
   } else if (spellingErrorCount >= 5 || spellingErrorRate > 0.05) {
-    lrScore = wordCount < 100 ? 3.5 : 4.5;
+    lrScore = lengthRatio < 0.5 ? 3.5 : 4.5;
     lrDescription = `Noticeable errors in spelling and word formation (${spellingErrorCount} misspellings) cause strain for the reader. Repertoire is basic.`;
-  } else if (wordCount < 100) {
-    lrScore = uniqueWordCount < 40 ? 3.5 : 4.0;
-    lrDescription = `Extremely restricted vocabulary pool (${uniqueWordCount} unique words). Fails to demonstrate lexical range expected in IELTS.`;
-  } else if (wordCount < 180) {
+  } else if (lengthRatio < 0.5) {
+    lrScore = uniqueWordCount < 35 ? 3.5 : 4.0;
+    lrDescription = `Restricted vocabulary pool (${uniqueWordCount} unique words) due to insufficient length.`;
+  } else if (lengthRatio < 0.85) {
     lrScore = academicCount >= 2 ? 5.5 : 5.0;
     lrDescription = `Limited lexical range; vocabulary is minimally adequate to convey basic ideas with some repetition.`;
   } else {
-    if (academicCount >= 6 && spellingErrorCount <= 1) {
+    if ((academicCount >= 4 || (uniqueRatio >= 0.56 && uniqueWordCount >= 85)) && spellingErrorCount <= 1) {
       lrScore = 7.5;
-      lrDescription = `Rich and sophisticated academic repertoire (${academicCount} high-level collocations) deployed with natural precision and rare spelling errors.`;
-    } else if (academicCount >= 3 && spellingErrorCount <= 3) {
+      lrDescription = `Rich and precise vocabulary repertoire (${uniqueWordCount} unique words, ${academicCount} formal collocations) deployed naturally with accurate spelling.`;
+    } else if ((academicCount >= 2 || uniqueWordCount >= 70) && spellingErrorCount <= 3) {
       lrScore = 6.5;
-      lrDescription = `Adequate range of domain vocabulary with good flexibility; occasional minor slips in word choice do not impede comprehension.`;
+      lrDescription = `Adequate range of task-appropriate vocabulary (${uniqueWordCount} distinct words) with good flexibility and rare minor slips.`;
     } else {
       lrScore = 5.5;
-      lrDescription = `Basic vocabulary range adequate for general meaning, but lacks precision in topic-specific terminology.`;
+      lrDescription = `Basic vocabulary range adequate for general meaning, though greater lexical variety and collocations would lift the score.`;
     }
   }
 
@@ -539,66 +572,62 @@ export function performLinguisticWritingEvaluation(
 
   const hasPervasiveGrammarFaults = syntaxBreakdowns.length >= 2 || longRunOnSentences.length >= 1;
 
-  if (hasPervasiveGrammarFaults && wordCount < 120) {
+  if (hasPervasiveGrammarFaults && lengthRatio < 0.6) {
     graScore = 3.0;
-    graDescription = `Pervasive syntax errors and run-on sentences distort meaning (${syntaxBreakdowns.length} severe grammatical faults identified; sentence structure breaks down).`;
-  } else if (syntaxBreakdowns.length >= 1 || wordCount < 90) {
+    graDescription = `Pervasive syntax errors and run-on sentences distort meaning (${syntaxBreakdowns.length} severe grammatical faults identified).`;
+  } else if (syntaxBreakdowns.length >= 1 || lengthRatio < 0.45) {
     graScore = 3.5;
-    graDescription = `Frequent grammatical breakdowns in basic structures ("${syntaxBreakdowns[0]?.original || 'run-on structures'}"). Limited control of sentence boundaries.`;
-  } else if (wordCount < 160) {
+    graDescription = `Frequent grammatical breakdowns in basic structures ("${syntaxBreakdowns[0]?.original || 'fragmented clauses'}"). Limited control of sentence boundaries.`;
+  } else if (lengthRatio < 0.75) {
     graScore = 4.5;
     graDescription = `Uses limited sentence patterns; attempts at complex sentences frequently contain structural errors.`;
-  } else if (wordCount < 230) {
+  } else if (lengthRatio < 0.94) {
     graScore = 5.5;
     graDescription = `Mix of simple and basic compound forms; grammatical errors are noticeable but meaning remains generally clear.`;
   } else {
-    if (syntaxBreakdowns.length === 0 && sentences.length >= 8 && wordCount >= 250) {
-      graScore = 7.5;
-      graDescription = `Wide variety of complex sentence structures deployed accurately with consistent grammatical control and punctuation.`;
+    if (syntaxBreakdowns.length === 0 && sentences.length >= 6 && wordCount >= minRequired) {
+      graScore = sentences.length >= 8 ? 7.5 : 7.0;
+      graDescription = `Wide variety of complex and compound sentence structures deployed accurately with consistent punctuation and grammatical control.`;
     } else {
       graScore = 6.5;
-      graDescription = `Good range of complex structures; frequent error-free sentences with minor non-systematic slips.`;
+      graDescription = `Good range of complex structures; mostly error-free sentences with minor non-systematic slips.`;
     }
   }
 
-  // Calculate authentic overall IELTS band from 4 criteria using official convention
   const overallBand = calculateOverallBandFromCriteria([trScore, ccScore, lrScore, graScore]);
 
-  // Construct grammar fixes array based on candidate's actual text
   const dynamicGrammarFixes: { original: string; suggestion: string; rule: string }[] = [...syntaxBreakdowns];
   detectedSpellingErrors.slice(0, 4).forEach(err => {
     dynamicGrammarFixes.push({
       original: err.word,
       suggestion: err.correct,
-      rule: 'Spelling error: Ensure accurate letter sequencing in academic writing.'
+      rule: 'Spelling error: Ensure accurate letter sequencing in formal writing.'
     });
   });
 
-  // Construct vocabulary upgrades
   const vocabularyUpgrades: { word: string; betterAlternative: string; context: string }[] = [];
   if (lowerText.includes('very good') || lowerText.includes('good idea')) {
     vocabularyUpgrades.push({
       word: 'good idea',
-      betterAlternative: 'pragmatic policy / highly effective measure',
-      context: 'Offering free transit constitutes a pragmatic policy for metropolitan transit authorities...'
+      betterAlternative: 'pragmatic measure / well-conceived approach',
+      context: 'Adopting this initiative represents a pragmatic measure...'
     });
   }
   if (lowerText.includes('major problem')) {
     vocabularyUpgrades.push({
       word: 'major problem',
-      betterAlternative: 'critical urban challenge / pressing predicament',
-      context: 'Traffic congestion has evolved into a pressing predicament in metropolitan zones...'
+      betterAlternative: 'critical challenge / pressing concern',
+      context: 'This issue has emerged as a pressing concern...'
     });
   }
   if (lowerText.includes('many people') || lowerText.includes('some people')) {
     vocabularyUpgrades.push({
       word: 'many people / some people',
-      betterAlternative: 'a substantial proportion of citizens / urban dwellers',
-      context: 'A substantial proportion of urban dwellers rely on municipal transport...'
+      betterAlternative: 'a substantial proportion of residents / numerous commentators',
+      context: 'A substantial proportion of residents experience...'
     });
   }
 
-  // Default fallback suggestions if none triggered
   if (dynamicGrammarFixes.length === 0) {
     dynamicGrammarFixes.push({
       original: 'increase rapidly in recent years',
@@ -609,41 +638,55 @@ export function performLinguisticWritingEvaluation(
   if (vocabularyUpgrades.length === 0) {
     vocabularyUpgrades.push({
       word: 'important',
-      betterAlternative: 'imperative / paramount / critical',
-      context: 'It is paramount for municipal planners to allocate funding towards sustainable transport.'
+      betterAlternative: 'imperative / paramount / essential',
+      context: 'It is essential to address both immediate and long-term implications.'
     });
   }
 
-  // Compile constructive areas to improve
   const areasToImprove: string[] = [];
   if (isUnderLength) {
-    areasToImprove.push(`Mandatory Word Count Penalty: Write at least ${minRequired} words (current: ${wordCount} words; ${shortfallWords} words short). Under-length essays receive severe Task Response band caps.`);
+    areasToImprove.push(`Mandatory Word Count Penalty: Write at least ${minRequired} words for ${taskLabel} (current: ${wordCount} words; ${shortfallWords} words short).`);
+  }
+  if (taskNumber === 1 && courseType === 'ielts_general' && (!hasGtGreeting || !hasGtClosing)) {
+    areasToImprove.push('Include an authentic letter salutation ("Dear ...") and an appropriate closing ("Yours sincerely," / "Yours faithfully," / "Best regards,").');
+  }
+  if (taskNumber === 1 && courseType === 'ielts_academic' && !hasAcademicOverviewSignal) {
+    areasToImprove.push('Include a dedicated Overview paragraph summarizing the most prominent trends or stages without listing minor figures.');
   }
   if (spellingErrorCount > 3) {
-    areasToImprove.push(`Eliminate frequent spelling slips (${spellingErrorCount} misspellings detected). Proofread carefully during the final 3 minutes.`);
+    areasToImprove.push(`Eliminate spelling slips (${spellingErrorCount} misspellings detected). Reserve 2 minutes for proofreading.`);
   }
-  if (paragraphCount < 4) {
-    areasToImprove.push('Structure your essay into 4 distinct paragraphs: Introduction with thesis, Body Paragraph 1, Body Paragraph 2, and formal Conclusion.');
+  if (paragraphCount < (taskNumber === 1 ? 3 : 4)) {
+    areasToImprove.push(
+      taskNumber === 1
+        ? 'Organize Task 1 clearly across distinct paragraphs (Introduction/Purpose, Overview or Body 1, Details/Body 2).'
+        : 'Structure Task 2 into 4 distinct paragraphs: Introduction with thesis, Body Paragraph 1, Body Paragraph 2, and formal Conclusion.'
+    );
   }
   if (syntaxBreakdowns.length > 0) {
     areasToImprove.push('Review auxiliary verb agreements and complex sentence connectors to prevent run-on sentences and syntax breakdown.');
   }
   if (areasToImprove.length === 0) {
-    areasToImprove.push('Incorporate advanced concessive clauses (e.g., "Notwithstanding the infrastructural costs...") to target Band 8.5+.');
+    areasToImprove.push('Incorporate nuanced concessive and conditional clauses to target Band 8.5+.');
   }
 
-  // Compile strengths
   const strengths: string[] = [];
   if (wordCount >= minRequired) {
-    strengths.push(`Met the official IELTS length requirement (${wordCount} words written, requirement: ${minRequired}+).`);
+    strengths.push(`Met official ${taskLabel} length requirement (${wordCount} words written, minimum ${minRequired}).`);
   } else {
-    strengths.push(`Attempted prompt on topic (${wordCount} words submitted).`);
+    strengths.push(`Attempted ${taskLabel} on topic (${wordCount} words submitted).`);
   }
   if (paragraphCount >= 2) {
-    strengths.push(`Divided response across ${paragraphCount} distinct sections.`);
+    strengths.push(`Organized response into ${paragraphCount} clear paragraphs.`);
+  }
+  if (taskNumber === 1 && courseType === 'ielts_general' && hasGtGreeting && hasGtClosing) {
+    strengths.push('Followed standard General Training letter greeting and sign-off conventions.');
+  }
+  if (taskNumber === 1 && courseType === 'ielts_academic' && hasAcademicOverviewSignal) {
+    strengths.push('Included clear comparative/overview language for Academic Task 1.');
   }
   if (academicCount >= 2) {
-    strengths.push(`Demonstrated relevant topic vocabulary (${foundAcademic.slice(0, 3).join(', ')}).`);
+    strengths.push(`Deployed relevant formal vocabulary (${foundAcademic.slice(0, 3).join(', ')}).`);
   }
 
   return {
@@ -680,9 +723,82 @@ export function performLinguisticWritingEvaluation(
     strengths,
     areasToImprove,
     detailedFeedback: isUnderLength
-      ? `OFFICIAL IELTS UNDER-LENGTH WARNING: Task ${taskNumber} requires a minimum of ${minRequired} words. Your response contains ${wordCount} words (${shortfallWords} words short). Official IELTS criteria mandate severe band caps on under-length work because arguments cannot be adequately developed, and lexical/grammatical range is constrained. Sub-scores: TR: Band ${trScore}, CC: Band ${ccScore}, LR: Band ${lrScore}, GRA: Band ${graScore}. Overall Band: ${overallBand}.`
-      : `Submission evaluated according to official IELTS Academic Writing Task ${taskNumber} criteria. Length threshold met (${wordCount}/${minRequired}+ words). Sub-scores: TR: Band ${trScore}, CC: Band ${ccScore}, LR: Band ${lrScore}, GRA: Band ${graScore}. Overall Band: ${overallBand}.`,
+      ? `OFFICIAL IELTS UNDER-LENGTH WARNING (${moduleLabel} ${taskLabel}): Minimum ${minRequired} words required; your response contains ${wordCount} words (${shortfallWords} words short). Sub-scores: ${taskNumber === 1 ? 'TA' : 'TR'}: Band ${trScore}, CC: Band ${ccScore}, LR: Band ${lrScore}, GRA: Band ${graScore}. Task ${taskNumber} Band: ${overallBand}.`
+      : `Evaluated against official IELTS ${moduleLabel} ${taskLabel} criteria. Length requirement met (${wordCount}/${minRequired}+ words). Sub-scores: ${taskNumber === 1 ? 'TA' : 'TR'}: Band ${trScore}, CC: Band ${ccScore}, LR: Band ${lrScore}, GRA: Band ${graScore}. Task ${taskNumber} Band: ${overallBand}.`,
     grammarFixes: dynamicGrammarFixes,
     vocabularyUpgrades
   };
 }
+
+/**
+ * Combines independent Task 1 and Task 2 IELTS Writing evaluations into a single official Writing report.
+ * Official weighting: Task 2 carries twice the weight of Task 1 -> (Task 1 + 2 * Task 2) / 3 rounded to nearest 0.5.
+ */
+export function combineWritingEvaluations(
+  task1Report: LinguisticReport,
+  task2Report: LinguisticReport,
+  courseType: 'ielts_academic' | 'ielts_general' = 'ielts_academic'
+): LinguisticReport {
+  const combinedOverallBand = calculateWeightedWritingBand(
+    task1Report.overallBand,
+    task2Report.overallBand
+  );
+  const t1Words = task1Report.wordCount ?? 0;
+  const t2Words = task2Report.wordCount ?? 0;
+  const totalWords = t1Words + t2Words;
+  const minRequiredTotal = (task1Report.minRequiredWords ?? 150) + (task2Report.minRequiredWords ?? 250);
+  const shortfallTotal = (task1Report.shortfallWords ?? 0) + (task2Report.shortfallWords ?? 0);
+  const anyUnderLength = Boolean(task1Report.isUnderLength || task2Report.isUnderLength);
+  const moduleLabel = courseType === 'ielts_general' ? 'General Training' : 'Academic';
+
+  const weightedCriteria = (idx: number, fallbackName: string): EvaluatedCriteria => {
+    const c1 = task1Report.criteriaScores[idx];
+    const c2 = task2Report.criteriaScores[idx];
+    const score = calculateWeightedWritingBand(c1?.score ?? 0, c2?.score ?? 0);
+    return {
+      name: idx === 0 ? 'Task Achievement / Response (T1 & T2)' : (c2?.name || c1?.name || fallbackName),
+      score,
+      description: `Task 1: Band ${c1?.score ?? 0} • Task 2 (2× weight): Band ${c2?.score ?? 0}. Weighted combined score: Band ${score}.`
+    };
+  };
+
+  return {
+    isLiveAIEvaluation: Boolean(task1Report.isLiveAIEvaluation && task2Report.isLiveAIEvaluation),
+    modelUsed: task2Report.modelUsed || task1Report.modelUsed || 'Browsera Writing Examiner (Official IELTS Rubric)',
+    evaluatedAt: task2Report.evaluatedAt || task1Report.evaluatedAt || new Date().toISOString().replace('T', ' ').substring(0, 16),
+    overallBand: combinedOverallBand,
+    task1Band: task1Report.overallBand,
+    task2Band: task2Report.overallBand,
+    task1Report,
+    task2Report,
+    weightingNote: `Official IELTS Writing weighting applied: Task 2 carries twice the weight of Task 1 — (${task1Report.overallBand} + 2 × ${task2Report.overallBand}) / 3 = Band ${combinedOverallBand}.`,
+    wordCount: totalWords,
+    minRequiredWords: minRequiredTotal,
+    isUnderLength: anyUnderLength,
+    shortfallWords: shortfallTotal,
+    criteriaScores: [
+      weightedCriteria(0, 'Task Achievement / Response'),
+      weightedCriteria(1, 'Coherence and Cohesion'),
+      weightedCriteria(2, 'Lexical Resource'),
+      weightedCriteria(3, 'Grammatical Range and Accuracy')
+    ],
+    strengths: [
+      `Task 1 (${t1Words} words): Band ${task1Report.overallBand}${task1Report.strengths[0] ? ` — ${task1Report.strengths[0]}` : ''}`,
+      `Task 2 (${t2Words} words • 2× weight): Band ${task2Report.overallBand}${task2Report.strengths[0] ? ` — ${task2Report.strengths[0]}` : ''}`
+    ],
+    areasToImprove: Array.from(new Set([
+      ...(task1Report.areasToImprove.slice(0, 2).map(a => `Task 1: ${a}`)),
+      ...(task2Report.areasToImprove.slice(0, 2).map(a => `Task 2: ${a}`))
+    ])),
+    detailedFeedback: `Official IELTS ${moduleLabel} Writing Assessment (Combined Task 1 & Task 2): Task 1 Band ${task1Report.overallBand} (${t1Words}/150+ words) + Task 2 Band ${task2Report.overallBand} (${t2Words}/250+ words, 2× weight) = Overall Writing Band ${combinedOverallBand}.`,
+    grammarFixes: [
+      ...(task1Report.grammarFixes || []).slice(0, 2),
+      ...(task2Report.grammarFixes || []).slice(0, 2)
+    ],
+    vocabularyUpgrades: [
+      ...(task1Report.vocabularyUpgrades || []).slice(0, 2),
+      ...(task2Report.vocabularyUpgrades || []).slice(0, 2)
+    ]
+  };
+}
+

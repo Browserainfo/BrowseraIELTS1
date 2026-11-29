@@ -675,6 +675,12 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     overallBand,
     questionAnalysis,
     writtenText,
+    task1Text,
+    task2Text,
+    task1Prompt,
+    task2Prompt,
+    task1Band,
+    task2Band,
     speechTranscript,
     feedbackNotes,
     aiReport,
@@ -717,6 +723,12 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     overallBand: typeof overallBand === 'number' ? overallBand : (Number(overallBand) >= 0 ? Number(overallBand) : 0.0),
     questionAnalysis: questionAnalysis || [],
     writtenText,
+    task1Text,
+    task2Text,
+    task1Prompt,
+    task2Prompt,
+    task1Band: typeof task1Band === 'number' ? task1Band : undefined,
+    task2Band: typeof task2Band === 'number' ? task2Band : undefined,
     speechTranscript,
     feedbackNotes,
     aiReport,
@@ -824,7 +836,12 @@ Respond strictly with valid JSON:
 app.post('/api/evaluate/writing', async (req: Request, res: Response) => {
   const prompt = req.body.prompt || '';
   const text = (req.body.text || req.body.writtenText || '').trim();
-  const tNum = req.body.taskNumber === 1 ? 1 : 2;
+  const tNum: 1 | 2 = req.body.taskNumber === 1 ? 1 : 2;
+  const cType: 'ielts_academic' | 'ielts_general' =
+    req.body.courseType === 'ielts_general' || String(req.body.courseType || '').toLowerCase().includes('general')
+      ? 'ielts_general'
+      : 'ielts_academic';
+  const moduleLabel = cType === 'ielts_general' ? 'General Training' : 'Academic';
   const minRequired = tNum === 1 ? 150 : 250;
   const words = text ? text.split(/\s+/).filter((w: string) => /[a-zA-Z0-9]/.test(w)) : [];
   const wordCount = words.length;
@@ -835,7 +852,11 @@ app.post('/api/evaluate/writing', async (req: Request, res: Response) => {
     try {
       const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-      const systemPrompt = `You are a certified senior IELTS Examiner evaluating Academic Writing Task ${tNum}.
+      const taskKind =
+        tNum === 1
+          ? (cType === 'ielts_general' ? 'Task 1 (Letter — formal, semi-formal, or informal)' : 'Task 1 (Academic Visual/Data Report)')
+          : 'Task 2 (Essay)';
+      const systemPrompt = `You are a certified senior IELTS Examiner evaluating ${moduleLabel} Writing ${taskKind}.
 Task Prompt: """${prompt || 'IELTS Writing Task'}"""
 Candidate's Submission (${wordCount} words):
 """${text || ''}"""
@@ -843,16 +864,16 @@ Candidate's Submission (${wordCount} words):
 CRITICAL IELTS WORD COUNT REQUIREMENT:
 The mandatory minimum word count for Task ${tNum} is ${minRequired} words.
 The candidate wrote ${wordCount} words (${shortfallWords} words short of the requirement).
-Under official IELTS Task Response assessment criteria:
-- If under 70 words: Task Response must NOT exceed Band 3.0. Ideas are fragmentary and undeveloped.
-- If under 100 words: Task Response must NOT exceed Band 3.5.
-- If under 150 words: Task Response must NOT exceed Band 4.5.
-- If under 200 words: Task Response must NOT exceed Band 5.0.
-- If 200-249 words: Task Response capped at Band 5.5 - 6.5.
-- Never award a default 5.5 band. Base marks rigorously on the candidate's actual text and severe under-length penalties.
+Under official IELTS Task ${tNum === 1 ? 'Achievement' : 'Response'} assessment criteria:
+- If under ${Math.round(minRequired * 0.3)} words: must NOT exceed Band 3.0.
+- If under ${Math.round(minRequired * 0.5)} words: must NOT exceed Band 3.5.
+- If under ${Math.round(minRequired * 0.72)} words: must NOT exceed Band 4.5.
+- If under ${minRequired} words: apply proportional under-length cap.
+- If >= ${minRequired} words: no under-length penalty.
+- Never award an arbitrary default band. Base marks rigorously on the candidate's actual text.
 
 Evaluate strictly based on the 4 official IELTS assessment criteria:
-1. Task Achievement / Task Response (0.0 to 9.0 in 0.5 increments)
+1. ${tNum === 1 ? 'Task Achievement' : 'Task Response'} (0.0 to 9.0 in 0.5 increments)
 2. Coherence and Cohesion (0.0 to 9.0 in 0.5 increments)
 3. Lexical Resource (0.0 to 9.0 in 0.5 increments)
 4. Grammatical Range and Accuracy (0.0 to 9.0 in 0.5 increments)
@@ -861,14 +882,14 @@ Respond strictly with valid JSON:
 {
   "overallBand": number,
   "criteriaScores": [
-    {"name": "${tNum === 1 ? 'Task Achievement' : 'Task Response'}", "score": number, "description": "justification based on actual submission and length penalty"},
+    {"name": "${tNum === 1 ? 'Task Achievement' : 'Task Response'}", "score": number, "description": "justification based on actual submission"},
     {"name": "Coherence and Cohesion", "score": number, "description": "justification based on paragraphing and linking words"},
     {"name": "Lexical Resource", "score": number, "description": "justification based on actual vocabulary and spelling accuracy"},
     {"name": "Grammatical Range and Accuracy", "score": number, "description": "justification based on sentence structures and grammatical errors"}
   ],
   "strengths": ["bullet 1"],
   "areasToImprove": ["bullet 1"],
-  "detailedFeedback": "string explaining length penalty and performance",
+  "detailedFeedback": "string explaining performance",
   "grammarFixes": [{"original": "phrase from text", "suggestion": "correction", "rule": "explanation"}],
   "vocabularyUpgrades": [{"word": "word used", "betterAlternative": "advanced collocation", "context": "example"}]
 }`;
@@ -900,7 +921,7 @@ Respond strictly with valid JSON:
     }
   }
 
-  const report = performLinguisticWritingEvaluation(prompt || '', text || '', tNum);
+  const report = performLinguisticWritingEvaluation(prompt || '', text || '', tNum, cType);
   return res.json({ success: true, report });
 });
 

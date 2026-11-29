@@ -15,7 +15,8 @@ import {
   DailyAssignment,
   MockTestSchedule,
   TestSubmission,
-  SystemIntegrationStatus
+  SystemIntegrationStatus,
+  TestItem
 } from '../types';
 import { 
   READING_TESTS, 
@@ -850,6 +851,12 @@ export const DataService = {
   },
   getGtWritingTasks: (): WritingTask[] => {
     return GT_WRITING_TESTS.map(t => t.writingData!).filter(Boolean);
+  },
+  getWritingTests: (): TestItem[] => {
+    return WRITING_TESTS;
+  },
+  getGtWritingTests: (): TestItem[] => {
+    return GT_WRITING_TESTS;
   },
   getSpeakingTest: (id?: string): SpeakingTest => {
     if (id) {

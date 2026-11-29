@@ -110,23 +110,45 @@ export function getListeningBand(rawScore: number, totalQuestions: number = 40):
  * - If the average ends in .75, it rounds UP to the next whole band (e.g., 6.75 -> 7.0).
  * - If the average ends in .125 or .375 etc., it rounds to the closest half or whole band.
  */
+export function roundIeltsBand(rawAvg: number): number {
+  if (!Number.isFinite(rawAvg) || rawAvg <= 0) return 0.0;
+  const clamped = Math.min(9.0, Math.max(0.0, rawAvg));
+  // Guard against IEEE-754 precision issues near .25 / .75 boundaries
+  const stabilized = Math.round(clamped * 10000) / 10000;
+  const intPart = Math.floor(stabilized);
+  const frac = stabilized - intPart;
+
+  if (frac < 0.25) {
+    return intPart;
+  } else if (frac < 0.75) {
+    return Math.min(9.0, intPart + 0.5);
+  } else {
+    return Math.min(9.0, intPart + 1.0);
+  }
+}
+
 export function calculateOverallBandFromCriteria(
   criteria: [number, number, number, number]
 ): number {
   const sum = criteria.reduce((a, b) => a + b, 0);
   if (sum === 0) return 0.0;
-  
-  const rawAvg = sum / 4;
-  const intPart = Math.floor(rawAvg);
-  const frac = rawAvg - intPart;
+  return roundIeltsBand(sum / 4);
+}
 
-  if (frac < 0.25) {
-    return intPart;
-  } else if (frac < 0.75) {
-    return intPart + 0.5;
-  } else {
-    return intPart + 1.0;
-  }
+/**
+ * Official IELTS Writing Overall Band Calculation:
+ * Task 2 carries twice the weight of Task 1:
+ *   Overall = (Task 1 + 2 * Task 2) / 3
+ * Rounded to the nearest 0.5 band using official IELTS rounding rules.
+ */
+export function calculateWeightedWritingBand(
+  task1Band: number,
+  task2Band: number
+): number {
+  const t1 = Number.isFinite(task1Band) ? Math.max(0, Math.min(9, task1Band)) : 0;
+  const t2 = Number.isFinite(task2Band) ? Math.max(0, Math.min(9, task2Band)) : 0;
+  if (t1 === 0 && t2 === 0) return 0.0;
+  return roundIeltsBand((t1 + 2 * t2) / 3);
 }
 
 /**

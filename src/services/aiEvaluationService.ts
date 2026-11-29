@@ -4,7 +4,12 @@
  */
 
 import { AiEvaluationReport } from '../types';
-import { performLinguisticSpeakingEvaluation, performLinguisticWritingEvaluation } from '../server/linguisticEvaluator';
+import {
+  combineWritingEvaluations,
+  performLinguisticSpeakingEvaluation,
+  performLinguisticWritingEvaluation,
+  LinguisticReport
+} from '../server/linguisticEvaluator';
 
 export const BACKEND_INTEGRATION_CONFIG = {
   endpoints: {
@@ -21,7 +26,8 @@ export const BACKEND_INTEGRATION_CONFIG = {
 export async function evaluateWritingSubmission(
   taskPrompt: string,
   userEssay: string,
-  taskNumber: 1 | 2 = 2
+  taskNumber: 1 | 2 = 2,
+  courseType: 'ielts_academic' | 'ielts_general' = 'ielts_academic'
 ): Promise<AiEvaluationReport> {
   const cleanEssay = (userEssay || '').trim();
 
@@ -33,7 +39,8 @@ export async function evaluateWritingSubmission(
       body: JSON.stringify({
         prompt: taskPrompt,
         text: cleanEssay,
-        taskNumber
+        taskNumber,
+        courseType
       })
     });
 
@@ -48,7 +55,26 @@ export async function evaluateWritingSubmission(
   }
 
   // 2. Client-side linguistic evaluation engine (Official IELTS criteria, non-fixed)
-  return performLinguisticWritingEvaluation(taskPrompt, cleanEssay, taskNumber);
+  return performLinguisticWritingEvaluation(taskPrompt, cleanEssay, taskNumber, courseType);
+}
+
+export async function evaluateCombinedWritingSubmission(
+  task1Prompt: string,
+  task1Response: string,
+  task2Prompt: string,
+  task2Response: string,
+  courseType: 'ielts_academic' | 'ielts_general' = 'ielts_academic'
+): Promise<AiEvaluationReport> {
+  const [task1Report, task2Report] = await Promise.all([
+    evaluateWritingSubmission(task1Prompt, task1Response, 1, courseType),
+    evaluateWritingSubmission(task2Prompt, task2Response, 2, courseType)
+  ]);
+
+  return combineWritingEvaluations(
+    task1Report as LinguisticReport,
+    task2Report as LinguisticReport,
+    courseType
+  );
 }
 
 export async function evaluateSpeakingSubmission(

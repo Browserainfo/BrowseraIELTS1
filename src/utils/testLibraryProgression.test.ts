@@ -233,6 +233,78 @@ for (const [label, suite] of [
   assert(wE < wM && wM < wV, `${label} modelWords Easy < Moderate < Very Difficult`);
 }
 
+// 4b. Combined Writing Structure & Academic/GT Separation Audit (90 tests = 50 Acad + 40 GT)
+const combinedTask1Prompts = new Set<string>();
+const combinedTask2Prompts = new Set<string>();
+const combinedTask1Models = new Set<string>();
+const combinedTask2Models = new Set<string>();
+
+for (const test of WRITING_TESTS) {
+  assert(test.durationMinutes === 60, `Acad Writing ${test.id} duration === 60 mins`, `got ${test.durationMinutes}`);
+  assert(test.totalQuestions === 2, `Acad Writing ${test.id} totalQuestions === 2`, `got ${test.totalQuestions}`);
+  assert(Array.isArray(test.writingTasks) && test.writingTasks.length === 2, `Acad Writing ${test.id} has writingTasks[2]`);
+  if (!test.writingTasks || test.writingTasks.length !== 2) continue;
+
+  const [t1, t2] = test.writingTasks;
+  assert(t1.taskNumber === 1, `Acad Writing ${test.id} T1 taskNumber === 1`);
+  assert(t1.courseType === 'ielts_academic', `Acad Writing ${test.id} T1 courseType === ielts_academic`);
+  assert(t1.minWords === 150, `Acad Writing ${test.id} T1 minWords === 150`);
+  assert(t1.suggestedMinutes === 20, `Acad Writing ${test.id} T1 suggestedMinutes === 20`);
+  assert(Boolean(t1.chartType) && Boolean(t1.chartDataSummary), `Acad Writing ${test.id} T1 has visual chartType & chartDataSummary`);
+  assert(!t1.letterTone, `Acad Writing ${test.id} T1 must not have letterTone`);
+  assert(wordCount(t1.modelAnswer || '') >= 150, `Acad Writing ${test.id} T1 modelAnswer >= 150w`);
+
+  assert(t2.taskNumber === 2, `Acad Writing ${test.id} T2 taskNumber === 2`);
+  assert(t2.courseType === 'ielts_academic', `Acad Writing ${test.id} T2 courseType === ielts_academic`);
+  assert(t2.minWords === 250, `Acad Writing ${test.id} T2 minWords === 250`);
+  assert(t2.suggestedMinutes === 40, `Acad Writing ${test.id} T2 suggestedMinutes === 40`);
+  assert(!t2.letterTone, `Acad Writing ${test.id} T2 must not have letterTone`);
+  assert(wordCount(t2.modelAnswer || '') >= 250, `Acad Writing ${test.id} T2 modelAnswer >= 250w`);
+
+  combinedTask1Prompts.add(t1.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask2Prompts.add(t2.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask1Models.add((t1.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask2Models.add((t2.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+}
+
+for (const test of GT_WRITING_TESTS) {
+  assert(test.durationMinutes === 60, `GT Writing ${test.id} duration === 60 mins`, `got ${test.durationMinutes}`);
+  assert(test.totalQuestions === 2, `GT Writing ${test.id} totalQuestions === 2`, `got ${test.totalQuestions}`);
+  assert(Array.isArray(test.writingTasks) && test.writingTasks.length === 2, `GT Writing ${test.id} has writingTasks[2]`);
+  if (!test.writingTasks || test.writingTasks.length !== 2) continue;
+
+  const [t1, t2] = test.writingTasks;
+  assert(t1.taskNumber === 1, `GT Writing ${test.id} T1 taskNumber === 1`);
+  assert(t1.courseType === 'ielts_general', `GT Writing ${test.id} T1 courseType === ielts_general`);
+  assert(t1.minWords === 150, `GT Writing ${test.id} T1 minWords === 150`);
+  assert(t1.suggestedMinutes === 20, `GT Writing ${test.id} T1 suggestedMinutes === 20`);
+  assert(
+    t1.letterTone === 'formal' || t1.letterTone === 'semi_formal' || t1.letterTone === 'informal',
+    `GT Writing ${test.id} T1 has valid letterTone`,
+    `got ${t1.letterTone}`
+  );
+  assert(!t1.chartType && !t1.chartDataSummary, `GT Writing ${test.id} T1 must NOT contain Academic charts`);
+  assert(/\b(write a .*letter|begin your letter|in your letter)\b/i.test(t1.prompt), `GT Writing ${test.id} T1 prompt is a letter task`);
+  assert(wordCount(t1.modelAnswer || '') >= 150, `GT Writing ${test.id} T1 modelAnswer >= 150w`);
+
+  assert(t2.taskNumber === 2, `GT Writing ${test.id} T2 taskNumber === 2`);
+  assert(t2.courseType === 'ielts_general', `GT Writing ${test.id} T2 courseType === ielts_general`);
+  assert(t2.minWords === 250, `GT Writing ${test.id} T2 minWords === 250`);
+  assert(t2.suggestedMinutes === 40, `GT Writing ${test.id} T2 suggestedMinutes === 40`);
+  assert(!t2.chartType && !t2.chartDataSummary && !t2.letterTone, `GT Writing ${test.id} T2 is essay only`);
+  assert(wordCount(t2.modelAnswer || '') >= 250, `GT Writing ${test.id} T2 modelAnswer >= 250w`);
+
+  combinedTask1Prompts.add(t1.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask2Prompts.add(t2.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask1Models.add((t1.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+  combinedTask2Models.add((t2.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
+}
+
+assert(combinedTask1Prompts.size === 90, `90/90 unique combined Task 1 prompts (got ${combinedTask1Prompts.size})`);
+assert(combinedTask2Prompts.size === 90, `90/90 unique combined Task 2 prompts (got ${combinedTask2Prompts.size})`);
+assert(combinedTask1Models.size === 90, `90/90 unique combined Task 1 models (got ${combinedTask1Models.size})`);
+assert(combinedTask2Models.size === 90, `90/90 unique combined Task 2 models (got ${combinedTask2Models.size})`);
+
 // 5. IELTS Speaking (50 tests)
 const speakingTopics = new Set<string>();
 for (const test of SPEAKING_TESTS) {

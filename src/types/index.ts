@@ -101,8 +101,9 @@ export interface WritingTask {
   title: string;
   courseType: 'ielts_academic' | 'ielts_general';
   prompt: string;
-  chartType?: 'bar_chart' | 'line_graph' | 'pie_chart' | 'process_diagram' | 'map';
+  chartType?: 'bar_chart' | 'line_graph' | 'pie_chart' | 'table' | 'process_diagram' | 'map';
   chartDataSummary?: string;
+  letterTone?: 'formal' | 'semi_formal' | 'informal';
   minWords: number;
   suggestedMinutes: number;
   modelAnswer?: string;
@@ -224,6 +225,12 @@ export interface AiEvaluationReport {
     betterAlternative: string;
     context: string;
   }[];
+  // Combined Writing (Task 1 + Task 2) breakdown
+  task1Band?: number;
+  task2Band?: number;
+  task1Report?: AiEvaluationReport;
+  task2Report?: AiEvaluationReport;
+  weightingNote?: string;
 }
 
 export interface TestSubmission {
@@ -255,6 +262,12 @@ export interface TestSubmission {
 
   // Subjective answers (Writing / Speaking)
   writtenText?: string;
+  task1Text?: string;
+  task2Text?: string;
+  task1Prompt?: string;
+  task2Prompt?: string;
+  task1Band?: number;
+  task2Band?: number;
   audioUrl?: string;
   speechTranscript?: string;
 
@@ -295,6 +308,7 @@ export interface TestItem {
   listeningTest?: ListeningTest;
   writingData?: WritingTask;
   writingTask?: WritingTask;
+  writingTasks?: [WritingTask, WritingTask];
   speakingData?: SpeakingTest;
   speakingTest?: SpeakingTest;
   pteData?: PteTestItem[] | PteTestItem;

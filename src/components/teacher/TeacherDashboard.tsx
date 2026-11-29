@@ -406,8 +406,42 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
               </button>
             </div>
 
-            {/* Candidate Submission Text */}
-            {selectedSubForReview.writtenText && (
+            {/* Candidate Submission Text (Dual-Task Writing or Legacy Essay) */}
+            {(selectedSubForReview.task1Text !== undefined || selectedSubForReview.task2Text !== undefined) ? (
+              <div className="space-y-3">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <label className="font-bold uppercase text-slate-600">
+                      Task 1 Response ({(selectedSubForReview.task1Text || '').trim().split(/\s+/).filter(Boolean).length} words)
+                    </label>
+                    {(selectedSubForReview.task1Band ?? selectedSubForReview.aiReport?.task1Band) !== undefined && (
+                      <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        AI Band {selectedSubForReview.task1Band ?? selectedSubForReview.aiReport?.task1Band} (1/3 Weight)
+                      </span>
+                    )}
+                  </div>
+                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-800 leading-relaxed max-h-40 overflow-y-auto whitespace-pre-line font-serif">
+                    {selectedSubForReview.task1Text?.trim() || '(No Task 1 response entered)'}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <label className="font-bold uppercase text-slate-600">
+                      Task 2 Response ({(selectedSubForReview.task2Text || '').trim().split(/\s+/).filter(Boolean).length} words)
+                    </label>
+                    {(selectedSubForReview.task2Band ?? selectedSubForReview.aiReport?.task2Band) !== undefined && (
+                      <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        AI Band {selectedSubForReview.task2Band ?? selectedSubForReview.aiReport?.task2Band} (2/3 Weight)
+                      </span>
+                    )}
+                  </div>
+                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-800 leading-relaxed max-h-40 overflow-y-auto whitespace-pre-line font-serif">
+                    {selectedSubForReview.task2Text?.trim() || '(No Task 2 response entered)'}
+                  </div>
+                </div>
+              </div>
+            ) : selectedSubForReview.writtenText && (
               <div className="space-y-1">
                 <label className="text-xs font-bold uppercase text-slate-600">Candidate Written Essay</label>
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-800 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-line font-serif">
@@ -419,14 +453,21 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             {/* AI Evaluation Criteria Breakdown */}
             {selectedSubForReview.aiReport && (
               <div className="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4 space-y-3">
-                <div className="flex justify-between items-center text-xs">
+                <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
                   <span className="font-bold text-slate-900 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                     <span>AI Provisional Evaluation ({selectedSubForReview.aiReport.modelUsed})</span>
                   </span>
-                  <span className="font-extrabold text-amber-700 text-sm">
-                    Band {selectedSubForReview.aiReport.overallBand}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {selectedSubForReview.aiReport.task1Band !== undefined && selectedSubForReview.aiReport.task2Band !== undefined && (
+                      <span className="text-[11px] font-mono text-slate-600">
+                        T1: {selectedSubForReview.aiReport.task1Band} • T2: {selectedSubForReview.aiReport.task2Band}
+                      </span>
+                    )}
+                    <span className="font-extrabold text-amber-700 text-sm">
+                      Band {selectedSubForReview.aiReport.overallBand}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs">

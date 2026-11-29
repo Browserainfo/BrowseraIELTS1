@@ -599,7 +599,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <h3 className="font-bold text-white text-sm">{test.title}</h3>
                       <p className="text-slate-400 text-[11px] line-clamp-2">{test.description}</p>
                       <div className="pt-2 flex justify-between items-center text-slate-400 border-t border-slate-800">
-                        <span>Total Questions: {test.totalQuestions}</span>
+                        <span>{test.module.toLowerCase() === 'writing' ? 'Format: Task 1 & Task 2' : `Total Questions: ${test.totalQuestions}`}</span>
                         <button
                           onClick={() => {
                             if ((test.courseType || '').includes('CD-IELTS') && onLaunchCdIelts) {

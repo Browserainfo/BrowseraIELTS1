@@ -9,6 +9,8 @@ import {
   getGeneralReadingBand,
   getListeningBand,
   calculateOverallBandFromCriteria,
+  calculateWeightedWritingBand,
+  roundIeltsBand,
   getIeltsBandDescriptor,
   parseNumberFromText
 } from './ieltsScoring';
@@ -204,6 +206,25 @@ runTestSuite('IELTS Scoring Engine - Phase 1 Verification', () => {
   assert(getListeningBand(39) === 9.0, 'Listening 39 = 9.0');
   assert(getListeningBand(35) === 8.0, 'Listening 35 = 8.0');
   assert(getListeningBand(30) === 7.0, 'Listening 30 = 7.0');
+
+  console.log('\n--- SUITE 10: OFFICIAL WRITING 1:2 WEIGHTED BAND & ROUNDING ---');
+  assert(roundIeltsBand(6.25) === 6.5, 'roundIeltsBand(6.25) rounds UP to 6.5');
+  assert(roundIeltsBand(6.75) === 7.0, 'roundIeltsBand(6.75) rounds UP to 7.0');
+  assert(roundIeltsBand(6.125) === 6.0, 'roundIeltsBand(6.125) rounds to nearest 6.0');
+  assert(roundIeltsBand(6.375) === 6.5, 'roundIeltsBand(6.375) rounds to nearest 6.5');
+  assert(roundIeltsBand(6.6667) === 6.5, 'roundIeltsBand(6.6667) rounds to nearest 6.5');
+  assert(roundIeltsBand(6.8333) === 7.0, 'roundIeltsBand(6.8333) rounds to nearest 7.0');
+  assert(roundIeltsBand(0) === 0.0, 'roundIeltsBand(0) = 0.0');
+
+  // Official formula: (Task 1 + 2 * Task 2) / 3
+  assert(calculateWeightedWritingBand(6.0, 6.0) === 6.0, 'T1 6.0 + T2 6.0 => 6.0');
+  assert(calculateWeightedWritingBand(6.0, 7.0) === 6.5, 'T1 6.0 + T2 7.0 (20/3 = 6.67) => 6.5');
+  assert(calculateWeightedWritingBand(6.0, 7.5) === 7.0, 'T1 6.0 + T2 7.5 (21/3 = 7.0) => 7.0');
+  assert(calculateWeightedWritingBand(7.0, 6.0) === 6.5, 'T1 7.0 + T2 6.0 (19/3 = 6.33) => 6.5');
+  assert(calculateWeightedWritingBand(5.5, 7.5) === 7.0, 'T1 5.5 + T2 7.5 (20.5/3 = 6.83) => 7.0');
+  assert(calculateWeightedWritingBand(8.0, 6.0) === 6.5, 'T1 8.0 + T2 6.0 (20/3 = 6.67) => 6.5 (Task 2 weighted 2x)');
+  assert(calculateWeightedWritingBand(5.0, 8.0) === 7.0, 'T1 5.0 + T2 8.0 (21/3 = 7.0) => 7.0 (Task 2 weighted 2x)');
+  assert(calculateWeightedWritingBand(0, 0) === 0.0, 'T1 0 + T2 0 => 0.0');
 
   console.log(`\n========================================`);
   console.log(`TEST SUMMARY: ${passedTests} passed, ${failedTests} failed`);
