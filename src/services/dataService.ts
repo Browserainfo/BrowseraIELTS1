@@ -29,6 +29,7 @@ import {
   ALL_TESTS,
   findTestById
 } from '../data/tests/index';
+import { ACADEMIC_VISUAL_SPEC_MAP } from '../data/tests/writing/academicVisualSpecs';
 
 // ==========================================
 // SEED USERS
@@ -314,6 +315,7 @@ export const SEED_WRITING_TASKS: WritingTask[] = [
     title: 'Academic Writing Task 1: Renewable Energy Consumption (2010 vs 2025)',
     courseType: 'ielts_academic',
     chartType: 'bar_chart',
+    visualData: ACADEMIC_VISUAL_SPEC_MAP['write_task_1']?.visualData,
     suggestedMinutes: 20,
     minWords: 150,
     chartDataSummary: `Bar Chart Summary:

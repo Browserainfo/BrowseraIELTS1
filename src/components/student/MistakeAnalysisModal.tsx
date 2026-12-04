@@ -102,30 +102,41 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
 
   const descriptor = getIeltsBandDescriptor(displayBand);
 
+  const isSpeaking = submission.module === 'speaking';
+
+  const formatDurationLabel = (secs: number) => {
+    const safe = Math.max(0, Math.round(secs || 0));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return m > 0 ? `${m}m ${s}s` : `${s}s`;
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 sm:p-8 border border-slate-200 my-8 space-y-6">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-4 sm:p-8 border border-slate-200 my-4 sm:my-8 space-y-5 sm:space-y-6">
         
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-slate-100 pb-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
-                Official Mistake Diagnostic Report
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
+                {isSpeaking ? 'Estimated Practice Speaking Report' : 'Official Mistake Diagnostic Report'}
               </span>
               <span className="text-xs font-mono text-slate-500">
                 Submitted {submission.submittedAt}
               </span>
             </div>
-            <h2 className="text-xl font-extrabold text-slate-900 mt-1">{submission.testTitle}</h2>
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1 break-words">{submission.testTitle}</h2>
             <p className="text-xs text-slate-500">
               Candidate: <span className="font-semibold text-slate-800">{submission.studentName}</span> ({submission.candidateNumber})
             </p>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition shrink-0 cursor-pointer"
+            aria-label="Close report"
           >
             <X className="w-5 h-5" />
           </button>
@@ -136,7 +147,9 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
             
             <div className="sm:border-r sm:border-slate-800 pr-4">
-              <div className="text-[11px] text-slate-400 font-semibold uppercase">Overall Band Score</div>
+              <div className="text-[11px] text-slate-400 font-semibold uppercase">
+                {isSpeaking ? 'Estimated Practice Band' : 'Overall Band Score'}
+              </div>
               <div className="text-4xl font-extrabold text-amber-400 mt-1 flex items-baseline gap-1">
                 <span>Band {displayBand}</span>
                 <span className="text-xs text-slate-400 font-normal">/ 9.0</span>
@@ -164,10 +177,10 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             ) : (
               <div className="sm:border-r sm:border-slate-800 pr-4">
                 <div className="text-[11px] text-slate-400 font-semibold uppercase">
-                  {hasSeparateTaskFields ? 'Combined Word Count' : 'Word Count / Duration'}
+                  {hasSeparateTaskFields ? 'Combined Word Count' : isSpeaking ? 'Recorded Duration' : 'Word Count / Duration'}
                 </div>
-                <div className="text-2xl font-bold text-white mt-1">
-                  {isWriting ? `${writingWordCount} Words` : `${Math.round(submission.timeSpentSeconds / 60)} Mins`}
+                <div className="text-2xl font-bold text-white mt-1 tabular-nums">
+                  {isWriting ? `${writingWordCount} Words` : formatDurationLabel(submission.timeSpentSeconds)}
                 </div>
                 {hasSeparateTaskFields ? (
                   <div className={`text-[10px] font-semibold mt-1 flex items-center gap-1 ${isUnderLength ? 'text-rose-400' : 'text-emerald-400'}`}>
@@ -244,6 +257,20 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 </>
               )}
             </p>
+          </div>
+        )}
+
+        {/* Speaking Estimated Practice Score Disclaimer */}
+        {isSpeaking && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <div className="space-y-0.5 leading-relaxed">
+              <div className="font-bold text-amber-900">Estimated Practice Score (Not an Official IELTS Result)</div>
+              <p>
+                {effectiveAiReport?.disclaimer ||
+                  'These criteria scores and feedback suggestions are generated from your recorded responses for study practice. Your trainer may also review your submission and leave faculty marks.'}
+              </p>
+            </div>
           </div>
         )}
 
@@ -418,7 +445,7 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             {/* Vocabulary & Grammar Enhancements */}
             {effectiveAiReport.grammarFixes && effectiveAiReport.grammarFixes.length > 0 && (
               <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-2">
-                <span className="text-xs font-bold text-slate-900">Grammar & Collocation Refinements:</span>
+                <span className="text-xs font-bold text-slate-900">Specific Mistakes & Corrections:</span>
                 {effectiveAiReport.grammarFixes.map((fix, i) => (
                   <div key={i} className="text-xs space-y-0.5 bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="text-slate-500 line-through text-[11px]">{fix.original}</div>
@@ -428,6 +455,34 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 ))}
               </div>
             )}
+
+            {effectiveAiReport.vocabularyUpgrades && effectiveAiReport.vocabularyUpgrades.length > 0 && (
+              <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-2">
+                <span className="text-xs font-bold text-slate-900">Vocabulary & Expression Upgrades:</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {effectiveAiReport.vocabularyUpgrades.map((v, i) => (
+                    <div key={i} className="text-xs bg-white p-2.5 rounded-lg border border-slate-200 space-y-0.5">
+                      <div>
+                        <span className="text-slate-500">Instead of </span>
+                        <span className="font-bold text-slate-800">&ldquo;{v.word}&rdquo;</span>
+                      </div>
+                      <div className="text-emerald-700 font-semibold">Try: {v.betterAlternative}</div>
+                      <div className="text-slate-600 text-[11px] italic">&ldquo;{v.context}&rdquo;</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Speaking Recorded Transcript */}
+        {isSpeaking && submission.speechTranscript && (
+          <div className="space-y-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Recorded Speaking Transcript (Parts 1–3)</h3>
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-800 leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto">
+              {submission.speechTranscript}
+            </div>
           </div>
         )}
 

@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { WritingTask } from '../../../types';
+import { WritingChartType, WritingTask } from '../../../types';
 
 type Task1Seed = {
   id: string;
   title: string;
-  chartType: 'bar_chart' | 'line_graph' | 'pie_chart' | 'table' | 'process_diagram' | 'map';
+  chartType: WritingChartType;
   chartDataSummary: string;
   prompt: string;
   modelAnswer: string;
@@ -242,7 +242,7 @@ Along the western corridor, the library annex remained intact and gained a glass
   cd_writing_p17: makeAcadTask1({
     id: 'cd_writing_p17',
     title: 'Academic Task 1: Heritage City Tourist Arrivals vs Resident Housing Affordability (2012–2024)',
-    chartType: 'line_graph',
+    chartType: 'mixed_charts',
     chartDataSummary: 'Dual Indicators: Annual Overnight Visitors (Millions: 2012=3.2M, 2016=4.6M, 2019=6.1M, 2020=1.4M, 2024=6.8M); Short-Term Holiday Rental Listings (Thousands: 2012=1.8k, 2016=5.9k, 2019=11.4k, 2020=9.8k, 2024=14.6k); Median Long-Term Rent Index (2012=100, 2016=124, 2019=149, 2020=144, 2024=182).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -318,7 +318,7 @@ During the core separation stage, mixed flock enters a mild alkaline enzymatic b
   cd_writing_p23: makeAcadTask1({
     id: 'cd_writing_p23',
     title: 'Academic Task 1: Graduate Earnings Premium vs Debt Burden by Funding Model (Four Nations)',
-    chartType: 'bar_chart',
+    chartType: 'mixed_charts',
     chartDataSummary: 'Higher Education Economics (2024): Country A (Zero Tuition / Higher Tax: Avg Debt $2k, Enrolment 54%, Age-30 Net Premium +$11k); Country B (Income-Contingent Loans: Avg Debt $34k, Enrolment 51%, Net Premium +$13k); Country C (Private/Commercial Loans: Avg Debt $46k, Enrolment 43%, Net Premium +$14k); Country D (Dual Apprenticeship Model: Avg Debt $1k, Enrolment 36% + 28% Vocational, Net Premium +$12k).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -396,7 +396,7 @@ Among non-ruminant animal proteins, farmed prawns exhibit a sharp divergence: th
   cd_writing_p29: makeAcadTask1({
     id: 'cd_writing_p29',
     title: 'Academic Task 1: Adolescent Sleep Duration & Evening Screen Time Cohort Survey (2014–2024)',
-    chartType: 'line_graph',
+    chartType: 'mixed_charts',
     chartDataSummary: 'High School Survey (Ages 14-17): Recreational Evening Screen Hours (2014: 1.9h, 2017: 2.6h, 2020: 3.8h, 2024: 4.1h); Share Sleeping 8+ Hours/Night (2014: 52%, 2017: 43%, 2020: 31%, 2024: 26%); Self-Reported Morning Fatigue (2014: 29%, 2017: 37%, 2020: 51%, 2024: 58%).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -736,7 +736,7 @@ By contrast, unscreened open-access lottery admission registered a steep complet
   cd_writing_m13: makeAcadTask1({
     id: 'cd_writing_m13',
     title: 'Academic Task 1: Last-Mile Parcel Delivery Carbon Footprint by Fulfillment Mode',
-    chartType: 'process_diagram',
+    chartType: 'flow_chart',
     chartDataSummary: 'Two E-Commerce Delivery Chains: (A) Same-Day Van Express (Single-item cardboard box -> Regional air/express van at 40% load -> Doorstep individual drop -> 1.85 kg CO2/parcel); (B) Consolidated Locker Route (Multi-item batching -> Electric cargo hub -> Scheduled locker bank pickup -> 0.32 kg CO2/parcel).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -762,7 +762,7 @@ Chain B follows a multi-stage consolidation pathway instead. Customer orders are
   cd_writing_m14: makeAcadTask1({
     id: 'cd_writing_m14',
     title: 'Academic Task 1: Floodwater Peak Discharge & Biodiversity After River Restoration',
-    chartType: 'line_graph',
+    chartType: 'mixed_charts',
     chartDataSummary: 'Pre- vs Post-Restoration Floodplain River Section (Years 0 to 6): Peak Storm Discharge Downstream (Yr 0 Concrete Channel: 480 m3/s -> Yr 6 Re-meandered Floodplain: 295 m3/s); Native Fish & Invertebrate Species Count (Yr 0: 14 species -> Yr 6: 42 species).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -836,7 +836,7 @@ Conversely, low-income borrowers experienced stark credit rationing under automa
   cd_writing_m17: makeAcadTask1({
     id: 'cd_writing_m17',
     title: 'Academic Task 1: Global Pandemic Vaccine Dose Delivery by Income Tier & Production Location',
-    chartType: 'bar_chart',
+    chartType: 'mixed_charts',
     chartDataSummary: 'Cumulative Doses Administered per 100 Residents (Month 12 vs Month 24): High-Income Nations (M12: 142 -> M24: 218 doses/100); Upper-Middle Income (M12: 88 -> M24: 174); Lower-Middle Income (M12: 34 -> M24: 112); Low-Income Nations (M12: 7 -> M24: 38 doses/100; 94% imported).',
     prompt: `You should spend about 20 minutes on this task.
 
@@ -862,7 +862,7 @@ Between Months 12 and 24, catch-up supply deliveries lifted lower-middle-income 
     id: 'cd_writing_m18',
     title: 'Academic Task 1: Embedded Carbon Intensity of Steel Imports by Production Route & Region',
     chartType: 'table',
-    chartDataSummary: 'Tons CO2 per Ton Crude Steel & Carbon Tariff Liability ($/ton at $80/tCO2): EU Average (EAF Scrap 0.48t / BF-BOF 1.72t -> Weighted 1.18t); Country A Coal-Heavy BF-BOF (2.34t -> $93/t tariff); Country B Hydro-EAF (0.41t -> $0/t tariff); Country C Gas-DRI (1.12t -> $18/t tariff).',
+    chartDataSummary: 'Tons CO2 per Ton Crude Steel & Carbon Tariff Liability ($/ton at $80/tCO2): EU Average (EAF Scrap 0.48t / BF-BOF 1.72t -> Weighted 1.18t); Country A Coal-Heavy BF-BOF (2.34t -> $115/t tariff); Country B Hydro-EAF (0.41t -> $0/t tariff); Country C Gas-DRI (1.12t -> $18/t tariff).',
     prompt: `You should spend about 20 minutes on this task.
 
 The table compares average greenhouse emissions intensity (tonnes CO2 per tonne crude steel), primary production technology, and projected border carbon tariff cost ($ USD per tonne imported under an $80/tCO2 benchmark above 0.90t threshold) across four steel-producing jurisdictions:
@@ -910,7 +910,7 @@ However, halting aerosol spraying in 2055 without underlying emissions abatement
   cd_writing_m20: makeAcadTask1({
     id: 'cd_writing_m20',
     title: 'Academic Task 1: Central Bank Digital Currency Settlement Flow & Privacy Architecture',
-    chartType: 'process_diagram',
+    chartType: 'flow_chart',
     chartDataSummary: 'Two-Tier Retail CBDC Architecture: (1) Central Bank Minting Ledger issuing wholesale CBDC tokens -> (2) Licensed Commercial Banks & Payment Providers managing KYC/AML wallets -> (3) Dual Settlement Split: High-Value Transfers (> $500) logged with regulated identity tokens vs Low-Value Offline Hardware Wallets (< $500) settled via Zero-Knowledge cryptographic vouchers.',
     prompt: `You should spend about 20 minutes on this task.
 

@@ -95,14 +95,163 @@ export interface ListeningTest {
   sections: ListeningSection[];
 }
 
+export type WritingChartType =
+  | 'bar_chart'
+  | 'line_graph'
+  | 'pie_chart'
+  | 'table'
+  | 'mixed_charts'
+  | 'process_diagram'
+  | 'map'
+  | 'flow_chart';
+
+export interface WritingBarChartVisual {
+  kind: 'bar_chart';
+  title: string;
+  subtitle?: string;
+  unit: string;
+  orientation?: 'vertical' | 'horizontal';
+  stacked?: boolean;
+  categories: string[];
+  series: { name: string; color?: string; values: number[] }[];
+  yMax?: number;
+  footnote?: string;
+}
+
+export interface WritingLineGraphVisual {
+  kind: 'line_graph';
+  title: string;
+  subtitle?: string;
+  unit: string;
+  xLabels: string[];
+  series: { name: string; color?: string; values: number[]; dashed?: boolean }[];
+  yMin?: number;
+  yMax?: number;
+  footnote?: string;
+}
+
+export interface WritingPieChartVisual {
+  kind: 'pie_chart';
+  title: string;
+  subtitle?: string;
+  unit?: string;
+  charts: {
+    label: string;
+    totalNote?: string;
+    slices: { label: string; value: number; color?: string }[];
+  }[];
+  footnote?: string;
+}
+
+export interface WritingTableVisual {
+  kind: 'table';
+  title: string;
+  subtitle?: string;
+  headers: string[];
+  rows: { label: string; cells: string[] }[];
+  footnote?: string;
+}
+
+export interface WritingMixedChartsVisual {
+  kind: 'mixed_charts';
+  title: string;
+  subtitle?: string;
+  panels: Array<
+    | WritingBarChartVisual
+    | WritingLineGraphVisual
+    | WritingPieChartVisual
+    | WritingTableVisual
+  >;
+  footnote?: string;
+}
+
+export interface WritingProcessDiagramVisual {
+  kind: 'process_diagram';
+  title: string;
+  subtitle?: string;
+  mode: 'linear' | 'cyclic';
+  stages: {
+    stepNumber: number;
+    title: string;
+    detail: string;
+    tag?: string;
+  }[];
+  sideLoop?: {
+    title: string;
+    detail: string;
+    connectsFromStep: number;
+    connectsToStep?: number;
+  };
+  footnote?: string;
+}
+
+export interface WritingFlowChartVisual {
+  kind: 'flow_chart';
+  title: string;
+  subtitle?: string;
+  entryNode: { title: string; detail: string };
+  decisionNode: { title: string; criteria: string };
+  branches: {
+    label: string;
+    steps: { title: string; detail: string }[];
+    outcome: string;
+  }[];
+  convergenceSteps?: { title: string; detail: string }[];
+  finalOutcome?: { title: string; detail: string };
+  footnote?: string;
+}
+
+export type MapZonePosition =
+  | 'north'
+  | 'northwest'
+  | 'northeast'
+  | 'west'
+  | 'center'
+  | 'east'
+  | 'southwest'
+  | 'south'
+  | 'southeast';
+
+export interface WritingMapFeature {
+  label: string;
+  zone: MapZonePosition;
+  status: 'existing' | 'new' | 'removed' | 'expanded' | 'natural';
+  note?: string;
+}
+
+export interface WritingMapVisual {
+  kind: 'map';
+  title: string;
+  subtitle?: string;
+  settingLabel: string;
+  panels: {
+    periodLabel: string;
+    waterEdge?: 'north' | 'east' | 'south' | 'west' | 'perimeter' | 'canal' | 'river' | 'none';
+    roadLayout?: 'cross' | 'loop' | 'coastal' | 'campus' | 'grid' | 'none';
+    features: WritingMapFeature[];
+  }[];
+  footnote?: string;
+}
+
+export type WritingVisualData =
+  | WritingBarChartVisual
+  | WritingLineGraphVisual
+  | WritingPieChartVisual
+  | WritingTableVisual
+  | WritingMixedChartsVisual
+  | WritingProcessDiagramVisual
+  | WritingFlowChartVisual
+  | WritingMapVisual;
+
 export interface WritingTask {
   id: string;
   taskNumber: 1 | 2;
   title: string;
   courseType: 'ielts_academic' | 'ielts_general';
   prompt: string;
-  chartType?: 'bar_chart' | 'line_graph' | 'pie_chart' | 'table' | 'process_diagram' | 'map';
+  chartType?: WritingChartType;
   chartDataSummary?: string;
+  visualData?: WritingVisualData;
   letterTone?: 'formal' | 'semi_formal' | 'informal';
   minWords: number;
   suggestedMinutes: number;
@@ -231,6 +380,8 @@ export interface AiEvaluationReport {
   task1Report?: AiEvaluationReport;
   task2Report?: AiEvaluationReport;
   weightingNote?: string;
+  isPracticeEstimate?: boolean;
+  disclaimer?: string;
 }
 
 export interface TestSubmission {
@@ -270,6 +421,9 @@ export interface TestSubmission {
   task2Band?: number;
   audioUrl?: string;
   speechTranscript?: string;
+  part1Transcript?: string;
+  part2Transcript?: string;
+  part3Transcript?: string;
 
   // AI Evaluation report
   aiReport?: AiEvaluationReport;

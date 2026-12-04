@@ -296,7 +296,7 @@ In conclusion, while modest peak-day charges help internalize municipal sanitati
       taskNumber: 1,
       title: 'CD-IELTS Writing Practice 18: Academic Task 1: Global Electric Vehicle Sales Market Share (2015-2025)',
       courseType: 'ielts_academic',
-      chartType: 'line_graph',
+      chartType: 'mixed_charts',
       chartDataSummary: 'Regional Passenger EV Sales Market Share (% of New Car Sales) & Split (BEV/PHEV), 2015–2025: China (2015: 1%, 2019: 5%, 2021: 16%, 2023: 38%, 2025: 51% [31% BEV / 20% PHEV], 11.4M units); Europe (2015: 1.2%, 2019: 3.5%, 2021: 19%, 2023: 21%, 2025: 25% [16% BEV / 9% PHEV], 3.4M units); North America (2015: 0.7%, 2019: 2.1%, 2021: 4.5%, 2023: 9.5%, 2025: 12% [9.5% BEV / 2.5% PHEV], 2.1M units); Rest of World (2015: 0.1%, 2021: 1.5%, 2025: 6.5%).',
       prompt: `You should spend about 20 minutes on this task.
 

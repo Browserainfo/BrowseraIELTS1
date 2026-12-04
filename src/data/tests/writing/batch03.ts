@@ -140,7 +140,7 @@ In conclusion, zero upfront fees paired with progressive income-contingent gradu
       taskNumber: 1,
       title: 'CD-IELTS Writing Practice 24: Academic Task 1: Coffee Production from Bean Harvesting to Export',
       courseType: 'ielts_academic',
-      chartType: 'process_diagram',
+      chartType: 'flow_chart',
       chartDataSummary: 'Branched Specialty Coffee Processing (Harvest to Export): (1) Selective Hand-Picking of Ripe Red Cherries -> (2) Water Floatation Density Tank (separates dense sinkers from defective floaters) -> Split Processing: Wet/Washed Route (Depulping Machine removes skin -> 24hr Enzymatic Fermentation Vat -> Fresh Water Wash Channels -> Raised Solar Patio Drying to 11% moisture) VS Dry/Natural Route (Whole Cherries spread 21 days on Concrete Patios with continuous raking to 11% moisture) -> Reconvergence: Mechanical Hulling (removes dry parchment/husk) -> Gravity Table Density & Laser Color Sorting -> Moisture & Cupping Lab QA -> 60kg Jute & Hermetic GrainPro Bagging -> Maritime Container Export.',
       prompt: `You should spend about 20 minutes on this task.
 

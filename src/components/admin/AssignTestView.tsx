@@ -620,13 +620,17 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
                 const isAssigned = assignedTestIdsForSelected.has(t.id);
                 const isCompleted = completedTestIdsForSelected.has(t.id);
                 const tag = isCompleted ? ' [COMPLETED]' : isAssigned ? ' [ALREADY ASSIGNED]' : '';
+                const isAcadWriting = t.module.toLowerCase() === 'writing' && !String(t.courseType || '').toLowerCase().includes('general');
+                const visualLabel = isAcadWriting && t.writingTasks?.[0]?.chartType
+                  ? ` • ${String(t.writingTasks[0].chartType).replace(/_/g, ' ')}`
+                  : '';
                 return (
                   <option 
                     key={t.id} 
                     value={t.id}
                     disabled={!allowDuplicate && (isAssigned || isCompleted)}
                   >
-                    [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.module.toLowerCase() === 'writing' ? 'Task 1 & 2' : `${t.totalQuestions} questions`})
+                    [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.module.toLowerCase() === 'writing' ? `Task 1 & 2${visualLabel}` : `${t.totalQuestions} questions`})
                   </option>
                 );
               })}

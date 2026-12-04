@@ -4,6 +4,7 @@
  */
 
 import fs from 'fs';
+import path from 'path';
 import { spawn, ChildProcess } from 'child_process';
 import {
   WRITING_TOTAL_SECONDS,
@@ -187,8 +188,10 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
   const testPort = 3100 + Math.floor(Math.random() * 400);
   const baseUrl = `http://127.0.0.1:${testPort}`;
 
-  const serverProc: ChildProcess = spawn('npx', ['tsx', 'server.ts'], {
+  const tsxBin = path.resolve(process.cwd(), 'node_modules/.bin/tsx');
+  const serverProc: ChildProcess = spawn(tsxBin, ['server.ts'], {
     cwd: process.cwd(),
+    detached: true,
     env: {
       ...process.env,
       PORT: String(testPort),
@@ -293,12 +296,17 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
     assert(acadCatalog.data.count === 50, `API returns 50 Academic Writing tests (got ${acadCatalog.data.count})`);
     assert(gtCatalog.data.count === 40, `API returns 40 GT Writing tests (got ${gtCatalog.data.count})`);
     assert(
-      acadCatalog.data.tests.every((t: any) => t.durationMinutes === 60 && t.writingTasks?.length === 2 && Boolean(t.writingTasks[0].chartType) && !t.writingTasks[0].letterTone),
-      'API Academic Writing tests all have 60m duration, 2 tasks, visual Task 1, zero letters'
+      acadCatalog.data.tests.every((t: any) => t.durationMinutes === 60 && t.writingTasks?.length === 2 && Boolean(t.writingTasks[0].chartType) && Boolean(t.writingTasks[0].visualData) && !t.writingTasks[0].letterTone),
+      'API Academic Writing tests all have 60m duration, 2 tasks, structured visualData Task 1, zero letters'
+    );
+    const apiVisualKinds = new Set(acadCatalog.data.tests.map((t: any) => t.writingTasks?.[0]?.visualData?.kind));
+    assert(
+      apiVisualKinds.size === 8,
+      `API Academic Writing catalog spans all 8 visual formats (got ${apiVisualKinds.size})`
     );
     assert(
-      gtCatalog.data.tests.every((t: any) => t.durationMinutes === 60 && t.writingTasks?.length === 2 && Boolean(t.writingTasks[0].letterTone) && !t.writingTasks[0].chartType),
-      'API GT Writing tests all have 60m duration, 2 tasks, letter Task 1, zero charts'
+      gtCatalog.data.tests.every((t: any) => t.durationMinutes === 60 && t.writingTasks?.length === 2 && Boolean(t.writingTasks[0].letterTone) && !t.writingTasks[0].chartType && !t.writingTasks[0].visualData),
+      'API GT Writing tests all have 60m duration, 2 tasks, letter Task 1, zero charts or visualData'
     );
 
     // 5. Strict cross-module assignment protection
@@ -526,8 +534,20 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
       'Teacher review updates combined submission while preserving independent Task 1 & Task 2 responses'
     );
   } finally {
-    serverProc.kill('SIGTERM');
-    await new Promise((r) => setTimeout(r, 300));
+    try {
+      if (serverProc.pid) {
+        process.kill(-serverProc.pid, 'SIGKILL');
+      } else {
+        serverProc.kill('SIGKILL');
+      }
+    } catch {
+      try {
+        serverProc.kill('SIGKILL');
+      } catch {
+        // Ignore cleanup errors
+      }
+    }
+    await new Promise((r) => setTimeout(r, 150));
     if (fs.existsSync(tempDbPath)) {
       fs.unlinkSync(tempDbPath);
     }
@@ -537,9 +557,7 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
   console.log(`WRITING E2E TEST SUMMARY: ${passed} passed, ${failed} failed`);
   console.log(`========================================\n`);
 
-  if (failed > 0) {
-    process.exit(1);
-  }
+  process.exit(failed > 0 ? 1 : 0);
 }
 
 runTests().catch((err) => {

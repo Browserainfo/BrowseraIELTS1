@@ -17,7 +17,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 // Enable trust proxy for Google Cloud Run / reverse proxies so req.ip, req.secure, and X-Forwarded-* are accurate
 app.set('trust proxy', 1);
 
-app.use(express.json());
+app.use(express.json({ limit: '15mb' }));
 app.use(cookieParser());
 
 // ==========================================
@@ -682,6 +682,9 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     task1Band,
     task2Band,
     speechTranscript,
+    part1Transcript,
+    part2Transcript,
+    part3Transcript,
     feedbackNotes,
     aiReport,
     teacherReviewed
@@ -730,6 +733,9 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     task1Band: typeof task1Band === 'number' ? task1Band : undefined,
     task2Band: typeof task2Band === 'number' ? task2Band : undefined,
     speechTranscript,
+    part1Transcript,
+    part2Transcript,
+    part3Transcript,
     feedbackNotes,
     aiReport,
     teacherReviewed: Boolean(teacherReviewed)
@@ -766,28 +772,116 @@ app.patch('/api/submissions/:id/review', requireAuth(['admin', 'teacher']), (req
 // AI & LINGUISTIC EXAM EVALUATION ENDPOINTS
 // ==========================================
 
+// POST /api/stt/transcribe (Transcribes recorded student audio clip via gemini-3.5-transcribe)
+app.post('/api/stt/transcribe', async (req: Request, res: Response) => {
+  const rawAudio = typeof req.body?.audioBase64 === 'string' ? req.body.audioBase64.trim() : '';
+  const rawMime = typeof req.body?.mimeType === 'string' ? req.body.mimeType.trim() : 'audio/webm';
+  const cleanMime = (rawMime.split(';')[0] || 'audio/webm').toLowerCase();
+  const allowedAudioMimes = new Set([
+    'audio/webm',
+    'audio/mp4',
+    'audio/ogg',
+    'audio/wav',
+    'audio/mpeg',
+    'audio/mp3'
+  ]);
+
+  if (!rawAudio || rawAudio.length < 32) {
+    return res.status(400).json({ success: false, transcribed: false, reason: 'No audio payload received.' });
+  }
+  if (rawAudio.length > 12 * 1024 * 1024) {
+    return res.status(413).json({ success: false, transcribed: false, reason: 'Audio clip exceeds maximum allowed size.' });
+  }
+
+  const safeMime = allowedAudioMimes.has(cleanMime) ? cleanMime : 'audio/webm';
+
+  if (!process.env.GEMINI_API_KEY) {
+    return res.json({
+      success: true,
+      transcribed: false,
+      reason: 'Server transcription key not configured; relying on browser speech transcript.'
+    });
+  }
+
+  try {
+    const { GoogleGenAI } = await import('@google/genai');
+    const ai = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+    });
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-transcribe',
+      contents: {
+        parts: [
+          {
+            inlineData: {
+              mimeType: safeMime,
+              data: rawAudio
+            }
+          },
+          {
+            text: 'Transcribe the English speech in this IELTS Speaking recording verbatim with standard punctuation. Return only the spoken words.'
+          }
+        ]
+      }
+    });
+
+    const transcript = (response.text || '').trim();
+    if (!transcript) {
+      return res.json({
+        success: true,
+        transcribed: false,
+        reason: 'No audible English speech detected in the recording.'
+      });
+    }
+
+    return res.json({
+      success: true,
+      transcribed: true,
+      transcript,
+      modelUsed: 'gemini-3.5-transcribe'
+    });
+  } catch (err: any) {
+    console.warn('Gemini audio transcription fallback:', err?.message);
+    return res.json({
+      success: true,
+      transcribed: false,
+      reason: 'Audio transcription service temporarily unavailable.'
+    });
+  }
+});
+
 // POST /api/evaluate/speaking
 app.post('/api/evaluate/speaking', async (req: Request, res: Response) => {
-  const prompt = req.body.prompt || '';
-  const transcript = (req.body.transcript || req.body.speechTranscript || '').trim();
-  const dur = Number(req.body.durationSeconds) || 120;
+  const prompt = typeof req.body?.prompt === 'string' ? req.body.prompt : '';
+  const transcript = String(req.body?.transcript || req.body?.speechTranscript || '').trim();
+  const parsedDuration = Number(req.body?.durationSeconds);
+  const dur = Number.isFinite(parsedDuration) && parsedDuration > 0 ? Math.round(parsedDuration) : 0;
 
   if (process.env.GEMINI_API_KEY) {
     try {
       const { GoogleGenAI } = await import('@google/genai');
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const ai = new GoogleGenAI({
+        apiKey: process.env.GEMINI_API_KEY,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+      });
       const wordCount = (transcript || '').trim().split(/\s+/).filter(Boolean).length;
-      const systemPrompt = `You are a certified senior IELTS Speaking Examiner. Evaluate the candidate's actual speech transcript strictly against the 4 official IELTS assessment criteria:
+      if (wordCount === 0) {
+        const zeroReport = performLinguisticSpeakingEvaluation(prompt, '', dur);
+        return res.json({ success: true, report: zeroReport });
+      }
+      const systemPrompt = `You are a certified senior IELTS Speaking Examiner providing an ESTIMATED PRACTICE ASSESSMENT (never claim this is an official certified score). Evaluate the candidate's actual speech transcript strictly against the 4 IELTS assessment criteria:
 1. Fluency and Coherence (0.0 to 9.0 in 0.5 increments)
 2. Lexical Resource (0.0 to 9.0 in 0.5 increments)
 3. Grammatical Range and Accuracy (0.0 to 9.0 in 0.5 increments)
 4. Pronunciation (0.0 to 9.0 in 0.5 increments)
 
-If the candidate spoke nothing, gave single-word fragments, or less than 10 words, award Band 0.0 or 1.0. Do not award arbitrary default bands.
+If the candidate spoke nothing, gave single-word fragments, or fewer than 12 words, award Band 0.0 to 1.5 honestly.
 
 Topic Prompt: """${prompt || 'IELTS Speaking Module'}"""
-Candidate Transcript (${wordCount} words, ${dur} seconds):
-"""${transcript || ''}"""
+Candidate Transcript (${wordCount} words across ${dur || 1} seconds recorded):
+"""${transcript}"""
 
 Respond strictly with valid JSON:
 {
@@ -796,17 +890,17 @@ Respond strictly with valid JSON:
     {"name": "Fluency and Coherence", "score": number, "description": "justification based on actual transcript"},
     {"name": "Lexical Resource", "score": number, "description": "justification based on actual vocabulary"},
     {"name": "Grammatical Range and Accuracy", "score": number, "description": "justification based on grammar"},
-    {"name": "Pronunciation", "score": number, "description": "phonological observations"}
+    {"name": "Pronunciation", "score": number, "description": "clarity/pacing observations noted as estimated"}
   ],
   "strengths": ["bullet 1", "bullet 2"],
   "areasToImprove": ["bullet 1", "bullet 2"],
-  "detailedFeedback": "comprehensive feedback on candidate's performance",
-  "grammarFixes": [{"original": "phrase from speech", "suggestion": "improved version", "rule": "explanation"}],
+  "detailedFeedback": "comprehensive practice feedback on candidate's performance",
+  "grammarFixes": [{"original": "exact phrase from speech", "suggestion": "improved version", "rule": "explanation"}],
   "vocabularyUpgrades": [{"word": "word used", "betterAlternative": "advanced collocation", "context": "example"}]
 }`;
 
       const aiResponse = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
+        model: 'gemini-4-hydrogen',
         contents: systemPrompt,
         config: { responseMimeType: 'application/json' }
       });
@@ -817,8 +911,12 @@ Respond strictly with valid JSON:
           success: true,
           report: {
             ...parsed,
+            wordCount,
             isLiveAIEvaluation: true,
-            modelUsed: 'gemini-3.8-flash (Live Google GenAI)',
+            isPracticeEstimate: true,
+            disclaimer:
+              'Estimated Practice Score: generated via AI-assisted practice assessment, not an official IELTS result.',
+            modelUsed: 'gemini-4-hydrogen (AI Practice Examiner)',
             evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
           }
         });
@@ -828,7 +926,7 @@ Respond strictly with valid JSON:
     }
   }
 
-  const report = performLinguisticSpeakingEvaluation(prompt || '', transcript || '', dur);
+  const report = performLinguisticSpeakingEvaluation(prompt, transcript, dur);
   return res.json({ success: true, report });
 });
 

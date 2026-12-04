@@ -6,6 +6,7 @@
 import { TestItem, WritingTask } from '../../../types';
 import { ACADEMIC_COMPANION_TASK1_MAP } from './companionTasksPart1';
 import { ACADEMIC_COMPANION_TASK2_MAP } from './companionTasksPart2';
+import { ACADEMIC_VISUAL_SPEC_MAP } from './academicVisualSpecs';
 
 function formatCombinedAcademicTitle(originalTitle: string): string {
   const cleaned = originalTitle
@@ -20,6 +21,7 @@ export function enrichAcademicWritingTests(tests: TestItem[]): TestItem[] {
     const primary = test.writingData;
     if (!primary) return test;
 
+    const visualSpec = ACADEMIC_VISUAL_SPEC_MAP[test.id];
     let task1: WritingTask;
     let task2: WritingTask;
 
@@ -28,16 +30,37 @@ export function enrichAcademicWritingTests(tests: TestItem[]): TestItem[] {
       if (!companionT2) {
         throw new Error(`Missing Academic companion Task 2 for ${test.id}`);
       }
-      task1 = { ...primary, taskNumber: 1, courseType: 'ielts_academic', suggestedMinutes: 20, minWords: 150 };
+      task1 = {
+        ...primary,
+        taskNumber: 1,
+        courseType: 'ielts_academic',
+        suggestedMinutes: 20,
+        minWords: 150,
+        chartType: visualSpec?.chartType || primary.chartType,
+        visualData: visualSpec?.visualData || primary.visualData,
+      };
       task2 = companionT2;
     } else {
       const companionT1 = ACADEMIC_COMPANION_TASK1_MAP[test.id];
       if (!companionT1) {
         throw new Error(`Missing Academic companion Task 1 for ${test.id}`);
       }
-      task1 = companionT1;
+      task1 = {
+        ...companionT1,
+        chartType: visualSpec?.chartType || companionT1.chartType,
+        visualData: visualSpec?.visualData || companionT1.visualData,
+      };
       task2 = { ...primary, taskNumber: 2, courseType: 'ielts_academic', suggestedMinutes: 40, minWords: 250 };
     }
+
+    const enrichedPrimary =
+      primary.taskNumber === 1
+        ? {
+            ...primary,
+            chartType: visualSpec?.chartType || primary.chartType,
+            visualData: visualSpec?.visualData || primary.visualData,
+          }
+        : primary;
 
     return {
       ...test,
@@ -46,7 +69,7 @@ export function enrichAcademicWritingTests(tests: TestItem[]): TestItem[] {
       durationMinutes: 60,
       totalQuestions: 2,
       minWords: 400,
-      writingData: primary,
+      writingData: enrichedPrimary,
       writingTasks: [task1, task2],
     };
   });

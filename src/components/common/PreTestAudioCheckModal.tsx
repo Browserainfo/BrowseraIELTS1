@@ -21,6 +21,7 @@ import {
   X,
   Sparkles
 } from 'lucide-react';
+import { negotiateSupportedAudioMimeType } from '../../services/speechService';
 
 interface PreTestAudioCheckModalProps {
   isOpen: boolean;
@@ -337,13 +338,11 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
     setVoiceAudibleConfirmed(null);
 
     try {
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : MediaRecorder.isTypeSupported('audio/webm')
-        ? 'audio/webm'
-        : 'audio/mp4';
-
-      const mediaRecorder = new MediaRecorder(streamRef.current, { mimeType });
+      const negotiatedMime = negotiateSupportedAudioMimeType();
+      const mediaRecorder = negotiatedMime
+        ? new MediaRecorder(streamRef.current, { mimeType: negotiatedMime })
+        : new MediaRecorder(streamRef.current);
+      const effectiveMime = mediaRecorder.mimeType || negotiatedMime || 'audio/webm';
       mediaRecorderRef.current = mediaRecorder;
 
       mediaRecorder.ondataavailable = (e) => {
@@ -353,13 +352,13 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
       };
 
       mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
+        const audioBlob = new Blob(audioChunksRef.current, { type: effectiveMime });
         const url = URL.createObjectURL(audioBlob);
         setRecordedAudioUrl(url);
         setIsRecordingSample(false);
       };
 
-      mediaRecorder.start();
+      mediaRecorder.start(200);
 
       let secondsLeft = 4;
       const interval = setInterval(() => {
@@ -426,104 +425,109 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="bg-[#0b1329] border border-slate-700/80 rounded-2xl w-full max-w-2xl text-slate-100 shadow-2xl overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-2.5 sm:p-4 overflow-hidden">
+      <div className="bg-[#0b1329] border border-slate-700/80 rounded-2xl w-full max-w-2xl text-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90dvh]">
         
         {/* Header */}
-        <div className="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+        <div className="bg-slate-900/95 border-b border-slate-800 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border ${
               isListeningTest 
                 ? 'bg-sky-500/10 border-sky-500/30 text-sky-400' 
                 : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
             }`}>
               <Headphones className="w-5 h-5" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${
                   isListeningTest 
                     ? 'text-sky-300 bg-sky-400/10 border-sky-400/25' 
                     : 'text-amber-400 bg-amber-400/10 border-amber-400/20'
                 }`}>
-                  {isListeningTest ? `${listeningCategoryName} • Audio Playback Only` : 'Mandatory System Check'}
+                  {isListeningTest ? `${listeningCategoryName} • Audio Playback Only` : 'Equipment Check'}
                 </span>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-[11px] text-slate-400 font-mono">
                   {isListeningTest ? 'NO MIC NEEDED' : moduleType.toUpperCase()}
                 </span>
               </div>
-              <h2 className="text-base font-bold text-white mt-0.5">
-                {isListeningTest ? 'Pre-Test Headphone & Audio Check' : 'Pre-Test Audio & Equipment Check'}
+              <h2 className="text-sm sm:text-base font-bold text-white mt-0.5 leading-snug">
+                {isListeningTest ? 'Headphone & Audio Check' : 'Headphone & Microphone Check'}
               </h2>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={handleCancelClick}
-            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition"
+            className="text-slate-400 hover:text-white min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-slate-800 transition shrink-0 cursor-pointer"
             title="Cancel and Exit"
+            aria-label="Close equipment check"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Notice Bar */}
-        <div className="bg-slate-900/50 border-b border-slate-800/80 px-6 py-2.5 text-xs text-slate-300 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>
-            Target Test: <strong className="text-white">{testTitle}</strong>.{' '}
+        <div className="bg-slate-900/50 border-b border-slate-800/80 px-4 py-2 sm:px-6 sm:py-2.5 text-xs text-slate-300 flex items-start sm:items-center gap-2 shrink-0">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+          <span className="min-w-0 leading-relaxed">
+            Test: <strong className="text-white">{testTitle}</strong>.{' '}
             {isListeningTest ? (
               <span className="text-emerald-300 font-medium">
-                Microphone permission is <strong>NOT required</strong> for this {listeningCategoryName} exam. Please confirm your headphones or speakers below to enter.
+                Microphone permission is <strong>not required</strong>. Confirm you can hear the sample sound below.
               </span>
             ) : (
-              'To guarantee an authentic and fair examination, please verify your headphones and microphone below.'
+              'Confirm both your sound output and microphone before entering the speaking exam.'
             )}
           </span>
         </div>
 
         {/* Body Content */}
-        <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 space-y-4 sm:space-y-5">
           
           {/* STEP 1: Headphone & Sound Output Check */}
           {requiresHeadphones && (
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${
+            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                  <div className={`w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold mt-0.5 ${
                     outputConfirmed === true 
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' 
                       : 'bg-slate-800 text-slate-300 border border-slate-700'
                   }`}>
                     1
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      <span>Sound Output & Headphone Check</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-bold text-white">
+                        Sound Output Check
+                      </h3>
                       {outputConfirmed === true && (
-                        <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
-                          <CheckCircle className="w-3 h-3" /> Pass
+                        <span className="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 inline-flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Passed
                         </span>
                       )}
                       {outputConfirmed === false && (
-                        <span className="text-xs text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/30 flex items-center gap-1">
+                        <span className="text-[11px] text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/30 inline-flex items-center gap-1">
                           <AlertCircle className="w-3 h-3" /> Needs Attention
                         </span>
                       )}
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                       {isListeningTest 
-                        ? 'Play the sample chime and confirm you hear it distinctly in your headphones or speakers. Microphone access is not needed.'
-                        : 'Play the test chime and confirm you hear it distinctly in your headphones.'}
+                        ? 'Play the sample chime and confirm you hear it clearly in your headphones or speakers.'
+                        : 'Play the sample chime and confirm you can hear examiner audio clearly.'}
                     </p>
                   </div>
                 </div>
 
                 {/* Play Tone Button */}
                 <button
+                  type="button"
                   onClick={playSampleAudioTone}
                   disabled={isPlayingTone}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 shadow transition shrink-0 ${
+                  className={`w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow transition shrink-0 whitespace-nowrap cursor-pointer ${
                     isPlayingTone
                       ? 'bg-amber-500 text-slate-950 animate-pulse'
                       : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
@@ -544,37 +548,39 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
               </div>
 
               {/* Sound confirmation query */}
-              <div className="bg-slate-950/60 p-3.5 rounded-lg border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-xs text-slate-300">
+              <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs text-slate-300 leading-relaxed">
                   <span className="font-semibold text-white">Verification: </span>
                   Can you clearly hear the sound in your headphones or speakers?
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                   <button
+                    type="button"
                     onClick={() => {
                       setOutputConfirmed(true);
                       setShowTroubleshooting(false);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                       outputConfirmed === true
                         ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+                        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
                     }`}
                   >
-                    <CheckCircle className="w-3.5 h-3.5" />
+                    <CheckCircle className="w-4 h-4 shrink-0" />
                     <span>Yes, I hear it clearly</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => {
                       setOutputConfirmed(false);
                       setShowTroubleshooting(true);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium flex items-center justify-center transition cursor-pointer ${
                       outputConfirmed === false
-                        ? 'bg-red-600/80 text-white'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700'
+                        ? 'bg-red-600/85 text-white'
+                        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
                     }`}
                   >
                     <span>No, cannot hear</span>
@@ -584,54 +590,55 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
 
               {/* Sound confirmation feedback */}
               {outputConfirmed === true && (
-                <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3 text-xs text-emerald-300 flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>
+                <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-300 flex items-start sm:items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+                  <span className="leading-relaxed">
                     <strong>Audio confirmed:</strong> Sound output is clear.{' '}
                     {isListeningTest && (
                       <span className="text-emerald-200">
-                        Microphone access is <strong>NOT required</strong> for this {listeningCategoryName} test. You may proceed immediately.
+                        You may enter the {listeningCategoryName} test now.
                       </span>
                     )}
                   </span>
                 </div>
               )}
 
-              {/* Honest headphone disclaimer per prompt guidelines */}
-              <p className="text-[11px] text-slate-500 italic leading-relaxed">
-                * Note: Successful audio playback confirms your browser sound engine and your manual confirmation. It does not physically verify whether external headphones or speakers are connected—please ensure your headset is worn comfortably before beginning the test.
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Ensure your headset or device volume is turned up comfortably before entering the test.
               </p>
             </div>
           )}
 
-          {/* STEP 2 & 3: Microphone Permission, Level Meter & Voice Playback */}
+          {/* STEP 2: Microphone Permission, Level Meter & Voice Playback */}
           {requiresMicrophone && (
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-5 space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${
+            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                  <div className={`w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold mt-0.5 ${
                     voiceAudibleConfirmed === true 
                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' 
                       : 'bg-slate-800 text-slate-300 border border-slate-700'
                   }`}>
                     2
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      <span>Microphone Input & Voice Clarity</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-bold text-white">
+                        Microphone & Voice Check
+                      </h3>
                       {voiceAudibleConfirmed === true && (
-                        <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
-                          <CheckCircle className="w-3 h-3" /> Pass
+                        <span className="text-[11px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 inline-flex items-center gap-1">
+                          <CheckCircle className="w-3 h-3" /> Passed
                         </span>
                       )}
                       {micPermissionState === 'denied' && (
-                        <span className="text-xs text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/30 flex items-center gap-1">
+                        <span className="text-[11px] text-red-400 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/30 inline-flex items-center gap-1">
                           <MicOff className="w-3 h-3" /> Blocked
                         </span>
                       )}
-                    </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Allow microphone access, speak to test the level meter, and record a short sample.
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                      Allow microphone access, speak to test input, and play back a short recording.
                     </p>
                   </div>
                 </div>
@@ -639,9 +646,10 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
                 {/* Connect / Reconnect Mic */}
                 {micPermissionState !== 'granted' && (
                   <button
+                    type="button"
                     onClick={requestMicrophoneAccess}
                     disabled={micPermissionState === 'requesting'}
-                    className={`px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 shadow transition shrink-0 ${
+                    className={`w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow transition shrink-0 whitespace-nowrap cursor-pointer ${
                       micPermissionState === 'denied'
                         ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
                         : 'bg-sky-600 hover:bg-sky-500 text-white'
@@ -661,21 +669,22 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
 
               {/* Error Notice if blocked or missing */}
               {micErrorMessage && (
-                <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-xs text-red-300 flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-2.5">
+                <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3.5 text-xs text-red-300 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
                     <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <p className="font-semibold text-white">{micErrorMessage}</p>
-                      <p className="text-[11px] text-red-300/80">
-                        Check that your headset is plugged in, or click the site permissions icon in your browser address bar to allow Microphone.
+                      <p className="text-[11px] text-red-200/80 leading-relaxed">
+                        Allow Microphone permissions in your browser site settings and tap Retry.
                       </p>
                     </div>
                   </div>
                   <button
+                    type="button"
                     onClick={requestMicrophoneAccess}
-                    className="px-3 py-1.5 bg-red-600/80 hover:bg-red-600 text-white rounded-lg text-xs font-bold shrink-0 flex items-center gap-1.5 transition"
+                    className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 bg-red-600/85 hover:bg-red-600 text-white rounded-xl text-xs font-bold shrink-0 flex items-center justify-center gap-1.5 transition cursor-pointer"
                   >
-                    <RotateCcw className="w-3 h-3" />
+                    <RotateCcw className="w-3.5 h-3.5" />
                     <span>Retry</span>
                   </button>
                 </div>
@@ -683,13 +692,13 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
 
               {/* Live Microphone Visualizer Meter */}
               {micPermissionState === 'granted' && (
-                <div className="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
+                <div className="bg-slate-950/70 p-3.5 sm:p-4 rounded-xl border border-slate-800 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="text-slate-300 flex items-center gap-1.5 font-medium">
-                      <Mic className={`w-3.5 h-3.5 ${micVolumeLevel > 15 ? 'text-emerald-400 animate-pulse' : 'text-slate-400'}`} />
-                      <span>Live Microphone Input Level:</span>
+                      <Mic className={`w-3.5 h-3.5 ${micVolumeLevel > 15 ? 'text-emerald-400' : 'text-slate-400'}`} />
+                      <span>Microphone Level</span>
                     </span>
-                    <span className={`font-mono text-xs font-bold ${
+                    <span className={`font-mono text-xs font-bold tabular-nums ${
                       micVolumeLevel > 15 ? 'text-emerald-400' : 'text-slate-400'
                     }`}>
                       {micVolumeLevel > 15 ? 'Input Detected' : 'Speak into mic...'} ({micVolumeLevel}%)
@@ -697,7 +706,7 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
                   </div>
 
                   {/* Meter Bar */}
-                  <div className="w-full bg-slate-800/80 rounded-full h-3.5 overflow-hidden p-0.5 border border-slate-700">
+                  <div className="w-full bg-slate-800/80 rounded-full h-3 overflow-hidden p-0.5 border border-slate-700">
                     <div
                       className={`h-full rounded-full transition-all duration-75 ${
                         micVolumeLevel > 60
@@ -711,44 +720,47 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
                   </div>
 
                   {/* Short Sample Voice Recording */}
-                  <div className="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="text-xs text-slate-300">
-                      <span className="font-semibold text-white">Record Voice Sample: </span>
-                      Speak: &quot;Testing BrowseraIELTS audio system&quot;
+                  <div className="pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs text-slate-300 leading-relaxed">
+                      <span className="font-semibold text-white">Voice Test: </span>
+                      Say &quot;Testing my microphone for IELTS Speaking&quot;
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                       {!recordedAudioUrl ? (
                         <button
+                          type="button"
                           onClick={startRecordingSample}
                           disabled={isRecordingSample}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition ${
+                          className={`w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow transition cursor-pointer ${
                             isRecordingSample 
-                              ? 'bg-red-600 text-white animate-pulse' 
+                              ? 'bg-red-600 text-white' 
                               : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
                           }`}
                         >
-                          <Mic className="w-3.5 h-3.5" />
-                          <span>{isRecordingSample ? `Recording (${recordingCountdown}s)...` : 'Record 4s Sample'}</span>
+                          <Mic className="w-4 h-4 shrink-0" />
+                          <span className="tabular-nums">{isRecordingSample ? `Recording (${recordingCountdown}s)...` : 'Record 4s Sample'}</span>
                         </button>
                       ) : (
-                        <div className="flex items-center gap-2">
+                        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                           <button
+                            type="button"
                             onClick={playRecordedSample}
                             disabled={isPlayingRecordedAudio}
-                            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow"
+                            className="min-h-[44px] px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow cursor-pointer"
                           >
-                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                             <span>{isPlayingRecordedAudio ? 'Playing...' : 'Play Back Sample'}</span>
                           </button>
 
                           <button
+                            type="button"
                             onClick={startRecordingSample}
                             disabled={isRecordingSample}
-                            className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs flex items-center gap-1 border border-slate-700 transition"
+                            className="min-h-[44px] px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs flex items-center justify-center gap-1.5 border border-slate-700 transition cursor-pointer"
                             title="Record Again"
                           >
-                            <RotateCcw className="w-3 h-3" />
+                            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                             <span>Re-record</span>
                           </button>
                         </div>
@@ -758,32 +770,34 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
 
                   {/* Sample Voice Confirmation */}
                   {recordedAudioUrl && (
-                    <div className="mt-3 p-3 bg-slate-900 rounded-lg border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <span className="text-xs text-slate-300">
-                        Does your recorded voice sound clear without distortion?
+                    <div className="mt-3 p-3 bg-slate-900 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <span className="text-xs text-slate-300 leading-relaxed">
+                        Does your recorded voice sound clear?
                       </span>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                         <button
+                          type="button"
                           onClick={() => setVoiceAudibleConfirmed(true)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
+                          className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
                             voiceAudibleConfirmed === true
                               ? 'bg-emerald-600 text-white'
-                              : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+                              : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
                           }`}
                         >
-                          <CheckCircle className="w-3.5 h-3.5" />
-                          <span>Yes, Voice is Audible</span>
+                          <CheckCircle className="w-4 h-4 shrink-0" />
+                          <span>Yes, Voice is Clear</span>
                         </button>
 
                         <button
+                          type="button"
                           onClick={() => {
                             setVoiceAudibleConfirmed(false);
                             setShowTroubleshooting(true);
                           }}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                          className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium flex items-center justify-center transition cursor-pointer ${
                             voiceAudibleConfirmed === false
-                              ? 'bg-red-600/80 text-white'
-                              : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700'
+                              ? 'bg-red-600/85 text-white'
+                              : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
                           }`}
                         >
                           <span>No, Unclear</span>
@@ -799,14 +813,15 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
           {/* Collapsible Troubleshooting Guide */}
           <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-900/40">
             <button
+              type="button"
               onClick={() => setShowTroubleshooting(!showTroubleshooting)}
-              className="w-full px-4 py-2.5 flex items-center justify-between text-xs text-slate-300 hover:text-white transition"
+              className="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between text-xs text-slate-300 hover:text-white transition cursor-pointer"
             >
               <span className="flex items-center gap-1.5 font-semibold">
-                <HelpCircle className="w-4 h-4 text-amber-400" />
+                <HelpCircle className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Audio Device Troubleshooting Guide</span>
               </span>
-              {showTroubleshooting ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              {showTroubleshooting ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
             </button>
 
             {showTroubleshooting && (
@@ -820,62 +835,66 @@ export const PreTestAudioCheckModal: React.FC<PreTestAudioCheckModalProps> = ({
                 <div>
                   <h4 className="font-bold text-slate-200">2. Low Volume or No Sound</h4>
                   <p className="mt-0.5 text-[11px] leading-relaxed">
-                    Check your operating system sound settings (Windows Sound Control Panel or macOS Sound Settings) to confirm output volume is not muted, and input volume is set above 60%.
+                    Confirm device output volume is not muted, silent mode is off on mobile phones, and microphone input level is turned up.
                   </p>
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-200">3. Headset Microphone Switch</h4>
+                  <h4 className="font-bold text-slate-200">3. Headset Mute Switch</h4>
                   <p className="mt-0.5 text-[11px] leading-relaxed">
-                    Many testing headsets have a physical hardware mute switch located on the cable cord or earcup. Verify that this mute switch is switched to ON.
+                    Check if your headset cable or earcup has a physical microphone mute button switched on.
                   </p>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Privacy & Zero-Upload Guarantee */}
-          <div className="flex items-center gap-2 text-[11px] text-slate-400 bg-slate-950/40 px-3.5 py-2 rounded-lg border border-slate-800/80">
-            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-            <span>
-              <strong>Privacy Guarantee:</strong> All pre-test audio checks and recording samples operate strictly in local browser memory. No audio is recorded, uploaded, or transmitted to any server without your explicit submission during an exam.
+          {/* Privacy Guarantee */}
+          <div className="flex items-start sm:items-center gap-2 text-[11px] text-slate-400 bg-slate-950/40 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
+            <span className="leading-relaxed">
+              Your sample test stays strictly on your device until you submit your completed exam.
             </span>
           </div>
 
         </div>
 
         {/* Footer Actions */}
-        <div className="bg-slate-900/90 border-t border-slate-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-400">
+        <div className="bg-slate-900/95 border-t border-slate-800 px-4 py-3 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+          <div className="text-xs text-slate-300 leading-snug">
             {canProceed ? (
-              <span className="text-emerald-400 flex items-center gap-1 font-semibold">
-                <CheckCircle className="w-4 h-4" /> {isListeningTest ? 'Sound output verified. You may enter the test now.' : 'All equipment checks passed. You may enter the test.'}
+              <span className="text-emerald-400 inline-flex items-center gap-1.5 font-semibold">
+                <CheckCircle className="w-4 h-4 shrink-0" />
+                <span>{isListeningTest ? 'Sound check passed. Ready to begin.' : 'Equipment checks passed. Ready to enter test.'}</span>
               </span>
             ) : (
-              <span className="text-amber-400 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" /> {isListeningTest ? 'Click "Yes, I hear it clearly" above to unlock test entry.' : 'Complete required checks above to unlock test entry.'}
+              <span className="text-amber-400 inline-flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{isListeningTest ? 'Confirm sound clarity above to begin.' : 'Complete sound and microphone checks to continue.'}</span>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
             <button
+              type="button"
               onClick={handleCancelClick}
-              className="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition"
+              className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition cursor-pointer"
             >
               Cancel
             </button>
 
             <button
+              type="button"
               onClick={handleProceedClick}
               disabled={!canProceed}
-              className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg ${
+              className={`min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg whitespace-nowrap ${
                 canProceed
                   ? 'bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 cursor-pointer active:scale-95'
                   : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Enter Test Now</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span>Enter Test</span>
             </button>
           </div>
         </div>

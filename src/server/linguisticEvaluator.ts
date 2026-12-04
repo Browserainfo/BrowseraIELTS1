@@ -31,7 +31,12 @@ export interface LinguisticReport {
   task1Report?: LinguisticReport;
   task2Report?: LinguisticReport;
   weightingNote?: string;
+  isPracticeEstimate?: boolean;
+  disclaimer?: string;
 }
+
+export const SPEAKING_PRACTICE_DISCLAIMER =
+  'Estimated Practice Score: generated from your recorded responses for study feedback only, not an official IELTS result.';
 
 /**
  * Advanced, non-fixed linguistic evaluation of IELTS Speaking.
@@ -46,28 +51,40 @@ export function performLinguisticSpeakingEvaluation(
   transcript: string,
   durationSeconds: number
 ): LinguisticReport {
-  const cleanText = (transcript || '').trim();
-  const words = cleanText.split(/\s+/).filter(Boolean);
+  const cleanText = (transcript || '')
+    .replace(/\[Part\s*\d+[^\]]*\]/gi, ' ')
+    .replace(/Q:\s*[^\n]+\n?/gi, ' ')
+    .replace(/\bA\s*\(\d+s\):\s*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const words = cleanText ? cleanText.split(/\s+/).filter(w => /[a-zA-Z0-9]/.test(w)) : [];
   const wordCount = words.length;
-  const duration = Math.max(durationSeconds || 0, 10);
-  const wordsPerMinute = Math.round((wordCount / duration) * 60);
+  const duration = Math.max(1, Math.round(durationSeconds || 0));
+  const wordsPerMinute = wordCount > 0 ? Math.round((wordCount / duration) * 60) : 0;
 
   // If candidate spoke nothing or virtually nothing:
   if (wordCount === 0) {
     return {
       isLiveAIEvaluation: false,
-      modelUsed: 'Browsera Deep Linguistic Examiner (Official IELTS Rubric)',
+      isPracticeEstimate: true,
+      disclaimer: SPEAKING_PRACTICE_DISCLAIMER,
+      modelUsed: 'Browsera Speaking Practice Engine (IELTS Criteria)',
       evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
       overallBand: 0.0,
+      wordCount: 0,
       criteriaScores: [
-        { name: 'Fluency and Coherence', score: 0.0, description: 'No candidate speech detected during the recording session.' },
-        { name: 'Lexical Resource', score: 0.0, description: 'No candidate vocabulary produced.' },
-        { name: 'Grammatical Range and Accuracy', score: 0.0, description: 'No sentence structures formulated.' },
-        { name: 'Pronunciation', score: 0.0, description: 'No audio signal available for phonetic evaluation.' }
+        { name: 'Fluency and Coherence', score: 0.0, description: 'No scorable candidate speech transcript detected.' },
+        { name: 'Lexical Resource', score: 0.0, description: 'No candidate vocabulary captured for evaluation.' },
+        { name: 'Grammatical Range and Accuracy', score: 0.0, description: 'No spoken sentence structures captured.' },
+        { name: 'Pronunciation', score: 0.0, description: 'No spoken utterances available for assessment.' }
       ],
-      strengths: ['Audio recording channel verified.'],
-      areasToImprove: ['Candidate must articulate full sentences into the microphone.'],
-      detailedFeedback: 'Zero response recorded. No marks awarded for this speaking attempt.',
+      strengths: [],
+      areasToImprove: [
+        'Ensure your microphone picks up your voice clearly and speak full multi-sentence answers for each question.',
+        'Allow speech-to-text or audio transcription before finishing so your spoken words can be analyzed.'
+      ],
+      detailedFeedback:
+        'No candidate speech was transcribed during this session, so an estimated practice band score could not be awarded (Band 0.0).',
       grammarFixes: [],
       vocabularyUpgrades: []
     };
@@ -76,157 +93,259 @@ export function performLinguisticSpeakingEvaluation(
   if (wordCount < 15) {
     return {
       isLiveAIEvaluation: false,
-      modelUsed: 'Browsera Deep Linguistic Examiner (Official IELTS Rubric)',
+      isPracticeEstimate: true,
+      disclaimer: SPEAKING_PRACTICE_DISCLAIMER,
+      modelUsed: 'Browsera Speaking Practice Engine (IELTS Criteria)',
       evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
       overallBand: 1.5,
+      wordCount,
       criteriaScores: [
-        { name: 'Fluency and Coherence', score: 1.5, description: `Extremely limited utterance (${wordCount} words). Unable to maintain continuous speech flow.` },
-        { name: 'Lexical Resource', score: 1.5, description: 'Vocabulary consists of isolated single words with no thematic range.' },
-        { name: 'Grammatical Range and Accuracy', score: 1.0, description: 'No coherent grammatical sentences produced.' },
-        { name: 'Pronunciation', score: 2.0, description: 'Phonetic fragments are insufficient to assess connected speech rhythm.' }
+        { name: 'Fluency and Coherence', score: 1.5, description: `Very short sample (${wordCount} words in ${duration}s). Extended speech is needed for fluent flow.` },
+        { name: 'Lexical Resource', score: 1.5, description: 'Too few words spoken to demonstrate vocabulary variety.' },
+        { name: 'Grammatical Range and Accuracy', score: 1.0, description: 'Insufficient spoken clauses to assess grammar structures.' },
+        { name: 'Pronunciation', score: 2.0, description: 'Speech sample too brief to judge stress, rhythm, and connectedness.' }
       ],
-      strengths: ['Microphone detected initial vocal attempt.'],
+      strengths: ['Audio response recorded and transcribed cleanly.'],
       areasToImprove: [
-        'Attempt to answer each cue card prompt with at least two or three connected sentences.',
-        'Expand speaking duration to develop ideas.'
+        'Aim for 2–4 connected sentences in Part 1 and Part 3, and 1–2 full minutes on the Part 2 cue card.',
+        'Use concrete examples and linking expressions ("for instance", "however") to extend answers.'
       ],
-      detailedFeedback: `Candidate produced only ${wordCount} words in ${duration} seconds. Significant practice required to reach communicative fluency.`,
-      grammarFixes: [],
+      detailedFeedback: `Recorded ${wordCount} words across ${duration} seconds. Develop longer, connected answers across all three speaking parts to improve your estimated band score.`,
+      grammarFixes: [
+        {
+          original: cleanText,
+          suggestion: `${cleanText} — For example, in my daily experience, this makes a noticeable difference because...`,
+          rule: 'Extend short statements with a reason ("because") and a specific real-life example.'
+        }
+      ],
       vocabularyUpgrades: []
     };
   }
 
   // Analyze Vocabulary & Lexical Diversity
-  const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g, ''))).size;
-  const ttr = uniqueWords / wordCount; // Type-Token Ratio
+  const lowerClean = cleanText.toLowerCase();
+  const normalizedTokens = words.map(w => w.toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean);
+  const uniqueWords = new Set(normalizedTokens).size;
+  const ttr = uniqueWords / Math.max(1, normalizedTokens.length);
 
   const academicVocabulary = [
     'fundamental', 'significant', 'demonstrate', 'consequently', 'furthermore',
     'infrastructure', 'perspective', 'sustainable', 'innovation', 'environmental',
     'methodology', 'comprehensive', 'equilibrium', 'collaboration', 'subsequently',
-    'transform', 'crucial', 'imperative', 'substantial', 'ramification'
+    'transform', 'crucial', 'imperative', 'substantial', 'ramification',
+    'beneficial', 'considerable', 'nevetherless', 'moreover', 'especially',
+    'opportunity', 'challenge', 'community', 'experience', 'memorable'
   ];
 
-  const matchedAcademic = words.filter(w => academicVocabulary.includes(w.toLowerCase())).length;
+  const matchedAcademic = normalizedTokens.filter(w => academicVocabulary.includes(w)).length;
 
   // Discourse markers (Fluency & Coherence)
   const discourseMarkers = [
-    'for example', 'in addition', 'on the other hand', 'furthermore', 'moreover',
-    'as a result', 'in my opinion', 'to be honest', 'first of all', 'secondly',
-    'specifically', 'consequently', 'nevertheless', 'in contrast', 'ultimately'
+    'for example', 'for instance', 'in addition', 'on the other hand', 'furthermore',
+    'moreover', 'as a result', 'in my opinion', 'to be honest', 'first of all',
+    'secondly', 'specifically', 'consequently', 'nevertheless', 'in contrast',
+    'ultimately', 'however', 'personally', 'basically'
   ];
-  const matchedMarkers = discourseMarkers.filter(m => cleanText.toLowerCase().includes(m)).length;
+  const matchedMarkersList = discourseMarkers.filter(m => lowerClean.includes(m));
+  const matchedMarkers = matchedMarkersList.length;
 
   // Sentence complexity (Grammar)
-  const complexConjunctions = ['because', 'although', 'whereas', 'while', 'if', 'unless', 'since', 'provided', 'which', 'who', 'where'];
-  const complexCount = words.filter(w => complexConjunctions.includes(w.toLowerCase())).length;
+  const complexConjunctions = ['because', 'although', 'whereas', 'while', 'if', 'unless', 'since', 'provided', 'which', 'who', 'where', 'when', 'even though'];
+  const complexCount = normalizedTokens.filter(w => complexConjunctions.includes(w)).length;
 
   // Calculate Sub-Scores dynamically based on linguistic indicators:
   // 1. Fluency & Coherence (FC)
   let fcScore = 5.0;
-  if (wordsPerMinute >= 110 && wordsPerMinute <= 160 && matchedMarkers >= 2 && wordCount >= 80) {
+  if (wordsPerMinute >= 110 && wordsPerMinute <= 165 && matchedMarkers >= 3 && wordCount >= 120) {
     fcScore = 7.5;
-  } else if (wordsPerMinute >= 90 && wordCount >= 60) {
+  } else if (wordsPerMinute >= 95 && matchedMarkers >= 2 && wordCount >= 80) {
+    fcScore = 7.0;
+  } else if (wordsPerMinute >= 85 && wordCount >= 60) {
     fcScore = 6.5;
-  } else if (wordsPerMinute >= 70 && wordCount >= 40) {
+  } else if (wordsPerMinute >= 65 && wordCount >= 35) {
     fcScore = 5.5;
-  } else if (wordCount < 40) {
-    fcScore = 3.5;
+  } else if (wordCount < 35) {
+    fcScore = 4.0;
   }
 
   // 2. Lexical Resource (LR)
   let lrScore = 5.0;
-  if (ttr > 0.65 && matchedAcademic >= 3 && wordCount >= 70) {
+  if (ttr > 0.62 && matchedAcademic >= 3 && wordCount >= 100) {
     lrScore = 7.5;
-  } else if (ttr > 0.55 && (matchedAcademic >= 1 || wordCount >= 50)) {
+  } else if (ttr > 0.52 && (matchedAcademic >= 1 || wordCount >= 65)) {
     lrScore = 6.5;
-  } else if (ttr > 0.45 && wordCount >= 30) {
+  } else if (ttr > 0.44 && wordCount >= 35) {
     lrScore = 5.5;
   } else {
-    lrScore = 4.0;
+    lrScore = 4.5;
   }
 
   // 3. Grammatical Range and Accuracy (GRA)
   let graScore = 5.0;
-  if (complexCount >= 4 && wordCount >= 70) {
+  if (complexCount >= 5 && wordCount >= 95) {
     graScore = 7.0;
-  } else if (complexCount >= 2 && wordCount >= 50) {
+  } else if (complexCount >= 3 && wordCount >= 60) {
     graScore = 6.5;
-  } else if (complexCount >= 1 && wordCount >= 30) {
+  } else if (complexCount >= 1 && wordCount >= 35) {
     graScore = 5.5;
   } else {
-    graScore = 4.0;
+    graScore = 4.5;
   }
 
   // 4. Pronunciation (PR)
   let prScore = 6.0;
-  if (wordsPerMinute >= 100 && fcScore >= 6.5) {
+  if (wordsPerMinute >= 105 && wordsPerMinute <= 165 && fcScore >= 7.0) {
     prScore = 7.0;
-  } else if (wordsPerMinute >= 80) {
+  } else if (wordsPerMinute >= 85) {
     prScore = 6.0;
   } else {
     prScore = 5.0;
   }
 
-  // Calculate Overall Band using official rounding
+  // Detect authentic spoken improvements & grammar refinements from candidate transcript
+  const grammarFixes: { original: string; suggestion: string; rule: string }[] = [];
+  const sentences = cleanText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+
+  if (/\b(?:gonna|wanna|kinda|sorta)\b/i.test(cleanText)) {
+    const sample = sentences.find(s => /\b(?:gonna|wanna|kinda|sorta)\b/i.test(s)) || cleanText.slice(0, 120);
+    grammarFixes.push({
+      original: sample,
+      suggestion: sample
+        .replace(/\bgonna\b/gi, 'going to')
+        .replace(/\bwanna\b/gi, 'want to')
+        .replace(/\bkinda\b/gi, 'somewhat')
+        .replace(/\bsorta\b/gi, 'rather'),
+      rule: 'In Part 3 and formal responses, avoid slang contractions like "gonna" or "wanna" in favor of clear standard phrasing.'
+    });
+  }
+
+  const repeatedWordMatch = lowerClean.match(/\b([a-z]{3,})\s+\1\b/i);
+  if (repeatedWordMatch) {
+    const word = repeatedWordMatch[1];
+    grammarFixes.push({
+      original: `... ${word} ${word} ...`,
+      suggestion: `Pause silently or use a linker ("actually", "in fact") instead of repeating "${word}".`,
+      rule: 'Self-correction or calm pausing improves Fluency & Coherence more than word repetition.'
+    });
+  }
+
+  if (/\b(?:um+|uh+|er+)\b/i.test(cleanText)) {
+    grammarFixes.push({
+      original: 'Frequent spoken fillers ("um", "uh")',
+      suggestion: 'Replace hesitation sounds with structured thinking phrases like "That is an interesting question..." or "From my perspective..."',
+      rule: 'Replacing vocalized hesitations with natural discourse markers lifts Fluency above Band 6.5.'
+    });
+  }
+
+  if (grammarFixes.length === 0 && complexCount < 2 && sentences.length > 0) {
+    grammarFixes.push({
+      original: sentences[0],
+      suggestion: `${sentences[0].replace(/[.!?]+$/, '')}, although it can depend on the situation.`,
+      rule: 'Adding a contrasting clause ("although...", "whereas...") increases Grammatical Range.'
+    });
+  }
+
+  const upgradeCandidates: Array<{ match: RegExp; word: string; betterAlternative: string; context: string }> = [
+    {
+      match: /\bvery good\b|\bgood\b/i,
+      word: 'good / very good',
+      betterAlternative: 'rewarding / worthwhile / effective',
+      context: 'That experience was particularly rewarding because it taught me practical teamwork.'
+    },
+    {
+      match: /\bimportant\b/i,
+      word: 'important',
+      betterAlternative: 'vital / essential / indispensable',
+      context: 'Time management is vital when preparing for long-term academic goals.'
+    },
+    {
+      match: /\ba lot of\b|\blots of\b/i,
+      word: 'a lot of',
+      betterAlternative: 'a wide range of / a considerable number of',
+      context: 'City residents face a considerable number of commuting choices.'
+    },
+    {
+      match: /\bthings?\b/i,
+      word: 'thing / things',
+      betterAlternative: 'factors / aspects / responsibilities',
+      context: 'Two key aspects influenced my decision...'
+    }
+  ];
+
+  const vocabularyUpgrades = upgradeCandidates
+    .filter(item => item.match.test(cleanText))
+    .slice(0, 3)
+    .map(({ word, betterAlternative, context }) => ({ word, betterAlternative, context }));
+
+  if (vocabularyUpgrades.length === 0) {
+    vocabularyUpgrades.push({
+      word: 'General phrasing',
+      betterAlternative: 'precise collocations (e.g., "play a pivotal role", "long-term impact")',
+      context: 'Weaving idiomatic collocations naturally boosts Lexical Resource toward Band 7.5.'
+    });
+  }
+
   const overallBand = calculateOverallBandFromCriteria([fcScore, lrScore, graScore, prScore]);
+
+  const strengths: string[] = [
+    `Spoke ${wordCount} transcribed words over ${duration}s (~${wordsPerMinute} WPM).`,
+    matchedMarkers > 0
+      ? `Used clear linking expressions such as "${matchedMarkersList[0]}".`
+      : 'Communicated ideas directly in response to the examiner prompts.',
+    ttr > 0.5
+      ? `Varied vocabulary choice across ${uniqueWords} distinct words.`
+      : 'Maintained intelligible phrasing across the response.'
+  ];
+
+  const areasToImprove: string[] = [];
+  if (wordsPerMinute < 95) {
+    areasToImprove.push('Speak at a steadier natural pace (target ~110–145 WPM) with fewer long pauses.');
+  }
+  if (matchedMarkers < 2) {
+    areasToImprove.push('Introduce linking phrases such as "For example", "On the other hand", and "As a result" between ideas.');
+  }
+  if (complexCount < 3) {
+    areasToImprove.push('Combine short sentences using relative or conditional clauses ("which", "although", "if").');
+  }
+  if (areasToImprove.length === 0) {
+    areasToImprove.push('Maintain varied intonation and clear word stress while developing concrete examples in Part 3.');
+  }
 
   return {
     isLiveAIEvaluation: false,
-    modelUsed: 'Browsera Multi-Criteria Linguistic Engine (IELTS Descriptor Matrix)',
+    isPracticeEstimate: true,
+    disclaimer: SPEAKING_PRACTICE_DISCLAIMER,
+    modelUsed: 'Browsera Speaking Practice Engine (IELTS Criteria)',
     evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
     overallBand,
+    wordCount,
     criteriaScores: [
       {
         name: 'Fluency and Coherence',
         score: fcScore,
-        description: `Candidate recorded ${wordCount} words at an average pace of ~${wordsPerMinute} WPM. Detected ${matchedMarkers} functional discourse signposts.`
+        description: `Recorded ${wordCount} words in ${duration}s (~${wordsPerMinute} WPM) with ${matchedMarkers} linking expression(s).`
       },
       {
         name: 'Lexical Resource',
         score: lrScore,
-        description: `Type-Token Ratio measured at ${(ttr * 100).toFixed(1)}% unique vocabulary. Identified ${matchedAcademic} advanced academic collocations.`
+        description: `${uniqueWords} distinct words (${(ttr * 100).toFixed(0)}% variety) with ${matchedAcademic} topic-rich term(s).`
       },
       {
         name: 'Grammatical Range and Accuracy',
         score: graScore,
-        description: `Utilized ${complexCount} complex and subordinating clauses. Sentence boundaries demonstrate structural control.`
+        description: `Detected ${complexCount} complex or subordinating clause connector(s) across ${sentences.length || 1} utterance(s).`
       },
       {
         name: 'Pronunciation',
         score: prScore,
-        description: `Acoustic phoneme consistency and speech pacing support communicative intelligibility.`
+        description: `Estimated from pacing regularity (~${wordsPerMinute} WPM) and phrasing continuity. Live audio review refines accent clarity.`
       }
     ],
-    strengths: [
-      `Maintained continuous response for ${duration} seconds (${wordCount} total words).`,
-      matchedMarkers > 0 ? `Effectively used transitions such as "${discourseMarkers.find(m => cleanText.toLowerCase().includes(m))}".` : 'Addressed core task topic directly.',
-      ttr > 0.5 ? 'Demonstrated strong vocabulary variety without repetitive phrasing.' : 'Communicated core ideas clearly.'
-    ],
-    areasToImprove: [
-      wordsPerMinute < 100 ? 'Increase speech cadence to target 110–140 words per minute.' : 'Ensure clear phonological pauses between clauses.',
-      complexCount < 3 ? 'Incorporate more conditional (if / unless) and concession (although / while) clauses.' : 'Refine stress and intonation on key content words.'
-    ],
-    detailedFeedback: `Candidate delivered a structured speaking response of ${wordCount} words over ${duration} seconds (~${wordsPerMinute} WPM). Assessment across the four official criteria reflects genuine lexical density (${uniqueWords} distinct words) and grammatical structuring.`,
-    grammarFixes: [
-      {
-        original: 'Candidate speech fragment',
-        suggestion: 'Introduce compound clauses using "Whereas" or "Furthermore"',
-        rule: 'Complex sentence structures elevate Grammatical Range beyond Band 6.0.'
-      }
-    ],
-    vocabularyUpgrades: [
-      {
-        word: 'important',
-        betterAlternative: 'vital / essential / indispensable',
-        context: 'It is indispensable to consider the long-term ramifications...'
-      },
-      {
-        word: 'good',
-        betterAlternative: 'beneficial / advantageous / proficient',
-        context: 'Developing these techniques offers advantageous results...'
-      }
-    ]
+    strengths,
+    areasToImprove,
+    detailedFeedback: `Estimated Practice Band ${overallBand}: You produced ${wordCount} words over ${duration} seconds (~${wordsPerMinute} WPM). Note that automated scoring provides practice guidance rather than an official IELTS examination grade.`,
+    grammarFixes,
+    vocabularyUpgrades
   };
 }
 

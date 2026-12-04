@@ -251,6 +251,7 @@ for (const test of WRITING_TESTS) {
   assert(t1.minWords === 150, `Acad Writing ${test.id} T1 minWords === 150`);
   assert(t1.suggestedMinutes === 20, `Acad Writing ${test.id} T1 suggestedMinutes === 20`);
   assert(Boolean(t1.chartType) && Boolean(t1.chartDataSummary), `Acad Writing ${test.id} T1 has visual chartType & chartDataSummary`);
+  assert(Boolean(t1.visualData) && t1.visualData?.kind === t1.chartType, `Acad Writing ${test.id} T1 has matching visualData (kind=${t1.visualData?.kind}, chartType=${t1.chartType})`);
   assert(!t1.letterTone, `Acad Writing ${test.id} T1 must not have letterTone`);
   assert(wordCount(t1.modelAnswer || '') >= 150, `Acad Writing ${test.id} T1 modelAnswer >= 150w`);
 
@@ -258,7 +259,7 @@ for (const test of WRITING_TESTS) {
   assert(t2.courseType === 'ielts_academic', `Acad Writing ${test.id} T2 courseType === ielts_academic`);
   assert(t2.minWords === 250, `Acad Writing ${test.id} T2 minWords === 250`);
   assert(t2.suggestedMinutes === 40, `Acad Writing ${test.id} T2 suggestedMinutes === 40`);
-  assert(!t2.letterTone, `Acad Writing ${test.id} T2 must not have letterTone`);
+  assert(!t2.letterTone && !t2.visualData, `Acad Writing ${test.id} T2 must not have letterTone or visualData`);
   assert(wordCount(t2.modelAnswer || '') >= 250, `Acad Writing ${test.id} T2 modelAnswer >= 250w`);
 
   combinedTask1Prompts.add(t1.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
@@ -266,6 +267,69 @@ for (const test of WRITING_TESTS) {
   combinedTask1Models.add((t1.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
   combinedTask2Models.add((t2.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
 }
+
+// 4c. Academic Writing Task 1 Visual Data Integrity & 8-Type Diversity Check
+const visualTitles = new Set<string>();
+const visualKindCounts: Record<string, number> = {
+  bar_chart: 0,
+  line_graph: 0,
+  pie_chart: 0,
+  table: 0,
+  mixed_charts: 0,
+  process_diagram: 0,
+  map: 0,
+  flow_chart: 0,
+};
+
+const verifyVisualPanel = (ctx: string, v: NonNullable<TestItem['writingTask']>['visualData']) => {
+  if (!v) return;
+  if (v.kind === 'bar_chart') {
+    assert(v.categories.length >= 3 && v.series.length >= 1, `${ctx} bar_chart has categories & series`);
+    for (const s of v.series) {
+      assert(s.values.length === v.categories.length, `${ctx} bar_chart "${s.name}" length matches categories`);
+    }
+  } else if (v.kind === 'line_graph') {
+    assert(v.xLabels.length >= 3 && v.series.length >= 1, `${ctx} line_graph has xLabels & series`);
+    for (const s of v.series) {
+      assert(s.values.length === v.xLabels.length, `${ctx} line_graph "${s.name}" length matches xLabels`);
+    }
+  } else if (v.kind === 'pie_chart') {
+    assert(v.charts.length >= 1, `${ctx} pie_chart has >= 1 chart`);
+    for (const c of v.charts) {
+      const sum = c.slices.reduce((acc, sl) => acc + sl.value, 0);
+      assert(sum === 100, `${ctx} pie_chart "${c.label}" slices sum to 100%`, `got ${sum}`);
+    }
+  } else if (v.kind === 'table') {
+    assert(v.headers.length >= 2 && v.rows.length >= 2, `${ctx} table has headers & rows`);
+    for (const r of v.rows) {
+      assert(r.cells.length === v.headers.length - 1, `${ctx} table row "${r.label}" column count matches headers`);
+    }
+  } else if (v.kind === 'process_diagram') {
+    assert(v.stages.length >= 4, `${ctx} process_diagram has >= 4 stages`);
+  } else if (v.kind === 'flow_chart') {
+    assert(v.branches.length === 2, `${ctx} flow_chart has 2 divergent branches`);
+  } else if (v.kind === 'map') {
+    assert(v.panels.length >= 2, `${ctx} map has >= 2 comparison periods`);
+    assert(v.panels.every((p) => p.features.length >= 3), `${ctx} map panels each contain >= 3 features`);
+  } else if (v.kind === 'mixed_charts') {
+    assert(v.panels.length >= 2, `${ctx} mixed_charts has >= 2 sub-panels`);
+    for (const sub of v.panels) verifyVisualPanel(`${ctx} (${sub.title})`, sub);
+  }
+};
+
+for (const test of WRITING_TESTS) {
+  const v = test.writingTasks?.[0]?.visualData;
+  if (!v) continue;
+  visualTitles.add(v.title.trim().toLowerCase());
+  visualKindCounts[v.kind] = (visualKindCounts[v.kind] || 0) + 1;
+  verifyVisualPanel(test.id, v);
+}
+
+assert(visualTitles.size === 50, `All 50 Academic Writing Task 1 visuals have unique titles (got ${visualTitles.size})`);
+for (const kind of Object.keys(visualKindCounts)) {
+  assert(visualKindCounts[kind] >= 3, `Academic Task 1 visual type "${kind}" has >= 3 tests (got ${visualKindCounts[kind]})`);
+}
+console.log('  [Acad Writing T1 Visuals (50 total)]', JSON.stringify(visualKindCounts));
 
 for (const test of GT_WRITING_TESTS) {
   assert(test.durationMinutes === 60, `GT Writing ${test.id} duration === 60 mins`, `got ${test.durationMinutes}`);
@@ -283,7 +347,7 @@ for (const test of GT_WRITING_TESTS) {
     `GT Writing ${test.id} T1 has valid letterTone`,
     `got ${t1.letterTone}`
   );
-  assert(!t1.chartType && !t1.chartDataSummary, `GT Writing ${test.id} T1 must NOT contain Academic charts`);
+  assert(!t1.chartType && !t1.chartDataSummary && !t1.visualData, `GT Writing ${test.id} T1 must NOT contain Academic charts or visuals`);
   assert(/\b(write a .*letter|begin your letter|in your letter)\b/i.test(t1.prompt), `GT Writing ${test.id} T1 prompt is a letter task`);
   assert(wordCount(t1.modelAnswer || '') >= 150, `GT Writing ${test.id} T1 modelAnswer >= 150w`);
 
@@ -291,7 +355,7 @@ for (const test of GT_WRITING_TESTS) {
   assert(t2.courseType === 'ielts_general', `GT Writing ${test.id} T2 courseType === ielts_general`);
   assert(t2.minWords === 250, `GT Writing ${test.id} T2 minWords === 250`);
   assert(t2.suggestedMinutes === 40, `GT Writing ${test.id} T2 suggestedMinutes === 40`);
-  assert(!t2.chartType && !t2.chartDataSummary && !t2.letterTone, `GT Writing ${test.id} T2 is essay only`);
+  assert(!t2.chartType && !t2.chartDataSummary && !t2.visualData && !t2.letterTone, `GT Writing ${test.id} T2 is essay only`);
   assert(wordCount(t2.modelAnswer || '') >= 250, `GT Writing ${test.id} T2 modelAnswer >= 250w`);
 
   combinedTask1Prompts.add(t1.prompt.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());

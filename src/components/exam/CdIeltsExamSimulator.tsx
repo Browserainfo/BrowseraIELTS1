@@ -39,7 +39,7 @@ import {
 } from '../../types';
 import { DataService } from '../../services/dataService';
 import { apiService } from '../../services/apiService';
-import { evaluateCombinedWritingSubmission, evaluateSpeakingSubmission } from '../../services/aiEvaluationService';
+import { evaluateCombinedWritingSubmission, evaluateSpeakingSubmission, transcribeSpeakingClip } from '../../services/aiEvaluationService';
 import { speechService } from '../../services/speechService';
 import { PreTestAudioCheckModal } from '../common/PreTestAudioCheckModal';
 import { findTestById } from '../../data/tests';
@@ -52,9 +52,22 @@ import {
 import { useListeningAudioPlayer } from '../../hooks/useListeningAudioPlayer';
 import { useIeltsListeningFlow } from '../../hooks/useIeltsListeningFlow';
 import { useIeltsWritingFlow } from '../../hooks/useIeltsWritingFlow';
+import { useExaminerVoice } from '../../hooks/useExaminerVoice';
 import { formatAudioTime, getListeningQuestionRange, estimateTotalListeningExamSeconds, LISTENING_SECTION_PREP_SECONDS, LISTENING_SECTION_CHECK_SECONDS } from '../../utils/listeningAudio';
 import { findPassageIndexForQuestion, getPassageQuestionRange } from '../../utils/readingPassages';
 import { WRITING_TOTAL_SECONDS } from '../../utils/writingSession';
+import {
+  SPEAKING_PART2_MAX_SECONDS,
+  SPEAKING_PART2_PREP_SECONDS,
+  SpeakingResponseItem,
+  SpeakingStage,
+  buildExaminerSpokenPrompt,
+  buildSpeakingSteps,
+  canAdvanceSpeakingStep,
+  consolidateSpeakingSubmissionData
+} from '../../utils/speakingSession';
+import { SpeakingExamPanel } from './SpeakingExamPanel';
+import { AcademicWritingVisual } from './AcademicWritingVisual';
 
 interface CdIeltsExamSimulatorProps {
   currentUser: User;
@@ -171,11 +184,10 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Active Passage / Section / Speaking Part Navigation
+  // Active Passage / Section Navigation
   const [activeReadingPassageIndex, setActiveReadingPassageIndex] = useState<number>(0);
   const [activeListeningSectionIndex, setActiveListeningSectionIndex] = useState<number>(0);
   const [playingListeningSectionIndex, setPlayingListeningSectionIndex] = useState<number>(0);
-  const [activeSpeakingPart, setActiveSpeakingPart] = useState<1 | 2 | 3>(1);
 
   // Pre-test Audio Device Check State
   const [pendingAudioCheckModule, setPendingAudioCheckModule] = useState<'listening' | 'speaking' | null>(
@@ -226,14 +238,27 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     }
   });
 
-  // Speaking specific state
-  const [speakingPrepTime, setSpeakingPrepTime] = useState(60);
-  const [speakingPrepActive, setSpeakingPrepActive] = useState(false);
-  const [speakingRecording, setSpeakingRecording] = useState(false);
-  const [part1Transcript, setPart1Transcript] = useState('');
-  const [part2Transcript, setPart2Transcript] = useState('');
-  const [part3Transcript, setPart3Transcript] = useState('');
-  const [speakingVolume, setSpeakingVolume] = useState(0);
+  // Speaking 3-part state machine, examiner voice & per-question audio capture
+  const speakingSteps = React.useMemo(() => buildSpeakingSteps(speakingTest), [speakingTest]);
+  const [speakingStage, setSpeakingStage] = useState<SpeakingStage>('welcome');
+  const [speakingStepIndex, setSpeakingStepIndex] = useState<number>(0);
+  const [speakingResponses, setSpeakingResponses] = useState<Record<string, SpeakingResponseItem>>({});
+  const speakingResponsesRef = useRef<Record<string, SpeakingResponseItem>>({});
+  speakingResponsesRef.current = speakingResponses;
+  const [speakingRecordingElapsed, setSpeakingRecordingElapsed] = useState<number>(0);
+  const speakingRecordingDurationRef = useRef<number>(0);
+  const speakingRecordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [part2PrepSecondsRemaining, setPart2PrepSecondsRemaining] = useState<number>(SPEAKING_PART2_PREP_SECONDS);
+  const [part2SpeakSecondsRemaining, setPart2SpeakSecondsRemaining] = useState<number>(SPEAKING_PART2_MAX_SECONDS);
+  const [part2Notes, setPart2Notes] = useState<string>('');
+  const [speakingVolume, setSpeakingVolume] = useState<number>(0);
+  const [replayingSpeakingStepId, setReplayingSpeakingStepId] = useState<string | null>(null);
+  const [speakingStepGuardError, setSpeakingStepGuardError] = useState<string | null>(null);
+  const activeSpeakingStepIdRef = useRef<string | null>(null);
+  const liveStepTranscriptRef = useRef<string>('');
+  const studentReplayAudioRef = useRef<HTMLAudioElement | null>(null);
+  const pendingTranscriptionsRef = useRef<Promise<void>[]>([]);
+  const examinerVoice = useExaminerVoice();
 
   // Dedicated container refs for isolated question scrolling
   const readingQuestionsRef = useRef<HTMLDivElement>(null);
@@ -405,62 +430,346 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     }
   };
 
-  // Speaking prep countdown (Part 2)
-  useEffect(() => {
-    let prepTimer: any = null;
-    if (speakingPrepActive && speakingPrepTime > 0) {
-      prepTimer = setInterval(() => {
-        setSpeakingPrepTime(prev => prev - 1);
-      }, 1000);
-    } else if (speakingPrepTime === 0 && speakingPrepActive) {
-      setSpeakingPrepActive(false);
-      handleStartSpeakingRecording();
+  const stopStudentAudioReplay = () => {
+    if (studentReplayAudioRef.current) {
+      try {
+        studentReplayAudioRef.current.pause();
+        studentReplayAudioRef.current.onended = null;
+        studentReplayAudioRef.current.onerror = null;
+      } catch {
+        // Ignore audio cleanup error
+      }
+      studentReplayAudioRef.current = null;
     }
-    return () => clearInterval(prepTimer);
-  }, [speakingPrepActive, speakingPrepTime]);
+    setReplayingSpeakingStepId(null);
+  };
 
-  const handleStartSpeakingPrep = () => {
-    setSpeakingPrepTime(60);
-    setSpeakingPrepActive(true);
+  useEffect(() => {
+    return () => {
+      if (speakingRecordTimerRef.current) {
+        clearInterval(speakingRecordTimerRef.current);
+      }
+      stopStudentAudioReplay();
+      speechService.cancelAll();
+      Object.values(speakingResponsesRef.current).forEach(item => {
+        if (item?.audioUrl) {
+          try {
+            URL.revokeObjectURL(item.audioUrl);
+          } catch {
+            // Ignore revoke error
+          }
+        }
+      });
+    };
+  }, []);
+
+  const activateSpeakingStep = (nextIdx: number, forceStage?: SpeakingStage) => {
+    const step = speakingSteps[nextIdx];
+    if (!step) return;
+    stopStudentAudioReplay();
+    setSpeakingStepGuardError(null);
+    setSpeakingStepIndex(nextIdx);
+    setSpeakingRecordingElapsed(0);
+    speakingRecordingDurationRef.current = 0;
+
+    if (step.part === 2) {
+      const nextStage: SpeakingStage = forceStage || 'part2_prep';
+      setSpeakingStage(nextStage);
+      if (nextStage === 'part2_prep') {
+        setPart2PrepSecondsRemaining(step.prepTimeSeconds || SPEAKING_PART2_PREP_SECONDS);
+        setPart2SpeakSecondsRemaining(step.speakTimeSeconds || SPEAKING_PART2_MAX_SECONDS);
+        examinerVoice.speakQuestion(buildExaminerSpokenPrompt(step, true));
+      } else {
+        setPart2SpeakSecondsRemaining(step.speakTimeSeconds || SPEAKING_PART2_MAX_SECONDS);
+      }
+    } else {
+      setSpeakingStage(step.part === 1 ? 'part1' : 'part3');
+      examinerVoice.speakQuestion(buildExaminerSpokenPrompt(step, true));
+    }
+  };
+
+  const handleStartSpeakingTest = () => {
+    if (speakingSteps.length === 0) return;
+    activateSpeakingStep(0);
   };
 
   const handleStartSpeakingRecording = async () => {
-    setSpeakingPrepActive(false);
-    setSpeakingRecording(true);
+    const step = speakingSteps[speakingStepIndex];
+    if (!step) return;
 
-    const started = await speechService.startAudioRecording((vol) => {
+    examinerVoice.stopSpeaking();
+    stopStudentAudioReplay();
+    setSpeakingStepGuardError(null);
+    setSubmitError(null);
+    activeSpeakingStepIdRef.current = step.id;
+    liveStepTranscriptRef.current = '';
+    setSpeakingRecordingElapsed(0);
+    speakingRecordingDurationRef.current = 0;
+
+    const startRes = await speechService.startAudioRecordingDetailed((vol) => {
       setSpeakingVolume(vol);
     });
 
-    if (started) {
-      speechService.startListening((payload) => {
-        if (activeSpeakingPart === 1) {
-          setPart1Transcript(prev => (prev ? `${prev} ${payload.transcript}` : payload.transcript));
-        } else if (activeSpeakingPart === 2) {
-          setPart2Transcript(prev => (prev ? `${prev} ${payload.transcript}` : payload.transcript));
-        } else {
-          setPart3Transcript(prev => (prev ? `${prev} ${payload.transcript}` : payload.transcript));
+    if (!startRes.ok) {
+      setSpeakingResponses(prev => ({
+        ...prev,
+        [step.id]: {
+          stepId: step.id,
+          part: step.part,
+          topic: step.topic,
+          questionText: step.questionText,
+          status: 'error',
+          durationSeconds: prev[step.id]?.durationSeconds || 0,
+          transcript: prev[step.id]?.transcript || '',
+          errorMessage:
+            startRes.errorMessage ||
+            'Could not access your microphone. Allow permission in your browser and tap Start Recording again.'
         }
-      });
-    } else {
-      // Offline fallback simulation
-      const fallbackText = activeSpeakingPart === 1
-        ? "I am currently preparing for my master's degree in engineering and I have lived in this city for four years."
-        : activeSpeakingPart === 2
-        ? "I would like to describe an ambitious project I completed, which involved coordinating an environmental conservation initiative for our regional community."
-        : "In my opinion, technological modernization must be balanced with robust environmental standards so that future generations retain sustainable biomes.";
-
-      if (activeSpeakingPart === 1) setPart1Transcript(fallbackText);
-      else if (activeSpeakingPart === 2) setPart2Transcript(fallbackText);
-      else setPart3Transcript(fallbackText);
+      }));
+      return;
     }
+
+    if (speakingRecordTimerRef.current) {
+      clearInterval(speakingRecordTimerRef.current);
+    }
+    speakingRecordTimerRef.current = setInterval(() => {
+      speakingRecordingDurationRef.current += 1;
+      setSpeakingRecordingElapsed(prev => prev + 1);
+    }, 1000);
+
+    setSpeakingResponses(prev => {
+      const existing = prev[step.id];
+      if (existing?.audioUrl) {
+        try {
+          URL.revokeObjectURL(existing.audioUrl);
+        } catch {
+          // Ignore revoke error
+        }
+      }
+      return {
+        ...prev,
+        [step.id]: {
+          stepId: step.id,
+          part: step.part,
+          topic: step.topic,
+          questionText: step.questionText,
+          status: 'recording',
+          durationSeconds: 0,
+          transcript: '',
+          errorMessage: undefined
+        }
+      };
+    });
+
+    speechService.startListening((payload) => {
+      const captured = (payload.transcript || '').trim();
+      if (!captured) return;
+      liveStepTranscriptRef.current = captured;
+      setSpeakingResponses(prev => {
+        const cur = prev[step.id];
+        if (!cur || cur.status !== 'recording') return prev;
+        return {
+          ...prev,
+          [step.id]: {
+            ...cur,
+            transcript: captured
+          }
+        };
+      });
+    });
   };
 
   const handleStopSpeakingRecording = async () => {
-    setSpeakingRecording(false);
+    const activeId = activeSpeakingStepIdRef.current || speakingSteps[speakingStepIndex]?.id;
+    const step = speakingSteps.find(s => s.id === activeId) || speakingSteps[speakingStepIndex];
+    if (!step) return;
+
+    if (speakingRecordTimerRef.current) {
+      clearInterval(speakingRecordTimerRef.current);
+      speakingRecordTimerRef.current = null;
+    }
+
+    setSpeakingVolume(0);
+    setSpeakingResponses(prev => ({
+      ...prev,
+      [step.id]: {
+        ...(prev[step.id] || {
+          stepId: step.id,
+          part: step.part,
+          topic: step.topic,
+          questionText: step.questionText,
+          durationSeconds: 0,
+          transcript: ''
+        }),
+        status: 'saving'
+      }
+    }));
+
     speechService.stopListening();
-    await speechService.stopAudioRecording();
+    const recorded = await speechService.stopAudioRecording();
+    const recordedSecs = Math.max(1, speakingRecordingDurationRef.current || speakingRecordingElapsed || 1);
+    const liveTranscript = liveStepTranscriptRef.current.trim();
+
+    if (!recorded || recorded.sizeBytes === 0) {
+      setSpeakingResponses(prev => ({
+        ...prev,
+        [step.id]: {
+          ...(prev[step.id] || {
+            stepId: step.id,
+            part: step.part,
+            topic: step.topic,
+            questionText: step.questionText,
+            durationSeconds: 0,
+            transcript: ''
+          }),
+          status: 'error',
+          errorMessage: 'No usable audio was captured. Check that your microphone is unmuted and re-record.'
+        }
+      }));
+      return;
+    }
+
+    const needsServerTranscription = !liveTranscript;
+    setSpeakingResponses(prev => ({
+      ...prev,
+      [step.id]: {
+        stepId: step.id,
+        part: step.part,
+        topic: step.topic,
+        questionText: step.questionText,
+        status: 'saved',
+        audioBlob: recorded.audioBlob,
+        audioUrl: recorded.audioUrl,
+        mimeType: recorded.mimeType,
+        durationSeconds: recordedSecs,
+        transcript: liveTranscript,
+        transcribing: needsServerTranscription,
+        errorMessage: undefined
+      }
+    }));
+
+    if (needsServerTranscription) {
+      const transcribeTask = transcribeSpeakingClip(recorded.audioBlob, recorded.mimeType)
+        .then(res => {
+          setSpeakingResponses(prev => {
+            const cur = prev[step.id];
+            if (!cur) return prev;
+            return {
+              ...prev,
+              [step.id]: {
+                ...cur,
+                transcribing: false,
+                transcript: res.transcribed && res.transcript ? res.transcript : cur.transcript
+              }
+            };
+          });
+        })
+        .catch(() => {
+          setSpeakingResponses(prev => {
+            const cur = prev[step.id];
+            if (!cur) return prev;
+            return {
+              ...prev,
+              [step.id]: {
+                ...cur,
+                transcribing: false
+              }
+            };
+          });
+        });
+      pendingTranscriptionsRef.current.push(transcribeTask);
+    }
   };
+
+  const handleReplayStudentAudio = (stepId: string) => {
+    const item = speakingResponsesRef.current[stepId];
+    if (!item?.audioUrl) return;
+    stopStudentAudioReplay();
+
+    const audio = new Audio(item.audioUrl);
+    studentReplayAudioRef.current = audio;
+    setReplayingSpeakingStepId(stepId);
+    audio.onended = () => setReplayingSpeakingStepId(null);
+    audio.onerror = () => setReplayingSpeakingStepId(null);
+    audio.play().catch(() => {
+      setReplayingSpeakingStepId(null);
+      setSpeakingStepGuardError('Could not play back recorded audio on this device. Please verify speaker volume or re-record.');
+    });
+  };
+
+  const handleStartPart2SpeakNow = () => {
+    setSpeakingStage('part2_speak');
+    const step = speakingSteps[speakingStepIndex];
+    setPart2SpeakSecondsRemaining(step?.speakTimeSeconds || SPEAKING_PART2_MAX_SECONDS);
+    examinerVoice.speakQuestion('You may start speaking now. You have one to two minutes.', () => {
+      void handleStartSpeakingRecording();
+    });
+  };
+
+  const handleContinueSpeakingStep = () => {
+    const step = speakingSteps[speakingStepIndex];
+    const resp = step ? speakingResponsesRef.current[step.id] : undefined;
+    const guard = canAdvanceSpeakingStep(step, resp);
+    if (!guard.allowed) {
+      setSpeakingStepGuardError(guard.reason || 'Please record and save your answer before continuing.');
+      return;
+    }
+
+    setSpeakingStepGuardError(null);
+    if (speakingStepIndex + 1 < speakingSteps.length) {
+      activateSpeakingStep(speakingStepIndex + 1);
+    } else {
+      examinerVoice.stopSpeaking();
+      stopStudentAudioReplay();
+      setSpeakingStage('review');
+    }
+  };
+
+  // Part 2 Preparation countdown (60s -> transitions automatically to Speaking Turn)
+  useEffect(() => {
+    if (
+      activeModule !== 'speaking' ||
+      speakingStage !== 'part2_prep' ||
+      pendingAudioCheckModule !== null ||
+      isTestSubmitted
+    ) {
+      return;
+    }
+
+    if (part2PrepSecondsRemaining <= 0) {
+      handleStartPart2SpeakNow();
+      return;
+    }
+
+    const t = setInterval(() => {
+      setPart2PrepSecondsRemaining(prev => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [activeModule, speakingStage, part2PrepSecondsRemaining, pendingAudioCheckModule, isTestSubmitted]);
+
+  // Part 2 Speaking countdown (120s max while recording -> auto-stops & saves at 0)
+  useEffect(() => {
+    const step = speakingSteps[speakingStepIndex];
+    const resp = step ? speakingResponses[step.id] : undefined;
+    if (
+      activeModule !== 'speaking' ||
+      speakingStage !== 'part2_speak' ||
+      resp?.status !== 'recording' ||
+      isTestSubmitted
+    ) {
+      return;
+    }
+
+    if (part2SpeakSecondsRemaining <= 0) {
+      void handleStopSpeakingRecording();
+      return;
+    }
+
+    const t = setInterval(() => {
+      setPart2SpeakSecondsRemaining(prev => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [activeModule, speakingStage, part2SpeakSecondsRemaining, speakingResponses, speakingStepIndex, speakingSteps, isTestSubmitted]);
 
   const formatTimer = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -621,18 +930,35 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
         teacherReviewed: false
       };
     } else {
-      // Speaking Module (Consolidated Part 1, Part 2, and Part 3 Transcripts)
-      const consolidatedTranscript = [
-        part1Transcript ? `[Part 1 Interview]: ${part1Transcript}` : '',
-        part2Transcript ? `[Part 2 Cue Card]: ${part2Transcript}` : '',
-        part3Transcript ? `[Part 3 Discussion]: ${part3Transcript}` : ''
-      ].filter(Boolean).join('\n\n');
+      // Speaking Module (3-Part Official Flow, Real Transcripts + Real Recorded Durations)
+      examinerVoice.stopSpeaking();
+      stopStudentAudioReplay();
 
-      const finalSpeech = consolidatedTranscript || (part2Transcript || '');
+      if (speechService.isCurrentlyRecording()) {
+        await handleStopSpeakingRecording();
+      }
+      if (pendingTranscriptionsRef.current.length > 0) {
+        await Promise.allSettled(pendingTranscriptionsRef.current);
+        pendingTranscriptionsRef.current = [];
+      }
+
+      const consolidated = consolidateSpeakingSubmissionData(
+        speakingTest,
+        speakingSteps,
+        speakingResponsesRef.current
+      );
+
+      if (consolidated.completedStepsCount === 0) {
+        setSubmitError('Please start the Speaking test and record your responses before submitting.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      const actualDurationSeconds = Math.max(consolidated.totalSpeakingSeconds, 1);
       const aiReport = await evaluateSpeakingSubmission(
-        speakingTest.part2CueCard.topic,
-        finalSpeech,
-        180
+        consolidated.combinedPrompt,
+        consolidated.combinedTranscript,
+        actualDurationSeconds
       );
 
       newSubmission = {
@@ -643,11 +969,14 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
         studentName: currentUser.name,
         candidateNumber: currentUser.candidateNumber || (currentUser as any).studentId || 'CD-2026-9042',
         testTitle: speakingTest.title,
-        courseType: 'ielts_academic',
+        courseType: isGeneralTraining ? 'ielts_general' : 'ielts_academic',
         module: 'speaking',
         submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-        timeSpentSeconds: 180,
-        speechTranscript: finalSpeech,
+        timeSpentSeconds: Math.max(actualDurationSeconds, timeSpent),
+        part1Transcript: consolidated.part1Transcript,
+        part2Transcript: consolidated.part2Transcript,
+        part3Transcript: consolidated.part3Transcript,
+        speechTranscript: consolidated.combinedTranscript,
         rawBandScore: aiReport.overallBand,
         overallBand: aiReport.overallBand,
         aiReport: aiReport,
@@ -737,13 +1066,13 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     <div className={getContainerStyles()}>
       
       {/* AUTHENTIC OFFICIAL CD-IELTS HEADER */}
-      <header className="h-14 flex-shrink-0 bg-[#1f2937] text-white px-4 py-2 flex items-center justify-between border-b border-slate-700 shadow select-none">
+      <header className="min-h-[52px] h-auto flex-shrink-0 bg-[#1f2937] text-white px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 shadow select-none">
         
         {/* Candidate & Test ID */}
-        <div className="flex items-center gap-4">
-          <div className="border-r border-slate-600 pr-4">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block">Candidate Name</span>
-            <span className="font-bold text-xs text-white">{currentUser.name}</span>
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <div className="sm:border-r sm:border-slate-600 sm:pr-4 min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-slate-400 hidden sm:block">Candidate Name</span>
+            <span className="font-bold text-xs text-white truncate block max-w-[120px] sm:max-w-none">{currentUser.name}</span>
           </div>
 
           <div className="border-r border-slate-600 pr-4 hidden sm:block">
@@ -751,16 +1080,20 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
             <span className="font-mono text-xs text-amber-400 font-bold">{currentUser.candidateNumber || (currentUser as any).studentId || 'CD-2026-9042'}</span>
           </div>
 
-          <div>
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 block">Exam Simulator</span>
-            <span className="font-bold text-xs text-slate-200 uppercase">
-              {isGeneralTraining ? 'CD-IELTS • GENERAL TRAINING ' : 'CD-IELTS • ACADEMIC '}{activeModule} ({questionsList.length > 0 ? `${questionsList.length} Questions` : 'Assessment'})
+          <div className="min-w-0">
+            <span className="text-[10px] uppercase tracking-wider text-slate-400 hidden sm:block">Exam Simulator</span>
+            <span className="font-bold text-[11px] sm:text-xs text-slate-200 uppercase truncate block">
+              <span className="sm:hidden">CD-IELTS {activeModule}</span>
+              <span className="hidden sm:inline">
+                {isGeneralTraining ? 'CD-IELTS • GENERAL TRAINING ' : 'CD-IELTS • ACADEMIC '}
+                {activeModule} ({activeModule === 'speaking' ? '3 Parts' : questionsList.length > 0 ? `${questionsList.length} Questions` : 'Assessment'})
+              </span>
             </span>
           </div>
         </div>
 
         {/* Accessibility & Timer Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           
           {/* Module Switcher in exam mode (locked to assigned module in assigned session) */}
           <div className="hidden lg:flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
@@ -825,27 +1158,31 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
           </div>
 
           {/* Countdown Clock */}
-          <div className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 font-mono font-bold text-xs ${
+          <div className={`px-2.5 sm:px-3 py-1.5 rounded-lg flex items-center gap-1.5 font-mono font-bold text-xs tabular-nums ${
             displaySecondsRemaining < 300 ? 'bg-red-600 text-white animate-pulse' : 'bg-slate-800 text-amber-400 border border-slate-700'
           }`}>
-            <Clock className="w-3.5 h-3.5" />
-            <span>{formatTimer(displaySecondsRemaining)} remaining</span>
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <span>{formatTimer(displaySecondsRemaining)}</span>
+            <span className="hidden sm:inline">remaining</span>
           </div>
 
           {/* Finish Test Button */}
           <button
+            type="button"
             onClick={handleSubmitTest}
             disabled={isSubmitting}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow transition active:scale-95 flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            className="min-h-[36px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 sm:px-3.5 py-1.5 rounded-lg shadow transition active:scale-95 flex items-center gap-1 cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
-            <CheckCircle className="w-3.5 h-3.5" />
-            <span>{isSubmitting ? 'Evaluating Marks & Bands...' : 'Finish Test'}</span>
+            <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{isSubmitting ? 'Evaluating...' : 'Finish Test'}</span>
           </button>
 
           <button
+            type="button"
             onClick={onExit}
-            className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition"
+            className="min-h-[36px] min-w-[36px] flex items-center justify-center text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
             title="Exit Exam Simulator"
+            aria-label="Exit Exam Simulator"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1774,15 +2111,11 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                 </div>
               </div>
 
-              {writingFlow.activeTask === 1 && !isGeneralTraining && activeWritingTask.chartDataSummary && (
-                <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-950 space-y-1">
-                  <div className="font-bold uppercase tracking-wider text-[10px] text-sky-800">
-                    Visual Data Summary ({(activeWritingTask.chartType || 'chart').replace(/_/g, ' ')})
-                  </div>
-                  <p className="text-xs leading-relaxed whitespace-pre-line font-medium">
-                    {activeWritingTask.chartDataSummary}
-                  </p>
-                </div>
+              {writingFlow.activeTask === 1 && !isGeneralTraining && (
+                <AcademicWritingVisual
+                  task={activeWritingTask}
+                  contrastTheme={contrastTheme}
+                />
               )}
 
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-xs text-slate-800 space-y-3 leading-relaxed">
@@ -1892,209 +2225,45 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
 
         {/* ================= SPEAKING MODULE (OFFICIAL 3-PART STRUCTURE) ================= */}
         {activeModule === 'speaking' && (
-          <div className="w-full h-full min-h-0 p-6 sm:p-10 max-w-4xl mx-auto overflow-y-auto space-y-6 pb-20">
-            
-            <div className="text-center space-y-2 border-b border-slate-200 pb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-                Official IELTS Speaking Test (Part 1, Part 2 & Part 3)
-              </span>
-              <h1 className="text-2xl font-extrabold text-slate-900">{speakingTest.title}</h1>
-              <p className="text-xs text-slate-500">
-                Candidate oral response evaluated across Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation.
-              </p>
-            </div>
-
-            {/* Speaking Navigation Tabs */}
-            <div className="flex items-center justify-center gap-3">
-              <button
-                onClick={() => setActiveSpeakingPart(1)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeSpeakingPart === 1 
-                    ? 'bg-amber-500 text-slate-950 shadow' 
-                    : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                }`}
-              >
-                <span>Part 1: Introduction</span>
-              </button>
-              <button
-                onClick={() => setActiveSpeakingPart(2)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeSpeakingPart === 2 
-                    ? 'bg-amber-500 text-slate-950 shadow' 
-                    : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                }`}
-              >
-                <span>Part 2: Cue Card</span>
-              </button>
-              <button
-                onClick={() => setActiveSpeakingPart(3)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeSpeakingPart === 3 
-                    ? 'bg-amber-500 text-slate-950 shadow' 
-                    : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                }`}
-              >
-                <span>Part 3: Discussion</span>
-              </button>
-            </div>
-
-            {/* PART 1 DISPLAY */}
-            {activeSpeakingPart === 1 && (
-              <div className="bg-white rounded-2xl border border-slate-300 p-6 shadow-sm space-y-4">
-                <div className="border-b border-slate-200 pb-3">
-                  <span className="text-[11px] font-bold uppercase text-amber-600">Part 1 • Introduction & Familiar Topics</span>
-                  <h3 className="text-base font-extrabold text-slate-900 mt-1">
-                    Candidate Profile & Daily Life Questions
-                  </h3>
-                </div>
-                <div className="space-y-4 text-xs text-slate-800">
-                  {speakingTest.part1Prompts.map((p, idx) => (
-                    <div key={idx} className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                      <div className="font-bold text-slate-900 mb-2 uppercase text-[11px] text-amber-700">Topic: {p.topic}</div>
-                      <ul className="space-y-1.5 pl-4 list-decimal text-slate-700 font-medium">
-                        {p.questions.map((q, qIdx) => (
-                          <li key={qIdx}>{q}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* PART 2 DISPLAY */}
-            {activeSpeakingPart === 2 && (
-              <div className="bg-white rounded-2xl border border-slate-300 p-6 shadow-sm space-y-4">
-                <div className="border-b border-slate-200 pb-3">
-                  <span className="text-[11px] font-bold uppercase text-amber-600">Part 2 • Individual Long Turn</span>
-                  <h3 className="text-base font-extrabold text-slate-900 mt-1">
-                    {speakingTest.part2CueCard.topic}
-                  </h3>
-                </div>
-                <div className="space-y-2 text-xs text-slate-700">
-                  <p className="font-semibold text-slate-800">You should say:</p>
-                  <ul className="space-y-1.5 pl-4 list-disc text-slate-700">
-                    {speakingTest.part2CueCard.bulletPoints.map((bp, i) => (
-                      <li key={i}>{bp}</li>
-                    ))}
-                  </ul>
-                  <p className="text-[11px] text-slate-500 pt-2 italic">
-                    You have 1 minute to prepare notes, followed by 1 to 2 minutes of continuous speaking.
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {/* PART 3 DISPLAY */}
-            {activeSpeakingPart === 3 && (
-              <div className="bg-white rounded-2xl border border-slate-300 p-6 shadow-sm space-y-4">
-                <div className="border-b border-slate-200 pb-3">
-                  <span className="text-[11px] font-bold uppercase text-amber-600">Part 3 • Analytical Two-Way Discussion</span>
-                  <h3 className="text-base font-extrabold text-slate-900 mt-1">
-                    {speakingTest.part3Discussion.topic}
-                  </h3>
-                </div>
-                <div className="space-y-3 text-xs text-slate-800">
-                  <p className="font-semibold text-slate-800">Discuss the following abstract issues:</p>
-                  <ul className="space-y-2 pl-4 list-decimal text-slate-700 font-medium">
-                    {speakingTest.part3Discussion.questions.map((q, idx) => (
-                      <li key={idx} className="bg-slate-50 p-3 rounded-lg border border-slate-200">{q}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            )}
-
-            {/* Speaking Controls & Waveform */}
-            <div className="bg-slate-900 text-white p-6 rounded-2xl text-center space-y-4 border border-slate-800">
-              
-              {speakingPrepActive && (
-                <div className="space-y-2">
-                  <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
-                    Preparation Time Remaining
-                  </div>
-                  <div className="text-4xl font-extrabold text-amber-400 font-mono">
-                    00:{speakingPrepTime < 10 ? `0${speakingPrepTime}` : speakingPrepTime}
-                  </div>
-                  <p className="text-xs text-slate-400">Make notes on paper or organize your talking points.</p>
-                </div>
-              )}
-
-              {!speakingPrepActive && !speakingRecording && (
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  {activeSpeakingPart === 2 && (
-                    <button
-                      onClick={handleStartSpeakingPrep}
-                      className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs shadow transition active:scale-95 cursor-pointer"
-                    >
-                      Start 1-Minute Prep Countdown
-                    </button>
-                  )}
-                  <button
-                    onClick={handleStartSpeakingRecording}
-                    className="bg-red-600 hover:bg-red-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow transition active:scale-95 flex items-center gap-2 cursor-pointer"
-                  >
-                    <Mic className="w-4 h-4" />
-                    <span>Record Part {activeSpeakingPart} Response</span>
-                  </button>
-                  {activeSpeakingPart < 3 && (
-                    <button
-                      onClick={() => setActiveSpeakingPart((prev) => (prev + 1) as 1 | 2 | 3)}
-                      className="text-xs text-amber-400 hover:text-amber-300 font-bold underline px-3 py-2 cursor-pointer"
-                    >
-                      Go to Part {activeSpeakingPart + 1} &rarr;
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {speakingRecording && (
-                <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-red-500 flex items-center justify-center mx-auto animate-pulse">
-                    <Mic className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">Recording Part {activeSpeakingPart} Speech Response...</div>
-                    <div className="text-xs text-slate-400">Speech-to-text analyzing Fluency, Vocabulary, Grammar, and Pronunciation</div>
-                  </div>
-
-                  {/* Waveform meter */}
-                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden max-w-md mx-auto">
-                    <div 
-                      className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 transition-all duration-75"
-                      style={{ width: `${Math.max(10, speakingVolume)}%` }}
-                    ></div>
-                  </div>
-
-                  <button
-                    onClick={handleStopSpeakingRecording}
-                    className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-2 rounded-xl text-xs transition border border-slate-700 cursor-pointer"
-                  >
-                    Stop Recording Part {activeSpeakingPart}
-                  </button>
-                </div>
-              )}
-
-              {/* Accumulated Transcripts */}
-              <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 text-left max-h-36 overflow-y-auto text-xs space-y-2">
-                <div className="text-[10px] uppercase font-mono text-slate-500">Candidate Speech Transcript</div>
-                {part1Transcript && (
-                  <p className="text-slate-300"><strong className="text-amber-400">Part 1:</strong> {part1Transcript}</p>
-                )}
-                {part2Transcript && (
-                  <p className="text-slate-300"><strong className="text-amber-400">Part 2:</strong> {part2Transcript}</p>
-                )}
-                {part3Transcript && (
-                  <p className="text-slate-300"><strong className="text-amber-400">Part 3:</strong> {part3Transcript}</p>
-                )}
-                {!part1Transcript && !part2Transcript && !part3Transcript && (
-                  <p className="text-slate-500 italic">No speech recorded yet. Click "Record Response" to begin speaking.</p>
-                )}
-              </div>
-
-            </div>
-
-          </div>
+          <SpeakingExamPanel
+            speakingTest={speakingTest}
+            stage={speakingStage}
+            steps={speakingSteps}
+            currentStepIndex={speakingStepIndex}
+            responses={speakingResponses}
+            recordingElapsedSeconds={speakingRecordingElapsed}
+            part2PrepSecondsRemaining={part2PrepSecondsRemaining}
+            part2SpeakSecondsRemaining={part2SpeakSecondsRemaining}
+            part2Notes={part2Notes}
+            onPart2NotesChange={setPart2Notes}
+            audioLevel={speakingVolume}
+            examinerSpeaking={examinerVoice.isSpeaking}
+            examinerVoiceError={examinerVoice.playbackError}
+            replayingStepId={replayingSpeakingStepId}
+            stepGuardError={speakingStepGuardError}
+            isSubmitting={isSubmitting}
+            onStartTest={handleStartSpeakingTest}
+            onReplayExaminer={() => {
+              const step = speakingSteps[speakingStepIndex];
+              if (step) {
+                examinerVoice.speakQuestion(buildExaminerSpokenPrompt(step, false));
+              }
+            }}
+            onStartRecording={() => {
+              void handleStartSpeakingRecording();
+            }}
+            onStopRecording={() => {
+              void handleStopSpeakingRecording();
+            }}
+            onReplayStudentAudio={handleReplayStudentAudio}
+            onStopStudentAudio={stopStudentAudioReplay}
+            onContinueNext={handleContinueSpeakingStep}
+            onStartPart2SpeakNow={handleStartPart2SpeakNow}
+            onFinishExam={() => {
+              void handleSubmitTest();
+            }}
+            onReturnToStep={(idx) => activateSpeakingStep(idx, speakingSteps[idx]?.part === 2 ? 'part2_speak' : undefined)}
+          />
         )}
 
       </main>

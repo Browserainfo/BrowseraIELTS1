@@ -90,6 +90,9 @@ export interface SubmissionRecord {
   task1Band?: number;
   task2Band?: number;
   speechTranscript?: string;
+  part1Transcript?: string;
+  part2Transcript?: string;
+  part3Transcript?: string;
   feedbackNotes?: string;
   aiReport?: any;
   teacherReviewed?: boolean;

@@ -8,17 +8,19 @@ import {
   combineWritingEvaluations,
   performLinguisticSpeakingEvaluation,
   performLinguisticWritingEvaluation,
-  LinguisticReport
+  LinguisticReport,
+  SPEAKING_PRACTICE_DISCLAIMER
 } from '../server/linguisticEvaluator';
+import { blobToBase64 } from './speechService';
 
 export const BACKEND_INTEGRATION_CONFIG = {
   endpoints: {
     writingEvaluation: '/api/evaluate/writing',
     speakingEvaluation: '/api/evaluate/speaking',
     speechToText: '/api/stt/transcribe',
-    databaseSync: '/api/db/sync',
+    databaseSync: '/api/db/sync'
   },
-  supportedModels: ['gemini-3.8-flash', 'gemini-4-argon'],
+  supportedModels: ['gemini-4-hydrogen', 'gemini-3.5-transcribe'],
   isBackendConnected: true,
   isGeminiConfigured: true
 };
@@ -77,13 +79,74 @@ export async function evaluateCombinedWritingSubmission(
   );
 }
 
+export interface AudioTranscriptionResult {
+  transcribed: boolean;
+  transcript: string;
+  reason?: string;
+}
+
+/**
+ * Transcribes a recorded candidate audio clip via server-side Gemini Audio Transcription
+ * when browser speech-to-text is unavailable or incomplete. Never returns fabricated text.
+ */
+export async function transcribeSpeakingClip(
+  audioBlob: Blob,
+  mimeType?: string
+): Promise<AudioTranscriptionResult> {
+  if (!audioBlob || audioBlob.size === 0) {
+    return { transcribed: false, transcript: '', reason: 'Recorded audio clip is empty.' };
+  }
+
+  // Guard size (< ~9MB raw blob so base64 fits well inside JSON body limit)
+  if (audioBlob.size > 8.5 * 1024 * 1024) {
+    return { transcribed: false, transcript: '', reason: 'Audio clip exceeded maximum upload size.' };
+  }
+
+  try {
+    const audioBase64 = await blobToBase64(audioBlob);
+    const res = await fetch('/api/stt/transcribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        audioBase64,
+        mimeType: mimeType || audioBlob.type || 'audio/webm'
+      })
+    });
+
+    if (!res.ok) {
+      return { transcribed: false, transcript: '', reason: 'Transcription endpoint returned an error.' };
+    }
+
+    const data = await res.json();
+    if (data?.transcribed && typeof data.transcript === 'string' && data.transcript.trim()) {
+      return {
+        transcribed: true,
+        transcript: data.transcript.trim()
+      };
+    }
+
+    return {
+      transcribed: false,
+      transcript: '',
+      reason: typeof data?.reason === 'string' ? data.reason : 'Transcription unavailable.'
+    };
+  } catch (err: any) {
+    console.warn('Speaking audio transcription fallback:', err?.message);
+    return {
+      transcribed: false,
+      transcript: '',
+      reason: 'Could not reach transcription service.'
+    };
+  }
+}
+
 export async function evaluateSpeakingSubmission(
   partPrompt: string,
   transcript: string,
   audioDurationSeconds: number
 ): Promise<AiEvaluationReport> {
   const cleanTranscript = (transcript || '').trim();
-  const dur = Math.max(audioDurationSeconds || 0, 10);
+  const dur = Math.max(0, Math.round(audioDurationSeconds || 0));
 
   // 1. Try secure backend evaluation endpoint
   try {
@@ -100,7 +163,11 @@ export async function evaluateSpeakingSubmission(
     if (res.ok) {
       const data = await res.json();
       if (data.report && typeof data.report.overallBand === 'number') {
-        return data.report;
+        return {
+          ...data.report,
+          isPracticeEstimate: data.report.isPracticeEstimate ?? true,
+          disclaimer: data.report.disclaimer || SPEAKING_PRACTICE_DISCLAIMER
+        };
       }
     }
   } catch (err) {
