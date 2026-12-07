@@ -29,6 +29,7 @@ import {
 import { StudentManagementView } from './StudentManagementView';
 import { StudentEnrolmentForm } from './StudentEnrolmentForm';
 import { AssignTestView } from './AssignTestView';
+import { CANONICAL_MODULES } from '../../utils/testLibraryFilters';
 import { apiService } from '../../services/apiService';
 
 interface AdminDashboardProps {
@@ -46,7 +47,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 }) => {
   // Navigation sidebar route
   const [activeRoute, setActiveRoute] = useState<
-    'dashboard' | 'view_students' | 'enrol_student' | 'assign_cd_ielts' | 'assign_pte' | 'test_library' | 'reports' | 'system'
+    'dashboard' | 'view_students' | 'enrol_student' | 'assign_cd_ielts' | 'cd_ielts_mock_tests' | 'assign_pte' | 'test_library' | 'reports' | 'system'
   >('dashboard');
 
   // Sidebar expanded sections
@@ -237,6 +238,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     }`}
                   >
                     ● CD-IELTS &gt; Assign Test
+                  </button>
+                  <button
+                    onClick={() => setActiveRoute('cd_ielts_mock_tests')}
+                    className={`w-full text-left py-1.5 px-2 rounded-lg transition ${
+                      activeRoute === 'cd_ielts_mock_tests' ? 'text-amber-400 font-bold bg-slate-800' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    ● CD-IELTS &gt; Mock Tests
                   </button>
                   <button
                     onClick={() => setActiveRoute('assign_pte')}
@@ -446,7 +455,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onClick={() => setActiveRoute('assign_cd_ielts')}
                     className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition"
                   >
-                    <span>Assign CD-IELTS Test</span>
+                    <span>Assign Practice Test</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveRoute('cd_ielts_mock_tests')}
+                    className="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 font-bold px-4 py-2 rounded-xl text-xs transition"
+                  >
+                    <span>Assign Complete Mock</span>
                   </button>
                   <button
                     onClick={() => setActiveRoute('assign_pte')}
@@ -481,31 +496,60 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             />
           )}
 
-          {/* VIEW: ASSIGN CD-IELTS TEST (Screenshot 5) */}
+          {/* VIEW: ASSIGN CD-IELTS TEST */}
           {activeRoute === 'assign_cd_ielts' && (
-            <AssignTestView initialCourse="CD-IELTS" />
+            <AssignTestView key="assign_cd_ielts" initialCourse="CD-IELTS" initialCategory="practice" />
           )}
 
-          {/* VIEW: ASSIGN PTE TEST (Screenshot 5) */}
+          {/* VIEW: DEDICATED CD-IELTS MOCK TESTS TAB */}
+          {activeRoute === 'cd_ielts_mock_tests' && (
+            <AssignTestView
+              key="cd_ielts_mock_tests"
+              initialCourse="CD-IELTS"
+              initialCategory="mock"
+              lockCategory="mock"
+            />
+          )}
+
+          {/* VIEW: ASSIGN PTE TEST */}
           {activeRoute === 'assign_pte' && (
-            <AssignTestView initialCourse="PTE Academic" />
+            <AssignTestView key="assign_pte" initialCourse="PTE Academic" />
           )}
 
-          {/* VIEW: TEST LIBRARY (250 Tests: 30 Practice + 20 Mock across IELTS & PTE) */}
+          {/* VIEW: TEST LIBRARY (Curated Test Bank across IELTS Academic, GT & PTE) */}
           {activeRoute === 'test_library' && (() => {
-            const filteredTests = tests.filter(t => {
+            const matchesCourseAndType = tests.filter(t => {
               const matchesCourse =
                 testFilterCourse === 'all' ||
                 (testFilterCourse === 'PTE Academic'
                   ? (t.courseType || '').includes('PTE')
                   : t.courseType === testFilterCourse);
               const matchesType = testFilterType === 'all' || t.testType === testFilterType;
-              const matchesModule = testFilterModule === 'all' || t.module.toLowerCase() === testFilterModule.toLowerCase();
+              return matchesCourse && matchesType;
+            });
+
+            const availableLibModules = [
+              { module: 'all', label: 'All Modules', count: matchesCourseAndType.length },
+              ...CANONICAL_MODULES.map(mod => ({
+                module: mod,
+                label: mod,
+                count: matchesCourseAndType.filter(t => t.module.toLowerCase() === mod.toLowerCase()).length
+              })).filter(opt => opt.count > 0)
+            ];
+
+            const activeLibModule =
+              testFilterModule === 'all' ||
+              availableLibModules.some(opt => opt.module.toLowerCase() === testFilterModule.toLowerCase())
+                ? testFilterModule
+                : 'all';
+
+            const filteredTests = matchesCourseAndType.filter(t => {
+              const matchesModule = activeLibModule === 'all' || t.module.toLowerCase() === activeLibModule.toLowerCase();
               const matchesSearch = !testSearchQuery.trim() || 
                 t.title.toLowerCase().includes(testSearchQuery.toLowerCase()) ||
                 t.description.toLowerCase().includes(testSearchQuery.toLowerCase()) ||
                 t.module.toLowerCase().includes(testSearchQuery.toLowerCase());
-              return matchesCourse && matchesType && matchesModule && matchesSearch;
+              return matchesModule && matchesSearch;
             });
 
             return (
@@ -570,17 +614,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                   <div className="flex flex-wrap items-center gap-2 text-xs pt-2 border-t border-slate-800">
                     <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-2">Module:</span>
-                    {['all', 'Reading', 'Listening', 'Writing', 'Speaking', 'Full Mock'].map(mod => (
+                    {availableLibModules.map(opt => (
                       <button
-                        key={mod}
-                        onClick={() => setTestFilterModule(mod)}
+                        key={opt.module}
+                        onClick={() => setTestFilterModule(opt.module)}
                         className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
-                          testFilterModule.toLowerCase() === mod.toLowerCase()
+                          activeLibModule.toLowerCase() === opt.module.toLowerCase()
                             ? 'bg-slate-200 text-slate-900 font-bold'
                             : 'bg-slate-800/80 text-slate-400 hover:text-white'
                         }`}
                       >
-                        {mod === 'all' ? 'All Modules' : mod}
+                        {opt.label} ({opt.count})
                       </button>
                     ))}
                   </div>
@@ -660,9 +704,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <div className="text-[10px] text-slate-400 font-mono">{sub.candidateNumber}</div>
                         </td>
                         <td className="py-3 px-4 font-semibold text-slate-200">{sub.testTitle}</td>
-                        <td className="py-3 px-4 uppercase text-[10px] text-amber-400 font-bold">{sub.module}</td>
-                        <td className="py-3 px-4 font-bold text-emerald-400">
-                          {sub.overallBand ? `Band ${sub.overallBand}` : 'Scored'}
+                        <td className="py-3 px-4 uppercase text-[10px] text-amber-400 font-bold">
+                          {sub.module === 'full_mock' ? 'Complete Mock (4 Modules)' : sub.module}
+                        </td>
+                        <td className="py-3 px-4 font-bold text-emerald-400 tabular-nums">
+                          {sub.overallBand
+                            ? sub.isPracticeEstimate
+                              ? `Est. Band ${sub.overallBand}`
+                              : `Band ${sub.overallBand}`
+                            : 'Scored'}
                         </td>
                         <td className="py-3 px-4 font-mono text-slate-400 text-[11px]">{sub.submittedAt}</td>
                         <td className="py-3 px-4 text-right">

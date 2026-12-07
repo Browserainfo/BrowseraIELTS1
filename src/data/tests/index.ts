@@ -82,7 +82,7 @@ export function getTestAuditCounts() {
         if (t.testType === 'mock') counts.ieltsGt.writing.mock += 1;
         counts.ieltsGt.writing.total += 1;
       }
-    } else if (t.courseType === 'PTE Academic') {
+    } else if ((t.courseType || '').startsWith('PTE')) {
       if (t.testType === 'practice') counts.pte.practice += 1;
       if (t.testType === 'mock') counts.pte.mock += 1;
       counts.pte.total += 1;

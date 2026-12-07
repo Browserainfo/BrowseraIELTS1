@@ -549,6 +549,13 @@ app.get('/api/tests', (req: Request, res: Response) => {
   return res.json({ success: true, count: tests.length, tests });
 });
 
+// GET /api/mock-tests (Complete 4-module CD-IELTS Mock Examinations)
+app.get('/api/mock-tests', (req: Request, res: Response) => {
+  const courseType = req.query.courseType as string | undefined;
+  const mockTests = db.getCompleteMockCatalog(courseType);
+  return res.json({ success: true, count: mockTests.length, mockTests });
+});
+
 // GET /api/tests/:id (Get full test details with rich questions)
 app.get('/api/tests/:id', (req: Request, res: Response) => {
   const testId = req.params.id;
@@ -633,6 +640,30 @@ app.post('/api/assignments/assign', requireAuth(['admin', 'teacher']), (req: Req
   }
 });
 
+// PUT /api/assignments/:id/mock-progress (Save active mock module draft state for crash/refresh recovery)
+app.put('/api/assignments/:id/mock-progress', requireAuth(['student', 'admin', 'teacher']), (req: Request, res: Response) => {
+  const user = (req as any).user as UserRecord;
+  const rawModule = typeof req.body?.module === 'string' ? req.body.module.toLowerCase() : '';
+  if (!['reading', 'listening', 'writing', 'speaking'].includes(rawModule)) {
+    return res.status(400).json({ success: false, error: 'Invalid mock module specified.' });
+  }
+
+  const studentKeys = new Set([user.id, user.studentId].filter(Boolean) as string[]);
+  const result = db.saveMockModuleDraft({
+    assignmentId: req.params.id,
+    studentKeys,
+    isStaff: user.role === 'admin' || user.role === 'teacher',
+    moduleKey: rawModule as 'reading' | 'listening' | 'writing' | 'speaking',
+    draftState: req.body?.draftState
+  });
+
+  if (!result.success) {
+    return res.status(result.status || 400).json({ success: false, error: result.message });
+  }
+
+  return res.json({ success: true, assignment: result.assignment });
+});
+
 // POST /api/assignments/verify-correct (Admin & Teacher only - safe assignment audit)
 app.post('/api/assignments/verify-correct', requireAuth(['admin', 'teacher']), (req: Request, res: Response) => {
   const result = db.verifyAndCorrectAssignments();
@@ -664,6 +695,8 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
   const user = (req as any).user as UserRecord;
   const {
     assignmentId,
+    mockAssignmentId,
+    mockTestId,
     testId,
     testTitle,
     courseType,
@@ -673,6 +706,8 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     totalQuestions,
     rawBandScore,
     overallBand,
+    isPracticeEstimate,
+    mockModuleScores,
     questionAnalysis,
     writtenText,
     task1Text,
@@ -695,12 +730,15 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
   const studentName = user.role === 'student' ? user.name : (req.body.studentName || user.name);
   const candidateNumber = user.role === 'student' ? (user.studentId || user.contact || 'CR38') : (req.body.candidateNumber || 'CR38');
 
-  if (user.role === 'student') {
+  if (user.role === 'student' || mockAssignmentId) {
     const check = db.checkSubmissionAllowed({
       studentId,
       candidateNumber,
       testId,
-      assignmentId
+      assignmentId,
+      mockAssignmentId,
+      module,
+      isStaff: user.role === 'admin' || user.role === 'teacher'
     });
     if (!check.allowed) {
       return res.status(409).json({
@@ -710,8 +748,10 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     }
   }
 
-  const submission = db.createSubmission({
-    assignmentId,
+  const savedResult = db.createSubmissionWithContext({
+    assignmentId: mockAssignmentId ? undefined : assignmentId,
+    mockAssignmentId,
+    mockTestId,
     testId: testId || 'test_generic',
     testTitle: testTitle || 'CD-IELTS Exam Module',
     studentId,
@@ -720,10 +760,16 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     courseType: courseType || 'CD-IELTS',
     module: module || 'Reading',
     timeSpentSeconds: Number(timeSpentSeconds) || 600,
-    score: typeof score === 'number' ? score : (Number(score) >= 0 ? Number(score) : 0),
+    score: typeof score === 'number'
+      ? score
+      : typeof req.body.correctCount === 'number'
+        ? req.body.correctCount
+        : (Number(score) >= 0 ? Number(score) : 0),
     totalQuestions: Number(totalQuestions) > 0 ? Number(totalQuestions) : 40,
     rawBandScore: typeof rawBandScore === 'number' ? rawBandScore : (Number(rawBandScore) >= 0 ? Number(rawBandScore) : 0.0),
     overallBand: typeof overallBand === 'number' ? overallBand : (Number(overallBand) >= 0 ? Number(overallBand) : 0.0),
+    isPracticeEstimate: Boolean(isPracticeEstimate),
+    mockModuleScores,
     questionAnalysis: questionAnalysis || [],
     writtenText,
     task1Text,
@@ -741,7 +787,13 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
     teacherReviewed: Boolean(teacherReviewed)
   });
 
-  return res.json({ success: true, message: 'Submission saved successfully', submission });
+  return res.json({
+    success: true,
+    message: 'Submission saved successfully',
+    submission: savedResult.submission,
+    assignment: savedResult.assignment,
+    consolidatedSubmission: savedResult.consolidatedSubmission
+  });
 });
 
 // PATCH /api/submissions/:id/review (Admin & Teacher only)

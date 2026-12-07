@@ -13,6 +13,7 @@ export type CourseType =
   | 'computer_courses';
 
 export type ExamModule = 'listening' | 'reading' | 'writing' | 'speaking';
+export type MockModuleKey = 'reading' | 'listening' | 'writing' | 'speaking';
 
 export interface User {
   id: string;
@@ -384,16 +385,73 @@ export interface AiEvaluationReport {
   disclaimer?: string;
 }
 
+export interface MockModuleScoreSummary {
+  band: number;
+  submissionId?: string;
+  testId?: string;
+  testTitle?: string;
+  correctCount?: number;
+  totalQuestions?: number;
+  task1Band?: number;
+  task2Band?: number;
+  submittedAt?: string;
+  isPracticeEstimate?: boolean;
+}
+
+export interface MockModuleProgress {
+  status: 'pending' | 'completed';
+  submissionId?: string;
+  bandScore?: number;
+  submittedAt?: string;
+  draftState?: any;
+}
+
+export interface MockExamProgress {
+  currentModule: MockModuleKey | 'completed';
+  completedModules: MockModuleKey[];
+  startedAt?: string;
+  completedAt?: string;
+  overallBand?: number;
+  moduleResults: Partial<Record<MockModuleKey, MockModuleProgress>>;
+}
+
+export interface CompleteIeltsMockTest {
+  id: string;
+  mockNumber: number;
+  courseType: 'CD-IELTS Academic' | 'CD-IELTS General Training';
+  testType: 'mock';
+  module: 'Full Mock';
+  title: string;
+  description: string;
+  difficulty: 'Easy' | 'Moderate' | 'Very Difficult';
+  durationMinutes: number;
+  totalQuestions: number;
+  modules: {
+    reading: string;
+    listening: string;
+    writing: string;
+    speaking: string;
+  };
+  moduleSummaries?: {
+    reading: { id: string; title: string; durationMinutes: number; totalQuestions: number };
+    listening: { id: string; title: string; durationMinutes: number; totalQuestions: number };
+    writing: { id: string; title: string; durationMinutes: number };
+    speaking: { id: string; title: string; durationMinutes: number };
+  };
+}
+
 export interface TestSubmission {
   id: string;
   testId?: string;
   assignmentId?: string;
+  mockAssignmentId?: string;
+  mockTestId?: string;
   studentId: string;
   studentName: string;
   candidateNumber: string;
   testTitle: string;
   courseType: CourseType;
-  module: ExamModule;
+  module: ExamModule | 'full_mock';
   submittedAt: string;
   timeSpentSeconds: number;
   
@@ -424,6 +482,10 @@ export interface TestSubmission {
   part1Transcript?: string;
   part2Transcript?: string;
   part3Transcript?: string;
+
+  // Complete 4-Module Mock Summary
+  isPracticeEstimate?: boolean;
+  mockModuleScores?: Partial<Record<MockModuleKey, MockModuleScoreSummary>>;
 
   // AI Evaluation report
   aiReport?: AiEvaluationReport;

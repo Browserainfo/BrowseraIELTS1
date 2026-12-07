@@ -13,6 +13,7 @@ import { AdminDashboard } from './components/admin/AdminDashboard';
 import { TeacherDashboard } from './components/teacher/TeacherDashboard';
 import { StudentDashboard } from './components/student/StudentDashboard';
 import { CdIeltsExamSimulator } from './components/exam/CdIeltsExamSimulator';
+import { CdIeltsFullMockRunner } from './components/exam/CdIeltsFullMockRunner';
 import { PteExamSimulator } from './components/exam/PteExamSimulator';
 import { MistakeAnalysisModal } from './components/student/MistakeAnalysisModal';
 
@@ -22,10 +23,11 @@ export default function App() {
   const [isAuthChecking, setIsAuthChecking] = useState(true);
 
   // Full-screen Exam Modes
-  const [activeExamView, setActiveExamView] = useState<'none' | 'cd_ielts' | 'pte'>('none');
+  const [activeExamView, setActiveExamView] = useState<'none' | 'cd_ielts' | 'cd_ielts_mock' | 'pte'>('none');
   const [examInitialModule, setExamInitialModule] = useState<ExamModule>('reading');
   const [examActiveTestId, setExamActiveTestId] = useState<string | undefined>(undefined);
   const [examActiveAssignmentId, setExamActiveAssignmentId] = useState<string | undefined>(undefined);
+  const [examActiveMockAssignment, setExamActiveMockAssignment] = useState<any | null>(null);
   const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0);
 
   // Active Mistake Analysis Modal
@@ -88,13 +90,22 @@ export default function App() {
   };
 
   const handleLaunchCdIelts = (module: ExamModule = 'reading', testId?: string, assignmentId?: string) => {
+    setExamActiveMockAssignment(null);
     setExamInitialModule(module);
     setExamActiveTestId(testId);
     setExamActiveAssignmentId(assignmentId);
     setActiveExamView('cd_ielts');
   };
 
+  const handleLaunchCdIeltsMock = (assignment: any) => {
+    setExamActiveMockAssignment(assignment);
+    setExamActiveTestId(assignment?.testId);
+    setExamActiveAssignmentId(assignment?.id);
+    setActiveExamView('cd_ielts_mock');
+  };
+
   const handleLaunchPte = (testId?: string, assignmentId?: string) => {
+    setExamActiveMockAssignment(null);
     setExamActiveTestId(typeof testId === 'string' ? testId : undefined);
     setExamActiveAssignmentId(assignmentId);
     setActiveExamView('pte');
@@ -104,17 +115,42 @@ export default function App() {
     setActiveExamView('none');
     setExamActiveTestId(undefined);
     setExamActiveAssignmentId(undefined);
+    setExamActiveMockAssignment(null);
+    setDashboardRefreshKey(prev => prev + 1);
   };
 
   const handleTestCompleted = (submission: any) => {
     setActiveExamView('none');
     setExamActiveTestId(undefined);
     setExamActiveAssignmentId(undefined);
+    setExamActiveMockAssignment(null);
     setDashboardRefreshKey(prev => prev + 1);
     setActiveAnalysisSubmission(submission);
   };
 
+  const handleMockCompleted = (consolidatedSubmission: TestSubmission, openDiagnosticModal: boolean = false) => {
+    setActiveExamView('none');
+    setExamActiveTestId(undefined);
+    setExamActiveAssignmentId(undefined);
+    setExamActiveMockAssignment(null);
+    setDashboardRefreshKey(prev => prev + 1);
+    if (openDiagnosticModal) {
+      setActiveAnalysisSubmission(consolidatedSubmission);
+    }
+  };
+
   // If user is accessing full-screen exam mode
+  if (activeExamView === 'cd_ielts_mock' && examActiveMockAssignment) {
+    return (
+      <CdIeltsFullMockRunner
+        currentUser={currentUser || { name: 'Demo Candidate', candidateNumber: 'CR38', id: 'CR38' }}
+        assignment={examActiveMockAssignment}
+        onExit={handleExitExam}
+        onMockCompleted={handleMockCompleted}
+      />
+    );
+  }
+
   if (activeExamView === 'cd_ielts') {
     return (
       <CdIeltsExamSimulator
@@ -206,6 +242,7 @@ export default function App() {
                 currentUser={currentUser}
                 refreshTrigger={dashboardRefreshKey}
                 onLaunchCdIelts={handleLaunchCdIelts}
+                onLaunchCdIeltsMock={handleLaunchCdIeltsMock}
                 onLaunchPte={handleLaunchPte}
                 onOpenMistakeAnalysis={(sub) => setActiveAnalysisSubmission(sub)}
               />

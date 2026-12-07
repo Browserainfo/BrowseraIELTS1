@@ -34,6 +34,7 @@ import {
   WritingTask, 
   SpeakingTest, 
   ExamModule, 
+  MockModuleKey,
   TestSubmission,
   QuestionItem
 } from '../../types';
@@ -69,13 +70,29 @@ import {
 import { SpeakingExamPanel } from './SpeakingExamPanel';
 import { AcademicWritingVisual } from './AcademicWritingVisual';
 
+export interface MockExamSimulatorContext {
+  mockAssignmentId: string;
+  mockTestId: string;
+  mockTitle: string;
+  mockNumber: number;
+  stageIndex: number;
+  totalStages: number;
+  completedModules: MockModuleKey[];
+  initialDraft?: any;
+  onDraftChange?: (draft: any) => void;
+}
+
 interface CdIeltsExamSimulatorProps {
   currentUser: User;
   initialModule?: ExamModule;
   testId?: string;
   assignmentId?: string;
+  mockContext?: MockExamSimulatorContext;
   onExit: () => void;
-  onTestCompleted: (submission: TestSubmission) => void;
+  onTestCompleted: (
+    submission: TestSubmission,
+    meta?: { assignment?: any; consolidatedSubmission?: TestSubmission }
+  ) => void;
 }
 
 export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
@@ -83,10 +100,11 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   initialModule = 'reading',
   testId,
   assignmentId,
+  mockContext,
   onExit,
   onTestCompleted
 }) => {
-  const isLockedAssignedMode = Boolean(testId || assignmentId || (currentUser as any)?.role === 'student');
+  const isLockedAssignedMode = Boolean(mockContext || testId || assignmentId || (currentUser as any)?.role === 'student');
   const specificTest = testId ? findTestById(testId) : undefined;
   const initialResolvedModule: ExamModule = specificTest?.module && ['reading', 'listening', 'writing', 'speaking'].includes(specificTest.module.toLowerCase())
     ? (specificTest.module.toLowerCase() as ExamModule)
@@ -166,12 +184,25 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
 
   const speakingTest: SpeakingTest = (specificTest && (specificTest.speakingData || specificTest.speakingTest)) || DataService.getSpeakingTest();
 
-  // Test Execution State
-  const [userAnswers, setUserAnswers] = useState<Record<number, string>>({});
-  const [flaggedQuestions, setFlaggedQuestions] = useState<Record<number, boolean>>({});
-  const [activeQuestionNumber, setActiveQuestionNumber] = useState(1);
-  const [task1Essay, setTask1Essay] = useState('');
-  const [task2Essay, setTask2Essay] = useState('');
+  // Test Execution State (hydrated from mock draft on crash/refresh recovery if present)
+  const initialDraft = mockContext?.initialDraft;
+  const [userAnswers, setUserAnswers] = useState<Record<number, string>>(() =>
+    initialDraft?.userAnswers && typeof initialDraft.userAnswers === 'object' ? initialDraft.userAnswers : {}
+  );
+  const [flaggedQuestions, setFlaggedQuestions] = useState<Record<number, boolean>>(() =>
+    initialDraft?.flaggedQuestions && typeof initialDraft.flaggedQuestions === 'object' ? initialDraft.flaggedQuestions : {}
+  );
+  const [activeQuestionNumber, setActiveQuestionNumber] = useState<number>(() =>
+    typeof initialDraft?.activeQuestionNumber === 'number' && initialDraft.activeQuestionNumber >= 1
+      ? initialDraft.activeQuestionNumber
+      : 1
+  );
+  const [task1Essay, setTask1Essay] = useState<string>(() =>
+    typeof initialDraft?.task1Essay === 'string' ? initialDraft.task1Essay : ''
+  );
+  const [task2Essay, setTask2Essay] = useState<string>(() =>
+    typeof initialDraft?.task2Essay === 'string' ? initialDraft.task2Essay : ''
+  );
   
   // Official IELTS Timers (60m for Reading/Writing, dynamic ~30m+ for full 4-section Listening, 15m for Speaking)
   const initialDuration = initialResolvedModule === 'listening'
@@ -179,7 +210,13 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     : initialResolvedModule === 'speaking'
       ? 15 * 60
       : WRITING_TOTAL_SECONDS;
-  const [secondsRemaining, setSecondsRemaining] = useState(initialDuration);
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(() => {
+    const saved = initialDraft?.secondsRemaining;
+    if (typeof saved === 'number' && Number.isFinite(saved) && saved > 0) {
+      return Math.min(initialDuration, Math.max(30, Math.round(saved)));
+    }
+    return initialDuration;
+  });
   const [isTestSubmitted, setIsTestSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -250,7 +287,9 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
   const speakingRecordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [part2PrepSecondsRemaining, setPart2PrepSecondsRemaining] = useState<number>(SPEAKING_PART2_PREP_SECONDS);
   const [part2SpeakSecondsRemaining, setPart2SpeakSecondsRemaining] = useState<number>(SPEAKING_PART2_MAX_SECONDS);
-  const [part2Notes, setPart2Notes] = useState<string>('');
+  const [part2Notes, setPart2Notes] = useState<string>(() =>
+    typeof initialDraft?.part2Notes === 'string' ? initialDraft.part2Notes : ''
+  );
   const [speakingVolume, setSpeakingVolume] = useState<number>(0);
   const [replayingSpeakingStepId, setReplayingSpeakingStepId] = useState<string | null>(null);
   const [speakingStepGuardError, setSpeakingStepGuardError] = useState<string | null>(null);
@@ -328,9 +367,10 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
     listeningFlow.stage !== 'final_review';
 
   const writingFlow = useIeltsWritingFlow({
-    sessionKey: currentWritingTestItem?.id || 'default_writing',
+    sessionKey: `${mockContext?.mockAssignmentId || 'standalone'}_${currentWritingTestItem?.id || 'default_writing'}`,
     isActive: !assignedLoadError && !isTestSubmitted && activeModule === 'writing',
     isTestSubmitted,
+    initialState: initialDraft?.writingSession,
     onOverallTimeExpired: () => {
       if (!autoSubmittedOnExpiryRef.current) {
         autoSubmittedOnExpiryRef.current = true;
@@ -338,6 +378,54 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       }
     },
   });
+
+  // Persist mid-module draft progress for crash/refresh recovery inside Complete Mock tests
+  const onDraftChangeRef = useRef(mockContext?.onDraftChange);
+  onDraftChangeRef.current = mockContext?.onDraftChange;
+  useEffect(() => {
+    if (!onDraftChangeRef.current || isTestSubmitted || assignedLoadError) return;
+    const timer = setTimeout(() => {
+      onDraftChangeRef.current?.({
+        userAnswers,
+        flaggedQuestions,
+        activeQuestionNumber,
+        task1Essay,
+        task2Essay,
+        part2Notes,
+        secondsRemaining,
+        writingSession:
+          activeModule === 'writing'
+            ? {
+                activeTask: writingFlow.activeTask,
+                overallSecondsRemaining: writingFlow.overallSecondsRemaining,
+                task1SecondsRemaining: writingFlow.task1SecondsRemaining,
+                task2SecondsRemaining: writingFlow.task2SecondsRemaining,
+                task1Completed: writingFlow.task1Completed,
+                task2Started: writingFlow.task2Started,
+              }
+            : undefined,
+        updatedAt: Date.now(),
+      });
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [
+    userAnswers,
+    flaggedQuestions,
+    activeQuestionNumber,
+    task1Essay,
+    task2Essay,
+    part2Notes,
+    secondsRemaining,
+    activeModule,
+    writingFlow.activeTask,
+    writingFlow.overallSecondsRemaining,
+    writingFlow.task1SecondsRemaining,
+    writingFlow.task2SecondsRemaining,
+    writingFlow.task1Completed,
+    writingFlow.task2Started,
+    isTestSubmitted,
+    assignedLoadError,
+  ]);
 
   useEffect(() => {
     if (
@@ -984,23 +1072,53 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       };
     }
 
+    const submissionPayload: any = mockContext
+      ? {
+          ...newSubmission,
+          assignmentId: undefined,
+          mockAssignmentId: mockContext.mockAssignmentId,
+          mockTestId: mockContext.mockTestId,
+          score: typeof newSubmission.correctCount === 'number' ? newSubmission.correctCount : undefined,
+        }
+      : {
+          ...newSubmission,
+          score: typeof newSubmission.correctCount === 'number' ? newSubmission.correctCount : undefined,
+        };
+
+    let savedMeta: { assignment?: any; consolidatedSubmission?: TestSubmission } | undefined;
+    let finalSubmission: TestSubmission = submissionPayload;
+
     const hasAuthToken = typeof window !== 'undefined' && Boolean(apiService.getToken() || localStorage.getItem('browsera_auth_token') || (currentUser as any)?.role);
     if (hasAuthToken) {
       try {
-        const saved = await apiService.submitTest(newSubmission);
-        DataService.saveSubmission(saved || newSubmission);
+        if (mockContext) {
+          const res = await apiService.submitTestWithContext(submissionPayload);
+          finalSubmission = res.submission || submissionPayload;
+          DataService.saveSubmission(finalSubmission);
+          if (res.consolidatedSubmission) {
+            DataService.saveSubmission(res.consolidatedSubmission);
+          }
+          savedMeta = {
+            assignment: res.assignment,
+            consolidatedSubmission: res.consolidatedSubmission,
+          };
+        } else {
+          const saved = await apiService.submitTest(submissionPayload);
+          finalSubmission = saved || submissionPayload;
+          DataService.saveSubmission(finalSubmission);
+        }
       } catch (err: any) {
         setSubmitError(err?.message || 'Could not submit test. Please contact your instructor.');
         setIsSubmitting(false);
         return;
       }
     } else {
-      DataService.saveSubmission(newSubmission);
+      DataService.saveSubmission(submissionPayload);
     }
 
     setIsTestSubmitted(true);
     setIsSubmitting(false);
-    onTestCompleted(newSubmission);
+    onTestCompleted(finalSubmission, savedMeta);
   };
   handleSubmitTestRef.current = handleSubmitTest;
 
@@ -1095,31 +1213,60 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
         {/* Accessibility & Timer Controls */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           
-          {/* Module Switcher in exam mode (locked to assigned module in assigned session) */}
-          <div className="hidden lg:flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
-            {(['reading', 'listening', 'writing', 'speaking'] as ExamModule[]).map((mod) => {
-              const isLockedOut = isLockedAssignedMode && mod !== initialResolvedModule;
-              const label = mod.charAt(0).toUpperCase() + mod.slice(1);
-              return (
-                <button
-                  key={mod}
-                  type="button"
-                  disabled={isLockedOut}
-                  onClick={() => handleSelectModule(mod)}
-                  title={isLockedOut ? 'Locked to assigned exam module' : `Switch to ${label}`}
-                  className={`px-2.5 py-1 rounded transition ${
-                    activeModule === mod
-                      ? 'bg-amber-500 text-slate-950 font-bold'
-                      : isLockedOut
-                        ? 'text-slate-600 cursor-not-allowed opacity-40'
-                        : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          {/* Sequential 4-Module Mock Progress Bar OR Standard Module Switcher */}
+          {mockContext ? (
+            <div className="hidden lg:flex items-center gap-1.5 bg-slate-800/90 px-2.5 py-1 rounded-lg border border-slate-700 text-[11px]">
+              <span className="text-amber-400 font-bold uppercase tracking-wider mr-1 whitespace-nowrap">
+                Mock {mockContext.mockNumber} ({mockContext.stageIndex + 1}/{mockContext.totalStages})
+              </span>
+              {(['reading', 'listening', 'writing', 'speaking'] as MockModuleKey[]).map((mod, idx) => {
+                const isDone = mockContext.completedModules.includes(mod);
+                const isCurr = activeModule === mod;
+                const label = `${idx + 1}. ${mod.charAt(0).toUpperCase() + mod.slice(1)}`;
+                return (
+                  <React.Fragment key={mod}>
+                    <span
+                      className={`px-2 py-0.5 rounded whitespace-nowrap ${
+                        isCurr
+                          ? 'bg-amber-500 text-slate-950 font-bold'
+                          : isDone
+                            ? 'bg-emerald-500/20 text-emerald-300 font-semibold'
+                            : 'text-slate-400'
+                      }`}
+                    >
+                      {isDone ? `✓ ${label}` : label}
+                    </span>
+                    {idx < 3 && <span className="text-slate-600">→</span>}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="hidden lg:flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
+              {(['reading', 'listening', 'writing', 'speaking'] as ExamModule[]).map((mod) => {
+                const isLockedOut = isLockedAssignedMode && mod !== initialResolvedModule;
+                const label = mod.charAt(0).toUpperCase() + mod.slice(1);
+                return (
+                  <button
+                    key={mod}
+                    type="button"
+                    disabled={isLockedOut}
+                    onClick={() => handleSelectModule(mod)}
+                    title={isLockedOut ? 'Locked to assigned exam module' : `Switch to ${label}`}
+                    className={`px-2.5 py-1 rounded transition ${
+                      activeModule === mod
+                        ? 'bg-amber-500 text-slate-950 font-bold'
+                        : isLockedOut
+                          ? 'text-slate-600 cursor-not-allowed opacity-40'
+                          : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Text Size (A, A+) */}
           <div className="hidden sm:flex items-center bg-slate-800 rounded border border-slate-700 text-[11px] font-bold">
@@ -1166,7 +1313,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
             <span className="hidden sm:inline">remaining</span>
           </div>
 
-          {/* Finish Test Button */}
+          {/* Finish Test / Next Module Button */}
           <button
             type="button"
             onClick={handleSubmitTest}
@@ -1174,7 +1321,15 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
             className="min-h-[36px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 sm:px-3.5 py-1.5 rounded-lg shadow transition active:scale-95 flex items-center gap-1 cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             <CheckCircle className="w-3.5 h-3.5 shrink-0" />
-            <span>{isSubmitting ? 'Evaluating...' : 'Finish Test'}</span>
+            <span>
+              {isSubmitting
+                ? 'Evaluating...'
+                : mockContext
+                  ? mockContext.stageIndex < mockContext.totalStages - 1
+                    ? 'Submit & Continue →'
+                    : 'Submit & Finish Mock'
+                  : 'Finish Test'}
+            </span>
           </button>
 
           <button

@@ -7,7 +7,9 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { ALL_TESTS, findTestById } from '../data/tests/index';
-import { TestItem } from '../types';
+import { COMPLETE_MOCK_SEQUENCE, findCompleteMockById, getCompleteMocksByCourse } from '../data/tests/fullMockCatalog';
+import { CompleteIeltsMockTest, MockExamProgress, MockModuleKey, MockModuleScoreSummary, TestItem } from '../types';
+import { roundIeltsBand } from '../utils/ieltsScoring';
 
 export interface UserRecord {
   id: string;
@@ -53,6 +55,15 @@ export interface AssignmentRecord {
   courseType: string;
   module: string;
   testType: 'practice' | 'mock';
+  mockTestNumber?: number;
+  mockModules?: {
+    reading: string;
+    listening: string;
+    writing: string;
+    speaking: string;
+  };
+  mockProgress?: MockExamProgress;
+  overallBand?: number;
   targetType: 'student' | 'batch';
   studentId?: string;
   studentName?: string;
@@ -68,6 +79,8 @@ export interface AssignmentRecord {
 export interface SubmissionRecord {
   id: string;
   assignmentId?: string;
+  mockAssignmentId?: string;
+  mockTestId?: string;
   testId: string;
   testTitle: string;
   studentId: string;
@@ -81,6 +94,8 @@ export interface SubmissionRecord {
   totalQuestions?: number;
   rawBandScore?: number;
   overallBand?: number;
+  isPracticeEstimate?: boolean;
+  mockModuleScores?: Partial<Record<MockModuleKey, MockModuleScoreSummary>>;
   questionAnalysis?: any[];
   writtenText?: string;
   task1Text?: string;
@@ -643,8 +658,11 @@ export class Database {
           return itemCourse.includes('ielts');
         }
 
-        // 3. Generic CD-IELTS filter (fallback)
+        // 3. Generic CD-IELTS filter (defaults to Academic CD-IELTS without GT Reading/Writing)
         if (cType === 'cd-ielts') {
+          if (mod === 'reading' || mod === 'writing') {
+            return !itemCourse.includes('general') && itemCourse.includes('ielts');
+          }
           return itemCourse.includes('ielts');
         }
 
@@ -665,6 +683,10 @@ export class Database {
       result = result.filter(t => t.module.toLowerCase() === filter.module?.toLowerCase());
     }
     return result;
+  }
+
+  public getCompleteMockCatalog(courseType?: string): CompleteIeltsMockTest[] {
+    return getCompleteMocksByCourse(courseType);
   }
 
   public getTestById(testId: string): TestItem | undefined {
@@ -728,21 +750,126 @@ export class Database {
     availability?: 'Immediate' | 'Scheduled';
     allowDuplicate?: boolean;
   }): { success: boolean; message: string; assignment?: AssignmentRecord } {
-    const test = this.getTestById(payload.testId);
-    if (!test) return { success: false, message: 'Test not found' };
+    const completeMock = findCompleteMockById(payload.testId);
+    const test = completeMock ? undefined : this.getTestById(payload.testId);
+    if (!completeMock && !test) return { success: false, message: 'Test not found' };
 
     const student = this.findStudentByStudentId(payload.studentId) || this.findUserById(payload.studentId);
     if (!student) return { success: false, message: 'Student not found' };
 
-    // Strict Academic vs General Training validation for Reading and Writing
+    // Strict Academic vs General Training validation for Reading, Writing, and Complete Mocks
     const isStudentGt = student.courseType === 'ielts_general' || 
       Boolean(student.course && student.course.toLowerCase().includes('general'));
-    const isStudentAcademic = !isStudentGt && (
+    const isStudentPte = student.courseType === 'pte_academic' ||
+      Boolean(student.course && student.course.toLowerCase().includes('pte'));
+    const isStudentAcademic = !isStudentGt && !isStudentPte && (
       student.courseType === 'ielts_academic' || 
       Boolean(student.course && (student.course.toLowerCase().includes('academic') || student.course === 'CD-IELTS'))
     );
 
+    if (completeMock) {
+      if (isStudentPte) {
+        return {
+          success: false,
+          message: `Cannot assign Complete IELTS Mock "${completeMock.title}" to PTE student ${student.name} (${student.studentId}). Please select a PTE Academic test.`
+        };
+      }
+      const isMockGt = completeMock.courseType === 'CD-IELTS General Training';
+      if (isStudentGt && !isMockGt) {
+        return {
+          success: false,
+          message: `Cannot assign Academic Mock "${completeMock.title}" to General Training student ${student.name} (${student.studentId}). Please select a General Training Mock Test.`
+        };
+      }
+      if (isStudentAcademic && isMockGt) {
+        return {
+          success: false,
+          message: `Cannot assign General Training Mock "${completeMock.title}" to Academic student ${student.name} (${student.studentId}). Please select an Academic Mock Test.`
+        };
+      }
+
+      if (!payload.allowDuplicate) {
+        const studentKeys = new Set([student.studentId, student.id].filter(Boolean) as string[]);
+        const existing = this.data.assignments.find(a =>
+          a.testId === completeMock.id &&
+          Boolean(a.studentId && studentKeys.has(a.studentId))
+        );
+        if (existing) {
+          return {
+            success: false,
+            message: `${completeMock.title} is already assigned to student ${student.name} (${student.studentId}). Enable 'Allow Duplicate' to assign again.`
+          };
+        }
+
+        const completed = this.data.submissions.find(s =>
+          s.testId === completeMock.id &&
+          (studentKeys.has(s.studentId) || studentKeys.has(s.candidateNumber))
+        );
+        if (completed) {
+          return {
+            success: false,
+            message: `${completeMock.title} has already been completed by student ${student.name} (${student.studentId}) with Band ${completed.overallBand || completed.rawBandScore || 'score'}. Enable 'Allow Duplicate' to re-assign.`
+          };
+        }
+      }
+
+      const newMockAssignment: AssignmentRecord = {
+        id: `asg_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        testId: completeMock.id,
+        testTitle: completeMock.title,
+        courseType: completeMock.courseType,
+        module: 'Full Mock',
+        testType: 'mock',
+        mockTestNumber: completeMock.mockNumber,
+        mockModules: { ...completeMock.modules },
+        mockProgress: {
+          currentModule: 'reading',
+          completedModules: [],
+          moduleResults: {
+            reading: { status: 'pending' },
+            listening: { status: 'pending' },
+            writing: { status: 'pending' },
+            speaking: { status: 'pending' },
+          },
+        },
+        targetType: 'student',
+        studentId: student.studentId || student.id,
+        studentName: student.name,
+        batchName: student.batch || 'Default',
+        assignedBy: payload.assignedBy,
+        assignedDate: new Date().toISOString().split('T')[0],
+        dueDate: payload.dueDate,
+        availability: payload.availability || 'Immediate',
+        allowDuplicate: Boolean(payload.allowDuplicate),
+        status: 'pending'
+      };
+
+      this.data.assignments.unshift(newMockAssignment);
+      this.save();
+      return {
+        success: true,
+        message: `Complete 4-module mock "${completeMock.title}" assigned successfully to ${student.name}`,
+        assignment: newMockAssignment
+      };
+    }
+
+    if (!test) return { success: false, message: 'Test not found' };
+
     const isTestGt = test.courseType.toLowerCase().includes('general');
+    const isTestPte = test.courseType.toLowerCase().includes('pte');
+
+    if (isStudentPte && !isTestPte) {
+      return {
+        success: false,
+        message: `Cannot assign IELTS test "${test.title}" to PTE student ${student.name} (${student.studentId}). Please select a PTE Academic test.`
+      };
+    }
+    if (!isStudentPte && (isStudentAcademic || isStudentGt) && isTestPte) {
+      return {
+        success: false,
+        message: `Cannot assign PTE test "${test.title}" to IELTS student ${student.name} (${student.studentId}). Please select a CD-IELTS test.`
+      };
+    }
 
     if (test.module === 'Reading') {
       if (isStudentGt && !isTestGt) {
@@ -833,18 +960,99 @@ export class Database {
     availability?: 'Immediate' | 'Scheduled';
     allowDuplicate?: boolean;
   }): { success: boolean; count: number; message: string } {
-    const test = this.getTestById(payload.testId);
+    const completeMock = findCompleteMockById(payload.testId);
+    const test = completeMock ? undefined : this.getTestById(payload.testId);
+    if (!completeMock && !test) return { success: false, count: 0, message: 'Test not found' };
+
+    if (completeMock) {
+      const isMockGt = completeMock.courseType === 'CD-IELTS General Training';
+      const eligibleStudents = this.data.users.filter(u => {
+        if (u.role !== 'student' || u.accountStatus !== 'Active') return false;
+        if (u.batch !== payload.batchName && payload.batchName !== 'ALL_ACTIVE') return false;
+
+        const isStudentGt = u.courseType === 'ielts_general' || Boolean(u.course && u.course.toLowerCase().includes('general'));
+        const isStudentPte = u.courseType === 'pte_academic' || Boolean(u.course && u.course.toLowerCase().includes('pte'));
+        if (isStudentPte) return false;
+        if (isMockGt && !isStudentGt) return false;
+        if (!isMockGt && isStudentGt) return false;
+        return true;
+      });
+
+      let assignedCount = 0;
+      for (const student of eligibleStudents) {
+        if (!payload.allowDuplicate) {
+          const studentKeys = new Set([student.studentId, student.id].filter(Boolean) as string[]);
+          const hasIt = this.data.assignments.some(a =>
+            a.testId === completeMock.id && Boolean(a.studentId && studentKeys.has(a.studentId))
+          );
+          if (hasIt) continue;
+
+          const alreadyCompleted = this.data.submissions.some(s =>
+            s.testId === completeMock.id &&
+            (studentKeys.has(s.studentId) || studentKeys.has(s.candidateNumber))
+          );
+          if (alreadyCompleted) continue;
+        }
+
+        this.data.assignments.unshift({
+          id: `asg_${Date.now()}_${Math.floor(Math.random() * 1000)}_${assignedCount}`,
+          testId: completeMock.id,
+          testTitle: completeMock.title,
+          courseType: completeMock.courseType,
+          module: 'Full Mock',
+          testType: 'mock',
+          mockTestNumber: completeMock.mockNumber,
+          mockModules: { ...completeMock.modules },
+          mockProgress: {
+            currentModule: 'reading',
+            completedModules: [],
+            moduleResults: {
+              reading: { status: 'pending' },
+              listening: { status: 'pending' },
+              writing: { status: 'pending' },
+              speaking: { status: 'pending' },
+            },
+          },
+          targetType: 'batch',
+          studentId: student.studentId || student.id,
+          studentName: student.name,
+          batchName: payload.batchName,
+          assignedBy: payload.assignedBy,
+          assignedDate: new Date().toISOString().split('T')[0],
+          dueDate: payload.dueDate,
+          availability: payload.availability || 'Immediate',
+          allowDuplicate: Boolean(payload.allowDuplicate),
+          status: 'pending'
+        });
+        assignedCount++;
+      }
+
+      this.save();
+      return {
+        success: true,
+        count: assignedCount,
+        message: `Assigned complete 4-module mock "${completeMock.title}" to ${assignedCount} eligible students in batch ${payload.batchName}`
+      };
+    }
+
     if (!test) return { success: false, count: 0, message: 'Test not found' };
 
     const isTestGt = test.courseType.toLowerCase().includes('general');
+    const isTestPte = test.courseType.toLowerCase().includes('pte');
 
     // Find all active students in batch who match the test course requirements
     const eligibleStudents = this.data.users.filter(u => {
       if (u.role !== 'student' || u.accountStatus !== 'Active') return false;
       if (u.batch !== payload.batchName && payload.batchName !== 'ALL_ACTIVE') return false;
 
-      // Check course compatibility for Reading and Writing
       const isStudentGt = u.courseType === 'ielts_general' || Boolean(u.course && u.course.toLowerCase().includes('general'));
+      const isStudentPte = u.courseType === 'pte_academic' || Boolean(u.course && u.course.toLowerCase().includes('pte'));
+
+      // Enforce IELTS vs PTE separation
+      if (isTestPte && !isStudentPte) return false;
+      if (!isTestPte && isStudentPte) return false;
+
+      // Check course compatibility for Reading and Writing
       if (test.module === 'Reading' || test.module === 'Writing') {
         if (isTestGt && !isStudentGt) return false;
         if (!isTestGt && isStudentGt && test.courseType.includes('IELTS')) return false;
@@ -971,24 +1179,112 @@ export class Database {
     return { corrected, total: this.data.assignments.length, details };
   }
 
+  public saveMockModuleDraft(params: {
+    assignmentId: string;
+    studentKeys: Set<string>;
+    isStaff?: boolean;
+    moduleKey: MockModuleKey;
+    draftState?: any;
+  }): { success: boolean; status?: number; message?: string; assignment?: AssignmentRecord } {
+    const asg = this.data.assignments.find(a => a.id === params.assignmentId);
+    if (!asg) {
+      return { success: false, status: 404, message: 'Mock test assignment not found.' };
+    }
+    if (!params.isStaff && asg.studentId && !params.studentKeys.has(asg.studentId)) {
+      return { success: false, status: 403, message: 'This mock assignment does not belong to your account.' };
+    }
+    if (!asg.mockModules) {
+      return { success: false, status: 400, message: 'This assignment is not a complete 4-module mock test.' };
+    }
+    if (asg.status === 'completed') {
+      return { success: false, status: 409, message: 'This mock test has already been completed.' };
+    }
+
+    if (!asg.mockProgress) {
+      asg.mockProgress = {
+        currentModule: 'reading',
+        completedModules: [],
+        startedAt: new Date().toISOString(),
+        moduleResults: {},
+      };
+    }
+    if (!asg.mockProgress.startedAt) {
+      asg.mockProgress.startedAt = new Date().toISOString();
+    }
+
+    const existingMod = asg.mockProgress.moduleResults?.[params.moduleKey];
+    if (existingMod?.status === 'completed') {
+      return { success: false, status: 409, message: `Module ${params.moduleKey} is already submitted.` };
+    }
+
+    asg.mockProgress.moduleResults = asg.mockProgress.moduleResults || {};
+    asg.mockProgress.moduleResults[params.moduleKey] = {
+      ...(existingMod || { status: 'pending' }),
+      status: 'pending',
+      draftState: params.draftState !== undefined ? params.draftState : existingMod?.draftState,
+    };
+
+    this.save();
+    return { success: true, assignment: asg };
+  }
+
   // Submissions
   public checkSubmissionAllowed(params: {
     studentId: string;
     candidateNumber?: string;
     testId?: string;
     assignmentId?: string;
+    mockAssignmentId?: string;
+    module?: string;
+    isStaff?: boolean;
   }): { allowed: boolean; reason?: string } {
     const studentUser = this.findStudentByStudentId(params.studentId) || this.findUserById(params.studentId);
     const studentKeys = new Set(
       [params.studentId, params.candidateNumber, studentUser?.id, studentUser?.studentId].filter(Boolean) as string[]
     );
 
+    if (params.mockAssignmentId) {
+      const asg = this.data.assignments.find(a => a.id === params.mockAssignmentId);
+      if (!asg) {
+        return { allowed: false, reason: 'Complete mock assignment record not found.' };
+      }
+      if (!params.isStaff && asg.studentId && !studentKeys.has(asg.studentId)) {
+        return { allowed: false, reason: 'This mock test assignment does not belong to your account.' };
+      }
+      if (!asg.mockModules) {
+        return { allowed: false, reason: 'Target assignment is not configured as a complete 4-module mock test.' };
+      }
+      if (asg.status === 'completed') {
+        return { allowed: false, reason: 'This complete mock exam has already been completed and cannot be submitted again.' };
+      }
+
+      const modKey = (params.module || '').toLowerCase() as MockModuleKey;
+      if (!COMPLETE_MOCK_SEQUENCE.includes(modKey)) {
+        return { allowed: false, reason: `Invalid mock module "${params.module}".` };
+      }
+
+      const completedModules = asg.mockProgress?.completedModules || [];
+      if (completedModules.includes(modKey) || asg.mockProgress?.moduleResults?.[modKey]?.status === 'completed') {
+        return { allowed: false, reason: `The ${modKey} module for this mock exam has already been submitted.` };
+      }
+
+      const expectedCurrent = asg.mockProgress?.currentModule || COMPLETE_MOCK_SEQUENCE.find(m => !completedModules.includes(m)) || 'reading';
+      if (expectedCurrent !== modKey) {
+        return {
+          allowed: false,
+          reason: `Sequential order enforced: please complete the ${expectedCurrent} module before submitting ${modKey}.`
+        };
+      }
+
+      return { allowed: true };
+    }
+
     if (params.assignmentId) {
       const asg = this.data.assignments.find(a => a.id === params.assignmentId);
       if (!asg) {
         return { allowed: false, reason: 'Assigned test record not found.' };
       }
-      if (asg.studentId && !studentKeys.has(asg.studentId)) {
+      if (!params.isStaff && asg.studentId && !studentKeys.has(asg.studentId)) {
         return { allowed: false, reason: 'This assignment does not belong to your account.' };
       }
       if (asg.status === 'completed') {
@@ -1006,7 +1302,7 @@ export class Database {
       return { allowed: true };
     }
 
-    if (params.testId && params.testId !== 'test_generic') {
+    if (!params.isStaff && params.testId && params.testId !== 'test_generic') {
       const prior = this.data.submissions.find(s =>
         s.testId === params.testId &&
         (studentKeys.has(s.studentId) || studentKeys.has(s.candidateNumber))
@@ -1028,16 +1324,134 @@ export class Database {
     return { allowed: true };
   }
 
-  public createSubmission(submissionData: Omit<SubmissionRecord, 'id' | 'submittedAt'>): SubmissionRecord {
+  public createSubmissionWithContext(submissionData: Omit<SubmissionRecord, 'id' | 'submittedAt'>): {
+    submission: SubmissionRecord;
+    assignment?: AssignmentRecord;
+    consolidatedSubmission?: SubmissionRecord;
+  } {
+    const submittedAt = new Date().toISOString().replace('T', ' ').substring(0, 16);
     const newSub: SubmissionRecord = {
       ...submissionData,
       id: `sub_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-      submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
+      submittedAt
     };
 
     this.data.submissions.unshift(newSub);
 
-    // Update assignment status if provided, or match pending assignment by student + testId
+    // Handle sequential Complete 4-Module Mock progression
+    if (submissionData.mockAssignmentId) {
+      const asg = this.data.assignments.find(a => a.id === submissionData.mockAssignmentId);
+      if (asg && asg.mockModules) {
+        const modKey = (submissionData.module || '').toLowerCase() as MockModuleKey;
+        if (!asg.mockProgress) {
+          asg.mockProgress = {
+            currentModule: 'reading',
+            completedModules: [],
+            startedAt: submittedAt,
+            moduleResults: {},
+          };
+        }
+        if (!asg.mockProgress.startedAt) {
+          asg.mockProgress.startedAt = submittedAt;
+        }
+
+        const modBand =
+          typeof newSub.overallBand === 'number'
+            ? newSub.overallBand
+            : typeof newSub.rawBandScore === 'number'
+              ? newSub.rawBandScore
+              : 0;
+
+        asg.mockProgress.moduleResults = asg.mockProgress.moduleResults || {};
+        asg.mockProgress.moduleResults[modKey] = {
+          status: 'completed',
+          submissionId: newSub.id,
+          bandScore: modBand,
+          submittedAt: newSub.submittedAt,
+        };
+
+        const completedSet = new Set<MockModuleKey>(asg.mockProgress.completedModules || []);
+        if (COMPLETE_MOCK_SEQUENCE.includes(modKey)) {
+          completedSet.add(modKey);
+        }
+        asg.mockProgress.completedModules = COMPLETE_MOCK_SEQUENCE.filter(m => completedSet.has(m));
+
+        const nextMod = COMPLETE_MOCK_SEQUENCE.find(m => !completedSet.has(m));
+        if (nextMod) {
+          asg.mockProgress.currentModule = nextMod;
+          asg.status = 'pending';
+          this.save();
+          return { submission: newSub, assignment: asg };
+        }
+
+        // All 4 modules completed — compute consolidated IELTS overall band & save summary record
+        const moduleScores: Partial<Record<MockModuleKey, MockModuleScoreSummary>> = {};
+        let totalTimeSeconds = 0;
+        const bands: number[] = [];
+
+        for (const m of COMPLETE_MOCK_SEQUENCE) {
+          const prog = asg.mockProgress.moduleResults[m];
+          const modSub = prog?.submissionId
+            ? this.data.submissions.find(s => s.id === prog.submissionId)
+            : undefined;
+          const b = typeof prog?.bandScore === 'number'
+            ? prog.bandScore
+            : typeof modSub?.overallBand === 'number'
+              ? modSub.overallBand
+              : 0;
+          bands.push(b);
+          totalTimeSeconds += modSub?.timeSpentSeconds || 0;
+          moduleScores[m] = {
+            band: b,
+            submissionId: prog?.submissionId,
+            testId: modSub?.testId || asg.mockModules[m],
+            testTitle: modSub?.testTitle,
+            correctCount: modSub?.score,
+            totalQuestions: modSub?.totalQuestions,
+            task1Band: modSub?.task1Band,
+            task2Band: modSub?.task2Band,
+            submittedAt: prog?.submittedAt || modSub?.submittedAt,
+            isPracticeEstimate: m === 'writing' || m === 'speaking'
+          };
+        }
+
+        const overallBand = roundIeltsBand(bands.reduce((acc, v) => acc + v, 0) / 4);
+        asg.mockProgress.currentModule = 'completed';
+        asg.mockProgress.completedAt = submittedAt;
+        asg.mockProgress.overallBand = overallBand;
+        asg.overallBand = overallBand;
+        asg.status = 'completed';
+
+        const consolidatedSubmission: SubmissionRecord = {
+          id: `sub_mock_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          assignmentId: asg.id,
+          mockAssignmentId: asg.id,
+          mockTestId: asg.testId,
+          testId: asg.testId,
+          testTitle: asg.testTitle,
+          studentId: newSub.studentId,
+          studentName: newSub.studentName,
+          candidateNumber: newSub.candidateNumber,
+          courseType: asg.courseType || newSub.courseType,
+          module: 'full_mock',
+          submittedAt,
+          timeSpentSeconds: totalTimeSeconds || newSub.timeSpentSeconds,
+          rawBandScore: overallBand,
+          overallBand,
+          isPracticeEstimate: true,
+          mockModuleScores: moduleScores,
+          feedbackNotes:
+            'Complete 4-module sequential CD-IELTS Mock Examination result. Reading and Listening reflect objective scoring; Writing and Speaking reflect automated practice estimates pending faculty review.',
+          teacherReviewed: false
+        };
+
+        this.data.submissions.unshift(consolidatedSubmission);
+        this.save();
+        return { submission: newSub, assignment: asg, consolidatedSubmission };
+      }
+    }
+
+    // Update assignment status if provided, or match pending standalone assignment by student + testId
     if (submissionData.assignmentId) {
       const asg = this.data.assignments.find(a => a.id === submissionData.assignmentId);
       if (asg) asg.status = 'completed';
@@ -1048,6 +1462,7 @@ export class Database {
       );
       const matchingAsg = this.data.assignments.find(a =>
         a.testId === submissionData.testId &&
+        a.module !== 'Full Mock' &&
         a.status === 'pending' &&
         Boolean(a.studentId && studentKeys.has(a.studentId))
       );
@@ -1057,7 +1472,11 @@ export class Database {
     }
 
     this.save();
-    return newSub;
+    return { submission: newSub };
+  }
+
+  public createSubmission(submissionData: Omit<SubmissionRecord, 'id' | 'submittedAt'>): SubmissionRecord {
+    return this.createSubmissionWithContext(submissionData).submission;
   }
 
   public getSubmissions(studentId?: string): SubmissionRecord[] {

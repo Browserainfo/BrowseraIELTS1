@@ -19,22 +19,42 @@ import {
   FileCheck
 } from 'lucide-react';
 import { apiService } from '../../services/apiService';
+import { CompleteIeltsMockTest } from '../../types';
+import {
+  COMPLETE_MOCK_MODULE_LABELS,
+  COMPLETE_MOCK_SEQUENCE,
+  getCompleteMocksByCourse
+} from '../../data/tests/fullMockCatalog';
+import {
+  CourseProgramOption,
+  filterAssignableTests,
+  getAvailableModuleOptions,
+  getStudentIdentityKeys,
+  isStudentMatchingProgram,
+  isTestMatchingProgram,
+  normalizeCourseProgram
+} from '../../utils/testLibraryFilters';
 
 interface AssignTestViewProps {
   initialCourse?: 'CD-IELTS Academic' | 'CD-IELTS General Training' | 'PTE Academic' | 'CD-IELTS';
+  initialCategory?: 'practice' | 'mock';
+  lockCategory?: 'practice' | 'mock';
 }
 
 export const AssignTestView: React.FC<AssignTestViewProps> = ({
-  initialCourse = 'CD-IELTS Academic'
+  initialCourse = 'CD-IELTS Academic',
+  initialCategory = 'practice',
+  lockCategory
 }) => {
-  const resolvedInitialCourse = initialCourse === 'CD-IELTS' ? 'CD-IELTS Academic' : initialCourse;
-  const [courseProgram, setCourseProgram] = useState<'CD-IELTS Academic' | 'CD-IELTS General Training' | 'PTE Academic'>(resolvedInitialCourse as any);
+  const resolvedInitialCourse: CourseProgramOption = normalizeCourseProgram(initialCourse);
+  const [courseProgram, setCourseProgram] = useState<CourseProgramOption>(resolvedInitialCourse);
   const [assignMode, setAssignMode] = useState<'student' | 'batch'>('student');
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
 
   // Data
   const [students, setStudents] = useState<any[]>([]);
   const [testLibrary, setTestLibrary] = useState<any[]>([]);
+  const [completeMocks, setCompleteMocks] = useState<CompleteIeltsMockTest[]>([]);
   const [assignments, setAssignments] = useState<any[]>([]);
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -43,12 +63,12 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
   // Step 1 Selections
   const [selectedStudent, setSelectedStudent] = useState<any | null>(null);
   const [selectedBatch, setSelectedBatch] = useState<string>(
-    courseProgram === 'CD-IELTS General Training' ? 'CD-IELTS_General_Training_default' :
-    courseProgram === 'PTE Academic' ? 'PTE_Target_79_default' : 'CD-IELTS_Academic_default'
+    resolvedInitialCourse === 'CD-IELTS General Training' ? 'CD-IELTS_General_Training_default' :
+    resolvedInitialCourse === 'PTE Academic' ? 'PTE_Target_79_default' : 'CD-IELTS_Academic_default'
   );
 
   // Step 2 Test Details
-  const [selectedTestType, setSelectedTestType] = useState<'practice' | 'mock'>('practice');
+  const [selectedTestType, setSelectedTestType] = useState<'practice' | 'mock'>(lockCategory || initialCategory);
   const [selectedModuleFilter, setSelectedModuleFilter] = useState<string>('all');
   const [selectedTestId, setSelectedTestId] = useState<string>('');
   const [excludeAlreadyAssigned, setExcludeAlreadyAssigned] = useState(true);
@@ -64,45 +84,47 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const isTestMatchingProgram = (t: any) => {
-    const mod = (t.module || '').toLowerCase();
-    if (courseProgram === 'CD-IELTS General Training') {
-      if (mod === 'reading' || mod === 'writing') {
-        return (t.courseType || '').toLowerCase().includes('general');
-      }
-      return (t.courseType || '').toLowerCase().includes('ielts');
-    }
-    if (courseProgram === 'CD-IELTS Academic') {
-      if (mod === 'reading' || mod === 'writing') {
-        return !(t.courseType || '').toLowerCase().includes('general') && (t.courseType || '').toLowerCase().includes('ielts');
-      }
-      return (t.courseType || '').toLowerCase().includes('ielts');
-    }
-    return (t.courseType || '').toLowerCase() === courseProgram.toLowerCase();
-  };
+  useEffect(() => {
+    const nextCourse = normalizeCourseProgram(initialCourse);
+    setCourseProgram(nextCourse);
+    setSelectedBatch(
+      nextCourse === 'CD-IELTS General Training' ? 'CD-IELTS_General_Training_default' :
+      nextCourse === 'PTE Academic' ? 'PTE_Target_79_default' : 'CD-IELTS_Academic_default'
+    );
+    setSelectedTestType(lockCategory || initialCategory);
+    setSelectedStudent(null);
+    setSelectedModuleFilter('all');
+    setCurrentStep(1);
+    setStatusMessage(null);
+  }, [initialCourse, initialCategory, lockCategory]);
 
   const loadData = async () => {
     setIsLoading(true);
     try {
-      const [studentData, testsData, asgData, subData] = await Promise.all([
+      const [studentData, testsData, mockTestsData, asgData, subData] = await Promise.all([
         apiService.getStudents(),
         apiService.getTests({ courseType: courseProgram }),
+        courseProgram === 'PTE Academic'
+          ? Promise.resolve([])
+          : apiService.getCompleteMockTests(courseProgram),
         apiService.getAssignments(),
         apiService.getSubmissions()
       ]);
       const safeStudents = Array.isArray(studentData) ? studentData : [];
       const safeTests = Array.isArray(testsData) ? testsData : [];
+      const fallbackComplete = courseProgram === 'PTE Academic' ? [] : getCompleteMocksByCourse(courseProgram);
+      const safeCompleteMocks =
+        Array.isArray(mockTestsData) && mockTestsData.length > 0 ? mockTestsData : fallbackComplete;
+
       setStudents(safeStudents);
       setTestLibrary(safeTests);
+      setCompleteMocks(safeCompleteMocks);
       setAssignments(Array.isArray(asgData) ? asgData : []);
       setSubmissions(Array.isArray(subData) ? subData : []);
-      const firstMatching = safeTests.find(t => isTestMatchingProgram(t));
-      if (firstMatching) {
-        setSelectedTestId(firstMatching.id);
-      }
       setIsLoading(false);
     } catch (err: any) {
       console.warn('Notice loading data:', err);
+      setCompleteMocks(courseProgram === 'PTE Academic' ? [] : getCompleteMocksByCourse(courseProgram));
       setIsLoading(false);
     }
   };
@@ -111,61 +133,120 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
     loadData();
   }, [courseProgram]);
 
-  // Set of test IDs already assigned or completed by selected student
-  const assignedTestIdsForSelected = new Set(
-    assignments
-      .filter(a => a.studentId === (selectedStudent?.studentId || selectedStudent?.id))
-      .map(a => a.testId)
-  );
-  const completedTestIdsForSelected = new Set(
-    submissions
-      .filter(s => s.studentId === selectedStudent?.studentId || s.studentId === selectedStudent?.id || s.candidateNumber === selectedStudent?.studentId)
-      .map(s => s.testId)
-  );
+  const isCdIeltsProgram = courseProgram !== 'PTE Academic';
+  const effectiveCategory: 'practice' | 'mock' = lockCategory || selectedTestType;
+  const isCompleteCdMockMode = isCdIeltsProgram && effectiveCategory === 'mock';
 
   // Dynamic counts for Practice and Mock categories
   const practiceCount = testLibrary.filter(t => 
-    isTestMatchingProgram(t) && t.testType === 'practice'
+    isTestMatchingProgram(t, courseProgram) && t.testType === 'practice'
   ).length;
 
-  const mockCount = testLibrary.filter(t => 
-    isTestMatchingProgram(t) && t.testType === 'mock'
-  ).length;
+  const mockCount = isCdIeltsProgram
+    ? completeMocks.length
+    : testLibrary.filter(t => isTestMatchingProgram(t, courseProgram) && t.testType === 'mock').length;
 
-  // Filter tests by selected course, test type, module, and deduplication
-  const availableTests = testLibrary.filter(t => {
-    if (!isTestMatchingProgram(t)) return false;
-    if (t.testType !== selectedTestType) return false;
-    if (selectedModuleFilter !== 'all' && t.module.toLowerCase() !== selectedModuleFilter.toLowerCase()) return false;
-    if (assignMode === 'student' && excludeAlreadyAssigned && selectedStudent && !allowDuplicate) {
-      if (assignedTestIdsForSelected.has(t.id) || completedTestIdsForSelected.has(t.id)) {
+  // Derive valid module pills directly from the active course + category test library (Practice or PTE)
+  const moduleFilterOptions = getAvailableModuleOptions(testLibrary, courseProgram, effectiveCategory);
+
+  useEffect(() => {
+    if (
+      selectedModuleFilter !== 'all' &&
+      !moduleFilterOptions.some(opt => opt.module.toLowerCase() === selectedModuleFilter.toLowerCase())
+    ) {
+      setSelectedModuleFilter('all');
+    }
+  }, [moduleFilterOptions, selectedModuleFilter]);
+
+  // Filter individual tests (CD-IELTS Practice & PTE)
+  const {
+    matchingBeforeDedupe,
+    availableTests,
+    assignedTestIds: assignedPracticeIds,
+    completedTestIds: completedPracticeIds
+  } = filterAssignableTests({
+    tests: testLibrary,
+    courseProgram,
+    testType: effectiveCategory,
+    moduleFilter: selectedModuleFilter,
+    assignMode,
+    selectedStudent,
+    assignments,
+    submissions,
+    excludeAlreadyAssigned,
+    allowDuplicate
+  });
+
+  // Complete 4-module CD-IELTS Mock filtering & deduplication (Mock Test 1 .. Mock Test 20)
+  const studentIdentityKeys = getStudentIdentityKeys(selectedStudent);
+  const assignedCompleteMockIds = new Set<string>(
+    assignments
+      .filter((a) => a.studentId && studentIdentityKeys.has(a.studentId))
+      .map((a) => a.testId)
+      .filter(Boolean) as string[]
+  );
+  const completedCompleteMockIds = new Set<string>(
+    submissions
+      .filter(
+        (s) =>
+          (s.studentId && studentIdentityKeys.has(s.studentId)) ||
+          (s.candidateNumber && studentIdentityKeys.has(s.candidateNumber))
+      )
+      .map((s) => s.testId)
+      .filter(Boolean) as string[]
+  );
+
+  const availableCompleteMocks = completeMocks.filter((mock) => {
+    if (
+      assignMode === 'student' &&
+      excludeAlreadyAssigned &&
+      selectedStudent &&
+      !allowDuplicate
+    ) {
+      if (assignedCompleteMockIds.has(mock.id) || completedCompleteMockIds.has(mock.id)) {
         return false;
       }
     }
     return true;
   });
 
-  useEffect(() => {
-    if (availableTests.length > 0 && !availableTests.some(t => t.id === selectedTestId)) {
-      setSelectedTestId(availableTests[0].id);
+  const isTestBlockedForStudent = (testId: string) => {
+    if (allowDuplicate || assignMode !== 'student' || !selectedStudent) return false;
+    if (isCompleteCdMockMode) {
+      return assignedCompleteMockIds.has(testId) || completedCompleteMockIds.has(testId);
     }
-  }, [availableTests, selectedTestId]);
+    return assignedPracticeIds.has(testId) || completedPracticeIds.has(testId);
+  };
+
+  useEffect(() => {
+    const activePool: Array<{ id: string }> = isCompleteCdMockMode ? availableCompleteMocks : availableTests;
+    const firstAssignable = activePool.find(t => !isTestBlockedForStudent(t.id));
+    if (!firstAssignable) {
+      if (selectedTestId !== '') setSelectedTestId('');
+      return;
+    }
+    const currentStillValid =
+      activePool.some(t => t.id === selectedTestId) && !isTestBlockedForStudent(selectedTestId);
+    if (!currentStillValid) {
+      setSelectedTestId(firstAssignable.id);
+    }
+  }, [
+    isCompleteCdMockMode,
+    availableCompleteMocks,
+    availableTests,
+    selectedTestId,
+    allowDuplicate,
+    assignMode,
+    selectedStudent
+  ]);
+
+  const selectedCompleteMock = isCompleteCdMockMode
+    ? completeMocks.find((m) => m.id === selectedTestId) || availableCompleteMocks[0] || null
+    : null;
 
   // Filter students matching search query and exact exam category
   const eligibleStudents = students.filter(s => {
-    let matchesCourse = false;
-    if (courseProgram === 'CD-IELTS Academic') {
-      matchesCourse = s.courseType === 'ielts_academic' || 
-                      s.course === 'CD-IELTS Academic' || 
-                      (s.course === 'CD-IELTS' && (!s.courseType || s.courseType === 'ielts_academic'));
-    } else if (courseProgram === 'CD-IELTS General Training') {
-      matchesCourse = s.courseType === 'ielts_general' || 
-                      s.course === 'CD-IELTS General Training' || 
-                      Boolean(s.course && s.course.toLowerCase().includes('general'));
-    } else {
-      matchesCourse = s.courseType === 'pte_academic' || 
-                      Boolean(s.course && s.course.toLowerCase().includes('pte'));
-    }
+    const matchesCourse = isStudentMatchingProgram(s, courseProgram);
 
     const matchesSearch = !searchQuery.trim() ||
       s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -225,60 +306,75 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
   return (
     <div className="space-y-6">
       
-      {/* Header matching Screenshot 5 */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Assign Test</h1>
+          <h1 className="text-xl font-bold text-slate-900">
+            {lockCategory === 'mock' ? 'CD-IELTS Complete Mock Tests' : 'Assign Test'}
+          </h1>
           <div className="text-xs text-slate-500 font-medium flex items-center gap-1.5 mt-0.5">
             <span>Home</span>
             <span>/</span>
             <span>Programs</span>
             <span>/</span>
-            <span className="text-amber-700 font-semibold">{courseProgram} Assign Test</span>
+            <span className="text-amber-700 font-semibold">
+              {lockCategory === 'mock' ? `${courseProgram} · Mock Tests` : `${courseProgram} Assign Test`}
+            </span>
           </div>
         </div>
 
-        {/* Course Switcher (CD-IELTS Academic vs CD-IELTS General Training vs PTE) */}
+        {/* Course Switcher (CD-IELTS Academic vs CD-IELTS General Training vs PTE when not locked to CD-IELTS Mocks) */}
         <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button
+            type="button"
             onClick={() => { 
               setCourseProgram('CD-IELTS Academic'); 
               setSelectedBatch('CD-IELTS_Academic_default');
               setSelectedStudent(null); 
+              setSelectedModuleFilter('all');
+              setStatusMessage(null);
               setCurrentStep(1); 
             }}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer whitespace-nowrap ${
               courseProgram === 'CD-IELTS Academic' ? 'bg-[#1c2431] text-white shadow-sm' : 'text-slate-600 hover:text-black'
             }`}
           >
-            Programs &gt; CD-IELTS Academic
+            CD-IELTS Academic
           </button>
           <button
+            type="button"
             onClick={() => { 
               setCourseProgram('CD-IELTS General Training'); 
               setSelectedBatch('CD-IELTS_General_Training_default');
               setSelectedStudent(null); 
+              setSelectedModuleFilter('all');
+              setStatusMessage(null);
               setCurrentStep(1); 
             }}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
+            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer whitespace-nowrap ${
               courseProgram === 'CD-IELTS General Training' ? 'bg-[#1c2431] text-white shadow-sm' : 'text-slate-600 hover:text-black'
             }`}
           >
-            Programs &gt; CD-IELTS General Training
+            CD-IELTS General Training
           </button>
-          <button
-            onClick={() => { 
-              setCourseProgram('PTE Academic'); 
-              setSelectedBatch('PTE_Target_79_default');
-              setSelectedStudent(null); 
-              setCurrentStep(1); 
-            }}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg transition ${
-              courseProgram === 'PTE Academic' ? 'bg-[#1c2431] text-white shadow-sm' : 'text-slate-600 hover:text-black'
-            }`}
-          >
-            Programs &gt; PTE Academic
-          </button>
+          {lockCategory !== 'mock' && (
+            <button
+              type="button"
+              onClick={() => { 
+                setCourseProgram('PTE Academic'); 
+                setSelectedBatch('PTE_Target_79_default');
+                setSelectedStudent(null); 
+                setSelectedModuleFilter('all');
+                setStatusMessage(null);
+                setCurrentStep(1); 
+              }}
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition cursor-pointer whitespace-nowrap ${
+                courseProgram === 'PTE Academic' ? 'bg-[#1c2431] text-white shadow-sm' : 'text-slate-600 hover:text-black'
+              }`}
+            >
+              PTE Academic
+            </button>
+          )}
         </div>
       </div>
 
@@ -514,131 +610,239 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
             </button>
           </div>
 
-          {/* Test Type Selector (Dynamic Practice Tests vs Mock Tests) */}
-          <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase text-slate-300">Select Test Category</label>
-            <div className="grid grid-cols-2 gap-3 max-w-md">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedTestType('practice');
-                  const firstP = testLibrary.find(t => 
-                    isTestMatchingProgram(t) && 
-                    t.testType === 'practice' &&
-                    (selectedModuleFilter === 'all' || t.module.toLowerCase() === selectedModuleFilter.toLowerCase()) &&
-                    (!excludeAlreadyAssigned || !selectedStudent || (!assignedTestIdsForSelected.has(t.id) && !completedTestIdsForSelected.has(t.id)))
-                  );
-                  if (firstP) setSelectedTestId(firstP.id);
-                }}
-                className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition ${
-                  selectedTestType === 'practice'
-                    ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
-                    : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
-                }`}
-              >
-                Practice Tests ({practiceCount})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedTestType('mock');
-                  const firstM = testLibrary.find(t => 
-                    isTestMatchingProgram(t) && 
-                    t.testType === 'mock' &&
-                    (selectedModuleFilter === 'all' || t.module.toLowerCase() === selectedModuleFilter.toLowerCase()) &&
-                    (!excludeAlreadyAssigned || !selectedStudent || (!assignedTestIdsForSelected.has(t.id) && !completedTestIdsForSelected.has(t.id)))
-                  );
-                  if (firstM) setSelectedTestId(firstM.id);
-                }}
-                className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition ${
-                  selectedTestType === 'mock'
-                    ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
-                    : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
-                }`}
-              >
-                Official Mock Tests ({mockCount})
-              </button>
-            </div>
-          </div>
-
-          {/* Module Filter */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase text-slate-300">Filter By Module</label>
-            <div className="flex flex-wrap gap-2">
-              {['all', 'Reading', 'Listening', 'Writing', 'Speaking', 'Full Mock'].map((mod) => (
+          {/* Test Type Selector (Practice Tests vs Complete Mock Tests) */}
+          {!lockCategory && (
+            <div className="space-y-2">
+              <label className="block text-xs font-bold uppercase text-slate-300">Select Test Category</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
                 <button
-                  key={mod}
                   type="button"
                   onClick={() => {
-                    setSelectedModuleFilter(mod);
-                    const matched = testLibrary.find(t => 
-                      isTestMatchingProgram(t) &&
-                      t.testType === selectedTestType &&
-                      (mod === 'all' || t.module.toLowerCase() === mod.toLowerCase()) &&
-                      (!excludeAlreadyAssigned || !selectedStudent || (!assignedTestIdsForSelected.has(t.id) && !completedTestIdsForSelected.has(t.id)))
-                    );
-                    if (matched) setSelectedTestId(matched.id);
+                    setSelectedTestType('practice');
                   }}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
-                    selectedModuleFilter.toLowerCase() === mod.toLowerCase()
-                      ? 'bg-slate-200 text-slate-900 font-bold'
-                      : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
+                  className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                    effectiveCategory === 'practice'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
+                      : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
                   }`}
                 >
-                  {mod === 'all' ? 'All Modules' : mod}
+                  Practice Tests ({practiceCount})
                 </button>
-              ))}
-            </div>
-          </div>
 
-          {/* Test Dropdown Selection */}
-          <div className="space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <label className="block text-xs font-bold uppercase text-slate-300">
-                Choose Test From Library ({availableTests.length} Available)
-              </label>
-              {assignMode === 'student' && selectedStudent && (
-                <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-amber-300">
-                  <input
-                    type="checkbox"
-                    checked={excludeAlreadyAssigned}
-                    onChange={(e) => setExcludeAlreadyAssigned(e.target.checked)}
-                    className="w-3.5 h-3.5 rounded accent-amber-500"
-                  />
-                  <span>Exclude assigned/completed tests</span>
-                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedTestType('mock');
+                  }}
+                  className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+                    effectiveCategory === 'mock'
+                      ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
+                      : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+                  }`}
+                >
+                  {isCdIeltsProgram
+                    ? `Mock Tests (${mockCount} Complete Exams)`
+                    : `Official Mock Tests (${mockCount})`}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* CD-IELTS COMPLETE MOCK TESTS MODE (Mock Test 1 .. Mock Test 20, NO Individual Module Mocks) */}
+          {isCompleteCdMockMode ? (
+            <div className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-300">
+                    Choose Complete IELTS Mock Exam ({availableCompleteMocks.length} Available)
+                  </label>
+                  <p className="text-[11px] text-slate-400 mt-0.5">
+                    Each mock test assigns one complete 4-module examination (1. Reading → 2. Listening → 3. Writing → 4. Speaking).
+                  </p>
+                </div>
+                {assignMode === 'student' && selectedStudent && (
+                  <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-amber-300 shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={excludeAlreadyAssigned}
+                      onChange={(e) => setExcludeAlreadyAssigned(e.target.checked)}
+                      className="w-3.5 h-3.5 rounded accent-amber-500"
+                    />
+                    <span>Exclude assigned/completed mocks</span>
+                  </label>
+                )}
+              </div>
+
+              {/* Selectable Mock Test Grid (Mock Test 1 .. Mock Test 20) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                {availableCompleteMocks.map((mock) => {
+                  const isAssigned = assignedCompleteMockIds.has(mock.id);
+                  const isCompleted = completedCompleteMockIds.has(mock.id);
+                  const isBlocked = !allowDuplicate && assignMode === 'student' && Boolean(selectedStudent) && (isAssigned || isCompleted);
+                  const isSelected = selectedTestId === mock.id;
+                  return (
+                    <button
+                      key={mock.id}
+                      type="button"
+                      disabled={isBlocked}
+                      onClick={() => setSelectedTestId(mock.id)}
+                      className={`text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${
+                        isBlocked
+                          ? 'bg-slate-900/40 border-slate-800 text-slate-500 cursor-not-allowed opacity-60'
+                          : isSelected
+                            ? 'bg-amber-500/15 border-amber-400 text-white cursor-pointer'
+                            : 'bg-slate-900/70 border-slate-700 hover:border-slate-500 text-slate-200 cursor-pointer'
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-2 text-xs font-bold">
+                          <span className={isSelected ? 'text-amber-400' : 'text-white'}>
+                            Mock Test {mock.mockNumber}
+                          </span>
+                          <span className="text-[11px] text-slate-400 font-medium">
+                            · {mock.difficulty} · {mock.durationMinutes} mins
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-300 truncate">{mock.title}</div>
+                        <div className="text-[10px] text-slate-400">
+                          Reading → Listening → Writing → Speaking
+                        </div>
+                      </div>
+                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${
+                        isCompleted
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : isAssigned
+                            ? 'bg-sky-500/20 text-sky-300'
+                            : isSelected
+                              ? 'bg-amber-500 text-slate-950'
+                              : 'bg-slate-800 text-slate-300'
+                      }`}>
+                        {isCompleted ? 'Completed' : isAssigned ? 'Assigned' : isSelected ? 'Selected' : '4 Modules'}
+                      </span>
+                    </button>
+                  );
+                })}
+                {availableCompleteMocks.length === 0 && (
+                  <div className="col-span-full p-6 text-center rounded-xl border border-slate-700 bg-slate-900/60 text-xs text-slate-400">
+                    All 20 Complete Mock Tests are already assigned/completed for this student. Uncheck &lsquo;Exclude assigned/completed mocks&rsquo; or enable &lsquo;Allow Duplicate&rsquo; below.
+                  </div>
+                )}
+              </div>
+
+              {/* Linked 4-Module Exam Blueprint Preview */}
+              {selectedCompleteMock && (
+                <div className="bg-slate-900/90 border border-slate-700 rounded-xl p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                        Complete Examination Structure · {selectedCompleteMock.courseType}
+                      </div>
+                      <div className="text-sm font-bold text-white mt-0.5">
+                        {selectedCompleteMock.title}
+                      </div>
+                    </div>
+                    <div className="text-xs font-mono text-slate-300 tabular-nums">
+                      Total: {selectedCompleteMock.durationMinutes} mins
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                    {COMPLETE_MOCK_SEQUENCE.map((modKey, idx) => {
+                      const summary = selectedCompleteMock.moduleSummaries?.[modKey];
+                      return (
+                        <div
+                          key={modKey}
+                          className="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 space-y-1"
+                        >
+                          <div className="flex items-center justify-between text-[11px] font-bold text-amber-300">
+                            <span>{idx + 1}. {COMPLETE_MOCK_MODULE_LABELS[modKey]}</span>
+                            <span className="font-mono text-slate-400">{summary?.durationMinutes || 0}m</span>
+                          </div>
+                          <div className="text-[11px] text-slate-300 line-clamp-2">
+                            {summary?.title || selectedCompleteMock.modules[modKey]}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </div>
+          ) : (
+            <>
+              {/* Module Filter (For CD-IELTS Practice Tests & PTE Academic) */}
+              <div className="space-y-1.5">
+                <label className="block text-xs font-bold uppercase text-slate-300">Filter By Module</label>
+                <div className="flex flex-wrap gap-2">
+                  {moduleFilterOptions.map((opt) => (
+                    <button
+                      key={opt.module}
+                      type="button"
+                      onClick={() => setSelectedModuleFilter(opt.module)}
+                      className={`px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+                        selectedModuleFilter.toLowerCase() === opt.module.toLowerCase()
+                          ? 'bg-slate-200 text-slate-900 font-bold'
+                          : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700'
+                      }`}
+                    >
+                      {opt.label} ({opt.count})
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            <select
-              value={selectedTestId}
-              onChange={(e) => setSelectedTestId(e.target.value)}
-              className="w-full bg-white text-slate-900 text-xs px-4 py-3 rounded-xl border border-slate-300 font-medium focus:ring-2 focus:ring-amber-500"
-            >
-              {availableTests.map(t => {
-                const isAssigned = assignedTestIdsForSelected.has(t.id);
-                const isCompleted = completedTestIdsForSelected.has(t.id);
-                const tag = isCompleted ? ' [COMPLETED]' : isAssigned ? ' [ALREADY ASSIGNED]' : '';
-                const isAcadWriting = t.module.toLowerCase() === 'writing' && !String(t.courseType || '').toLowerCase().includes('general');
-                const visualLabel = isAcadWriting && t.writingTasks?.[0]?.chartType
-                  ? ` • ${String(t.writingTasks[0].chartType).replace(/_/g, ' ')}`
-                  : '';
-                return (
-                  <option 
-                    key={t.id} 
-                    value={t.id}
-                    disabled={!allowDuplicate && (isAssigned || isCompleted)}
-                  >
-                    [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.module.toLowerCase() === 'writing' ? `Task 1 & 2${visualLabel}` : `${t.totalQuestions} questions`})
-                  </option>
-                );
-              })}
-              {availableTests.length === 0 && (
-                <option value="" disabled>No unassigned tests available under current filters</option>
-              )}
-            </select>
-          </div>
+              {/* Test Dropdown Selection */}
+              <div className="space-y-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <label className="block text-xs font-bold uppercase text-slate-300">
+                    Choose Test From Library ({availableTests.length} Available)
+                  </label>
+                  {assignMode === 'student' && selectedStudent && (
+                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-amber-300">
+                      <input
+                        type="checkbox"
+                        checked={excludeAlreadyAssigned}
+                        onChange={(e) => setExcludeAlreadyAssigned(e.target.checked)}
+                        className="w-3.5 h-3.5 rounded accent-amber-500"
+                      />
+                      <span>Exclude assigned/completed tests</span>
+                    </label>
+                  )}
+                </div>
+
+                <select
+                  value={selectedTestId}
+                  onChange={(e) => setSelectedTestId(e.target.value)}
+                  className="w-full bg-white text-slate-900 text-xs px-4 py-3 rounded-xl border border-slate-300 font-medium focus:ring-2 focus:ring-amber-500"
+                >
+                  {availableTests.map(t => {
+                    const isAssigned = assignedPracticeIds.has(t.id);
+                    const isCompleted = completedPracticeIds.has(t.id);
+                    const tag = isCompleted ? ' [COMPLETED]' : isAssigned ? ' [ALREADY ASSIGNED]' : '';
+                    const isAcadWriting = t.module.toLowerCase() === 'writing' && !String(t.courseType || '').toLowerCase().includes('general');
+                    const visualLabel = isAcadWriting && t.writingTasks?.[0]?.chartType
+                      ? ` • ${String(t.writingTasks[0].chartType).replace(/_/g, ' ')}`
+                      : '';
+                    return (
+                      <option 
+                        key={t.id} 
+                        value={t.id}
+                        disabled={!allowDuplicate && (isAssigned || isCompleted)}
+                      >
+                        [{t.module.toUpperCase()}]{tag} {t.title} ({t.durationMinutes} mins • {t.module.toLowerCase() === 'writing' ? `Task 1 & 2${visualLabel}` : `${t.totalQuestions} questions`})
+                      </option>
+                    );
+                  })}
+                  {availableTests.length === 0 && (
+                    <option value="" disabled>
+                      {matchingBeforeDedupe.length === 0
+                        ? 'No tests available under current category and module'
+                        : "All matching tests are already assigned/completed (uncheck 'Exclude assigned/completed tests' or enable 'Allow Duplicate')"}
+                    </option>
+                  )}
+                </select>
+              </div>
+            </>
+          )}
 
           {/* Due Date & Availability Options */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -696,11 +900,22 @@ export const AssignTestView: React.FC<AssignTestViewProps> = ({
             </button>
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="px-8 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-xs transition flex items-center gap-1.5 shadow-lg disabled:opacity-50"
+              disabled={
+                isSubmitting ||
+                !selectedTestId ||
+                (isCompleteCdMockMode ? availableCompleteMocks.length === 0 : availableTests.length === 0) ||
+                isTestBlockedForStudent(selectedTestId)
+              }
+              className="px-8 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-xs transition flex items-center gap-1.5 shadow-lg disabled:opacity-50 cursor-pointer whitespace-nowrap"
             >
               <FileCheck className="w-4 h-4" />
-              <span>{isSubmitting ? 'Assigning...' : `Confirm & Assign ${selectedTestType.toUpperCase()}`}</span>
+              <span>
+                {isSubmitting
+                  ? 'Assigning...'
+                  : isCompleteCdMockMode
+                    ? 'Confirm & Assign Complete Mock'
+                    : `Confirm & Assign ${effectiveCategory.toUpperCase()}`}
+              </span>
             </button>
           </div>
 

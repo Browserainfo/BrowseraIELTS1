@@ -200,6 +200,39 @@ export const apiService = {
     }
   },
 
+  async getCompleteMockTests(courseType?: string) {
+    try {
+      const params = new URLSearchParams();
+      if (courseType) params.set('courseType', courseType);
+      const res = await fetch(`/api/mock-tests?${params.toString()}`, {
+        headers: this.getHeaders(),
+        credentials: 'include'
+      });
+      if (!res.ok) return [];
+      const data = await res.json();
+      return data.mockTests || [];
+    } catch (err) {
+      console.warn('Failed to fetch complete mock tests:', err);
+      return [];
+    }
+  },
+
+  async saveMockProgress(assignmentId: string, module: 'reading' | 'listening' | 'writing' | 'speaking', draftState?: any) {
+    try {
+      const res = await fetch(`/api/assignments/${encodeURIComponent(assignmentId)}/mock-progress`, {
+        method: 'PUT',
+        headers: this.getHeaders(),
+        credentials: 'include',
+        body: JSON.stringify({ module, draftState })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data.assignment || null;
+    } catch {
+      return null;
+    }
+  },
+
   async getAssignments() {
     try {
       const res = await fetch('/api/assignments', {
@@ -265,6 +298,24 @@ export const apiService = {
       throw new Error(data.error || 'Failed to save test submission');
     }
     return data.submission;
+  },
+
+  async submitTestWithContext(payload: any) {
+    const res = await fetch('/api/submissions', {
+      method: 'POST',
+      headers: this.getHeaders(),
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Failed to save test submission');
+    }
+    return {
+      submission: data.submission,
+      assignment: data.assignment,
+      consolidatedSubmission: data.consolidatedSubmission
+    };
   },
 
   async reviewSubmission(

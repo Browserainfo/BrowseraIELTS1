@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   X, 
   Award, 
@@ -15,23 +15,59 @@ import {
   Clock, 
   HelpCircle,
   TrendingUp,
-  FileText
+  FileText,
+  ArrowLeft,
+  BookOpen,
+  Headphones,
+  FileEdit,
+  Mic
 } from 'lucide-react';
-import { TestSubmission } from '../../types';
+import { MockModuleKey, TestSubmission } from '../../types';
+import { COMPLETE_MOCK_MODULE_LABELS, COMPLETE_MOCK_SEQUENCE } from '../../data/tests/fullMockCatalog';
+import { apiService } from '../../services/apiService';
+import { DataService } from '../../services/dataService';
 import { getIeltsBandDescriptor } from '../../utils/ieltsScoring';
 
 import { performLinguisticWritingEvaluation, combineWritingEvaluations } from '../../server/linguisticEvaluator';
 
 interface MistakeAnalysisModalProps {
   submission: TestSubmission | null;
+  allSubmissions?: TestSubmission[];
   onClose: () => void;
 }
 
 export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
-  submission,
+  submission: rootSubmission,
+  allSubmissions,
   onClose
 }) => {
+  const [drilldownSubmission, setDrilldownSubmission] = useState<TestSubmission | null>(null);
+  const [fetchedSubmissions, setFetchedSubmissions] = useState<TestSubmission[] | null>(null);
+
+  useEffect(() => {
+    setDrilldownSubmission(null);
+  }, [rootSubmission?.id]);
+
+  const submission = drilldownSubmission || rootSubmission;
+
+  useEffect(() => {
+    if (!rootSubmission || rootSubmission.module !== 'full_mock') return;
+    if (allSubmissions && allSubmissions.length > 0) return;
+    let cancelled = false;
+    void apiService.getSubmissions().then((rows) => {
+      if (!cancelled && Array.isArray(rows)) {
+        setFetchedSubmissions(rows);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [rootSubmission?.id, rootSubmission?.module, allSubmissions]);
+
   if (!submission) return null;
+
+  const isFullMock = submission.module === 'full_mock';
+  const lookupPool: TestSubmission[] = allSubmissions || fetchedSubmissions || DataService.getSubmissions();
 
   const correctAnswersCount = submission.questionAnalysis 
     ? submission.questionAnalysis.filter(q => q.isCorrect).length 
@@ -118,9 +154,23 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="min-w-0">
+            {drilldownSubmission && (
+              <button
+                type="button"
+                onClick={() => setDrilldownSubmission(null)}
+                className="mb-2 text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Complete Mock Summary</span>
+              </button>
+            )}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
-                {isSpeaking ? 'Estimated Practice Speaking Report' : 'Official Mistake Diagnostic Report'}
+                {isFullMock
+                  ? 'Complete 4-Module IELTS Mock Report'
+                  : isSpeaking
+                    ? 'Estimated Practice Speaking Report'
+                    : 'Official Mistake Diagnostic Report'}
               </span>
               <span className="text-xs font-mono text-slate-500">
                 Submitted {submission.submittedAt}
@@ -148,9 +198,9 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             
             <div className="sm:border-r sm:border-slate-800 pr-4">
               <div className="text-[11px] text-slate-400 font-semibold uppercase">
-                {isSpeaking ? 'Estimated Practice Band' : 'Overall Band Score'}
+                {isFullMock ? 'Overall Estimated Band' : isSpeaking ? 'Estimated Practice Band' : 'Overall Band Score'}
               </div>
-              <div className="text-4xl font-extrabold text-amber-400 mt-1 flex items-baseline gap-1">
+              <div className="text-4xl font-extrabold text-amber-400 mt-1 flex items-baseline gap-1 tabular-nums">
                 <span>Band {displayBand}</span>
                 <span className="text-xs text-slate-400 font-normal">/ 9.0</span>
               </div>
@@ -164,7 +214,17 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
               )}
             </div>
 
-            {totalQuestions > 0 ? (
+            {isFullMock ? (
+              <div className="sm:border-r sm:border-slate-800 pr-4">
+                <div className="text-[11px] text-slate-400 font-semibold uppercase">Mock Modules Completed</div>
+                <div className="text-2xl font-bold text-white mt-1 tabular-nums">
+                  {COMPLETE_MOCK_SEQUENCE.filter((m) => Boolean(submission.mockModuleScores?.[m])).length} / 4 Modules
+                </div>
+                <div className="text-[10px] text-slate-400 mt-1">
+                  Reading · Listening · Writing · Speaking
+                </div>
+              </div>
+            ) : totalQuestions > 0 ? (
               <div className="sm:border-r sm:border-slate-800 pr-4">
                 <div className="text-[11px] text-slate-400 font-semibold uppercase">Accuracy Rate</div>
                 <div className="text-2xl font-bold text-white mt-1">
@@ -216,7 +276,7 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 ) : (
                   <>
                     <Clock className="w-4 h-4 text-amber-400" />
-                    <span className="text-amber-300">Provisional AI Score</span>
+                    <span className="text-amber-300">{isFullMock ? 'Practice Estimate' : 'Provisional AI Score'}</span>
                   </>
                 )}
               </div>
@@ -231,12 +291,80 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 {submission.courseType.replace(/_/g, ' ')}
               </div>
               <div className="text-[10px] text-slate-400 uppercase font-semibold mt-1">
-                {submission.module} Test
+                {isFullMock ? 'Complete 4-Module Mock' : `${submission.module} Test`}
               </div>
             </div>
 
           </div>
         </div>
+
+        {/* Complete 4-Module Mock Breakdown Grid */}
+        {isFullMock && submission.mockModuleScores && (
+          <div className="space-y-4">
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
+              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <div className="leading-relaxed">
+                <span className="font-bold">Complete Mock Practice Estimate Notice:</span>{' '}
+                Reading and Listening reflect objective answer-key scoring. Writing and Speaking represent automated practice estimates pending faculty review. Overall IELTS Band averages all four modules rounded to the nearest 0.5 band.
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {COMPLETE_MOCK_SEQUENCE.map((modKey, idx) => {
+                const modData = submission.mockModuleScores?.[modKey];
+                const matchingSub = modData?.submissionId
+                  ? lookupPool.find((s) => s.id === modData.submissionId)
+                  : undefined;
+                const iconMap: Record<MockModuleKey, React.ReactNode> = {
+                  reading: <BookOpen className="w-4 h-4 text-amber-600" />,
+                  listening: <Headphones className="w-4 h-4 text-sky-600" />,
+                  writing: <FileEdit className="w-4 h-4 text-rose-600" />,
+                  speaking: <Mic className="w-4 h-4 text-emerald-600" />,
+                };
+                return (
+                  <div
+                    key={modKey}
+                    className="border border-slate-200 rounded-xl p-4 bg-slate-50/70 flex flex-col justify-between space-y-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          {iconMap[modKey]}
+                          <span className="text-xs font-bold text-slate-900">
+                            {idx + 1}. {COMPLETE_MOCK_MODULE_LABELS[modKey]}
+                          </span>
+                        </div>
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      </div>
+                      <div className="text-2xl font-extrabold text-slate-900 tabular-nums pt-1">
+                        Band {Number(modData?.band || 0).toFixed(1)}
+                      </div>
+                      <div className="text-[11px] text-slate-600">
+                        {typeof modData?.correctCount === 'number'
+                          ? `${modData.correctCount} / ${modData.totalQuestions || 40} Correct`
+                          : typeof modData?.task1Band === 'number' && typeof modData?.task2Band === 'number'
+                            ? `T1: ${modData.task1Band} · T2: ${modData.task2Band}`
+                            : modData?.isPracticeEstimate
+                              ? 'Automated practice estimate'
+                              : 'Completed'}
+                      </div>
+                    </div>
+
+                    {matchingSub && (
+                      <button
+                        type="button"
+                        onClick={() => setDrilldownSubmission(matchingSub)}
+                        className="w-full py-1.5 px-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap"
+                      >
+                        Inspect {COMPLETE_MOCK_MODULE_LABELS[modKey]} Details
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* IELTS Official Under-Length Warning Callout Box */}
         {isWriting && isUnderLength && (

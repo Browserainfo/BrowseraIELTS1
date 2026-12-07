@@ -29,11 +29,18 @@ import { DataService } from '../../services/dataService';
 import { ComputerCoursesView } from './ComputerCoursesView';
 import { SpokenEnglishView } from './SpokenEnglishView';
 import { apiService } from '../../services/apiService';
+import { findTestById } from '../../data/tests';
+
+import {
+  COMPLETE_MOCK_MODULE_LABELS,
+  COMPLETE_MOCK_SEQUENCE
+} from '../../data/tests/fullMockCatalog';
 
 interface StudentDashboardProps {
   currentUser: User;
   refreshTrigger?: number;
   onLaunchCdIelts: (module?: ExamModule, testId?: string, assignmentId?: string) => void;
+  onLaunchCdIeltsMock?: (assignment: any) => void;
   onLaunchPte: (testId?: string, assignmentId?: string) => void;
   onOpenMistakeAnalysis: (submission: TestSubmission) => void;
 }
@@ -42,6 +49,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   currentUser,
   refreshTrigger = 0,
   onLaunchCdIelts,
+  onLaunchCdIeltsMock,
   onLaunchPte,
   onOpenMistakeAnalysis
 }) => {
@@ -108,12 +116,38 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
     return { active, completed };
   };
 
+  const isCompleteCdMock = (a: any): boolean =>
+    Boolean(a && a.mockModules && String(a.module || '').toLowerCase() === 'full mock');
+
+  const getCompleteMockStatusMeta = (a: any) => {
+    const completedList: string[] = Array.isArray(a?.mockProgress?.completedModules)
+      ? a.mockProgress.completedModules
+      : [];
+    const resultsMap = a?.mockProgress?.moduleResults || {};
+    const doneModules = COMPLETE_MOCK_SEQUENCE.filter(
+      (m) => completedList.includes(m) || resultsMap[m]?.status === 'completed'
+    );
+    const nextModule = COMPLETE_MOCK_SEQUENCE.find((m) => !doneModules.includes(m)) || null;
+    const isCompleted = a?.status === 'completed' || doneModules.length === COMPLETE_MOCK_SEQUENCE.length;
+    return {
+      doneModules,
+      doneCount: doneModules.length,
+      nextModule,
+      nextLabel: nextModule ? COMPLETE_MOCK_MODULE_LABELS[nextModule] : 'Completed',
+      isCompleted,
+    };
+  };
+
   const readingState = getModuleAssignmentState('reading');
   const listeningState = getModuleAssignmentState('listening');
   const writingState = getModuleAssignmentState('writing');
   const speakingState = getModuleAssignmentState('speaking');
 
-  const mockMatches = assignments.filter(a => a.testType === 'mock' || (a.module || '').toLowerCase() === 'full');
+  const completeMockMatches = assignments.filter(isCompleteCdMock);
+  const activeCompleteMock = completeMockMatches.find(a => !isAssignmentCompleted(a)) || null;
+  const completedCompleteMock = !activeCompleteMock ? (completeMockMatches.find(a => isAssignmentCompleted(a)) || null) : null;
+
+  const mockMatches = assignments.filter(a => !isCompleteCdMock(a) && (a.testType === 'mock' || (a.module || '').toLowerCase().includes('full')));
   const activeMock = mockMatches.find(a => !isAssignmentCompleted(a)) || null;
   const completedMock = !activeMock ? (mockMatches.find(a => isAssignmentCompleted(a)) || null) : null;
 
@@ -135,7 +169,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   ) || null;
   const activePteSpeaking = assignments.find(a =>
     !isAssignmentCompleted(a) &&
-    (a.module || '').toLowerCase() !== 'listening'
+    (a.module || '').toLowerCase() === 'speaking'
   ) || null;
 
   return (
@@ -281,13 +315,40 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                     </p>
                   </div>
 
-                  {activeMock ? (
+                  {activeCompleteMock ? (() => {
+                    const meta = getCompleteMockStatusMeta(activeCompleteMock);
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => onLaunchCdIeltsMock ? onLaunchCdIeltsMock(activeCompleteMock) : onLaunchCdIelts(meta.nextModule || 'reading', activeCompleteMock.mockModules?.[meta.nextModule || 'reading'], activeCompleteMock.id)}
+                        className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow transition cursor-pointer whitespace-nowrap"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>
+                          {meta.doneCount > 0
+                            ? `Resume Complete Mock (${meta.nextLabel})`
+                            : 'Launch Complete Mock Exam'}
+                        </span>
+                      </button>
+                    );
+                  })() : completedCompleteMock ? (
+                    <button
+                      disabled
+                      title="Assigned complete mock test already completed."
+                      className="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 cursor-not-allowed whitespace-nowrap"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>
+                        Mock Completed {completedCompleteMock.overallBand ? `· Band ${completedCompleteMock.overallBand}` : ''}
+                      </span>
+                    </button>
+                  ) : activeMock ? (
                     <button
                       onClick={() => {
                         const mod = (activeMock.module ? activeMock.module.toLowerCase() : 'reading') as ExamModule;
                         onLaunchCdIelts(mod, activeMock.testId, activeMock.id);
                       }}
-                      className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow transition"
+                      className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow transition cursor-pointer"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>Launch Assigned Mock</span>
@@ -312,6 +373,64 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                     </button>
                   )}
                 </div>
+
+                {/* Complete 4-Module IELTS Mock Exam Banner Strip */}
+                {(activeCompleteMock || completedCompleteMock) && (() => {
+                  const targetMock = activeCompleteMock || completedCompleteMock;
+                  const meta = getCompleteMockStatusMeta(targetMock);
+                  return (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="space-y-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="font-bold uppercase tracking-wider text-purple-700">
+                            Complete 4-Module IELTS Mock Exam
+                          </span>
+                          <span className="text-slate-400">·</span>
+                          <span className="font-semibold text-slate-600 tabular-nums">
+                            {meta.isCompleted ? '4 / 4 Completed' : `${meta.doneCount} / 4 Completed · Next: ${meta.nextLabel}`}
+                          </span>
+                        </div>
+                        <div className="text-sm font-bold text-slate-900 truncate">
+                          {targetMock.testTitle}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] pt-0.5">
+                          {COMPLETE_MOCK_SEQUENCE.map((mod, idx) => {
+                            const modDone = meta.doneModules.includes(mod);
+                            const isNext = meta.nextModule === mod;
+                            const modBand = targetMock?.mockProgress?.moduleResults?.[mod]?.bandScore;
+                            return (
+                              <React.Fragment key={mod}>
+                                <span
+                                  className={`px-2 py-0.5 rounded border font-medium whitespace-nowrap ${
+                                    modDone
+                                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                      : isNext
+                                        ? 'bg-amber-50 border-amber-300 text-amber-900 font-bold'
+                                        : 'bg-white border-slate-200 text-slate-500'
+                                  }`}
+                                >
+                                  {idx + 1}. {COMPLETE_MOCK_MODULE_LABELS[mod]}
+                                  {modDone && typeof modBand === 'number' ? ` (${modBand})` : ''}
+                                </span>
+                                {idx < 3 && <span className="text-slate-400">→</span>}
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      {activeCompleteMock && (
+                        <button
+                          type="button"
+                          onClick={() => onLaunchCdIeltsMock ? onLaunchCdIeltsMock(activeCompleteMock) : onLaunchCdIelts(meta.nextModule || 'reading', activeCompleteMock.mockModules?.[meta.nextModule || 'reading'], activeCompleteMock.id)}
+                          className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{meta.doneCount > 0 ? `Resume: ${meta.nextLabel}` : 'Start Complete Exam'}</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   
@@ -767,8 +886,12 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                 {assignments
                   .filter(a => asgCategoryFilter === 'all' || a.testType === asgCategoryFilter)
                   .map(assign => {
-                    const completed = isAssignmentCompleted(assign);
-                    const displayStatus = completed ? (assign.status === 'reviewed' ? 'reviewed' : 'completed') : (assign.status || 'Assigned');
+                    const isCompleteMockItem = isCompleteCdMock(assign);
+                    const completeMeta = isCompleteMockItem ? getCompleteMockStatusMeta(assign) : null;
+                    const completed = isCompleteMockItem ? Boolean(completeMeta?.isCompleted) : isAssignmentCompleted(assign);
+                    const displayStatus = completed
+                      ? (assign.status === 'reviewed' ? 'reviewed' : 'completed')
+                      : (completeMeta && completeMeta.doneCount > 0 ? `${completeMeta.doneCount}/4 Done` : (assign.status || 'Assigned'));
                     return (
                     <div key={assign.id} className="p-4 border border-slate-200 rounded-xl hover:border-amber-400 transition bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
@@ -778,10 +901,10 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                               ? 'bg-purple-100 text-purple-800 border-purple-200'
                               : 'bg-amber-100/70 text-amber-700 border-amber-200'
                           }`}>
-                            {assign.testType === 'mock' ? 'Official Mock' : 'Practice Test'}
+                            {isCompleteMockItem ? 'Complete 4-Module Mock' : assign.testType === 'mock' ? 'Official Mock' : 'Practice Test'}
                           </span>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-200/80 px-2 py-0.5 rounded">
-                            {(assign.courseType || assign.courseProgram || '').replace(/_/g, ' ')} • {assign.module}
+                            {(assign.courseType || assign.courseProgram || '').replace(/_/g, ' ')} • {isCompleteMockItem ? 'Reading → Listening → Writing → Speaking' : assign.module}
                           </span>
                           <span className="font-mono text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
                             ID: {assign.testId}
@@ -796,15 +919,25 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                         </h3>
                         <div className="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-3">
                           <span>
-                            Duration: {assign.durationMinutes || ((assign.module || '').toLowerCase() === 'listening' ? 30 : (assign.module || '').toLowerCase() === 'speaking' ? 15 : 60)} minutes
+                            Duration: {isCompleteMockItem ? 165 : (assign.durationMinutes || findTestById(assign.testId)?.durationMinutes || ((assign.module || '').toLowerCase() === 'listening' ? 30 : (assign.module || '').toLowerCase() === 'speaking' ? 15 : 60))} minutes
                           </span>
                           <span>•</span>
                           <span>Due Date: <strong className="text-slate-700">{assign.dueDate || assign.assignedDate || 'Active'}</strong></span>
+                          {isCompleteMockItem && completeMeta && (
+                            <>
+                              <span>•</span>
+                              <span className="font-semibold text-purple-700">
+                                {completeMeta.isCompleted
+                                  ? `Completed${assign.overallBand ? ` (Est. Band ${assign.overallBand})` : ''}`
+                                  : `Next Stage: ${completeMeta.nextLabel}`}
+                              </span>
+                            </>
+                          )}
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className={`px-2.5 py-1 rounded text-xs font-bold uppercase ${
+                        <span className={`px-2.5 py-1 rounded text-xs font-bold uppercase whitespace-nowrap ${
                           displayStatus === 'reviewed' ? 'bg-emerald-100 text-emerald-800' :
                           displayStatus === 'submitted' || displayStatus === 'completed' ? 'bg-sky-100 text-sky-800' :
                           'bg-amber-100 text-amber-800'
@@ -815,7 +948,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                         {completed ? (
                           <button
                             disabled
-                            className="bg-slate-200 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1 cursor-not-allowed"
+                            className="bg-slate-200 text-slate-500 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1 cursor-not-allowed whitespace-nowrap"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                             <span>Completed</span>
@@ -823,16 +956,24 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                         ) : (
                           <button
                             onClick={() => {
-                              if ((assign.courseType || assign.courseProgram || '').toLowerCase().includes('pte')) {
+                              if (isCompleteMockItem && onLaunchCdIeltsMock) {
+                                onLaunchCdIeltsMock(assign);
+                              } else if ((assign.courseType || assign.courseProgram || assign.testId || '').toLowerCase().includes('pte')) {
                                 onLaunchPte(assign.testId, assign.id);
                               } else {
                                 const mod = assign.module ? (assign.module.toLowerCase() as ExamModule) : 'reading';
                                 onLaunchCdIelts(mod, assign.testId, assign.id);
                               }
                             }}
-                            className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 cursor-pointer"
+                            className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1 cursor-pointer whitespace-nowrap"
                           >
-                            <span>Start Test</span>
+                            <span>
+                              {isCompleteMockItem && completeMeta
+                                ? completeMeta.doneCount > 0
+                                  ? `Resume: ${completeMeta.nextLabel}`
+                                  : 'Start Complete Mock'
+                                : 'Start Test'}
+                            </span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         )}
@@ -871,11 +1012,17 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                   {mySubmissions.map(sub => (
                     <tr key={sub.id} className="hover:bg-slate-50 transition">
                       <td className="py-3.5 px-4 font-bold text-slate-900">{sub.testTitle}</td>
-                      <td className="py-3.5 px-4 uppercase text-[10px] font-bold text-slate-600">{sub.module}</td>
-                      <td className="py-3.5 px-4 font-extrabold text-amber-600">
-                        {typeof sub.teacherAdjustedBand === 'number' ? `Band ${sub.teacherAdjustedBand}` :
-                         typeof sub.rawBandScore === 'number' ? `Band ${sub.rawBandScore}` :
-                         typeof sub.aiReport?.overallBand === 'number' ? `Band ${sub.aiReport.overallBand}` : 'Pending'}
+                      <td className="py-3.5 px-4 uppercase text-[10px] font-bold text-slate-600">
+                        {sub.module === 'full_mock' ? 'Complete Mock (4 Modules)' : sub.module}
+                      </td>
+                      <td className="py-3.5 px-4 font-extrabold text-amber-600 tabular-nums">
+                        {typeof sub.teacherAdjustedBand === 'number'
+                          ? `Band ${sub.teacherAdjustedBand}`
+                          : typeof sub.rawBandScore === 'number'
+                            ? `${sub.isPracticeEstimate || sub.module === 'full_mock' ? 'Est. Band' : 'Band'} ${sub.rawBandScore}`
+                            : typeof sub.aiReport?.overallBand === 'number'
+                              ? `Band ${sub.aiReport.overallBand}`
+                              : 'Pending'}
                       </td>
                       <td className="py-3.5 px-4 text-slate-500 font-mono text-[11px]">{sub.submittedAt}</td>
                       <td className="py-3.5 px-4">
