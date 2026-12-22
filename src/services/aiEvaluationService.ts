@@ -20,9 +20,9 @@ export const BACKEND_INTEGRATION_CONFIG = {
     speechToText: '/api/stt/transcribe',
     databaseSync: '/api/db/sync'
   },
-  supportedModels: ['gemini-4-hydrogen', 'gemini-3.5-transcribe'],
+  supportedModels: ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.5-transcribe'],
   isBackendConnected: true,
-  isGeminiConfigured: true
+  isGeminiConfigured: false // Server determines live GEMINI_API_KEY availability at runtime
 };
 
 export async function evaluateWritingSubmission(
@@ -53,10 +53,10 @@ export async function evaluateWritingSubmission(
       }
     }
   } catch (err) {
-    console.warn('Backend writing evaluation unreachable, applying linguistic engine:', err);
+    console.warn('Backend writing evaluation unreachable, applying local practice rubric fallback:', err);
   }
 
-  // 2. Client-side linguistic evaluation engine (Official IELTS criteria, non-fixed)
+  // 2. Client-side strict practice rubric fallback (clearly marked non-live)
   return performLinguisticWritingEvaluation(taskPrompt, cleanEssay, taskNumber, courseType);
 }
 
@@ -162,7 +162,10 @@ export async function evaluateSpeakingSubmission(
 
     if (res.ok) {
       const data = await res.json();
-      if (data.report && typeof data.report.overallBand === 'number') {
+      if (
+        data.report &&
+        (typeof data.report.overallBand === 'number' || data.report.overallBand === null)
+      ) {
         return {
           ...data.report,
           isPracticeEstimate: data.report.isPracticeEstimate ?? true,
@@ -174,6 +177,6 @@ export async function evaluateSpeakingSubmission(
     console.warn('Backend speaking evaluation unreachable, applying linguistic engine:', err);
   }
 
-  // 2. Client-side linguistic evaluation engine (Official IELTS criteria, non-fixed)
+  // 2. Client-side rule-based practice fallback (not an official IELTS band)
   return performLinguisticSpeakingEvaluation(partPrompt, cleanTranscript, dur);
 }

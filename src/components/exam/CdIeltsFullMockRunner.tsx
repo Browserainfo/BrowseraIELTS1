@@ -211,10 +211,17 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
     );
     const nextModule = COMPLETE_MOCK_SEQUENCE.find((m) => !nextCompleted.includes(m));
     const existingResults = { ...(assignmentState?.mockProgress?.moduleResults || {}) };
+    const isFinishedIncomplete = Boolean(
+      moduleSubmission.assessmentIncomplete ||
+      moduleSubmission.aiReport?.assessmentIncomplete ||
+      moduleSubmission.overallBand === null ||
+      moduleSubmission.rawBandScore === null
+    );
     existingResults[finishedMod] = {
       status: 'completed',
       submissionId: moduleSubmission.id,
-      bandScore: moduleSubmission.overallBand ?? moduleSubmission.rawBandScore ?? 0,
+      bandScore: isFinishedIncomplete ? null : (moduleSubmission.overallBand ?? moduleSubmission.rawBandScore ?? 0),
+      assessmentIncomplete: isFinishedIncomplete || undefined,
       submittedAt: moduleSubmission.submittedAt,
     };
 
@@ -233,20 +240,31 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
 
     // All 4 stages finished locally -> synthesize consolidated submission
     const moduleScores: Partial<Record<MockModuleKey, MockModuleScoreSummary>> = {};
-    const bands: number[] = [];
+    const bands: (number | null)[] = [];
+    let anyIncomplete = false;
     let totalTime = 0;
 
     for (const mod of COMPLETE_MOCK_SEQUENCE) {
       const modSub = updatedSubmissionsMap[mod];
       const prog = existingResults[mod];
-      const band =
-        typeof prog?.bandScore === 'number'
+      const modIncomplete = Boolean(
+        prog?.assessmentIncomplete ||
+        modSub?.assessmentIncomplete ||
+        modSub?.aiReport?.assessmentIncomplete ||
+        prog?.bandScore === null ||
+        modSub?.overallBand === null
+      );
+      if (modIncomplete) anyIncomplete = true;
+      const band: number | null = modIncomplete
+        ? null
+        : typeof prog?.bandScore === 'number'
           ? prog.bandScore
           : modSub?.overallBand ?? modSub?.rawBandScore ?? 0;
       bands.push(band);
       totalTime += modSub?.timeSpentSeconds || 0;
       moduleScores[mod] = {
         band,
+        assessmentIncomplete: modIncomplete || undefined,
         submissionId: prog?.submissionId || modSub?.id,
         testId: modSub?.testId || mockModules?.[mod],
         testTitle: modSub?.testTitle,
@@ -259,7 +277,10 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
       };
     }
 
-    const overallBand = roundIeltsBand(bands.reduce((a, b) => a + b, 0) / 4);
+    const numericBands = bands.filter((v): v is number => typeof v === 'number');
+    const overallBand: number | null = anyIncomplete || numericBands.length < 4
+      ? null
+      : roundIeltsBand(numericBands.reduce((a, b) => a + b, 0) / 4);
     const syntheticConsolidated: TestSubmission = {
       id: `sub_mock_${Date.now()}`,
       assignmentId: assignmentState?.id,
@@ -278,6 +299,7 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
       timeSpentSeconds: totalTime,
       rawBandScore: overallBand,
       overallBand,
+      assessmentIncomplete: anyIncomplete || undefined,
       isPracticeEstimate: true,
       mockModuleScores: moduleScores,
       teacherReviewed: false,
@@ -289,6 +311,7 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
       ...prev,
       status: 'completed',
       overallBand,
+      assessmentIncomplete: anyIncomplete || undefined,
       mockProgress: {
         ...(prev?.mockProgress || {}),
         currentModule: 'completed',
@@ -328,7 +351,14 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
     const scoresByMod: Partial<Record<MockModuleKey, MockModuleScoreSummary>> =
       consolidatedResult?.mockModuleScores || {};
 
-    const resolvedModuleBands: Record<MockModuleKey, { band: number; detail: string }> = {
+    const speakingIncomplete = Boolean(
+      scoresByMod.speaking?.assessmentIncomplete ||
+      scoresByMod.speaking?.band === null ||
+      assignmentState?.mockProgress?.moduleResults?.speaking?.assessmentIncomplete ||
+      assignmentState?.mockProgress?.moduleResults?.speaking?.bandScore === null
+    );
+
+    const resolvedModuleBands: Record<MockModuleKey, { band: number | null; detail: string; incomplete?: boolean }> = {
       reading: {
         band:
           scoresByMod.reading?.band ??
@@ -361,26 +391,35 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
             : 'Practice Estimate',
       },
       speaking: {
-        band:
-          scoresByMod.speaking?.band ??
-          assignmentState?.mockProgress?.moduleResults?.speaking?.bandScore ??
-          0,
-        detail: 'Parts 1–3 Practice Estimate',
+        band: speakingIncomplete
+          ? null
+          : (scoresByMod.speaking?.band ??
+              assignmentState?.mockProgress?.moduleResults?.speaking?.bandScore ??
+              null),
+        incomplete: speakingIncomplete,
+        detail: speakingIncomplete
+          ? 'Missing audio pronunciation assessment'
+          : 'Parts 1–3 Practice Estimate',
       },
     };
 
-    const overallBand =
-      consolidatedResult?.overallBand ??
-      assignmentState?.overallBand ??
-      assignmentState?.mockProgress?.overallBand ??
-      roundIeltsBand(
-        (resolvedModuleBands.reading.band +
-          resolvedModuleBands.listening.band +
-          resolvedModuleBands.writing.band +
-          resolvedModuleBands.speaking.band) /
-          4
-      );
-    const descriptor = getIeltsBandDescriptor(overallBand);
+    const anyIncomplete =
+      Boolean(consolidatedResult?.assessmentIncomplete || assignmentState?.assessmentIncomplete) ||
+      COMPLETE_MOCK_SEQUENCE.some((m) => resolvedModuleBands[m].band === null || resolvedModuleBands[m].incomplete);
+
+    const overallBand: number | null = anyIncomplete
+      ? null
+      : (consolidatedResult?.overallBand ??
+          assignmentState?.overallBand ??
+          assignmentState?.mockProgress?.overallBand ??
+          roundIeltsBand(
+            ((resolvedModuleBands.reading.band ?? 0) +
+              (resolvedModuleBands.listening.band ?? 0) +
+              (resolvedModuleBands.writing.band ?? 0) +
+              (resolvedModuleBands.speaking.band ?? 0)) /
+              4
+          ));
+    const descriptor = overallBand !== null ? getIeltsBandDescriptor(overallBand) : null;
 
     const summaryForReport: TestSubmission = consolidatedResult || {
       id: `sub_mock_${assignmentState?.id}`,
@@ -400,12 +439,13 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
       timeSpentSeconds: 0,
       rawBandScore: overallBand,
       overallBand,
+      assessmentIncomplete: anyIncomplete || undefined,
       isPracticeEstimate: true,
       mockModuleScores: {
         reading: { band: resolvedModuleBands.reading.band, correctCount: scoresByMod.reading?.correctCount, totalQuestions: scoresByMod.reading?.totalQuestions },
         listening: { band: resolvedModuleBands.listening.band, correctCount: scoresByMod.listening?.correctCount, totalQuestions: scoresByMod.listening?.totalQuestions },
         writing: { band: resolvedModuleBands.writing.band, task1Band: scoresByMod.writing?.task1Band, task2Band: scoresByMod.writing?.task2Band, isPracticeEstimate: true },
-        speaking: { band: resolvedModuleBands.speaking.band, isPracticeEstimate: true },
+        speaking: { band: resolvedModuleBands.speaking.band, assessmentIncomplete: speakingIncomplete || undefined, isPracticeEstimate: true },
       },
       teacherReviewed: false,
     };
@@ -435,13 +475,13 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
 
             <div className="bg-slate-900 text-white px-5 py-3.5 rounded-xl border border-slate-800 text-right shrink-0">
               <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                Estimated Overall Band
+                {overallBand === null ? 'Overall Status' : 'Estimated Overall Band'}
               </div>
-              <div className="text-3xl font-extrabold text-amber-400 tabular-nums mt-0.5">
-                {overallBand.toFixed(1)}
+              <div className={`font-extrabold text-amber-400 tabular-nums mt-0.5 ${overallBand === null ? 'text-lg' : 'text-3xl'}`}>
+                {overallBand === null ? 'Assessment incomplete' : overallBand.toFixed(1)}
               </div>
-              <div className="text-[11px] text-emerald-400 font-medium">
-                {descriptor.label} ({descriptor.cefr})
+              <div className={`text-[11px] font-medium ${overallBand === null ? 'text-amber-200' : 'text-emerald-400'}`}>
+                {descriptor ? `${descriptor.label} (${descriptor.cefr})` : 'Audio pronunciation missing'}
               </div>
             </div>
           </div>
@@ -449,14 +489,24 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
             <Award className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <span className="font-bold">Official IELTS Averaging &amp; Practice Estimate Notice:</span>{' '}
-              Overall Band ({overallBand.toFixed(1)}) averages Reading, Listening, Writing, and Speaking rounded to the nearest 0.5 band. Writing and Speaking scores represent automated practice estimates pending faculty review.
+              {overallBand === null ? (
+                <>
+                  <span className="font-bold">Assessment incomplete:</span>{' '}
+                  No numeric Overall Mock Band is calculated because Speaking Pronunciation cannot be assessed without audio analysis (word/sentence stress, rhythm, intonation, and individual sound intelligibility). Completed module results remain available below.
+                </>
+              ) : (
+                <>
+                  <span className="font-bold">Official IELTS Averaging &amp; Practice Estimate Notice:</span>{' '}
+                  Overall Band ({overallBand.toFixed(1)}) averages Reading, Listening, Writing, and Speaking rounded to the nearest 0.5 band. Writing and Speaking scores represent automated practice estimates pending faculty review.
+                </>
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {COMPLETE_MOCK_SEQUENCE.map((mod, idx) => {
               const modData = resolvedModuleBands[mod];
+              const isModIncomplete = modData.band === null || modData.incomplete;
               return (
                 <div
                   key={mod}
@@ -469,11 +519,11 @@ export const CdIeltsFullMockRunner: React.FC<CdIeltsFullMockRunnerProps> = ({
                         {idx + 1}. {COMPLETE_MOCK_MODULE_LABELS[mod]}
                       </span>
                     </div>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${isModIncomplete ? 'text-amber-500' : 'text-emerald-600'}`} />
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-                      Band {Number(modData.band || 0).toFixed(1)}
+                    <div className={`font-extrabold text-slate-900 tabular-nums ${isModIncomplete ? 'text-sm text-amber-800' : 'text-2xl'}`}>
+                      {isModIncomplete ? 'Assessment incomplete' : `Band ${Number(modData.band).toFixed(1)}`}
                     </div>
                     <div className="text-[11px] text-slate-500 mt-0.5">{modData.detail}</div>
                   </div>

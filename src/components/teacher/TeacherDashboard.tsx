@@ -117,7 +117,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const assignedStudents = students;
   const pendingSubmissions = submissions.filter(s => !s.teacherReviewed);
   const scoredSubs = submissions
-    .map(s => s.teacherAdjustedBand ?? s.overallBand ?? s.rawBandScore ?? s.aiReport?.overallBand)
+    .map(s => {
+      if (typeof s.teacherAdjustedBand === 'number') return s.teacherAdjustedBand;
+      if (s.assessmentIncomplete || s.aiReport?.assessmentIncomplete) return null;
+      return s.overallBand ?? s.rawBandScore ?? s.aiReport?.overallBand;
+    })
     .filter((v): v is number => typeof v === 'number' && v > 0 && v <= 9);
   const averageBandDisplay = scoredSubs.length > 0
     ? `${(scoredSubs.reduce((a, b) => a + b, 0) / scoredSubs.length).toFixed(1)} Band`
@@ -127,7 +131,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     setReviewError(null);
     setSelectedSubForReview(sub);
     const initialBand = sub.teacherAdjustedBand ?? sub.overallBand ?? sub.rawBandScore ?? sub.aiReport?.overallBand ?? 6.5;
-    setAdjustedBand(initialBand);
+    setAdjustedBand(typeof initialBand === 'number' ? initialBand : 6.5);
     setTeacherNotes(sub.teacherFeedbackNotes || sub.feedbackNotes || 'Commendable effort. Review the grammar upgrades and maintain structured paragraphing.');
   };
 
@@ -327,6 +331,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div className="text-right">
                       <span className="text-xs font-extrabold text-amber-600">
                         {typeof sub.teacherAdjustedBand === 'number' ? `Band ${sub.teacherAdjustedBand}` :
+                         (sub.assessmentIncomplete || sub.aiReport?.assessmentIncomplete || sub.overallBand === null || sub.rawBandScore === null) ? 'Assessment incomplete' :
                          typeof sub.rawBandScore === 'number' ? `Band ${sub.rawBandScore}` :
                          typeof sub.aiReport?.overallBand === 'number' ? `Band ${sub.aiReport.overallBand}` : 'Pending'}
                       </span>
@@ -338,7 +343,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div className="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
                       <div className="font-semibold text-slate-700 flex items-center gap-1">
                         <Sparkles className="w-3 h-3 text-amber-500" />
-                        <span>AI Diagnostic: {sub.aiReport.modelUsed}</span>
+                        <span>
+                          {sub.aiReport.evaluationSource === 'heuristic_fallback' || !sub.aiReport.isLiveAIEvaluation
+                            ? `Rule-Based Estimate: ${sub.aiReport.modelUsed}`
+                            : `AI Practice Diagnostic: ${sub.aiReport.modelUsed}`}
+                        </span>
                       </div>
                       <p className="text-[10px] text-slate-500 line-clamp-1 italic mt-0.5">
                         "{sub.aiReport.detailedFeedback}"
@@ -416,7 +425,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </label>
                     {(selectedSubForReview.task1Band ?? selectedSubForReview.aiReport?.task1Band) !== undefined && (
                       <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                        AI Band {selectedSubForReview.task1Band ?? selectedSubForReview.aiReport?.task1Band} (1/3 Weight)
+                        {selectedSubForReview.aiReport?.evaluationSource === 'heuristic_fallback' || !selectedSubForReview.aiReport?.isLiveAIEvaluation ? 'Est.' : 'AI'} Band {selectedSubForReview.task1Band ?? selectedSubForReview.aiReport?.task1Band} (1/3 Weight)
                       </span>
                     )}
                   </div>
@@ -432,7 +441,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     </label>
                     {(selectedSubForReview.task2Band ?? selectedSubForReview.aiReport?.task2Band) !== undefined && (
                       <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                        AI Band {selectedSubForReview.task2Band ?? selectedSubForReview.aiReport?.task2Band} (2/3 Weight)
+                        {selectedSubForReview.aiReport?.evaluationSource === 'heuristic_fallback' || !selectedSubForReview.aiReport?.isLiveAIEvaluation ? 'Est.' : 'AI'} Band {selectedSubForReview.task2Band ?? selectedSubForReview.aiReport?.task2Band} (2/3 Weight)
                       </span>
                     )}
                   </div>
@@ -456,7 +465,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                 <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
                   <span className="font-bold text-slate-900 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    <span>AI Provisional Evaluation ({selectedSubForReview.aiReport.modelUsed})</span>
+                    <span>
+                      {selectedSubForReview.aiReport.evaluationSource === 'heuristic_fallback' || !selectedSubForReview.aiReport.isLiveAIEvaluation
+                        ? `Rule-Based Practice Estimate — Not Official (${selectedSubForReview.aiReport.modelUsed})`
+                        : `AI Provisional Estimate (${selectedSubForReview.aiReport.modelUsed})`}
+                    </span>
                   </span>
                   <div className="flex items-center gap-2">
                     {selectedSubForReview.aiReport.task1Band !== undefined && selectedSubForReview.aiReport.task2Band !== undefined && (
@@ -465,7 +478,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                       </span>
                     )}
                     <span className="font-extrabold text-amber-700 text-sm">
-                      Band {selectedSubForReview.aiReport.overallBand}
+                      {selectedSubForReview.aiReport.assessmentIncomplete || selectedSubForReview.aiReport.overallBand === null
+                        ? 'Assessment incomplete'
+                        : `Band ${selectedSubForReview.aiReport.overallBand}`}
                     </span>
                   </div>
                 </div>
@@ -475,7 +490,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <div key={i} className="bg-white p-2 rounded-lg border border-amber-200/50">
                       <div className="flex justify-between font-bold text-slate-800">
                         <span>{c.name}</span>
-                        <span className="text-amber-600">{c.score}</span>
+                        <span className={c.score === null ? 'text-slate-500' : 'text-amber-600'}>
+                          {c.score === null ? 'Not assessed' : c.score}
+                        </span>
                       </div>
                       <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-2">{c.description}</p>
                     </div>

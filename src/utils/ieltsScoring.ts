@@ -74,14 +74,16 @@ export function getGeneralReadingBand(rawScore: number, totalQuestions: number =
  * Official IELTS Listening Band Conversion (out of 40 raw score, both Academic & General):
  * 39-40: 9.0 | 37-38: 8.5 | 35-36: 8.0 | 32-34: 7.5 | 30-31: 7.0
  * 26-29: 6.5 | 23-25: 6.0 | 18-22: 5.5 | 16-17: 5.0 | 13-15: 4.5
- * 10-12: 4.0 | 8-9: 3.5   | 6-7: 3.0   | 4-5: 2.5   | 2-3: 2.0
+ * 11-12: 4.0 | 8-10: 3.5  | 6-7: 3.0   | 4-5: 2.5   | 2-3: 2.0
  * 1: 1.0     | 0: 0.0
+ *
+ * Source: Official IELTS / IDP / British Council Listening Band Score Conversion Table
  */
 export function getListeningBand(rawScore: number, totalQuestions: number = 40): number {
   if (rawScore <= 0 || totalQuestions <= 0) return 0.0;
 
-  const normalized = totalQuestions === 40 
-    ? Math.round(rawScore) 
+  const normalized = totalQuestions === 40
+    ? Math.round(rawScore)
     : Math.round((rawScore / totalQuestions) * 40);
 
   if (normalized >= 39) return 9.0;
@@ -94,7 +96,7 @@ export function getListeningBand(rawScore: number, totalQuestions: number = 40):
   if (normalized >= 18) return 5.5;
   if (normalized >= 16) return 5.0;
   if (normalized >= 13) return 4.5;
-  if (normalized >= 10) return 4.0;
+  if (normalized >= 11) return 4.0;
   if (normalized >= 8) return 3.5;
   if (normalized >= 6) return 3.0;
   if (normalized >= 4) return 2.5;
@@ -151,20 +153,133 @@ export function calculateWeightedWritingBand(
   return roundIeltsBand((t1 + 2 * t2) / 3);
 }
 
+export interface EvaluateAnswerOptions {
+  /** Strict maximum word count allowed (hyphenated words count as 1 word per official IELTS rules). */
+  maxWords?: number;
+  /** Whether a numeric token/spelled-out number is permitted in addition to the word limit ("AND/OR A NUMBER"). */
+  allowNumber?: boolean;
+  /** Optional question type for strict TFNG vs YNNG validation. */
+  questionType?: string;
+}
+
+const NUMBER_WORD_SET = new Set([
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen',
+  'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety',
+  'hundred', 'thousand', 'million'
+]);
+
 /**
- * Rigorous answer evaluation matching IELTS test-checking rules:
- * - Case-insensitive and whitespace-normalized
- * - Strips unnecessary punctuation while preserving mathematical and formatting symbols
- * - Handles True/False/Not Given shortcuts ("T", "F", "NG", "YES", "NO")
- * - Handles letter-only vs full letter options strictly without first-letter false positives
- * - Handles numeric equivalence (figures vs English number words, e.g. 4 vs four, 1500 vs one thousand five hundred)
- * - Handles common time formats (e.g. 07:00 vs 7:00, 15:30 vs 3:30 pm)
- * - Handles optional leading articles ("the", "a", "an")
+ * Counts words according to official IELTS rules:
+ * - Hyphenated compounds (e.g., "well-known", "diamond-shaped") count as 1 word.
+ * - Articles ("a", "an", "the") DO count as words.
+ * - When `allowNumber` is true, pure numeric figures (e.g. "1998", "£70", "40%", "3:30") do not consume word slots.
  */
-export function evaluateAnswer(userAnswer: string | undefined | null, correctAnswer: string | string[]): boolean {
+export function countIeltsAnswerWords(raw: string, allowNumber: boolean = false): number {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return 0;
+
+  if (allowNumber && parseNumberFromText(trimmed) !== null) {
+    // Pure number expression (including spelled-out numbers like "one thousand five hundred")
+    const stripped = trimmed
+      .toLowerCase()
+      .replace(/[£$€%,.:;()\-]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    const hasNonNumberUnitWord = stripped.some(
+      tok => !/^\d+$/.test(tok) && !NUMBER_WORD_SET.has(tok) && tok !== 'and' && tok !== 'a' && tok !== 'half' && tok !== 'p' && tok !== 'am' && tok !== 'pm'
+    );
+    if (!hasNonNumberUnitWord) return 0;
+  }
+
+  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const token of tokens) {
+    const cleaned = token.replace(/^[^\w£$€]+|[^\w%]+$/g, '');
+    if (!cleaned) continue;
+    if (allowNumber && /^[£$€]?\d+(?:[,.:\/]\d+)*[%p]?$/i.test(cleaned)) {
+      continue;
+    }
+    count++;
+  }
+  return count;
+}
+
+const NUMBER_TO_WORD: Record<number, string> = {
+  1: 'ONE',
+  2: 'TWO',
+  3: 'THREE',
+  4: 'FOUR',
+  5: 'FIVE',
+  6: 'SIX',
+  7: 'SEVEN',
+  8: 'EIGHT'
+};
+
+/**
+ * Derives the effective word-limit instruction and enforcement limit for completion/short-answer items
+ * so legacy answer keys in the library remain valid while extra words are still strictly penalized.
+ */
+export function getEffectiveQuestionWordLimit(
+  questionType: string,
+  correctAnswer: string | string[]
+): { maxWords: number; allowNumber: boolean; label: string; exceedsDefaultLabel: boolean } | null {
+  if (
+    questionType !== 'fill_blank' &&
+    questionType !== 'summary_completion' &&
+    questionType !== 'short_answer'
+  ) {
+    return null;
+  }
+  const defaultLimit = questionType === 'short_answer' ? 3 : 2;
+  const allowNumber = questionType !== 'summary_completion';
+  const candidates = (Array.isArray(correctAnswer) ? correctAnswer : [correctAnswer]).filter(Boolean);
+  const keyWordCounts = candidates.map(c => countIeltsAnswerWords(String(c), allowNumber));
+  const minKeyWords = keyWordCounts.length > 0 ? Math.min(...keyWordCounts) : 0;
+  const maxWords = Math.max(defaultLimit, minKeyWords);
+  const exceedsDefaultLabel = minKeyWords > defaultLimit;
+  const wordLabel = NUMBER_TO_WORD[maxWords] || String(maxWords);
+  const suffix = allowNumber ? ' AND/OR A NUMBER' : '';
+  const verb =
+    questionType === 'summary_completion'
+      ? 'Complete the summary with'
+      : questionType === 'short_answer'
+        ? 'Answer using'
+        : 'Complete with';
+  return {
+    maxWords,
+    allowNumber,
+    exceedsDefaultLabel,
+    label: `${verb} NO MORE THAN ${wordLabel} ${maxWords === 1 ? 'WORD' : 'WORDS'}${suffix}:`
+  };
+}
+
+/**
+ * Rigorous answer evaluation matching official IELTS test-checking rules:
+ * - Case-insensitive and whitespace-normalized
+ * - Zero tolerance for spelling errors (no partial credit)
+ * - Strict separation between TRUE/FALSE/NOT GIVEN and YES/NO/NOT GIVEN
+ * - Optional strict word-limit enforcement (articles count toward word limit; hyphenated = 1 word)
+ * - Numeric equivalence (figures vs words) with conflicting-unit rejection ("2 weeks" != "2 hours")
+ * - Time format equivalence (07:00 vs 7:00, 15:30 vs 3:30 pm)
+ * - Safe alphanumeric/hyphen code matching (never merges unrelated words like "catdog" == "cat dog")
+ */
+export function evaluateAnswer(
+  userAnswer: string | undefined | null,
+  correctAnswer: string | string[],
+  options?: EvaluateAnswerOptions
+): boolean {
   if (!userAnswer) return false;
   const rawUser = String(userAnswer).trim();
   if (!rawUser) return false;
+
+  const allowNumber = Boolean(options?.allowNumber);
+  if (typeof options?.maxWords === 'number' && options.maxWords > 0) {
+    const userWordCount = countIeltsAnswerWords(rawUser, allowNumber);
+    if (userWordCount > options.maxWords) {
+      return false;
+    }
+  }
 
   const cleanUser = cleanAnswerString(rawUser);
   if (!cleanUser) return false;
@@ -180,23 +295,31 @@ export function evaluateAnswer(userAnswer: string | undefined | null, correctAns
     // 1. Direct match (normalized)
     if (cleanUser === cleanTarget) return true;
 
-    // 2. Leading article flexibility (e.g. "the east staff car park" vs "east staff car park")
-    if (stripLeadingArticle(cleanUser) === stripLeadingArticle(cleanTarget)) return true;
+    // 2. Leading article flexibility only when no word limit is violated
+    if (stripLeadingArticle(cleanUser) === stripLeadingArticle(cleanTarget)) {
+      if (typeof options?.maxWords === 'number' && options.maxWords > 0) {
+        if (countIeltsAnswerWords(rawUser, allowNumber) <= options.maxWords) {
+          return true;
+        }
+      } else {
+        return true;
+      }
+    }
 
-    // 3. True / False / Not Given shortcuts & synonyms
-    if (isTrueFalseMatch(cleanUser, cleanTarget)) return true;
+    // 3. True / False / Not Given strictly separated from Yes / No / Not Given
+    if (isTrueFalseMatch(cleanUser, cleanTarget, options?.questionType)) return true;
 
     // 4. Strict multiple choice letter/option comparison (NEVER matches generic words by first letter)
     if (isMultipleChoiceMatch(rawUser, rawTarget)) return true;
 
-    // 5. Official IELTS Number equivalence: figures (4, 1500, 37.5) vs words (four, one thousand five hundred, thirty-seven and a half)
+    // 5. Official IELTS Number equivalence with conflicting-unit rejection
     if (isNumericEquivalent(rawUser, rawTarget)) return true;
 
     // 6. Time format equivalence (e.g. "07:00" vs "7:00", "15:30" vs "3:30 pm")
     if (isTimeMatch(rawUser, rawTarget)) return true;
 
-    // 7. Alphanumeric code or hyphen-space match (e.g. "ED-4" vs "ED4", "H-4" vs "H4", "DIAMOND-SHAPED" vs "DIAMONDSHAPED")
-    if (isNumericOrCodeMatch(cleanUser, cleanTarget)) return true;
+    // 7. Alphanumeric code or hyphenated compound match (e.g. "ED-4" vs "ED4", "DIAMOND-SHAPED" vs "DIAMOND SHAPED")
+    if (isNumericOrCodeMatch(rawUser, rawTarget, cleanUser, cleanTarget)) return true;
   }
 
   return false;
@@ -225,13 +348,44 @@ const NUMBER_WORDS: Record<string, number> = {
   'hundred': 100, 'thousand': 1000
 };
 
+type UnitCategory =
+  | 'currency_major'
+  | 'currency_minor'
+  | 'percent'
+  | 'degrees'
+  | 'hour'
+  | 'week'
+  | 'day'
+  | 'month'
+  | 'year'
+  | 'minute'
+  | 'item'
+  | 'book';
+
+function extractUnitCategory(text: string): UnitCategory | null {
+  const s = text.toLowerCase();
+  if (/[£$€]|\b(pounds?|dollars?|euros?)\b/.test(s)) return 'currency_major';
+  if (/\b(pence|cents?)\b|\d+\s*p\b/.test(s)) return 'currency_minor';
+  if (/%|\bpercent\b|\bper\s+cent\b/.test(s)) return 'percent';
+  if (/°|\bdegrees?\b/.test(s)) return 'degrees';
+  if (/\bhours?\b/.test(s)) return 'hour';
+  if (/\bweeks?\b/.test(s)) return 'week';
+  if (/\bdays?\b/.test(s)) return 'day';
+  if (/\bmonths?\b/.test(s)) return 'month';
+  if (/\byears?\b/.test(s)) return 'year';
+  if (/\bminutes?\b/.test(s)) return 'minute';
+  if (/\bitems?\b/.test(s)) return 'item';
+  if (/\bbooks?\b/.test(s)) return 'book';
+  return null;
+}
+
 export function parseNumberFromText(text: string): number | null {
   if (!text) return null;
   let s = text.toLowerCase().trim();
   s = s.replace(/,/g, '');
   s = s.replace(/[£$€]/g, ' ');
   s = s.replace(/(\d+)p\b/g, '$1');
-  s = s.replace(/\b(pounds|pound|pence|p|degrees|degree|hours|hour|weeks|week|days|day|months|month|years|year|percent|%|items|item|books|book|minutes|minute)\b/g, ' ');
+  s = s.replace(/\b(pounds|pound|dollars|dollar|euros|euro|pence|cents|cent|p|degrees|degree|hours|hour|weeks|week|days|day|months|month|years|year|percent|per cent|%|items|item|books|book|minutes|minute)\b/g, ' ');
   s = s.replace(/[-]/g, ' ');
   s = s.replace(/\s+/g, ' ').trim();
 
@@ -295,19 +449,28 @@ export function parseNumberFromText(text: string): number | null {
 function isNumericEquivalent(user: string, target: string): boolean {
   const userNum = parseNumberFromText(user);
   const targetNum = parseNumberFromText(target);
-  if (userNum !== null && targetNum !== null) {
-    return Math.abs(userNum - targetNum) < 0.001;
+  if (userNum === null || targetNum === null) return false;
+  if (Math.abs(userNum - targetNum) >= 0.001) return false;
+
+  // Reject conflicting explicit units (e.g., "2 weeks" vs "2 hours", "40p" vs "£40", "50%" vs "50 degrees")
+  const userUnit = extractUnitCategory(user);
+  const targetUnit = extractUnitCategory(target);
+  if (userUnit && targetUnit && userUnit !== targetUnit) {
+    return false;
   }
-  return false;
+  return true;
 }
 
 function isTimeMatch(user: string, target: string): boolean {
   const normalizeTime = (t: string): string | null => {
-    let clean = t.toLowerCase().trim().replace(/\./g, ':');
+    const clean = t.toLowerCase().trim().replace(/\./g, ':');
     // Match HH:MM
     const match24 = clean.match(/^0?(\d{1,2}):(\d{2})$/);
     if (match24) {
-      return `${parseInt(match24[1], 10)}:${match24[2]}`;
+      const h = parseInt(match24[1], 10);
+      const m = parseInt(match24[2], 10);
+      if (h > 23 || m > 59) return null;
+      return `${h}:${match24[2]}`;
     }
     // Match 12h with am/pm: "7:00 am", "7 am", "7am"
     const match12 = clean.match(/^0?(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/);
@@ -315,6 +478,7 @@ function isTimeMatch(user: string, target: string): boolean {
       let h = parseInt(match12[1], 10);
       const m = match12[2] || '00';
       const period = match12[3];
+      if (h < 1 || h > 12 || parseInt(m, 10) > 59) return null;
       if (period === 'pm' && h < 12) h += 12;
       if (period === 'am' && h === 12) h = 0;
       return `${h}:${m}`;
@@ -327,24 +491,52 @@ function isTimeMatch(user: string, target: string): boolean {
   return Boolean(normUser && normTarget && normUser === normTarget);
 }
 
-function isTrueFalseMatch(user: string, target: string): boolean {
-  const tMap: Record<string, string> = {
+/**
+ * Official IELTS Rule: TRUE/FALSE/NOT GIVEN (factual information) and YES/NO/NOT GIVEN (writer's views/claims)
+ * are strictly separate question types and are NOT interchangeable.
+ */
+function isTrueFalseMatch(user: string, target: string, questionType?: string): boolean {
+  const tfngMap: Record<string, string> = {
     't': 'true',
     'true': 'true',
-    'yes': 'true',
-    'y': 'true',
     'f': 'false',
     'false': 'false',
-    'no': 'false',
-    'n': 'false',
+    'ng': 'not given',
+    'not given': 'not given',
+    'notgiven': 'not given'
+  };
+  const ynngMap: Record<string, string> = {
+    'y': 'yes',
+    'yes': 'yes',
+    'n': 'no',
+    'no': 'no',
     'ng': 'not given',
     'not given': 'not given',
     'notgiven': 'not given'
   };
 
-  const normUser = tMap[user];
-  const normTarget = tMap[target];
-  return Boolean(normUser && normTarget && normUser === normTarget);
+  if (questionType === 'true_false_not_given') {
+    const u = tfngMap[user];
+    const t = tfngMap[target];
+    return Boolean(u && t && u === t);
+  }
+  if (questionType === 'yes_no_not_given') {
+    const u = ynngMap[user];
+    const t = ynngMap[target];
+    return Boolean(u && t && u === t);
+  }
+
+  // Even without explicit questionType, never cross-match YES/NO with TRUE/FALSE
+  if (tfngMap[target] && tfngMap[target] !== 'not given') {
+    return tfngMap[user] === tfngMap[target];
+  }
+  if (ynngMap[target] && ynngMap[target] !== 'not given') {
+    return ynngMap[user] === ynngMap[target];
+  }
+  if (tfngMap[target] === 'not given' || ynngMap[target] === 'not given') {
+    return tfngMap[user] === 'not given' || ynngMap[user] === 'not given';
+  }
+  return false;
 }
 
 function isMultipleChoiceMatch(user: string, target: string): boolean {
@@ -361,20 +553,31 @@ function isMultipleChoiceMatch(user: string, target: string): boolean {
   const userChoice = extractChoice(user);
   const targetChoice = extractChoice(target);
 
-  // CRITICAL FIX: Only match when both indicate a multiple-choice option letter,
+  // Only match when both indicate a multiple-choice option letter,
   // or one is a single-letter option and the other explicitly starts with that option letter.
-  // NEVER compare words just because their first characters are identical!
   if (userChoice && targetChoice) {
     return userChoice === targetChoice;
   }
   return false;
 }
 
-function isNumericOrCodeMatch(user: string, target: string): boolean {
-  const userNum = user.replace(/[^a-z0-9]/g, '');
-  const targetNum = target.replace(/[^a-z0-9]/g, '');
-  // Only match codes if at least 2 alphanumeric chars to avoid single character false positives
-  return Boolean(userNum.length >= 2 && targetNum.length >= 2 && userNum === targetNum);
+/**
+ * Only strips spaces/hyphens for genuine alphanumeric codes (e.g., ED-4 vs ED4, H-4 vs H4)
+ * or hyphenated compounds (e.g., diamond-shaped vs diamond shaped). Never merges arbitrary words ("catdog" != "cat dog").
+ */
+function isNumericOrCodeMatch(
+  rawUser: string,
+  rawTarget: string,
+  cleanUser: string,
+  cleanTarget: string
+): boolean {
+  const hasDigit = /\d/.test(rawUser) || /\d/.test(rawTarget);
+  const hasHyphen = /-/.test(rawUser) || /-/.test(rawTarget);
+  if (!hasDigit && !hasHyphen) return false;
+
+  const userCompact = cleanUser.replace(/[^a-z0-9]/g, '');
+  const targetCompact = cleanTarget.replace(/[^a-z0-9]/g, '');
+  return Boolean(userCompact.length >= 2 && targetCompact.length >= 2 && userCompact === targetCompact);
 }
 
 /**

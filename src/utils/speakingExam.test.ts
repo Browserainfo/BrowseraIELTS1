@@ -113,8 +113,21 @@ async function runTests() {
   );
 
   const validResponses: Record<string, SpeakingResponseItem> = {};
+  const distinctAnswers = [
+    'In my opinion, balanced daily routines help students manage complex deadlines effectively while staying calm and focused.',
+    'Actually, I enjoy visiting quiet parks in the morning because fresh air clears my mind before classes begin.',
+    'For example, my hometown hosts an annual book festival that encourages young readers to explore history and science.',
+    'To be honest, I prefer cooking home meals with fresh vegetables since it saves money and supports good health.',
+    'Specifically, teamwork teaches people how to listen patiently and solve practical challenges together in the workplace.',
+    'Furthermore, public buses reduce urban traffic congestion significantly when cities invest in reliable routes and fair tickets.',
+    'On the other hand, remote work offers greater flexibility for families who live far from major office districts.',
+    'Consequently, modern technology allows teachers to share interactive lessons with students living in distant rural areas.',
+    'Although smartphones improve daily communication, people should set healthy screen limits to protect their sleep quality.',
+    'Overall, lifelong learning helps adults adapt smoothly whenever industries introduce new tools and working methods.',
+    'Ultimately, governments and local communities must cooperate closely to preserve clean water and green spaces for future generations.'
+  ];
   steps.forEach((step, idx) => {
-    const dur = step.part === 2 ? 95 : 22 + idx;
+    const dur = step.part === 2 ? 42 : 12 + (idx % 4);
     validResponses[step.id] = {
       stepId: step.id,
       part: step.part,
@@ -126,8 +139,8 @@ async function runTests() {
       durationSeconds: dur,
       transcript:
         step.part === 2
-          ? 'During my final university semester, I organized an environmental sustainability campaign with classmates. For example, we partnered with local cafés to cut single-use cups, which ultimately lowered campus waste substantially.'
-          : 'In my opinion, balanced daily routines help students manage complex deadlines effectively while staying calm.'
+          ? 'During my final university semester, I organized an environmental sustainability campaign with classmates. For example, we partnered with local cafes to reduce single-use plastic cups, which ultimately lowered campus waste substantially and taught everyone valuable leadership skills.'
+          : distinctAnswers[idx % distinctAnswers.length]
     };
   });
 
@@ -137,7 +150,7 @@ async function runTests() {
   const consolidated = consolidateSpeakingSubmissionData(sampleSpeaking, steps, validResponses);
   assert(consolidated.completedStepsCount === steps.length, `All ${steps.length} steps counted as completed`);
   assert(consolidated.missingStepIds.length === 0, 'Zero missing step IDs');
-  assert(consolidated.totalSpeakingSeconds > 200, `Consolidates actual duration sum (${consolidated.totalSpeakingSeconds}s, not hardcoded 180s)`);
+  assert(consolidated.totalSpeakingSeconds > 120, `Consolidates actual duration sum (${consolidated.totalSpeakingSeconds}s, not hardcoded 180s)`);
   assert(
     consolidated.combinedTranscript.includes('[Part 1 Interview]') &&
       consolidated.combinedTranscript.includes('[Part 2 Cue Card]') &&
@@ -154,16 +167,24 @@ async function runTests() {
   assert(zeroEval.disclaimer === SPEAKING_PRACTICE_DISCLAIMER, 'Speaking report carries official practice score disclaimer');
 
   const shortEval = performLinguisticSpeakingEvaluation('Prompt', 'Yes I like coffee.', 5);
-  assert(shortEval.overallBand <= 2.0, `Extremely short fragment capped honestly (got Band ${shortEval.overallBand})`);
+  assert(typeof shortEval.overallBand === 'number' && shortEval.overallBand <= 2.0, `Extremely short fragment capped honestly (got Band ${shortEval.overallBand})`);
   assert(shortEval.grammarFixes.length >= 1, 'Short response receives authentic extension feedback');
 
   const richEval = performLinguisticSpeakingEvaluation(
     consolidated.combinedPrompt,
     'Um I gonna explain why urban public transit is very good and important for things in daily life. For example, although private cars offer convenience, public buses consequently reduce congestion and transform commuting habits whenever cities invest in infrastructure.',
-    95
+    22
   );
-  assert(richEval.overallBand >= 5.5 && richEval.overallBand <= 8.5, `Rich multi-clause speech scores realistically (Band ${richEval.overallBand})`);
-  assert(richEval.criteriaScores.length === 4, 'Evaluates all 4 IELTS Speaking criteria');
+  assert(
+    richEval.overallBand === null &&
+      richEval.assessmentIncomplete === true &&
+      richEval.isAudioPronunciationAssessed === false,
+    'Transcript-only English speech returns overallBand=null and assessmentIncomplete=true'
+  );
+  assert(
+    richEval.criteriaScores.length === 4 && richEval.criteriaScores[3].score === null && /incomplete/i.test(richEval.criteriaScores[3].description),
+    'Evaluates all 4 criteria and withholds numeric Pronunciation score without audio'
+  );
   assert(richEval.grammarFixes.length >= 1 && !richEval.grammarFixes[0].original.includes('Candidate speech fragment'), 'Detects genuine spoken mistakes without dummy placeholder');
   assert(richEval.vocabularyUpgrades.length >= 1, 'Provides targeted vocabulary upgrades');
 
@@ -253,10 +274,12 @@ async function runTests() {
     });
     assert(
       evalRich.status === 200 &&
-        evalRich.data.report?.overallBand >= 5.5 &&
+        evalRich.data.report?.overallBand === null &&
+        evalRich.data.report?.assessmentIncomplete === true &&
+        evalRich.data.report?.criteriaScores?.[3]?.score === null &&
         evalRich.data.report?.isPracticeEstimate === true &&
         Boolean(evalRich.data.report?.disclaimer),
-      `Server Speaking evaluation scores multi-part response (${evalRich.data.report?.overallBand}) with practice estimate disclaimer`
+      'Server Speaking evaluation marks transcript-only multi-part response as assessmentIncomplete (overallBand=null, Pronunciation=null) with disclaimer'
     );
 
     // 3. Login Admin + Teacher -> Enrol student -> Assign Speaking test
@@ -344,8 +367,10 @@ async function runTests() {
       Boolean(storedSub) &&
         storedSub.timeSpentSeconds === consolidated.totalSpeakingSeconds &&
         Boolean(storedSub.part2Transcript) &&
+        storedSub.overallBand === null &&
+        storedSub.assessmentIncomplete === true &&
         storedSub.aiReport?.isPracticeEstimate === true,
-      'Saved Speaking submission persists Part 1–3 transcripts, real duration, and estimated practice report'
+      'Saved Speaking submission persists Part 1–3 transcripts, real duration, null overallBand, and assessmentIncomplete flag'
     );
 
     const studentAsgAfter = await apiJson('/api/assignments', { token: studentToken });

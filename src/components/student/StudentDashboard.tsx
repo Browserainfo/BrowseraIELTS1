@@ -339,7 +339,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>
-                        Mock Completed {completedCompleteMock.overallBand ? `· Band ${completedCompleteMock.overallBand}` : ''}
+                        Mock Completed {completedCompleteMock.assessmentIncomplete || completedCompleteMock.overallBand === null
+                          ? '· Assessment incomplete'
+                          : typeof completedCompleteMock.overallBand === 'number'
+                            ? `· Band ${completedCompleteMock.overallBand}`
+                            : ''}
                       </span>
                     </button>
                   ) : activeMock ? (
@@ -928,7 +932,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                               <span>•</span>
                               <span className="font-semibold text-purple-700">
                                 {completeMeta.isCompleted
-                                  ? `Completed${assign.overallBand ? ` (Est. Band ${assign.overallBand})` : ''}`
+                                  ? `Completed${assign.assessmentIncomplete || assign.overallBand === null ? ' (Assessment incomplete)' : assign.overallBand ? ` (Est. Band ${assign.overallBand})` : ''}`
                                   : `Next Stage: ${completeMeta.nextLabel}`}
                               </span>
                             </>
@@ -1018,11 +1022,13 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                       <td className="py-3.5 px-4 font-extrabold text-amber-600 tabular-nums">
                         {typeof sub.teacherAdjustedBand === 'number'
                           ? `Band ${sub.teacherAdjustedBand}`
-                          : typeof sub.rawBandScore === 'number'
-                            ? `${sub.isPracticeEstimate || sub.module === 'full_mock' ? 'Est. Band' : 'Band'} ${sub.rawBandScore}`
-                            : typeof sub.aiReport?.overallBand === 'number'
-                              ? `Band ${sub.aiReport.overallBand}`
-                              : 'Pending'}
+                          : sub.assessmentIncomplete || sub.aiReport?.assessmentIncomplete || sub.overallBand === null || sub.rawBandScore === null
+                            ? 'Assessment incomplete'
+                            : typeof sub.rawBandScore === 'number'
+                              ? `${sub.isPracticeEstimate || sub.module === 'full_mock' || sub.module === 'writing' || sub.module === 'speaking' ? 'Est. Band' : 'Band'} ${sub.rawBandScore}`
+                              : typeof sub.aiReport?.overallBand === 'number'
+                                ? `Est. Band ${sub.aiReport.overallBand}`
+                                : 'Pending'}
                       </td>
                       <td className="py-3.5 px-4 text-slate-500 font-mono text-[11px]">{sub.submittedAt}</td>
                       <td className="py-3.5 px-4">
@@ -1031,9 +1037,21 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Verified by {sub.teacherName?.split(' ')[1] || 'Teacher'}</span>
                           </span>
+                        ) : (sub.assessmentIncomplete || sub.aiReport?.assessmentIncomplete || sub.overallBand === null) ? (
+                          <span className="text-[11px] text-amber-800 font-semibold">
+                            Missing audio pronunciation
+                          </span>
+                        ) : (sub.aiReport?.evaluationSource === 'heuristic_fallback' || ((sub.module === 'writing' || sub.module === 'speaking') && !sub.aiReport?.isLiveAIEvaluation)) ? (
+                          <span className="text-[11px] text-amber-800 font-medium">
+                            Rule-Based Estimate (Not Official)
+                          </span>
+                        ) : (sub.module === 'reading' || sub.module === 'listening') ? (
+                          <span className="text-[11px] text-slate-600 font-medium">
+                            Auto-Graded (Answer Key)
+                          </span>
                         ) : (
                           <span className="text-[11px] text-amber-700 font-medium">
-                            Provisional AI Score
+                            Provisional Practice Estimate
                           </span>
                         )}
                       </td>

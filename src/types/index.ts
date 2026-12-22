@@ -352,14 +352,14 @@ export interface AiEvaluationReport {
   isLiveAIEvaluation: boolean;
   modelUsed?: string;
   evaluatedAt: string;
-  overallBand: number; // 0 - 9 for IELTS, or 10-90 for PTE
+  overallBand: number | null; // 0 - 9 for IELTS, 10-90 for PTE, or null when assessment is incomplete
   wordCount?: number;
   minRequiredWords?: number;
   isUnderLength?: boolean;
   shortfallWords?: number;
   criteriaScores: {
     name: string; // e.g. "Task Achievement" or "Fluency"
-    score: number;
+    score: number | null; // null when criterion cannot be assessed (e.g., Pronunciation without audio)
     description: string;
   }[];
   strengths: string[];
@@ -383,10 +383,17 @@ export interface AiEvaluationReport {
   weightingNote?: string;
   isPracticeEstimate?: boolean;
   disclaimer?: string;
+  evaluationSource?: 'live_ai' | 'heuristic_fallback';
+  fallbackNotice?: string;
+  integrityFlags?: string[];
+  acousticNote?: string;
+  assessmentIncomplete?: boolean;
+  isAudioPronunciationAssessed?: boolean;
+  missingCriteria?: string[];
 }
 
 export interface MockModuleScoreSummary {
-  band: number;
+  band: number | null;
   submissionId?: string;
   testId?: string;
   testTitle?: string;
@@ -396,14 +403,16 @@ export interface MockModuleScoreSummary {
   task2Band?: number;
   submittedAt?: string;
   isPracticeEstimate?: boolean;
+  assessmentIncomplete?: boolean;
 }
 
 export interface MockModuleProgress {
   status: 'pending' | 'completed';
   submissionId?: string;
-  bandScore?: number;
+  bandScore?: number | null;
   submittedAt?: string;
   draftState?: any;
+  assessmentIncomplete?: boolean;
 }
 
 export interface MockExamProgress {
@@ -411,7 +420,8 @@ export interface MockExamProgress {
   completedModules: MockModuleKey[];
   startedAt?: string;
   completedAt?: string;
-  overallBand?: number;
+  overallBand?: number | null;
+  assessmentIncomplete?: boolean;
   moduleResults: Partial<Record<MockModuleKey, MockModuleProgress>>;
 }
 
@@ -458,8 +468,9 @@ export interface TestSubmission {
   // Objective answers (Reading / Listening)
   totalQuestions?: number;
   correctCount?: number;
-  rawBandScore?: number;
-  overallBand?: number;
+  rawBandScore?: number | null;
+  overallBand?: number | null;
+  assessmentIncomplete?: boolean;
   questionAnalysis?: {
     questionNumber: number;
     userAnswer: string;

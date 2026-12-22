@@ -63,7 +63,8 @@ export interface AssignmentRecord {
     speaking: string;
   };
   mockProgress?: MockExamProgress;
-  overallBand?: number;
+  overallBand?: number | null;
+  assessmentIncomplete?: boolean;
   targetType: 'student' | 'batch';
   studentId?: string;
   studentName?: string;
@@ -92,8 +93,9 @@ export interface SubmissionRecord {
   timeSpentSeconds: number;
   score?: number;
   totalQuestions?: number;
-  rawBandScore?: number;
-  overallBand?: number;
+  rawBandScore?: number | null;
+  overallBand?: number | null;
+  assessmentIncomplete?: boolean;
   isPracticeEstimate?: boolean;
   mockModuleScores?: Partial<Record<MockModuleKey, MockModuleScoreSummary>>;
   questionAnalysis?: any[];
@@ -1355,8 +1357,10 @@ export class Database {
           asg.mockProgress.startedAt = submittedAt;
         }
 
-        const modBand =
-          typeof newSub.overallBand === 'number'
+        const isModIncomplete = Boolean(newSub.assessmentIncomplete || newSub.aiReport?.assessmentIncomplete || newSub.overallBand === null || newSub.rawBandScore === null);
+        const modBand: number | null = isModIncomplete
+          ? null
+          : typeof newSub.overallBand === 'number'
             ? newSub.overallBand
             : typeof newSub.rawBandScore === 'number'
               ? newSub.rawBandScore
@@ -1367,6 +1371,7 @@ export class Database {
           status: 'completed',
           submissionId: newSub.id,
           bandScore: modBand,
+          assessmentIncomplete: isModIncomplete || undefined,
           submittedAt: newSub.submittedAt,
         };
 
@@ -1384,25 +1389,37 @@ export class Database {
           return { submission: newSub, assignment: asg };
         }
 
-        // All 4 modules completed — compute consolidated IELTS overall band & save summary record
+        // All 4 modules completed — compute consolidated IELTS overall band (withhold numeric overall if any module is incomplete)
         const moduleScores: Partial<Record<MockModuleKey, MockModuleScoreSummary>> = {};
         let totalTimeSeconds = 0;
-        const bands: number[] = [];
+        const bands: (number | null)[] = [];
+        let anyIncomplete = false;
 
         for (const m of COMPLETE_MOCK_SEQUENCE) {
           const prog = asg.mockProgress.moduleResults[m];
           const modSub = prog?.submissionId
             ? this.data.submissions.find(s => s.id === prog.submissionId)
             : undefined;
-          const b = typeof prog?.bandScore === 'number'
-            ? prog.bandScore
-            : typeof modSub?.overallBand === 'number'
-              ? modSub.overallBand
-              : 0;
+          const mIncomplete = Boolean(
+            prog?.assessmentIncomplete ||
+            modSub?.assessmentIncomplete ||
+            modSub?.aiReport?.assessmentIncomplete ||
+            prog?.bandScore === null ||
+            modSub?.overallBand === null
+          );
+          if (mIncomplete) anyIncomplete = true;
+          const b: number | null = mIncomplete
+            ? null
+            : typeof prog?.bandScore === 'number'
+              ? prog.bandScore
+              : typeof modSub?.overallBand === 'number'
+                ? modSub.overallBand
+                : 0;
           bands.push(b);
           totalTimeSeconds += modSub?.timeSpentSeconds || 0;
           moduleScores[m] = {
             band: b,
+            assessmentIncomplete: mIncomplete || undefined,
             submissionId: prog?.submissionId,
             testId: modSub?.testId || asg.mockModules[m],
             testTitle: modSub?.testTitle,
@@ -1415,11 +1432,15 @@ export class Database {
           };
         }
 
-        const overallBand = roundIeltsBand(bands.reduce((acc, v) => acc + v, 0) / 4);
+        const numericBands = bands.filter((v): v is number => typeof v === 'number');
+        const overallBand: number | null = anyIncomplete || numericBands.length < 4
+          ? null
+          : roundIeltsBand(numericBands.reduce((acc, v) => acc + v, 0) / 4);
         asg.mockProgress.currentModule = 'completed';
         asg.mockProgress.completedAt = submittedAt;
         asg.mockProgress.overallBand = overallBand;
         asg.overallBand = overallBand;
+        asg.assessmentIncomplete = anyIncomplete || undefined;
         asg.status = 'completed';
 
         const consolidatedSubmission: SubmissionRecord = {
@@ -1438,10 +1459,12 @@ export class Database {
           timeSpentSeconds: totalTimeSeconds || newSub.timeSpentSeconds,
           rawBandScore: overallBand,
           overallBand,
+          assessmentIncomplete: anyIncomplete || undefined,
           isPracticeEstimate: true,
           mockModuleScores: moduleScores,
-          feedbackNotes:
-            'Complete 4-module sequential CD-IELTS Mock Examination result. Reading and Listening reflect objective scoring; Writing and Speaking reflect automated practice estimates pending faculty review.',
+          feedbackNotes: anyIncomplete
+            ? 'Assessment incomplete: Overall Mock Band is withheld because one or more module assessments (e.g., audio-based Speaking Pronunciation) are incomplete. Reading, Listening, and Writing scores remain available for review.'
+            : 'Complete 4-module sequential CD-IELTS Mock Examination result. Reading and Listening reflect objective scoring; Writing and Speaking reflect automated practice estimates pending faculty review.',
           teacherReviewed: false
         };
 

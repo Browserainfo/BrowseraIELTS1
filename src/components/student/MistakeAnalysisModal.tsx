@@ -28,7 +28,7 @@ import { apiService } from '../../services/apiService';
 import { DataService } from '../../services/dataService';
 import { getIeltsBandDescriptor } from '../../utils/ieltsScoring';
 
-import { performLinguisticWritingEvaluation, combineWritingEvaluations } from '../../server/linguisticEvaluator';
+import { performLinguisticWritingEvaluation, combineWritingEvaluations, WRITING_FALLBACK_NOTICE } from '../../server/linguisticEvaluator';
 
 interface MistakeAnalysisModalProps {
   submission: TestSubmission | null;
@@ -133,12 +133,27 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
   const task1BandValue = submission.task1Band ?? effectiveAiReport?.task1Band ?? effectiveAiReport?.task1Report?.overallBand;
   const task2BandValue = submission.task2Band ?? effectiveAiReport?.task2Band ?? effectiveAiReport?.task2Report?.overallBand;
 
-  const displayBand = submission.teacherAdjustedBand ?? 
-    (effectiveAiReport?.overallBand ?? submission.overallBand ?? submission.rawBandScore ?? 0.0);
-
-  const descriptor = getIeltsBandDescriptor(displayBand);
-
   const isSpeaking = submission.module === 'speaking';
+  const isAssessmentIncomplete =
+    !submission.teacherReviewed &&
+    Boolean(
+      submission.assessmentIncomplete ||
+      effectiveAiReport?.assessmentIncomplete ||
+      effectiveAiReport?.overallBand === null ||
+      submission.overallBand === null
+    );
+
+  const rawDisplayBand = submission.teacherAdjustedBand ??
+    (isAssessmentIncomplete
+      ? null
+      : (effectiveAiReport?.overallBand ?? submission.overallBand ?? submission.rawBandScore ?? 0.0));
+  const displayBand = typeof rawDisplayBand === 'number' ? rawDisplayBand : null;
+
+  const descriptor = displayBand !== null ? getIeltsBandDescriptor(displayBand) : null;
+
+  const isHeuristicFallback =
+    (isWriting || isSpeaking) &&
+    (effectiveAiReport?.evaluationSource === 'heuristic_fallback' || !effectiveAiReport?.isLiveAIEvaluation);
 
   const formatDurationLabel = (secs: number) => {
     const safe = Math.max(0, Math.round(secs || 0));
@@ -167,10 +182,12 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
                 {isFullMock
-                  ? 'Complete 4-Module IELTS Mock Report'
+                  ? 'Complete 4-Module Practice Mock Report'
                   : isSpeaking
-                    ? 'Estimated Practice Speaking Report'
-                    : 'Official Mistake Diagnostic Report'}
+                    ? (isHeuristicFallback ? 'Rule-Based Speaking Practice Estimate' : 'Estimated Practice Speaking Report')
+                    : isWriting && !submission.teacherReviewed
+                      ? (isHeuristicFallback ? 'Rule-Based Writing Practice Estimate (Not Official)' : 'Provisional AI Writing Practice Report')
+                      : 'Mistake Diagnostic Report'}
               </span>
               <span className="text-xs font-mono text-slate-500">
                 Submitted {submission.submittedAt}
@@ -198,14 +215,28 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             
             <div className="sm:border-r sm:border-slate-800 pr-4">
               <div className="text-[11px] text-slate-400 font-semibold uppercase">
-                {isFullMock ? 'Overall Estimated Band' : isSpeaking ? 'Estimated Practice Band' : 'Overall Band Score'}
+                {isAssessmentIncomplete
+                  ? 'Assessment Status'
+                  : isFullMock
+                    ? 'Overall Estimated Band'
+                    : isSpeaking || (isWriting && !submission.teacherReviewed)
+                      ? 'Estimated Practice Band'
+                      : 'Practice Band Score'}
               </div>
-              <div className="text-4xl font-extrabold text-amber-400 mt-1 flex items-baseline gap-1 tabular-nums">
-                <span>Band {displayBand}</span>
-                <span className="text-xs text-slate-400 font-normal">/ 9.0</span>
+              <div className={`font-extrabold text-amber-400 mt-1 flex items-baseline gap-1 tabular-nums ${displayBand === null ? 'text-xl leading-tight' : 'text-4xl'}`}>
+                {displayBand === null ? (
+                  <span>Assessment incomplete</span>
+                ) : (
+                  <>
+                    <span>Band {displayBand}</span>
+                    <span className="text-xs text-slate-400 font-normal">/ 9.0</span>
+                  </>
+                )}
               </div>
-              <div className="text-[10px] text-emerald-400 font-medium mt-1">
-                {descriptor.label} ({descriptor.cefr})
+              <div className={`text-[10px] font-medium mt-1 ${descriptor ? 'text-emerald-400' : 'text-amber-200'}`}>
+                {descriptor
+                  ? `${descriptor.label} (${descriptor.cefr})`
+                  : 'Audio pronunciation could not be assessed'}
               </div>
               {hasSeparateTaskFields && task1BandValue !== undefined && task2BandValue !== undefined && (
                 <div className="text-[10px] text-amber-300 font-mono mt-1">
@@ -276,7 +307,17 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 ) : (
                   <>
                     <Clock className="w-4 h-4 text-amber-400" />
-                    <span className="text-amber-300">{isFullMock ? 'Practice Estimate' : 'Provisional AI Score'}</span>
+                    <span className="text-amber-300">
+                      {isAssessmentIncomplete
+                        ? 'Assessment incomplete'
+                        : isFullMock
+                          ? 'Practice Estimate'
+                          : isHeuristicFallback
+                            ? 'Rule-Based Estimate (No Live AI)'
+                            : (isWriting || isSpeaking)
+                              ? 'Provisional AI Estimate'
+                              : 'Auto-Graded (Answer Key)'}
+                    </span>
                   </>
                 )}
               </div>
@@ -336,17 +377,21 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                         </div>
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       </div>
-                      <div className="text-2xl font-extrabold text-slate-900 tabular-nums pt-1">
-                        Band {Number(modData?.band || 0).toFixed(1)}
+                      <div className={`font-extrabold tabular-nums pt-1 ${modData?.assessmentIncomplete || modData?.band === null ? 'text-sm text-amber-800' : 'text-2xl text-slate-900'}`}>
+                        {modData?.assessmentIncomplete || modData?.band === null
+                          ? 'Assessment incomplete'
+                          : `Band ${Number(modData?.band || 0).toFixed(1)}`}
                       </div>
                       <div className="text-[11px] text-slate-600">
-                        {typeof modData?.correctCount === 'number'
-                          ? `${modData.correctCount} / ${modData.totalQuestions || 40} Correct`
-                          : typeof modData?.task1Band === 'number' && typeof modData?.task2Band === 'number'
-                            ? `T1: ${modData.task1Band} · T2: ${modData.task2Band}`
-                            : modData?.isPracticeEstimate
-                              ? 'Automated practice estimate'
-                              : 'Completed'}
+                        {modData?.assessmentIncomplete || modData?.band === null
+                          ? 'Missing audio pronunciation assessment'
+                          : typeof modData?.correctCount === 'number'
+                            ? `${modData.correctCount} / ${modData.totalQuestions || 40} Correct`
+                            : typeof modData?.task1Band === 'number' && typeof modData?.task2Band === 'number'
+                              ? `T1: ${modData.task1Band} · T2: ${modData.task2Band}`
+                              : modData?.isPracticeEstimate
+                                ? 'Automated practice estimate'
+                                : 'Completed'}
                       </div>
                     </div>
 
@@ -388,16 +433,44 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
           </div>
         )}
 
-        {/* Speaking Estimated Practice Score Disclaimer */}
+        {/* Speaking Estimated Practice Score & Acoustic Limitation Notice */}
         {isSpeaking && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
             <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-            <div className="space-y-0.5 leading-relaxed">
-              <div className="font-bold text-amber-900">Estimated Practice Score (Not an Official IELTS Result)</div>
+            <div className="space-y-1 leading-relaxed">
+              <div className="font-bold text-amber-900">
+                {isAssessmentIncomplete
+                  ? 'Assessment incomplete — Audio Pronunciation Not Assessed'
+                  : 'Estimated Practice Score (Not an Official IELTS Result)'}
+              </div>
               <p>
-                {effectiveAiReport?.disclaimer ||
-                  'These criteria scores and feedback suggestions are generated from your recorded responses for study practice. Your trainer may also review your submission and leave faculty marks.'}
+                {isAssessmentIncomplete
+                  ? 'No numeric Speaking band is assigned because Pronunciation cannot be evaluated from a text transcript alone. Missing audio features: word and sentence stress, rhythm, intonation, and individual sound intelligibility. Fluency, Lexical Resource, and Grammar show transcript-only practice feedback pending examiner audio review.'
+                  : (effectiveAiReport?.disclaimer ||
+                      'These criteria scores and feedback suggestions are generated from your recorded responses for study practice. Your trainer may also review your submission and leave faculty marks.')}
               </p>
+              {effectiveAiReport?.missingCriteria && effectiveAiReport.missingCriteria.length > 0 && (
+                <p className="text-[11px] text-amber-900 font-semibold">
+                  Missing: {effectiveAiReport.missingCriteria.join('; ')}
+                </p>
+              )}
+              {effectiveAiReport?.acousticNote && !isAssessmentIncomplete && (
+                <p className="text-[11px] text-amber-900/90 font-medium">{effectiveAiReport.acousticNote}</p>
+              )}
+              {effectiveAiReport?.fallbackNotice && (
+                <p className="text-[11px] text-amber-800 italic">{effectiveAiReport.fallbackNotice}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Writing Fallback Notice (when evaluated by local rule-based fallback instead of live AI) */}
+        {isWriting && !submission.teacherReviewed && isHeuristicFallback && (
+          <div className="bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <div className="space-y-0.5 leading-relaxed">
+              <div className="font-bold text-amber-900">Rule-Based Practice Estimate — Not an Official IELTS Band</div>
+              <p>{effectiveAiReport?.fallbackNotice || WRITING_FALLBACK_NOTICE}</p>
             </div>
           </div>
         )}
@@ -421,7 +494,7 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
               <div className="font-bold flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>Combined Writing Weighting Breakdown ({effectiveAiReport.modelUsed || 'Official IELTS Rubric'})</span>
+                <span>Combined Writing Weighting Breakdown ({effectiveAiReport.modelUsed || 'Practice Rubric'})</span>
               </div>
               <div className="font-mono font-bold text-amber-900">
                 {effectiveAiReport.weightingNote ||
@@ -521,7 +594,7 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>Examiner Rubric Assessment ({effectiveAiReport.modelUsed || 'Official IELTS Rubric'})</span>
+                <span>{isHeuristicFallback ? 'Rule-Based Practice Estimate' : 'Practice Rubric Assessment'} ({effectiveAiReport.modelUsed || 'Practice Rubric'})</span>
               </h3>
             </div>
 
@@ -530,8 +603,12 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
                 <div key={idx} className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
                   <div className="flex justify-between items-center">
                     <span className="text-xs font-bold text-slate-900">{criterion.name}</span>
-                    <span className="text-xs font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                      Band {criterion.score}
+                    <span className={`text-xs font-extrabold px-2 py-0.5 rounded border ${
+                      criterion.score === null
+                        ? 'text-slate-700 bg-slate-200/80 border-slate-300'
+                        : 'text-amber-600 bg-amber-50 border-amber-200'
+                    }`}>
+                      {criterion.score === null ? 'Not assessed' : `Band ${criterion.score}`}
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-600 leading-relaxed">{criterion.description}</p>
@@ -696,7 +773,7 @@ export const MistakeAnalysisModal: React.FC<MistakeAnalysisModalProps> = ({
         {/* Modal Footer */}
         <div className="flex items-center justify-between pt-4 border-t border-slate-100">
           <div className="text-xs text-slate-400">
-            Official BrowseraIELTS Diagnostic Record • Browsera Infotech
+            BrowseraIELTS Practice Diagnostic Record • Not an Official IELTS Test Report
           </div>
           <button
             onClick={onClose}

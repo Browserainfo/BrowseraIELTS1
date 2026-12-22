@@ -48,7 +48,8 @@ import {
   getAcademicReadingBand, 
   getGeneralReadingBand, 
   getListeningBand, 
-  evaluateAnswer 
+  evaluateAnswer,
+  getEffectiveQuestionWordLimit
 } from '../../utils/ieltsScoring';
 import { useListeningAudioPlayer } from '../../hooks/useListeningAudioPlayer';
 import { useIeltsListeningFlow } from '../../hooks/useIeltsListeningFlow';
@@ -892,7 +893,12 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       let correct = 0;
       const analysis = questions.map(q => {
         const userAns = (userAnswers[q.number] || '').trim();
-        const isCorrect = evaluateAnswer(userAns, q.correctAnswer);
+        const wordLimit = getEffectiveQuestionWordLimit(q.type, q.correctAnswer);
+        const isCorrect = evaluateAnswer(userAns, q.correctAnswer, {
+          maxWords: wordLimit?.maxWords,
+          allowNumber: wordLimit?.allowNumber,
+          questionType: q.type
+        });
         if (isCorrect) correct++;
         const displayCorrect = Array.isArray(q.correctAnswer) ? q.correctAnswer.join(' / ') : q.correctAnswer;
         return {
@@ -937,7 +943,12 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
       let correct = 0;
       const analysis = allListeningQuestions.map(q => {
         const userAns = (userAnswers[q.number] || '').trim();
-        const isCorrect = evaluateAnswer(userAns, q.correctAnswer);
+        const wordLimit = getEffectiveQuestionWordLimit(q.type, q.correctAnswer);
+        const isCorrect = evaluateAnswer(userAns, q.correctAnswer, {
+          maxWords: wordLimit?.maxWords,
+          allowNumber: wordLimit?.allowNumber,
+          questionType: q.type
+        });
         if (isCorrect) correct++;
         const displayCorrect = Array.isArray(q.correctAnswer) ? q.correctAnswer.join(' / ') : q.correctAnswer;
         return {
@@ -946,7 +957,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
           correctAnswer: displayCorrect,
           isCorrect,
           explanation: q.explanation,
-          category: 'Listening Comprehension'
+          category: q.type.replace(/_/g, ' ')
         };
       });
 
@@ -1067,6 +1078,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
         speechTranscript: consolidated.combinedTranscript,
         rawBandScore: aiReport.overallBand,
         overallBand: aiReport.overallBand,
+        assessmentIncomplete: Boolean(aiReport.assessmentIncomplete),
         aiReport: aiReport,
         teacherReviewed: false
       };
@@ -1457,9 +1469,20 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                           <span>
                             {q.type === 'true_false_not_given' && 'Do the following statements agree with the text? (TRUE / FALSE / NOT GIVEN)'}
                             {q.type === 'yes_no_not_given' && 'Do the following statements agree with the claims of the writer? (YES / NO / NOT GIVEN)'}
-                            {q.type === 'fill_blank' && 'Complete the sentence with NO MORE THAN TWO WORDS AND/OR A NUMBER:'}
-                            {q.type === 'summary_completion' && 'Complete the summary with NO MORE THAN TWO WORDS from the passage:'}
-                            {q.type === 'short_answer' && 'Answer the question using NO MORE THAN THREE WORDS AND/OR A NUMBER:'}
+                            {(q.type === 'fill_blank' || q.type === 'summary_completion' || q.type === 'short_answer') && (
+                              <>
+                                {q.type === 'summary_completion'
+                                  ? 'Complete the summary with NO MORE THAN TWO WORDS:'
+                                  : q.type === 'short_answer'
+                                    ? 'Answer using NO MORE THAN THREE WORDS AND/OR A NUMBER:'
+                                    : 'Complete with NO MORE THAN TWO WORDS AND/OR A NUMBER:'}
+                                {getEffectiveQuestionWordLimit(q.type, q.correctAnswer)?.exceedsDefaultLabel && (
+                                  <span className="block text-[10px] font-normal text-amber-700 mt-0.5">
+                                    Legacy item note: stored answer key exceeds the default word limit — manual review advised.
+                                  </span>
+                                )}
+                              </>
+                            )}
                             {q.type === 'multiple_choice' && 'Choose the correct letter (A, B, C, or D):'}
                             {q.type === 'matching_headings' && 'Choose the correct heading for the paragraph:'}
                             {q.type === 'matching_information' && 'Which paragraph contains the following information?'}
@@ -1686,23 +1709,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded border border-sky-200">
                     Section {playingListeningSectionIndex + 1} of 4 • Questions {playingListeningSectionIndex * 10 + 1}–{playingListeningSectionIndex * 10 + 10}
                   </span>
-                  {listeningPlayer.currentQuestionNumber !== null ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const qSection = Math.min(3, Math.floor((listeningPlayer.currentQuestionNumber! - 1) / 10));
-                        setActiveListeningSectionIndex(qSection);
-                        scrollToQuestion(listeningPlayer.currentQuestionNumber!, 'listening');
-                      }}
-                      className="text-[11px] font-bold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full flex items-center gap-1 cursor-pointer hover:bg-amber-400 transition"
-                    >
-                      <Radio className="w-3 h-3" />
-                      <span>
-                        Audio Covering Question {listeningPlayer.currentQuestionNumber}
-                        {listeningPlayer.currentSpeaker ? ` (${listeningPlayer.currentSpeaker})` : ''}
-                      </span>
-                    </button>
-                  ) : listeningFlow.stage !== 'idle' && (
+                  {listeningFlow.stage !== 'idle' && (
                     <span className="text-[11px] font-bold bg-sky-100 text-sky-900 border border-sky-200 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                       <Volume2 className="w-3 h-3" />
                       <span>
@@ -1718,7 +1725,9 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                                   ? `Check Questions ${playingListeningSectionIndex * 10 + 1}–${playingListeningSectionIndex * 10 + 10} (${formatAudioTime(listeningFlow.checkSecondsRemaining)})`
                                   : listeningFlow.stage === 'final_review'
                                     ? `Final Answer Review (${formatAudioTime(listeningFlow.finalReviewSecondsRemaining)})`
-                                    : `Section ${playingListeningSectionIndex + 1} Active`}
+                                    : listeningPlayer.status === 'paused'
+                                      ? `Section ${playingListeningSectionIndex + 1} Audio Paused`
+                                      : `Section ${playingListeningSectionIndex + 1} Audio Playing`}
                       </span>
                     </span>
                   )}
@@ -2021,11 +2030,6 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                     <span className="font-semibold">
                       Section {activeListeningSectionIndex + 1} (Questions {activeListeningSectionIndex * 10 + 1}–{activeListeningSectionIndex * 10 + 10})
                     </span>
-                    {listeningPlayer.currentQuestionNumber !== null && (
-                      <span className="bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px] px-2 py-0.5 rounded-full">
-                        Audio Cue: Q{listeningPlayer.currentQuestionNumber}
-                      </span>
-                    )}
                   </div>
                   <button
                     type="button"
@@ -2041,20 +2045,12 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                   </button>
                 </div>
 
-                {/* Render questions for active section */}
-                {activeListeningSection.questions.map(q => {
-                  const isAudioCovering = listeningPlayer.currentQuestionNumber === q.number;
-                  return (
+                {/* Render questions for active section (IDP-style: uniform question cards without audio-driven emphasis) */}
+                {activeListeningSection.questions.map(q => (
                   <div 
                     key={q.id} 
                     id={`lq_anchor_${q.number}`}
-                    className={`p-4 bg-white rounded-xl border transition ${
-                      isAudioCovering
-                        ? 'border-amber-500 shadow-md ring-2 ring-amber-400'
-                        : activeQuestionNumber === q.number
-                          ? 'border-sky-500 shadow-md ring-1 ring-sky-400'
-                          : 'border-slate-200'
-                    }`}
+                    className="p-4 bg-white rounded-xl border border-slate-200 transition"
                     onClick={() => setActiveQuestionNumber(q.number)}
                   >
                     <div className="flex items-start justify-between gap-2 mb-2">
@@ -2065,17 +2061,27 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                           {q.number}
                         </span>
                         <span>
-                          {q.type === 'fill_blank' || q.type === 'summary_completion'
-                            ? 'Complete the notes with NO MORE THAN TWO WORDS AND/OR A NUMBER:'
-                            : q.type === 'short_answer'
-                              ? 'Answer with NO MORE THAN THREE WORDS AND/OR A NUMBER:'
-                              : 'Choose the correct letter:'}
+                          {(q.type === 'fill_blank' || q.type === 'summary_completion' || q.type === 'short_answer')
+                            ? (
+                              <>
+                                {q.type === 'summary_completion'
+                                  ? 'Complete the summary with NO MORE THAN TWO WORDS:'
+                                  : q.type === 'short_answer'
+                                    ? 'Answer using NO MORE THAN THREE WORDS AND/OR A NUMBER:'
+                                    : 'Complete the notes with NO MORE THAN TWO WORDS AND/OR A NUMBER:'}
+                                {getEffectiveQuestionWordLimit(q.type, q.correctAnswer)?.exceedsDefaultLabel && (
+                                  <span className="block text-[10px] font-normal text-amber-700 mt-0.5">
+                                    Legacy item note: stored answer key exceeds the default word limit — manual review advised.
+                                  </span>
+                                )}
+                              </>
+                            )
+                            : 'Choose the correct letter:'}
                         </span>
                       </span>
-                      {isAudioCovering && (
-                        <span className="text-[10px] font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full shrink-0 flex items-center gap-1">
-                          <Radio className="w-3 h-3" />
-                          <span>Covering Now</span>
+                      {flaggedQuestions[q.number] && (
+                        <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded shrink-0">
+                          Flagged
                         </span>
                       )}
                     </div>
@@ -2088,8 +2094,9 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                         placeholder="Type answer..."
                         value={userAnswers[q.number] || ''}
                         onChange={(e) => handleSelectAnswer(q.number, e.target.value)}
+                        onFocus={() => setActiveQuestionNumber(q.number)}
                         onClick={(e) => e.stopPropagation()}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"
+                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-sky-500 focus:border-sky-500 focus:outline-none"
                       />
                     ) : (
                       <div className="space-y-1.5">
@@ -2102,6 +2109,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
+                                setActiveQuestionNumber(q.number);
                                 handleSelectAnswer(q.number, letter);
                               }}
                               className={`w-full text-left p-2 border rounded-lg text-xs cursor-pointer transition flex items-center gap-2 select-none ${
@@ -2122,8 +2130,7 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                       </div>
                     )}
                   </div>
-                  );
-                })}
+                ))}
               </div>
             </div>
           </>
@@ -2436,7 +2443,6 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                 const isAnswered = Boolean(userAnswers[q.number]);
                 const isFlagged = Boolean(flaggedQuestions[q.number]);
                 const isActive = activeQuestionNumber === q.number;
-                const isAudioCovering = activeModule === 'listening' && listeningPlayer.currentQuestionNumber === q.number;
 
                 return (
                   <button
@@ -2446,8 +2452,6 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                     className={`w-7 h-7 rounded text-[11px] font-bold relative transition flex items-center justify-center cursor-pointer flex-shrink-0 ${
                       isActive 
                         ? 'bg-amber-500 text-slate-950 ring-2 ring-white' 
-                        : isAudioCovering
-                        ? 'bg-sky-600 text-white ring-2 ring-amber-400'
                         : isAnswered 
                         ? 'bg-slate-700 text-white border border-slate-500' 
                         : 'bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700'
@@ -2456,9 +2460,6 @@ export const CdIeltsExamSimulator: React.FC<CdIeltsExamSimulatorProps> = ({
                     <span>{q.number}</span>
                     {isFlagged && (
                       <span className="w-2 h-2 rounded-full bg-amber-400 absolute -top-1 -right-1"></span>
-                    )}
-                    {isAudioCovering && !isFlagged && (
-                      <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse absolute -top-1 -right-1"></span>
                     )}
                   </button>
                 );

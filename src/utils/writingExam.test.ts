@@ -153,27 +153,27 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
   const repAcadT1 = performLinguisticWritingEvaluation('Academic T1 Chart', academicTask1Good, 1, 'ielts_academic');
   assert(repAcadT1.minRequiredWords === 150, 'Academic Task 1 minRequiredWords === 150');
   assert(!repAcadT1.isUnderLength, `Compliant Academic T1 (${repAcadT1.wordCount}w) is NOT flagged under-length`);
-  assert(repAcadT1.overallBand >= 6.5, `Compliant Academic T1 scores >= 6.5 (got ${repAcadT1.overallBand})`);
+  assert(typeof repAcadT1.overallBand === 'number' && repAcadT1.overallBand >= 6.5, `Compliant Academic T1 scores >= 6.5 (got ${repAcadT1.overallBand})`);
   assert(repAcadT1.criteriaScores[0].name === 'Task Achievement', 'Task 1 uses Task Achievement criterion');
 
   const repAcadT1Short = performLinguisticWritingEvaluation('Academic T1 Chart', academicTask1Short, 1, 'ielts_academic');
   assert(repAcadT1Short.minRequiredWords === 150, 'Short Academic Task 1 checks 150w target');
   assert(Boolean(repAcadT1Short.isUnderLength) && (repAcadT1Short.shortfallWords || 0) > 50, 'Short Task 1 flags under-length accurately');
-  assert(repAcadT1Short.overallBand <= 4.5, `Under-length Task 1 capped appropriately (got ${repAcadT1Short.overallBand})`);
+  assert(typeof repAcadT1Short.overallBand === 'number' && repAcadT1Short.overallBand <= 4.5, `Under-length Task 1 capped appropriately (got ${repAcadT1Short.overallBand})`);
 
   const repGtT1 = performLinguisticWritingEvaluation('GT Formal Letter', gtTask1LetterGood, 1, 'ielts_general');
   assert(repGtT1.minRequiredWords === 150, 'GT Task 1 minRequiredWords === 150');
   assert(!repGtT1.isUnderLength, `Compliant GT Letter (${repGtT1.wordCount}w) is NOT flagged under-length`);
-  assert(repGtT1.overallBand >= 7.0, `Well-structured GT Letter scores >= 7.0 (got ${repGtT1.overallBand})`);
+  assert(typeof repGtT1.overallBand === 'number' && repGtT1.overallBand >= 7.0, `Well-structured GT Letter scores >= 7.0 (got ${repGtT1.overallBand})`);
 
   const repT2 = performLinguisticWritingEvaluation('Task 2 Essay', task2EssayGood, 2, 'ielts_academic');
   assert(repT2.minRequiredWords === 250, 'Task 2 minRequiredWords === 250');
   assert(!repT2.isUnderLength, `Compliant Task 2 (${repT2.wordCount}w) is NOT flagged under-length`);
-  assert(repT2.overallBand >= 7.0, `Well-structured Task 2 scores >= 7.0 (got ${repT2.overallBand})`);
+  assert(typeof repT2.overallBand === 'number' && repT2.overallBand >= 7.0, `Well-structured Task 2 scores >= 7.0 (got ${repT2.overallBand})`);
   assert(repT2.criteriaScores[0].name === 'Task Response', 'Task 2 uses Task Response criterion');
 
   const combinedReport = combineWritingEvaluations(repAcadT1Short, repT2, 'ielts_academic');
-  const expectedWeighted = calculateWeightedWritingBand(repAcadT1Short.overallBand, repT2.overallBand);
+  const expectedWeighted = calculateWeightedWritingBand(repAcadT1Short.overallBand ?? 0, repT2.overallBand ?? 0);
   assert(combinedReport.overallBand === expectedWeighted, `Combined report applies 1:2 weighting (T1=${repAcadT1Short.overallBand}, T2=${repT2.overallBand} => ${expectedWeighted})`);
   assert(combinedReport.task1Band === repAcadT1Short.overallBand, 'Combined report exposes independent task1Band');
   assert(combinedReport.task2Band === repT2.overallBand, 'Combined report exposes independent task2Band');

@@ -8,7 +8,13 @@ import cookieParser from 'cookie-parser';
 import path from 'path';
 import { db, verifyPassword, UserRecord, EnquiryRecord } from './src/server/db';
 import { sendEnquiryNotification } from './src/server/emailService';
-import { performLinguisticSpeakingEvaluation, performLinguisticWritingEvaluation } from './src/server/linguisticEvaluator';
+import {
+  performLinguisticSpeakingEvaluation,
+  performLinguisticWritingEvaluation,
+  applyServerScoringGuardrails,
+  SPEAKING_PRACTICE_DISCLAIMER,
+  WRITING_FALLBACK_NOTICE
+} from './src/server/linguisticEvaluator';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -766,8 +772,13 @@ app.post('/api/submissions', requireAuth(['student', 'admin', 'teacher']), (req:
         ? req.body.correctCount
         : (Number(score) >= 0 ? Number(score) : 0),
     totalQuestions: Number(totalQuestions) > 0 ? Number(totalQuestions) : 40,
-    rawBandScore: typeof rawBandScore === 'number' ? rawBandScore : (Number(rawBandScore) >= 0 ? Number(rawBandScore) : 0.0),
-    overallBand: typeof overallBand === 'number' ? overallBand : (Number(overallBand) >= 0 ? Number(overallBand) : 0.0),
+    rawBandScore: rawBandScore === null || aiReport?.assessmentIncomplete
+      ? null
+      : (typeof rawBandScore === 'number' ? rawBandScore : (Number(rawBandScore) >= 0 ? Number(rawBandScore) : 0.0)),
+    overallBand: overallBand === null || aiReport?.assessmentIncomplete
+      ? null
+      : (typeof overallBand === 'number' ? overallBand : (Number(overallBand) >= 0 ? Number(overallBand) : 0.0)),
+    assessmentIncomplete: Boolean(req.body?.assessmentIncomplete || aiReport?.assessmentIncomplete),
     isPracticeEstimate: Boolean(isPracticeEstimate),
     mockModuleScores,
     questionAnalysis: questionAnalysis || [],
@@ -873,7 +884,7 @@ app.post('/api/stt/transcribe', async (req: Request, res: Response) => {
             }
           },
           {
-            text: 'Transcribe the English speech in this IELTS Speaking recording verbatim with standard punctuation. Return only the spoken words.'
+            text: 'Transcribe the speech in this IELTS Speaking recording verbatim with standard punctuation. IMPORTANT: If the speaker is speaking primarily in a non-English language (for example Punjabi or Hindi) rather than English, do NOT translate or force it into English words — return "[Non-English speech detected: <language>]". If the recording is silent or contains only noise with no audible words, return an empty string. Return only the transcription or tag.'
           }
         ]
       }
@@ -911,6 +922,17 @@ app.post('/api/evaluate/speaking', async (req: Request, res: Response) => {
   const parsedDuration = Number(req.body?.durationSeconds);
   const dur = Number.isFinite(parsedDuration) && parsedDuration > 0 ? Math.round(parsedDuration) : 0;
 
+  // Deterministic pre-check: silence, placeholders, non-English, gibberish, repetition, or ultra-short speech
+  const preCheck = performLinguisticSpeakingEvaluation(prompt, transcript, dur);
+  const hardFailFlag = preCheck.integrityFlags?.some(f =>
+    ['empty_transcript', 'insufficient_evidence_untranscribed', 'non_english_response', 'gibberish_or_random_input', 'excessive_repetition_spam', 'very_short_sample'].includes(f)
+  );
+  if (hardFailFlag) {
+    return res.json({ success: true, report: preCheck });
+  }
+
+  let liveAiError: string | undefined;
+
   if (process.env.GEMINI_API_KEY) {
     try {
       const { GoogleGenAI } = await import('@google/genai');
@@ -918,35 +940,39 @@ app.post('/api/evaluate/speaking', async (req: Request, res: Response) => {
         apiKey: process.env.GEMINI_API_KEY,
         httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
       });
-      const wordCount = (transcript || '').trim().split(/\s+/).filter(Boolean).length;
-      if (wordCount === 0) {
-        const zeroReport = performLinguisticSpeakingEvaluation(prompt, '', dur);
-        return res.json({ success: true, report: zeroReport });
-      }
-      const systemPrompt = `You are a certified senior IELTS Speaking Examiner providing an ESTIMATED PRACTICE ASSESSMENT (never claim this is an official certified score). Evaluate the candidate's actual speech transcript strictly against the 4 IELTS assessment criteria:
+      const wordCount = preCheck.wordCount ?? (transcript || '').trim().split(/\s+/).filter(Boolean).length;
+      const systemPrompt = `You are a certified senior IELTS Speaking Examiner providing an ESTIMATED PRACTICE ASSESSMENT (never claim this is an official certified score).
+Evaluate strictly against the official IELTS Speaking public band descriptors (British Council / IDP / Cambridge):
 1. Fluency and Coherence (0.0 to 9.0 in 0.5 increments)
 2. Lexical Resource (0.0 to 9.0 in 0.5 increments)
 3. Grammatical Range and Accuracy (0.0 to 9.0 in 0.5 increments)
 4. Pronunciation (0.0 to 9.0 in 0.5 increments)
 
-If the candidate spoke nothing, gave single-word fragments, or fewer than 12 words, award Band 0.0 to 1.5 honestly.
+CRITICAL INTEGRITY & ACCURACY RULES:
+- Non-English response (e.g., Punjabi, Hindi, or another language instead of English): award Band 0.0 across all 4 criteria.
+- Do NOT penalize a legitimate regional accent (e.g., Indian/Punjabi accent) when speaking English! Judge only English intelligibility, grammar, vocabulary, and coherence.
+- Silence, untranscribed audio, or unintelligible noise/gibberish: award Band 0.0 to 0.5.
+- Excessive repetition or fewer than 15 genuine English words: award Band 1.0 to 1.5.
+- Do NOT inflate weak Band 3–4 English to Band 5.5–6.5. Follow official descriptors strictly.
+- Because you only receive text (no raw audio), Pronunciation CANNOT be assessed from audio (stress, rhythm, intonation, vowel/consonant intelligibility). Return "overallBand": null and Pronunciation "score": null with an explanation that audio assessment is missing.
+- Never invent quotes or praise absent from the transcript.
 
 Topic Prompt: """${prompt || 'IELTS Speaking Module'}"""
-Candidate Transcript (${wordCount} words across ${dur || 1} seconds recorded):
+Candidate Transcript (${wordCount} valid English words across ${dur || 1} seconds recorded):
 """${transcript}"""
 
 Respond strictly with valid JSON:
 {
-  "overallBand": number,
+  "overallBand": null,
   "criteriaScores": [
-    {"name": "Fluency and Coherence", "score": number, "description": "justification based on actual transcript"},
-    {"name": "Lexical Resource", "score": number, "description": "justification based on actual vocabulary"},
-    {"name": "Grammatical Range and Accuracy", "score": number, "description": "justification based on grammar"},
-    {"name": "Pronunciation", "score": number, "description": "clarity/pacing observations noted as estimated"}
+    {"name": "Fluency and Coherence", "score": number, "description": "transcript-only practice justification"},
+    {"name": "Lexical Resource", "score": number, "description": "transcript-only practice justification"},
+    {"name": "Grammatical Range and Accuracy", "score": number, "description": "transcript-only practice justification"},
+    {"name": "Pronunciation", "score": null, "description": "Assessment incomplete — raw audio is unavailable to evaluate stress, rhythm, intonation, and sound intelligibility."}
   ],
-  "strengths": ["bullet 1", "bullet 2"],
-  "areasToImprove": ["bullet 1", "bullet 2"],
-  "detailedFeedback": "comprehensive practice feedback on candidate's performance",
+  "strengths": ["specific strength from transcript"],
+  "areasToImprove": ["specific actionable improvement"],
+  "detailedFeedback": "Assessment incomplete — honest transcript-only practice feedback grounded in actual transcript",
   "grammarFixes": [{"original": "exact phrase from speech", "suggestion": "improved version", "rule": "explanation"}],
   "vocabularyUpgrades": [{"word": "word used", "betterAlternative": "advanced collocation", "context": "example"}]
 }`;
@@ -958,45 +984,64 @@ Respond strictly with valid JSON:
       });
 
       const parsed = JSON.parse(aiResponse.text?.trim() || '{}');
-      if (parsed.overallBand !== undefined) {
-        return res.json({
-          success: true,
-          report: {
+      if (parsed && Array.isArray(parsed.criteriaScores) && parsed.criteriaScores.length === 4) {
+        const guarded = applyServerScoringGuardrails(
+          {
             ...parsed,
-            wordCount,
             isLiveAIEvaluation: true,
             isPracticeEstimate: true,
-            disclaimer:
-              'Estimated Practice Score: generated via AI-assisted practice assessment, not an official IELTS result.',
-            modelUsed: 'gemini-4-hydrogen (AI Practice Examiner)',
-            evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
-          }
-        });
+            disclaimer: SPEAKING_PRACTICE_DISCLAIMER,
+            modelUsed: 'gemini-4-hydrogen (AI Practice Feedback — Audio Pronunciation Not Assessed)'
+          },
+          { module: 'speaking', prompt, text: transcript, durationSeconds: dur, isAudioPronunciationAssessed: false }
+        );
+        return res.json({ success: true, report: guarded });
       }
+      liveAiError = 'Live AI returned an incomplete rubric response.';
     } catch (err: any) {
-      console.warn('Gemini live speaking evaluation fallback:', err?.message);
+      liveAiError = err?.message || 'Live AI service unavailable.';
+      console.warn('Gemini live speaking evaluation fallback:', liveAiError);
     }
+  } else {
+    liveAiError = 'GEMINI_API_KEY is not configured on the server.';
   }
 
-  const report = performLinguisticSpeakingEvaluation(prompt, transcript, dur);
-  return res.json({ success: true, report });
+  return res.json({
+    success: true,
+    report: {
+      ...preCheck,
+      evaluationSource: 'heuristic_fallback',
+      fallbackNotice: `Assessment incomplete — Transcript-only practice feedback (${liveAiError} Audio-based Pronunciation assessment is unavailable, so no numeric overall Speaking band is assigned.)`
+    }
+  });
 });
 
 // POST /api/evaluate/writing
 app.post('/api/evaluate/writing', async (req: Request, res: Response) => {
-  const prompt = req.body.prompt || '';
-  const text = (req.body.text || req.body.writtenText || '').trim();
-  const tNum: 1 | 2 = req.body.taskNumber === 1 ? 1 : 2;
+  const prompt = String(req.body?.prompt || '');
+  const text = String(req.body?.text || req.body?.writtenText || '').trim();
+  const tNum: 1 | 2 = req.body?.taskNumber === 1 ? 1 : 2;
   const cType: 'ielts_academic' | 'ielts_general' =
-    req.body.courseType === 'ielts_general' || String(req.body.courseType || '').toLowerCase().includes('general')
+    req.body?.courseType === 'ielts_general' || String(req.body?.courseType || '').toLowerCase().includes('general')
       ? 'ielts_general'
       : 'ielts_academic';
   const moduleLabel = cType === 'ielts_general' ? 'General Training' : 'Academic';
   const minRequired = tNum === 1 ? 150 : 250;
-  const words = text ? text.split(/\s+/).filter((w: string) => /[a-zA-Z0-9]/.test(w)) : [];
-  const wordCount = words.length;
+  const rawWords = text ? text.split(/\s+/).filter(Boolean) : [];
+  const wordCount = rawWords.length;
   const isUnderLength = wordCount < minRequired;
   const shortfallWords = Math.max(0, minRequired - wordCount);
+
+  // Deterministic anti-gaming pre-check: empty, gibberish, random typing, non-English, repetition spam, copied prompt, severe fragment
+  const preCheck = performLinguisticWritingEvaluation(prompt, text, tNum, cType);
+  const hardFailFlag = preCheck.integrityFlags?.some(f =>
+    ['empty_response', 'gibberish_or_random_input', 'non_english_response', 'excessive_repetition_spam', 'copied_prompt_text', 'unintelligible_non_english_tokens', 'severe_under_length'].includes(f)
+  );
+  if (hardFailFlag) {
+    return res.json({ success: true, report: preCheck });
+  }
+
+  let liveAiError: string | undefined;
 
   if (process.env.GEMINI_API_KEY) {
     try {
@@ -1007,26 +1052,28 @@ app.post('/api/evaluate/writing', async (req: Request, res: Response) => {
           ? (cType === 'ielts_general' ? 'Task 1 (Letter — formal, semi-formal, or informal)' : 'Task 1 (Academic Visual/Data Report)')
           : 'Task 2 (Essay)';
       const systemPrompt = `You are a certified senior IELTS Examiner evaluating ${moduleLabel} Writing ${taskKind}.
-Task Prompt: """${prompt || 'IELTS Writing Task'}"""
-Candidate's Submission (${wordCount} words):
-"""${text || ''}"""
-
-CRITICAL IELTS WORD COUNT REQUIREMENT:
-The mandatory minimum word count for Task ${tNum} is ${minRequired} words.
-The candidate wrote ${wordCount} words (${shortfallWords} words short of the requirement).
-Under official IELTS Task ${tNum === 1 ? 'Achievement' : 'Response'} assessment criteria:
-- If under ${Math.round(minRequired * 0.3)} words: must NOT exceed Band 3.0.
-- If under ${Math.round(minRequired * 0.5)} words: must NOT exceed Band 3.5.
-- If under ${Math.round(minRequired * 0.72)} words: must NOT exceed Band 4.5.
-- If under ${minRequired} words: apply proportional under-length cap.
-- If >= ${minRequired} words: no under-length penalty.
-- Never award an arbitrary default band. Base marks rigorously on the candidate's actual text.
-
-Evaluate strictly based on the 4 official IELTS assessment criteria:
+Evaluate strictly against the official IELTS Writing public band descriptors (British Council / IDP / Cambridge):
 1. ${tNum === 1 ? 'Task Achievement' : 'Task Response'} (0.0 to 9.0 in 0.5 increments)
 2. Coherence and Cohesion (0.0 to 9.0 in 0.5 increments)
 3. Lexical Resource (0.0 to 9.0 in 0.5 increments)
 4. Grammatical Range and Accuracy (0.0 to 9.0 in 0.5 increments)
+
+Task Prompt: """${prompt || 'IELTS Writing Task'}"""
+Candidate's Submission (${wordCount} words):
+"""${text || ''}"""
+
+CRITICAL OFFICIAL IELTS INTEGRITY & CALIBRATION RULES:
+- Random keyboard typing, gibberish, or unintelligible non-words: Band 0.0 across all 4 criteria. NEVER reward random strings as "unique vocabulary"!
+- Non-English response: Band 0.0 across all 4 criteria.
+- Completely copied prompt or heavy repetition spam: Band 1.0 across all 4 criteria.
+- Off-topic / unrelated essay: Task ${tNum === 1 ? 'Achievement' : 'Response'} MUST be Band 2.0–2.5 (do not award Band 6+ just for hitting word count).
+- Minimum length is ${minRequired} words (${shortfallWords} short). Apply official proportional Task ${tNum === 1 ? 'Achievement' : 'Response'} caps if under-length:
+  * Under ${Math.round(minRequired * 0.3)} words: max Band 3.0
+  * Under ${Math.round(minRequired * 0.5)} words: max Band 3.5
+  * Under ${Math.round(minRequired * 0.72)} words: max Band 4.5
+  * Under ${minRequired} words: apply proportional reduction
+- Calibrate honestly: Weak English with frequent basic grammar/spelling errors (even at 150/250+ words) MUST score Band 3.0–4.5, NOT Band 5.5–6.5.
+- NEVER fabricate praise, grammarFixes, or vocabularyUpgrades not genuinely present in the candidate's text.
 
 Respond strictly with valid JSON:
 {
@@ -1034,45 +1081,55 @@ Respond strictly with valid JSON:
   "criteriaScores": [
     {"name": "${tNum === 1 ? 'Task Achievement' : 'Task Response'}", "score": number, "description": "justification based on actual submission"},
     {"name": "Coherence and Cohesion", "score": number, "description": "justification based on paragraphing and linking words"},
-    {"name": "Lexical Resource", "score": number, "description": "justification based on actual vocabulary and spelling accuracy"},
+    {"name": "Lexical Resource", "score": number, "description": "justification based on actual English vocabulary and spelling accuracy"},
     {"name": "Grammatical Range and Accuracy", "score": number, "description": "justification based on sentence structures and grammatical errors"}
   ],
-  "strengths": ["bullet 1"],
-  "areasToImprove": ["bullet 1"],
-  "detailedFeedback": "string explaining performance",
-  "grammarFixes": [{"original": "phrase from text", "suggestion": "correction", "rule": "explanation"}],
-  "vocabularyUpgrades": [{"word": "word used", "betterAlternative": "advanced collocation", "context": "example"}]
+  "strengths": ["specific strength grounded in text"],
+  "areasToImprove": ["specific improvement"],
+  "detailedFeedback": "honest feedback grounded in official IELTS criteria",
+  "grammarFixes": [{"original": "exact phrase from text", "suggestion": "correction", "rule": "explanation"}],
+  "vocabularyUpgrades": [{"word": "exact word used", "betterAlternative": "advanced collocation", "context": "example"}]
 }`;
 
       const aiResponse = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
+        model: 'gemini-helium',
         contents: systemPrompt,
         config: { responseMimeType: 'application/json' }
       });
 
       const parsed = JSON.parse(aiResponse.text?.trim() || '{}');
-      if (parsed.overallBand !== undefined) {
-        return res.json({
-          success: true,
-          report: {
+      if (parsed.overallBand !== undefined && Array.isArray(parsed.criteriaScores) && parsed.criteriaScores.length === 4) {
+        const guarded = applyServerScoringGuardrails(
+          {
             ...parsed,
-            wordCount,
-            minRequiredWords: minRequired,
-            isUnderLength,
-            shortfallWords,
             isLiveAIEvaluation: true,
-            modelUsed: 'gemini-3.8-flash (Live Google GenAI)',
-            evaluatedAt: new Date().toISOString().replace('T', ' ').substring(0, 16)
-          }
-        });
+            modelUsed: 'gemini-helium (Live Google GenAI)'
+          },
+          { module: 'writing', prompt, text, taskNumber: tNum, courseType: cType }
+        );
+        return res.json({ success: true, report: guarded });
       }
+      liveAiError = 'Live AI returned an incomplete rubric response.';
     } catch (err: any) {
-      console.warn('Gemini live writing evaluation fallback:', err?.message);
+      liveAiError = err?.message || 'Live AI service unavailable.';
+      console.warn('Gemini live writing evaluation fallback:', liveAiError);
     }
+  } else {
+    liveAiError = 'GEMINI_API_KEY is not configured on the server.';
   }
 
-  const report = performLinguisticWritingEvaluation(prompt || '', text || '', tNum, cType);
-  return res.json({ success: true, report });
+  return res.json({
+    success: true,
+    report: {
+      ...preCheck,
+      wordCount,
+      minRequiredWords: minRequired,
+      isUnderLength,
+      shortfallWords,
+      evaluationSource: 'heuristic_fallback',
+      fallbackNotice: `${WRITING_FALLBACK_NOTICE} (${liveAiError})`
+    }
+  });
 });
 
 // ==========================================

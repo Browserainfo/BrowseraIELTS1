@@ -61,17 +61,25 @@ runTestSuite('IELTS Scoring Engine - Phase 1 Verification', () => {
   assert(!evaluateAnswer('C', 'B'), 'Option C must not match B');
   assert(!evaluateAnswer('D', 'B'), 'Option D must not match B');
 
-  console.log('\n--- SUITE 3: TRUE / FALSE / NOT GIVEN ---');
-  assert(evaluateAnswer('TRUE', 'TRUE'), 'TRUE matches TRUE');
-  assert(evaluateAnswer('true', 'TRUE'), 'true matches TRUE');
-  assert(evaluateAnswer('T', 'TRUE'), 'T matches TRUE');
-  assert(evaluateAnswer('t', 'TRUE'), 't matches TRUE');
-  assert(evaluateAnswer('YES', 'TRUE'), 'YES matches TRUE');
-  assert(evaluateAnswer('FALSE', 'FALSE'), 'FALSE matches FALSE');
-  assert(evaluateAnswer('false', 'FALSE'), 'false matches FALSE');
-  assert(evaluateAnswer('F', 'FALSE'), 'F matches FALSE');
-  assert(evaluateAnswer('f', 'FALSE'), 'f matches FALSE');
-  assert(evaluateAnswer('NO', 'FALSE'), 'NO matches FALSE');
+  console.log('\n--- SUITE 3: TRUE / FALSE / NOT GIVEN vs YES / NO / NOT GIVEN (STRICT SEPARATION) ---');
+  assert(evaluateAnswer('TRUE', 'TRUE', { questionType: 'true_false_not_given' }), 'TRUE matches TRUE');
+  assert(evaluateAnswer('true', 'TRUE', { questionType: 'true_false_not_given' }), 'true matches TRUE');
+  assert(evaluateAnswer('T', 'TRUE', { questionType: 'true_false_not_given' }), 'T matches TRUE');
+  assert(evaluateAnswer('t', 'TRUE', { questionType: 'true_false_not_given' }), 't matches TRUE');
+  assert(!evaluateAnswer('YES', 'TRUE', { questionType: 'true_false_not_given' }), 'YES does NOT match TRUE (TFNG vs YNNG strictly separate)');
+  assert(!evaluateAnswer('YES', 'TRUE'), 'YES does NOT match TRUE even without questionType');
+  assert(evaluateAnswer('YES', 'YES', { questionType: 'yes_no_not_given' }), 'YES matches YES');
+  assert(evaluateAnswer('Y', 'YES', { questionType: 'yes_no_not_given' }), 'Y matches YES');
+  assert(!evaluateAnswer('TRUE', 'YES', { questionType: 'yes_no_not_given' }), 'TRUE does NOT match YES (YNNG vs TFNG strictly separate)');
+  assert(evaluateAnswer('FALSE', 'FALSE', { questionType: 'true_false_not_given' }), 'FALSE matches FALSE');
+  assert(evaluateAnswer('false', 'FALSE', { questionType: 'true_false_not_given' }), 'false matches FALSE');
+  assert(evaluateAnswer('F', 'FALSE', { questionType: 'true_false_not_given' }), 'F matches FALSE');
+  assert(evaluateAnswer('f', 'FALSE', { questionType: 'true_false_not_given' }), 'f matches FALSE');
+  assert(!evaluateAnswer('NO', 'FALSE', { questionType: 'true_false_not_given' }), 'NO does NOT match FALSE (TFNG vs YNNG strictly separate)');
+  assert(!evaluateAnswer('NO', 'FALSE'), 'NO does NOT match FALSE even without questionType');
+  assert(evaluateAnswer('NO', 'NO', { questionType: 'yes_no_not_given' }), 'NO matches NO');
+  assert(evaluateAnswer('N', 'NO', { questionType: 'yes_no_not_given' }), 'N matches NO');
+  assert(!evaluateAnswer('FALSE', 'NO', { questionType: 'yes_no_not_given' }), 'FALSE does NOT match NO');
   assert(evaluateAnswer('NOT GIVEN', 'NOT GIVEN'), 'NOT GIVEN matches NOT GIVEN');
   assert(evaluateAnswer('not given', 'NOT GIVEN'), 'not given matches NOT GIVEN');
   assert(evaluateAnswer('NG', 'NOT GIVEN'), 'NG matches NOT GIVEN');
@@ -112,6 +120,14 @@ runTestSuite('IELTS Scoring Engine - Phase 1 Verification', () => {
   assert(!evaluateAnswer('40', 'FOUR'), '40 does not match FOUR');
   assert(!evaluateAnswer('14', 'FOUR'), '14 does not match FOUR');
   assert(!evaluateAnswer('150', 'ONE THOUSAND FIVE HUNDRED'), '150 does not match 1500');
+  assert(!evaluateAnswer('2 weeks', '2 hours'), 'Conflicting unit: 2 weeks does NOT match 2 hours');
+  assert(!evaluateAnswer('50 percent', '50 degrees'), 'Conflicting unit: 50 percent does NOT match 50 degrees');
+  assert(!evaluateAnswer('40p', '£40'), 'Conflicting unit: 40p does NOT match £40');
+  assert(!evaluateAnswer('catdog', 'cat dog'), 'Merged arbitrary words catdog do NOT match cat dog');
+  assert(!evaluateAnswer('the green park', 'GREEN PARK', { maxWords: 2 }), 'Extra article pushing over 2-word limit is rejected');
+  assert(evaluateAnswer('green park', 'GREEN PARK', { maxWords: 2 }), 'Exact 2-word answer passes 2-word limit');
+  assert(evaluateAnswer('well-known author', 'WELL-KNOWN AUTHOR', { maxWords: 2 }), 'Hyphenated compound counts as 1 word');
+  assert(!evaluateAnswer('goverment', 'GOVERNMENT'), 'Spelling error "goverment" receives zero credit');
 
   console.log('\n--- SUITE 5: TIME FORMAT EQUIVALENCE ---');
   assert(evaluateAnswer('22:00', '22:00'), '22:00 matches 22:00');
@@ -202,10 +218,17 @@ runTestSuite('IELTS Scoring Engine - Phase 1 Verification', () => {
   assert(getAcademicReadingBand(15) === 5.0, 'Academic 15 = 5.0');
   assert(getAcademicReadingBand(0) === 0.0, 'Academic 0 = 0.0');
 
-  // Listening Conversion checks (strict preservation)
+  // Listening Conversion checks (official IDP/British Council table)
   assert(getListeningBand(39) === 9.0, 'Listening 39 = 9.0');
   assert(getListeningBand(35) === 8.0, 'Listening 35 = 8.0');
   assert(getListeningBand(30) === 7.0, 'Listening 30 = 7.0');
+  assert(getListeningBand(13) === 4.5, 'Listening 13 = 4.5');
+  assert(getListeningBand(12) === 4.0, 'Listening 12 = 4.0');
+  assert(getListeningBand(11) === 4.0, 'Listening 11 = 4.0');
+  assert(getListeningBand(10) === 3.5, 'Listening 10 = 3.5 (official fix from 4.0)');
+  assert(getListeningBand(8) === 3.5, 'Listening 8 = 3.5');
+  assert(getListeningBand(7) === 3.0, 'Listening 7 = 3.0');
+  assert(getListeningBand(0) === 0.0, 'Listening 0 = 0.0');
 
   console.log('\n--- SUITE 10: OFFICIAL WRITING 1:2 WEIGHTED BAND & ROUNDING ---');
   assert(roundIeltsBand(6.25) === 6.5, 'roundIeltsBand(6.25) rounds UP to 6.5');
