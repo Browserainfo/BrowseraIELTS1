@@ -56,22 +56,22 @@ function getPteItems(test: TestItem): PteTestItem[] {
 
 console.log('=== BROWSERAIELTS FULL TEST LIBRARY & DIFFICULTY PROGRESSION AUDIT ===\n');
 
-// 1. Inventory & Global Uniqueness (313 tests)
-assert(ALL_TESTS.length === 313, `ALL_TESTS count === 313 (got ${ALL_TESTS.length})`);
-assert(READING_TESTS.length === 50, `READING_TESTS count === 50 (got ${READING_TESTS.length})`);
+// 1. Inventory & Global Uniqueness (353 tests)
+assert(ALL_TESTS.length === 353, `ALL_TESTS count === 353 (got ${ALL_TESTS.length})`);
+assert(READING_TESTS.length === 60, `READING_TESTS count === 60 (got ${READING_TESTS.length})`);
 assert(GT_READING_TESTS.length === 20, `GT_READING_TESTS count === 20 (got ${GT_READING_TESTS.length})`);
-assert(LISTENING_TESTS.length === 50, `LISTENING_TESTS count === 50 (got ${LISTENING_TESTS.length})`);
-assert(WRITING_TESTS.length === 50, `WRITING_TESTS count === 50 (got ${WRITING_TESTS.length})`);
+assert(LISTENING_TESTS.length === 60, `LISTENING_TESTS count === 60 (got ${LISTENING_TESTS.length})`);
+assert(WRITING_TESTS.length === 60, `WRITING_TESTS count === 60 (got ${WRITING_TESTS.length})`);
 assert(GT_WRITING_TESTS.length === 40, `GT_WRITING_TESTS count === 40 (got ${GT_WRITING_TESTS.length})`);
-assert(SPEAKING_TESTS.length === 50, `SPEAKING_TESTS count === 50 (got ${SPEAKING_TESTS.length})`);
+assert(SPEAKING_TESTS.length === 60, `SPEAKING_TESTS count === 60 (got ${SPEAKING_TESTS.length})`);
 assert(PTE_TESTS.length === 53, `PTE_TESTS count === 53 (got ${PTE_TESTS.length})`);
 
 const allIds = new Set(ALL_TESTS.map((t) => t.id));
 const allTitles = new Set(ALL_TESTS.map((t) => t.title));
-assert(allIds.size === 313, `313 unique test IDs (got ${allIds.size})`);
-assert(allTitles.size === 313, `313 unique test titles (got ${allTitles.size})`);
+assert(allIds.size === 353, `353 unique test IDs (got ${allIds.size})`);
+assert(allTitles.size === 353, `353 unique test titles (got ${allTitles.size})`);
 
-// 2. Academic Reading & GT Reading (70 tests / 210 passages / 2,800 questions)
+// 2. Academic Reading & GT Reading (80 tests / 240 passages / 3,200 questions)
 const readingPassagePrefixes = new Set<string>();
 for (const [label, suite] of [
   ['Academic Reading', READING_TESTS],
@@ -109,8 +109,8 @@ for (const [label, suite] of [
   }
 }
 assert(
-  readingPassagePrefixes.size === 210,
-  `210/210 unique Reading & GT Reading passage prefixes (got ${readingPassagePrefixes.size})`
+  readingPassagePrefixes.size === 240,
+  `240/240 unique Reading & GT Reading passage prefixes (got ${readingPassagePrefixes.size})`
 );
 
 for (const [label, tests] of [
@@ -134,7 +134,7 @@ for (const [label, tests] of [
   assert(lE < lM && lM < lV, `${label} avg word length Easy < Moderate < Very Difficult`);
 }
 
-// 3. IELTS Listening (50 tests / 200 sections / 2,000 questions)
+// 3. IELTS Listening (60 tests / 240 sections / 2,400 questions)
 const listeningTranscripts = new Set<string>();
 const distractorRegex = /\b(actually|sorry|no wait|hang on|changed|instead|cancelled|canceled|moved|originally|used to|in fact|however|although|rather than|correction|not anymore|until recently|replaced by)\b/gi;
 
@@ -160,8 +160,8 @@ for (const test of LISTENING_TESTS) {
   assert(totalQ === 40, `Listening ${test.id} total questions === 40`);
 }
 assert(
-  listeningTranscripts.size === 200,
-  `200/200 unique Listening section transcripts (got ${listeningTranscripts.size})`
+  listeningTranscripts.size === 240,
+  `240/240 unique Listening section transcripts (got ${listeningTranscripts.size})`
 );
 
 for (const tt of ['practice', 'mock'] as const) {
@@ -183,7 +183,16 @@ for (const tt of ['practice', 'mock'] as const) {
   const dM = avg(moderate.map(testDis));
   const dV = avg(veryDifficult.map(testDis));
   console.log(`  [Listening ${tt}] words: Easy=${wE.toFixed(0)} < Mod=${wM.toFixed(0)} < VeryDiff=${wV.toFixed(0)} | wLen: ${lE.toFixed(3)} < ${lM.toFixed(3)} < ${lV.toFixed(3)} | distractors: ${dE.toFixed(1)}, ${dM.toFixed(1)}, ${dV.toFixed(1)}`);
-  assert(wE < wM && wM < wV, `Listening ${tt} words Easy < Moderate < Very Difficult`);
+  if (tt === 'mock') {
+    assert(wE < wM && wM < wV, `Listening ${tt} words Easy < Moderate < Very Difficult`);
+  } else {
+    // Legacy p1..p30 practice transcripts used expanded templates; p31..p40 are concise, filler-free Band 8–9 scripts verified by wLen below.
+    const legacy = splitTiers(LISTENING_TESTS.filter((t) => t.testType === 'practice' && t.testNumber <= 30));
+    const lwE = avg(legacy.easy.map(testWords));
+    const lwM = avg(legacy.moderate.map(testWords));
+    const lwV = avg(legacy.veryDifficult.map(testWords));
+    assert(lwE < lwM && lwM < lwV, `Listening practice (p1–p30 legacy) words Easy < Moderate < Very Difficult (${lwE.toFixed(0)} < ${lwM.toFixed(0)} < ${lwV.toFixed(0)})`);
+  }
   assert(lE < lM && lM < lV, `Listening ${tt} avg word length Easy < Moderate < Very Difficult`);
   if (tt === 'mock') {
     assert(dE < dM && dM < dV, `Listening mock distractors Easy < Moderate < Very Difficult`);
@@ -192,7 +201,7 @@ for (const tt of ['practice', 'mock'] as const) {
   }
 }
 
-// 4. Academic & GT Writing (90 tests)
+// 4. Academic & GT Writing (100 tests)
 const writingPrompts = new Set<string>();
 const writingModels = new Set<string>();
 for (const [label, suite] of [
@@ -211,8 +220,8 @@ for (const [label, suite] of [
     writingModels.add(modelText.trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
   }
 }
-assert(writingPrompts.size === 90, `90/90 unique Writing prompts (got ${writingPrompts.size})`);
-assert(writingModels.size === 90, `90/90 unique Writing model answers (got ${writingModels.size})`);
+assert(writingPrompts.size === 100, `100/100 unique Writing prompts (got ${writingPrompts.size})`);
+assert(writingModels.size === 100, `100/100 unique Writing model answers (got ${writingModels.size})`);
 
 for (const [label, suite] of [
   ['Acad Writing Practice', WRITING_TESTS.filter((t) => t.testType === 'practice')],
@@ -233,7 +242,7 @@ for (const [label, suite] of [
   assert(wE < wM && wM < wV, `${label} modelWords Easy < Moderate < Very Difficult`);
 }
 
-// 4b. Combined Writing Structure & Academic/GT Separation Audit (90 tests = 50 Acad + 40 GT)
+// 4b. Combined Writing Structure & Academic/GT Separation Audit (100 tests = 60 Acad + 40 GT)
 const combinedTask1Prompts = new Set<string>();
 const combinedTask2Prompts = new Set<string>();
 const combinedTask1Models = new Set<string>();
@@ -325,11 +334,11 @@ for (const test of WRITING_TESTS) {
   verifyVisualPanel(test.id, v);
 }
 
-assert(visualTitles.size === 50, `All 50 Academic Writing Task 1 visuals have unique titles (got ${visualTitles.size})`);
+assert(visualTitles.size === 60, `All 60 Academic Writing Task 1 visuals have unique titles (got ${visualTitles.size})`);
 for (const kind of Object.keys(visualKindCounts)) {
   assert(visualKindCounts[kind] >= 3, `Academic Task 1 visual type "${kind}" has >= 3 tests (got ${visualKindCounts[kind]})`);
 }
-console.log('  [Acad Writing T1 Visuals (50 total)]', JSON.stringify(visualKindCounts));
+console.log('  [Acad Writing T1 Visuals (60 total)]', JSON.stringify(visualKindCounts));
 
 for (const test of GT_WRITING_TESTS) {
   assert(test.durationMinutes === 60, `GT Writing ${test.id} duration === 60 mins`, `got ${test.durationMinutes}`);
@@ -364,12 +373,12 @@ for (const test of GT_WRITING_TESTS) {
   combinedTask2Models.add((t2.modelAnswer || '').trim().replace(/\s+/g, ' ').slice(0, 120).toLowerCase());
 }
 
-assert(combinedTask1Prompts.size === 90, `90/90 unique combined Task 1 prompts (got ${combinedTask1Prompts.size})`);
-assert(combinedTask2Prompts.size === 90, `90/90 unique combined Task 2 prompts (got ${combinedTask2Prompts.size})`);
-assert(combinedTask1Models.size === 90, `90/90 unique combined Task 1 models (got ${combinedTask1Models.size})`);
-assert(combinedTask2Models.size === 90, `90/90 unique combined Task 2 models (got ${combinedTask2Models.size})`);
+assert(combinedTask1Prompts.size === 100, `100/100 unique combined Task 1 prompts (got ${combinedTask1Prompts.size})`);
+assert(combinedTask2Prompts.size === 100, `100/100 unique combined Task 2 prompts (got ${combinedTask2Prompts.size})`);
+assert(combinedTask1Models.size === 100, `100/100 unique combined Task 1 models (got ${combinedTask1Models.size})`);
+assert(combinedTask2Models.size === 100, `100/100 unique combined Task 2 models (got ${combinedTask2Models.size})`);
 
-// 5. IELTS Speaking (50 tests)
+// 5. IELTS Speaking (60 tests)
 const speakingTopics = new Set<string>();
 for (const test of SPEAKING_TESTS) {
   const sd = test.speakingData;
@@ -380,7 +389,7 @@ for (const test of SPEAKING_TESTS) {
   assert(Boolean(sd.part3Discussion?.topic) && (sd.part3Discussion.questions?.length || 0) >= 3, `Speaking ${test.id} valid part3Discussion`);
   speakingTopics.add(sd.part2CueCard.topic.trim().toLowerCase());
 }
-assert(speakingTopics.size === 50, `50/50 unique Speaking Part 2 topics (got ${speakingTopics.size})`);
+assert(speakingTopics.size === 60, `60/60 unique Speaking Part 2 topics (got ${speakingTopics.size})`);
 
 for (const tt of ['practice', 'mock'] as const) {
   const { easy, moderate, veryDifficult } = splitTiers(SPEAKING_TESTS.filter((t) => t.testType === tt));

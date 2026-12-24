@@ -18,6 +18,9 @@ function formatCombinedAcademicTitle(originalTitle: string): string {
 
 export function enrichAcademicWritingTests(tests: TestItem[]): TestItem[] {
   return tests.map((test) => {
+    if (test.writingTasks && test.writingTasks.length === 2) {
+      return test;
+    }
     const primary = test.writingData;
     if (!primary) return test;
 

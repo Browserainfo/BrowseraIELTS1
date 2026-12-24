@@ -293,7 +293,7 @@ In conclusion, although intercity high-speed rail corridors remain a valuable lo
     // 4. Verify Writing catalog API filtering & strict Academic/GT separation
     const acadCatalog = await apiJson('/api/tests?module=writing&courseType=ielts_academic');
     const gtCatalog = await apiJson('/api/tests?module=writing&courseType=ielts_general');
-    assert(acadCatalog.data.count === 50, `API returns 50 Academic Writing tests (got ${acadCatalog.data.count})`);
+    assert(acadCatalog.data.count === 60, `API returns 60 Academic Writing tests (got ${acadCatalog.data.count})`);
     assert(gtCatalog.data.count === 40, `API returns 40 GT Writing tests (got ${gtCatalog.data.count})`);
     assert(
       acadCatalog.data.tests.every((t: any) => t.durationMinutes === 60 && t.writingTasks?.length === 2 && Boolean(t.writingTasks[0].chartType) && Boolean(t.writingTasks[0].visualData) && !t.writingTasks[0].letterTone),

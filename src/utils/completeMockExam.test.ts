@@ -33,7 +33,7 @@ function assert(condition: boolean, label: string, details?: string) {
 console.log('=== COMPLETE 4-MODULE IELTS MOCK EXAM E2E VERIFICATION ===\n');
 
 // 1. Catalog & Course Integrity Checks
-assert(ALL_TESTS.length === 313, `ALL_TESTS.length === 313 preserved (got ${ALL_TESTS.length})`);
+assert(ALL_TESTS.length === 353, `ALL_TESTS.length === 353 preserved (got ${ALL_TESTS.length})`);
 assert(ACADEMIC_COMPLETE_MOCKS.length === 20, `ACADEMIC_COMPLETE_MOCKS === 20 (got ${ACADEMIC_COMPLETE_MOCKS.length})`);
 assert(GT_COMPLETE_MOCKS.length === 20, `GT_COMPLETE_MOCKS === 20 (got ${GT_COMPLETE_MOCKS.length})`);
 assert(ALL_COMPLETE_MOCKS.length === 40, `ALL_COMPLETE_MOCKS === 40 (got ${ALL_COMPLETE_MOCKS.length})`);

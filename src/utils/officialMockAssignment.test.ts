@@ -30,13 +30,13 @@ console.log('=== OFFICIAL MOCK TEST ASSIGNMENT & FILTERING AUDIT ===\n');
 
 // 1. Audit library counts (Academic vs GT vs PTE)
 const audit = getTestAuditCounts();
-assert(audit.total === 313, `Total library tests === 313 (got ${audit.total})`);
-assert(audit.ielts.total === 200, `CD-IELTS Academic total === 200 (got ${audit.ielts.total})`);
+assert(audit.total === 353, `Total library tests === 353 (got ${audit.total})`);
+assert(audit.ielts.total === 240, `CD-IELTS Academic total === 240 (got ${audit.ielts.total})`);
 assert(audit.ieltsGt.total === 60, `CD-IELTS GT-specific total === 60 (got ${audit.ieltsGt.total})`);
 assert(audit.pte.total === 53, `PTE total (incl. UKVI & Core) === 53 (got ${audit.pte.total})`);
 assert(
-  audit.ielts.total + audit.ieltsGt.total + audit.pte.total === 313,
-  'Audit category buckets sum cleanly to 313'
+  audit.ielts.total + audit.ieltsGt.total + audit.pte.total === 353,
+  'Audit category buckets sum cleanly to 353'
 );
 
 // 2. CD-IELTS Academic Official Mock Tests (80) & Module Pills
@@ -115,7 +115,7 @@ for (const mod of ['Reading', 'Listening', 'Writing', 'Speaking']) {
 // 3. CD-IELTS General Training Separation & Filtering
 const gtPracticeModules = getAvailableModuleOptions(ALL_TESTS, 'CD-IELTS General Training', 'practice');
 const gtMockModules = getAvailableModuleOptions(ALL_TESTS, 'CD-IELTS General Training', 'mock');
-assert(gtPracticeModules[0].count === 100, `CD-IELTS GT Practice count === 100 (got ${gtPracticeModules[0].count})`);
+assert(gtPracticeModules[0].count === 120, `CD-IELTS GT Practice count === 120 (got ${gtPracticeModules[0].count})`);
 assert(gtMockModules[0].count === 60, `CD-IELTS GT Mock count === 60 (got ${gtMockModules[0].count})`);
 assert(
   gtMockModules.map((m) => m.module).join(',') === 'all,Listening,Writing,Speaking',
@@ -198,10 +198,10 @@ async function runDbTests() {
   const apiGt = testDb.getTestLibrary({ courseType: 'CD-IELTS General Training' });
   const apiPte = testDb.getTestLibrary({ courseType: 'PTE Academic' });
 
-  assert(apiAcad.length === 200, `db.getTestLibrary('CD-IELTS Academic') === 200 (got ${apiAcad.length})`);
-  assert(apiAcadAlias.length === 200, `db.getTestLibrary('CD-IELTS') === 200 without GT leakage (got ${apiAcadAlias.length})`);
+  assert(apiAcad.length === 240, `db.getTestLibrary('CD-IELTS Academic') === 240 (got ${apiAcad.length})`);
+  assert(apiAcadAlias.length === 240, `db.getTestLibrary('CD-IELTS') === 240 without GT leakage (got ${apiAcadAlias.length})`);
   assert(apiAcad.filter((t) => t.testType === 'mock').length === 80, 'db Academic mocks === 80');
-  assert(apiGt.length === 160, `db.getTestLibrary('CD-IELTS General Training') === 160 (got ${apiGt.length})`);
+  assert(apiGt.length === 180, `db.getTestLibrary('CD-IELTS General Training') === 180 (got ${apiGt.length})`);
   assert(apiGt.filter((t) => t.testType === 'mock').length === 60, 'db GT mocks === 60');
   assert(apiPte.length === 53, `db.getTestLibrary('PTE Academic') === 53 (got ${apiPte.length})`);
   assert(apiPte.filter((t) => t.testType === 'mock').length === 20, 'db PTE mocks === 20');

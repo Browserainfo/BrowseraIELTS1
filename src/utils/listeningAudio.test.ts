@@ -94,7 +94,7 @@ assert(chunks[0].pitch !== chunks[1].pitch, 'Assigns distinct subtle pitch per s
 const fallbackChunks = buildListeningChunks('[Audio Track Only]', 'Scenario overview for listening section');
 assert(fallbackChunks.length === 1 && fallbackChunks[0].speaker === 'Narrator', 'Uses fallback scenario when transcript has only headers');
 
-console.log('\n--- SUITE 3: ALL 200 SECTIONS (50 TESTS x 4 SECTIONS) COVERAGE & CHRONOLOGICAL ORDER ---');
+console.log('\n--- SUITE 3: ALL 240 SECTIONS (60 TESTS x 4 SECTIONS) COVERAGE & CHRONOLOGICAL ORDER ---');
 let totalSectionsChecked = 0;
 let totalQuestionsChecked = 0;
 let allSectionsValid = true;
@@ -194,10 +194,10 @@ for (const test of LISTENING_TESTS) {
   }
 }
 
-assert(totalSectionsChecked === 200 && totalQuestionsChecked === 2000, `Validated all ${totalSectionsChecked} sections & ${totalQuestionsChecked} questions across ${LISTENING_TESTS.length} Listening tests`);
-assert(allSectionsValid && maxChunkLenSeen <= 155, `All 200 sections have 10 questions & safe chunks (len range: ${minChunkLenSeen}–${maxChunkLenSeen} chars)`);
-assert(allQuestionsCovered && allMcqsValid, 'Every single one of the 2,000 Listening questions (Q1–Q40 x 50 tests) is valid & covered by its section audio chunks');
-assert(allSectionsChronological, 'All 200 Listening sections cover Q1→Q10, Q11→Q20, Q21→Q30, Q31→Q40 in strict chronological audio order');
+assert(totalSectionsChecked === 240 && totalQuestionsChecked === 2400, `Validated all ${totalSectionsChecked} sections & ${totalQuestionsChecked} questions across ${LISTENING_TESTS.length} Listening tests`);
+assert(allSectionsValid && maxChunkLenSeen <= 155, `All 240 sections have 10 questions & safe chunks (len range: ${minChunkLenSeen}–${maxChunkLenSeen} chars)`);
+assert(allQuestionsCovered && allMcqsValid, 'Every single one of the 2,400 Listening questions (Q1–Q40 x 60 tests) is valid & covered by its section audio chunks');
+assert(allSectionsChronological, 'All 240 Listening sections cover Q1→Q10, Q11→Q20, Q21→Q30, Q31→Q40 in strict chronological audio order');
 assert(estimateSpeechDurationSeconds([], 0.96) === 0, 'Empty chunks estimate 0s duration');
 
 console.log('\n--- SUITE 4: WATCHDOG TIMEOUTS, MONOTONIC PROGRESS & VOICE FALLBACK ---');
@@ -362,7 +362,7 @@ for (const test of LISTENING_TESTS) {
 }
 assert(
   minExamTotalSec >= 1800 && maxExamTotalSec <= 2700,
-  `All 50 Listening tests run official ~30+ minute exam length (${Math.round(minExamTotalSec / 60)}–${Math.round(maxExamTotalSec / 60)} min)`
+  `All 60 Listening tests run official ~30+ minute exam length (${Math.round(minExamTotalSec / 60)}–${Math.round(maxExamTotalSec / 60)} min)`
 );
 
 console.log(`\nListening & GT Passage Tests Summary: ${passed} passed, ${failed} failed`);
